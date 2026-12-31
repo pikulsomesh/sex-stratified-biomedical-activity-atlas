@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="422" viewBox="0 0 760 422" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+<rect width="760" height="422" fill="#FFFFFF"/>
+<rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
+<text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Author affiliation country (condition-paper pairs)</text>
+<text x="262.0" y="46.0" fill="#4B4B4B" font-size="12" text-anchor="end">US</text>
+<rect x="270" y="36" width="400.0" height="14" rx="3" fill="#4B4B4B"/>
+<text x="676.0" y="47.0" fill="#222222" font-size="12" >3,785,635</text>
+<text x="262.0" y="70.0" fill="#4B4B4B" font-size="12" text-anchor="end">unknown</text>
+<rect x="270" y="60" width="342.7" height="14" rx="3" fill="#4B4B4B"/>
+<text x="618.7" y="71.0" fill="#222222" font-size="12" >3,242,871</text>
+<text x="262.0" y="94.0" fill="#4B4B4B" font-size="12" text-anchor="end">CN</text>
+<rect x="270" y="84" width="190.1" height="14" rx="3" fill="#4B4B4B"/>
+<text x="466.1" y="95.0" fill="#222222" font-size="12" >1,799,344</text>
+<text x="262.0" y="118.0" fill="#4B4B4B" font-size="12" text-anchor="end">GB</text>
+<rect x="270" y="108" width="110.9" height="14" rx="3" fill="#4B4B4B"/>
+<text x="386.9" y="119.0" fill="#222222" font-size="12" >1,049,529</text>
+<text x="262.0" y="142.0" fill="#4B4B4B" font-size="12" text-anchor="end">IN</text>
+<rect x="270" y="132" width="82.3" height="14" rx="3" fill="#4B4B4B"/>
+<text x="358.3" y="143.0" fill="#222222" font-size="12" >779,015</text>
+<text x="262.0" y="166.0" fill="#4B4B4B" font-size="12" text-anchor="end">DE</text>
+<rect x="270" y="156" width="70.5" height="14" rx="3" fill="#4B4B4B"/>
+<text x="346.5" y="167.0" fill="#222222" font-size="12" >667,048</text>
+<text x="262.0" y="190.0" fill="#4B4B4B" font-size="12" text-anchor="end">JP</text>
+<rect x="270" y="180" width="70.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="346.4" y="191.0" fill="#222222" font-size="12" >666,409</text>
+<text x="262.0" y="214.0" fill="#4B4B4B" font-size="12" text-anchor="end">IT</text>
+<rect x="270" y="204" width="66.0" height="14" rx="3" fill="#4B4B4B"/>
+<text x="342.0" y="215.0" fill="#222222" font-size="12" >624,722</text>
+<text x="262.0" y="238.0" fill="#4B4B4B" font-size="12" text-anchor="end">CA</text>
+<rect x="270" y="228" width="58.1" height="14" rx="3" fill="#4B4B4B"/>
+<text x="334.1" y="239.0" fill="#222222" font-size="12" >549,943</text>
+<text x="262.0" y="262.0" fill="#4B4B4B" font-size="12" text-anchor="end">FR</text>
+<rect x="270" y="252" width="49.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="325.4" y="263.0" fill="#222222" font-size="12" >467,990</text>
+<text x="262.0" y="286.0" fill="#4B4B4B" font-size="12" text-anchor="end">AU</text>
+<rect x="270" y="276" width="46.3" height="14" rx="3" fill="#4B4B4B"/>
+<text x="322.3" y="287.0" fill="#222222" font-size="12" >438,540</text>
+<text x="262.0" y="310.0" fill="#4B4B4B" font-size="12" text-anchor="end">ES</text>
+<rect x="270" y="300" width="45.7" height="14" rx="3" fill="#4B4B4B"/>
+<text x="321.7" y="311.0" fill="#222222" font-size="12" >432,150</text>
+<text x="262.0" y="334.0" fill="#4B4B4B" font-size="12" text-anchor="end">BR</text>
+<rect x="270" y="324" width="45.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="321.4" y="335.0" fill="#222222" font-size="12" >429,515</text>
+<text x="262.0" y="358.0" fill="#4B4B4B" font-size="12" text-anchor="end">ID</text>
+<rect x="270" y="348" width="40.8" height="14" rx="3" fill="#4B4B4B"/>
+<text x="316.8" y="359.0" fill="#222222" font-size="12" >385,908</text>
+<text x="262.0" y="382.0" fill="#4B4B4B" font-size="12" text-anchor="end">KR</text>
+<rect x="270" y="372" width="39.9" height="14" rx="3" fill="#4B4B4B"/>
+<text x="315.9" y="383.0" fill="#222222" font-size="12" >377,471</text>
+<text x="12.0" y="412.0" fill="#4B4B4B" font-size="11" >Snapshot 2026-11. Sources and query links: data/snapshots/2026-11/.</text>
+</svg>

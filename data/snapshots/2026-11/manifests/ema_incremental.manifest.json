@@ -1,0 +1,21 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T02:13:58Z",
+  "source": "ema",
+  "license_note": "Source: European Medicines Agency. Reuse is permitted for commercial and non-commercial purposes provided EMA is acknowledged (ema.europa.eu/en/about-us/legal-notice). EMA logo and third-party content are excluded.",
+  "window_start": "2026-09-01",
+  "window_end": "2026-11-30",
+  "output": {
+    "file": "ema_incremental.csv",
+    "rows": 10,
+    "sha256": "d5855e09ac66af16af1d45c4d964bc29f2a3c6095684a86ce0fa9a1873d19661"
+  },
+  "requests": [
+    {
+      "url": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json",
+      "retrieved_at": "2026-12-31T01:50:56Z",
+      "sha256": "2875653d1fc901efe937b20fb3f8958513b59c81b33a0154c3a5f7cf5776fafd",
+      "bytes": 6859599
+    }
+  ]
+}

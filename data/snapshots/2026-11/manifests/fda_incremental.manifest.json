@@ -1,0 +1,646 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T02:14:48Z",
+  "source": "fda",
+  "license_note": "openFDA content is CC0 1.0 unless otherwise noted (open.fda.gov/license). Do not imply FDA endorsement.",
+  "window_start": "2026-09-01",
+  "window_end": "2026-11-30",
+  "complete": true,
+  "output": {
+    "file": "fda_incremental.csv",
+    "rows": 171,
+    "sha256": "fd11f3ca33bc57a3e96e75097cbf0ec4b0e3830c9d5637936cdde31df07edc46"
+  },
+  "requests": [
+    {
+      "url": "https://api.fda.gov/download.json",
+      "retrieved_at": "2026-12-31T01:51:12Z",
+      "sha256": "b2af678e50fdb7f7ce14a3129076f6a0557260516edb44744e014061f1ee5aea",
+      "bytes": 411466
+    },
+    {
+      "url": "https://download.open.fda.gov/drug/drugsfda/drug-drugsfda-0001-of-0001.json.zip",
+      "retrieved_at": "2026-12-31T01:51:13Z",
+      "sha256": "6bed7c614b2743cacedb7c280e90208004100c9d4fdc8536dd16afe2f118c4bf",
+      "bytes": 9481366
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Nasopharyngeal+cancer%22+indications_and_usage:%22nasopharynx+cancer%22+indications_and_usage:%22Nasopharyngeal+carcinoma%22+indications_and_usage:%22Nasopharyngeal+neoplasm%22+indications_and_usage:%22cancer+of+the+Nasopharyngeal%22+indications_and_usage:%22nasopharynx+carcinoma%22+indications_and_usage:%22nasopharynx+neoplasm%22+indications_and_usage:%22cancer+of+the+nasopharynx%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:15Z",
+      "sha256": "11d49ea9b3b4e75e16412ca23c49e205f606684a1bbf58f7183cb8764518e0b5",
+      "bytes": 244796
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Esophageal+cancer%22+indications_and_usage:%22oesophageal+cancer%22+indications_and_usage:%22oesophagus+cancer%22+indications_and_usage:%22Esophageal+carcinoma%22+indications_and_usage:%22Esophageal+neoplasm%22+indications_and_usage:%22cancer+of+the+Esophageal%22+indications_and_usage:%22oesophageal+carcinoma%22+indications_and_usage:%22oesophageal+neoplasm%22+indications_and_usage:%22cancer+of+the+oesophageal%22+indications_and_usage:%22oesophagus+carcinoma%22+indications_and_usage:%22oesophagus+neoplasm%22+indications_and_usage:%22cancer+of+the+oesophagus%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:15Z",
+      "sha256": "99dc3a5d4e114ad7430c649eb2a51fe1496380a6f1e2e6fbf8a327315fdbf28c",
+      "bytes": 5171680
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Stomach+cancer%22+indications_and_usage:%22gastric+cancer%22+indications_and_usage:%22Stomach+carcinoma%22+indications_and_usage:%22Stomach+neoplasm%22+indications_and_usage:%22cancer+of+the+Stomach%22+indications_and_usage:%22gastric+carcinoma%22+indications_and_usage:%22gastric+neoplasm%22+indications_and_usage:%22cancer+of+the+gastric%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:16Z",
+      "sha256": "8100a77200fb969a8cb6ea1cd9699e4b4d88b45e8bad470b3510e7314edd2479",
+      "bytes": 7603486
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Colorectal+cancer%22+indications_and_usage:%22colon+cancer%22+indications_and_usage:%22rectal+cancer%22+indications_and_usage:%22bowel+cancer%22+indications_and_usage:%22Colorectal+carcinoma%22+indications_and_usage:%22Colorectal+neoplasm%22+indications_and_usage:%22cancer+of+the+Colorectal%22+indications_and_usage:%22colon+carcinoma%22+indications_and_usage:%22colon+neoplasm%22+indications_and_usage:%22cancer+of+the+colon%22+indications_and_usage:%22rectal+carcinoma%22+indications_and_usage:%22rectal+neoplasm%22+indications_and_usage:%22cancer+of+the+rectal%22+indications_and_usage:%22bowel+carcinoma%22+indications_and_usage:%22bowel+neoplasm%22+indications_and_usage:%22cancer+of+the+bowel%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:17Z",
+      "sha256": "c84524b4b0cef3c6fa395e95e18740fae428747d63adca102a5e4699f04e80be",
+      "bytes": 20940906
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Liver+cancer%22+indications_and_usage:%22hepatocellular+carcinoma%22+indications_and_usage:%22Liver+carcinoma%22+indications_and_usage:%22Liver+neoplasm%22+indications_and_usage:%22cancer+of+the+Liver%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:18Z",
+      "sha256": "348d24664e2ae8c6c31f174950c1537cada5213b0f1a64ecda5e1e494f763d87",
+      "bytes": 9181129
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Pancreatic+cancer%22+indications_and_usage:%22pancreas+cancer%22+indications_and_usage:%22Pancreatic+carcinoma%22+indications_and_usage:%22Pancreatic+neoplasm%22+indications_and_usage:%22cancer+of+the+Pancreatic%22+indications_and_usage:%22pancreas+carcinoma%22+indications_and_usage:%22pancreas+neoplasm%22+indications_and_usage:%22cancer+of+the+pancreas%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:19Z",
+      "sha256": "50ae34498da481d1b37ad2d2f9c1cbc2f724d4b4f602b9f841c9d0286ba3f0f0",
+      "bytes": 8780158
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Trachea,+bronchus+and+lung+cancer%22+indications_and_usage:%22lung+cancer%22+indications_and_usage:%22Trachea,+bronchus+and+lung+carcinoma%22+indications_and_usage:%22Trachea,+bronchus+and+lung+neoplasm%22+indications_and_usage:%22cancer+of+the+Trachea,+bronchus+and+lung%22+indications_and_usage:%22lung+carcinoma%22+indications_and_usage:%22lung+neoplasm%22+indications_and_usage:%22cancer+of+the+lung%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:21Z",
+      "sha256": "53ffa029726489e838959e4b1884e4b411592f69ce573d31c2c5270b2b499448",
+      "bytes": 43741935
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Cutaneous+melanoma%22+indications_and_usage:%22malignant+skin+melanoma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:21Z",
+      "sha256": "0e222d70a86bdf34703239a9bdd24e0577ad0cbc8a43a99400a4dd1635bb773f",
+      "bytes": 602033
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Breast+cancer%22+indications_and_usage:%22breast+carcinoma%22+indications_and_usage:%22mammary+cancer%22+indications_and_usage:%22Breast+neoplasm%22+indications_and_usage:%22cancer+of+the+Breast%22+indications_and_usage:%22mammary+carcinoma%22+indications_and_usage:%22mammary+neoplasm%22+indications_and_usage:%22cancer+of+the+mammary%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:25Z",
+      "sha256": "ae99a72bc933ac739a75cf38a0beec07e4db0f5921902deb3a3aa034d33953fb",
+      "bytes": 76811939
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Cervical+cancer%22+indications_and_usage:%22cervix+uteri+cancer%22+indications_and_usage:%22Cervical+carcinoma%22+indications_and_usage:%22Cervical+neoplasm%22+indications_and_usage:%22cancer+of+the+Cervical%22+indications_and_usage:%22cervix+uteri+carcinoma%22+indications_and_usage:%22cervix+uteri+neoplasm%22+indications_and_usage:%22cancer+of+the+cervix+uteri%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:26Z",
+      "sha256": "3150e8e0dd7aa456de9af8d4487f26d6b2747a881ce2c6161b0bb2a82b28429c",
+      "bytes": 3869403
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Uterine+corpus+cancer%22+indications_and_usage:%22endometrial+cancer%22+indications_and_usage:%22corpus+uteri+cancer%22+indications_and_usage:%22uterine+cancer%22+indications_and_usage:%22Uterine+corpus+carcinoma%22+indications_and_usage:%22Uterine+corpus+neoplasm%22+indications_and_usage:%22cancer+of+the+Uterine+corpus%22+indications_and_usage:%22endometrial+carcinoma%22+indications_and_usage:%22endometrial+neoplasm%22+indications_and_usage:%22cancer+of+the+endometrial%22+indications_and_usage:%22corpus+uteri+carcinoma%22+indications_and_usage:%22corpus+uteri+neoplasm%22+indications_and_usage:%22cancer+of+the+corpus+uteri%22+indications_and_usage:%22uterine+carcinoma%22+indications_and_usage:%22uterine+neoplasm%22+indications_and_usage:%22cancer+of+the+uterine%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:27Z",
+      "sha256": "cfa2b1652795bc9245be0a82679cd564abc645b1af3d5ed4f9d6f59d1a027687",
+      "bytes": 6435116
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ovarian+cancer%22+indications_and_usage:%22ovary+cancer%22+indications_and_usage:%22Ovarian+carcinoma%22+indications_and_usage:%22Ovarian+neoplasm%22+indications_and_usage:%22cancer+of+the+Ovarian%22+indications_and_usage:%22ovary+carcinoma%22+indications_and_usage:%22ovary+neoplasm%22+indications_and_usage:%22cancer+of+the+ovary%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:28Z",
+      "sha256": "65584146930b291a57b7b24ad54499704aa445d8e42446d7d5f792c1adbfd7f2",
+      "bytes": 12300546
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Prostate+cancer%22+indications_and_usage:%22prostatic+cancer%22+indications_and_usage:%22Prostate+carcinoma%22+indications_and_usage:%22Prostate+neoplasm%22+indications_and_usage:%22cancer+of+the+Prostate%22+indications_and_usage:%22prostatic+carcinoma%22+indications_and_usage:%22prostatic+neoplasm%22+indications_and_usage:%22cancer+of+the+prostatic%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:29Z",
+      "sha256": "e76544733716faecf1bd137655490796c7241f03b581cd2a969fbe08d8c1d2e6",
+      "bytes": 33733517
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Testicular+cancer%22+indications_and_usage:%22testis+cancer%22+indications_and_usage:%22Testicular+carcinoma%22+indications_and_usage:%22Testicular+neoplasm%22+indications_and_usage:%22cancer+of+the+Testicular%22+indications_and_usage:%22testis+carcinoma%22+indications_and_usage:%22testis+neoplasm%22+indications_and_usage:%22cancer+of+the+testis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:30Z",
+      "sha256": "e38932ddbbff461f102e62899063c4cbb5583238523b012d7a853c2b12666df3",
+      "bytes": 1192141
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Kidney+cancer%22+indications_and_usage:%22renal+cell+carcinoma%22+indications_and_usage:%22Kidney+carcinoma%22+indications_and_usage:%22Kidney+neoplasm%22+indications_and_usage:%22cancer+of+the+Kidney%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:31Z",
+      "sha256": "e8d4f35778fecf096b249098d0ea0e1ecfa0d78d684aae10502449bc15048ddf",
+      "bytes": 15318219
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Bladder+cancer%22+indications_and_usage:%22urothelial+bladder+cancer%22+indications_and_usage:%22Bladder+carcinoma%22+indications_and_usage:%22Bladder+neoplasm%22+indications_and_usage:%22cancer+of+the+Bladder%22+indications_and_usage:%22urothelial+bladder+carcinoma%22+indications_and_usage:%22urothelial+bladder+neoplasm%22+indications_and_usage:%22cancer+of+the+urothelial+bladder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:31Z",
+      "sha256": "d02c1206be3efaa191ce0695dfc96ba43b289d832d9ad60b9385120ac814b171",
+      "bytes": 5874245
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Brain+and+nervous+system+cancer%22+indications_and_usage:%22brain+cancer%22+indications_and_usage:%22glioma%22+indications_and_usage:%22Brain+and+nervous+system+carcinoma%22+indications_and_usage:%22Brain+and+nervous+system+neoplasm%22+indications_and_usage:%22cancer+of+the+Brain+and+nervous+system%22+indications_and_usage:%22brain+carcinoma%22+indications_and_usage:%22brain+neoplasm%22+indications_and_usage:%22cancer+of+the+brain%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:32Z",
+      "sha256": "bf09ebf37926350847c2a5f9e87cf4c4a3ebd8b6e7a27387fec67d9bde53a25a",
+      "bytes": 1662007
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Gallbladder+and+biliary+tract+cancer%22+indications_and_usage:%22cholangiocarcinoma%22+indications_and_usage:%22Gallbladder+and+biliary+tract+carcinoma%22+indications_and_usage:%22Gallbladder+and+biliary+tract+neoplasm%22+indications_and_usage:%22cancer+of+the+Gallbladder+and+biliary+tract%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:32Z",
+      "sha256": "e4ff18bba4978a9876dd5cef00b3e17dcd50b3d71a1ed6efc548903db05be3ad",
+      "bytes": 639785
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Thyroid+cancer%22+indications_and_usage:%22thyroid+carcinoma%22+indications_and_usage:%22Thyroid+neoplasm%22+indications_and_usage:%22cancer+of+the+Thyroid%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:34Z",
+      "sha256": "b3309b31490b93e6bfe9bdc52b37c80da7e4459ab5514443144f6a59946ca856",
+      "bytes": 32757737
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Mesothelioma%22+indications_and_usage:%22malignant+mesothelioma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:36Z",
+      "sha256": "809063690dc907b1d50af574c9614fcdeee192bb760bf2e4c343ca9fa3eb286b",
+      "bytes": 9602458
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Hodgkin+lymphoma%22+indications_and_usage:%22Hodgkin+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:37Z",
+      "sha256": "bb9f3df1d1666396ffe34d55b240d90e0a1e8d3e2f76926fc3458e7c78d6aa47",
+      "bytes": 9931453
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Non-Hodgkin+lymphoma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:38Z",
+      "sha256": "1ce53e50a68a766511349fee904a7a2cae5a98b41791f28aaea045841f4911ab",
+      "bytes": 7317973
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Multiple+myeloma%22+indications_and_usage:%22plasma+cell+myeloma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:39Z",
+      "sha256": "41f57b5967aa634f582f8112f436547f60bcc49256c1e046ff6af61445e00655",
+      "bytes": 32886868
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Leukaemia%22+indications_and_usage:%22leukemia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:44Z",
+      "sha256": "0b1d4e2e34d4bee69de5fefca08e7ba048d0746bc6a1c0fb054179602c1ec115",
+      "bytes": 79255665
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Maternal+conditions%22+indications_and_usage:%22pregnancy+complications%22+indications_and_usage:%22obstetric+conditions%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:45Z",
+      "sha256": "10d2255a2d97cc7a7a6ed6acc8b20fb94c61e8b3336f412f682e1a98a9984830",
+      "bytes": 63335
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Benign+prostatic+hyperplasia%22+indications_and_usage:%22enlarged+prostate%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:48Z",
+      "sha256": "571e9f7fede8de11614562155fdb84a17c69d288bb07421ff30c0e05334170e3",
+      "bytes": 58360329
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ischaemic+heart+disease%22+indications_and_usage:%22coronary+heart+disease%22+indications_and_usage:%22coronary+artery+disease%22+indications_and_usage:%22myocardial+infarction%22+indications_and_usage:%22Ischemic+heart+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:51:54Z",
+      "sha256": "275814fe00774d3138e9ad5f2c80d07476678895b39fade9e3658938b154619a",
+      "bytes": 90789551
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ischaemic+heart+disease%22+indications_and_usage:%22coronary+heart+disease%22+indications_and_usage:%22coronary+artery+disease%22+indications_and_usage:%22myocardial+infarction%22+indications_and_usage:%22Ischemic+heart+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1723075200000%3B1%3Dce3ac5e8-bdef-d195-e0a0-e1a982008efe",
+      "retrieved_at": "2026-12-31T01:51:59Z",
+      "sha256": "15bc70f86bf7b2910c93718219e6cd644b6cfc5669a0840684313631a35e313c",
+      "bytes": 96681325
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ischaemic+heart+disease%22+indications_and_usage:%22coronary+heart+disease%22+indications_and_usage:%22coronary+artery+disease%22+indications_and_usage:%22myocardial+infarction%22+indications_and_usage:%22Ischemic+heart+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1767225600000%3B1%3D0178ea2e-2c79-b97b-e063-6394a90ac145",
+      "retrieved_at": "2026-12-31T01:52:05Z",
+      "sha256": "8d9e48c1548dc90c78ee21712d6f52c53cd2781cf08d85d6bfb1148253adb062",
+      "bytes": 93634684
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ischaemic+heart+disease%22+indications_and_usage:%22coronary+heart+disease%22+indications_and_usage:%22coronary+artery+disease%22+indications_and_usage:%22myocardial+infarction%22+indications_and_usage:%22Ischemic+heart+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1784246400000%3B1%3D73564b3d-8ede-4008-b75c-1277153b5bb6",
+      "retrieved_at": "2026-12-31T01:52:11Z",
+      "sha256": "de5732f10bdd72967713ca1dbdad201427a59cf558fdf2bbfe0989fbbd4246ad",
+      "bytes": 90515418
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Lower+respiratory+infections%22+indications_and_usage:%22pneumonia%22+indications_and_usage:%22bronchiolitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:18Z",
+      "sha256": "122d928db362974579f134bd7d7a14c34ac4872cc5d0a280bee2b73028686795",
+      "bytes": 132561109
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Lower+respiratory+infections%22+indications_and_usage:%22pneumonia%22+indications_and_usage:%22bronchiolitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1785283200000%3B1%3D882f71b1-b153-4856-b4a7-1a29ae9cf247",
+      "retrieved_at": "2026-12-31T01:52:22Z",
+      "sha256": "d3add7a428731f30bef2be9b466727f1ae8479b983d24f5ee1f13c81b1090e8c",
+      "bytes": 38432993
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Opioid+use+disorders%22+indications_and_usage:%22opioid+dependence%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:24Z",
+      "sha256": "cd5868721283711f5cb399ab80204938746b6c6ec032360f75c920d80dfce4e6",
+      "bytes": 19974218
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Preterm+birth+complications%22+indications_and_usage:%22prematurity%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:24Z",
+      "sha256": "486a1af82e14854e99648a42a0f98de664ebb4aa54541327d33bf92c7a6b83da",
+      "bytes": 851336
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Back+and+neck+pain%22+indications_and_usage:%22low+back+pain%22+indications_and_usage:%22neck+pain%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:24Z",
+      "sha256": "357cf250ab5351a5236f0bdf5ef052530cf62ef19c67ae4227e597f6041215dc",
+      "bytes": 1330924
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diabetes+mellitus%22+indications_and_usage:%22diabetes%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:29Z",
+      "sha256": "fce501a659cacbb140d5717e7148223af318314ab53a137ccaa892b9c5601889",
+      "bytes": 92436242
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diabetes+mellitus%22+indications_and_usage:%22diabetes%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1722470400000%3B1%3Dc1c5fdab-3ff7-414b-8e25-beed8311b8ad",
+      "retrieved_at": "2026-12-31T01:52:35Z",
+      "sha256": "288755667470ca298366a08c93159a4e22375e4231a08e8bbceb6fc0bcb40feb",
+      "bytes": 92983463
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diabetes+mellitus%22+indications_and_usage:%22diabetes%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1765929600000%3B1%3D7b4ecaf9-e84c-4660-9cd1-65a238efd8a8",
+      "retrieved_at": "2026-12-31T01:52:40Z",
+      "sha256": "f362c632dac26bf8fa139f128c5c92ae66e98bc3a670b293584308f320ed05d5",
+      "bytes": 93663658
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diabetes+mellitus%22+indications_and_usage:%22diabetes%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1782950400000%3B1%3D0a3ccfd4-8b65-4c7e-b0ba-27ff40d5b5e8",
+      "retrieved_at": "2026-12-31T01:52:47Z",
+      "sha256": "8a5570f504eabfcc0a2edda8bae87039254dd6bccbe9da43368f80be6ad9b9c5",
+      "bytes": 109774871
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diabetes+mellitus%22+indications_and_usage:%22diabetes%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1797897600000%3B1%3D5901de5c-fce4-4813-a8a5-141d1dba6b42",
+      "retrieved_at": "2026-12-31T01:52:48Z",
+      "sha256": "2904cf26bef30f254473102ab30e87ccd2328be3a4d192b89e260142968bded0",
+      "bytes": 2602034
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Chronic+obstructive+pulmonary+disease%22+indications_and_usage:%22emphysema%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:49Z",
+      "sha256": "5a2fd2eab2a7aac36b04ad3a2ea1643a6f96ea40e72a07a925f59f45d40a1f2e",
+      "bytes": 27070084
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Haemorrhagic+stroke%22+indications_and_usage:%22intracerebral+hemorrhage%22+indications_and_usage:%22subarachnoid+hemorrhage%22+indications_and_usage:%22Hemorrhagic+stroke%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:50Z",
+      "sha256": "bf2b21bed4b06db2e3619105580cbe8fd56062658f4d8ea46d8dd9326b3c2293",
+      "bytes": 194461
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Alzheimer+disease+and+other+dementias%22+indications_and_usage:%22Alzheimer+disease%22+indications_and_usage:%22dementia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:51Z",
+      "sha256": "00fad15f6d52dd26d42f54a8333043f0163406d329540fdb69ea071c66fa7742",
+      "bytes": 16654204
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Anxiety+disorders%22+indications_and_usage:%22anxiety%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:52:57Z",
+      "sha256": "ddb80adc5d050ef2c83e558b47e0c68bbc1165b3d5ee23a7dfe59f046e8c7899",
+      "bytes": 111805055
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Anxiety+disorders%22+indications_and_usage:%22anxiety%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1777939200000%3B1%3D7f81de84-0ad7-f050-e053-2a91aa0aa762",
+      "retrieved_at": "2026-12-31T01:53:00Z",
+      "sha256": "fafbb5b1d78433368389884f5d48a5b6f81e0f74a37e6ef369551c842004ae0f",
+      "bytes": 50236182
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ischaemic+stroke%22+indications_and_usage:%22cerebral+infarction%22+indications_and_usage:%22Ischemic+stroke%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:01Z",
+      "sha256": "350bc46e6b9be312d44d6ccf0bd0650d0ab861145ce3051ce7efa7904b6beabe",
+      "bytes": 11518805
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Depressive+disorders%22+indications_and_usage:%22depression%22+indications_and_usage:%22major+depressive+disorder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:08Z",
+      "sha256": "bd430dc3d203da179aa535df26f96821a757f5742f62db1a4c8d55db22697e4e",
+      "bytes": 151954252
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Depressive+disorders%22+indications_and_usage:%22depression%22+indications_and_usage:%22major+depressive+disorder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1760313600000%3B1%3D6b055ebf-ed9e-44c5-bc03-6b6480d14377",
+      "retrieved_at": "2026-12-31T01:53:17Z",
+      "sha256": "0a2e1505ba7aec54cdc4bbab6bfc4c03c9ceca86bb0978469e687b06e3b2482c",
+      "bytes": 169013241
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Depressive+disorders%22+indications_and_usage:%22depression%22+indications_and_usage:%22major+depressive+disorder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1792022400000%3B1%3D06394c4b-99f4-4257-bf29-53c170c5a061",
+      "retrieved_at": "2026-12-31T01:53:20Z",
+      "sha256": "c7a709c2c716e9dda237c01d494aea3adcda196a340b60ca3d9609b3cb281ce8",
+      "bytes": 44337818
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diarrhoeal+diseases%22+indications_and_usage:%22diarrhea%22+indications_and_usage:%22gastroenteritis%22+indications_and_usage:%22Diarrheal+diseases%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:24Z",
+      "sha256": "b60f482c8ec0be3b7f019f511afba424bf91b7923300c9e6a361da0a72ef98aa",
+      "bytes": 58483171
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Diarrhoeal+diseases%22+indications_and_usage:%22diarrhea%22+indications_and_usage:%22gastroenteritis%22+indications_and_usage:%22Diarrheal+diseases%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1791849600000%3B1%3D5daab489-eb3f-eca1-e063-6394a90a99d5",
+      "retrieved_at": "2026-12-31T01:53:25Z",
+      "sha256": "62a58da2be514de6823405285b14c8f3193fbb4c891400f97be57ad390991f06",
+      "bytes": 6497482
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Chronic+kidney+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:26Z",
+      "sha256": "971e8bcefada05599b02345b391dc9130bccd59156bd39fc93354fbba3512388",
+      "bytes": 18402173
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Hearing+loss%22+indications_and_usage:%22deafness%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:26Z",
+      "sha256": "41e4ff1e7f693318178725e57856dc97ea9eea29a6c9f092aea56428246d127b",
+      "bytes": 47966
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Migraine%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:32Z",
+      "sha256": "95613d1a0fe1977fb51502c60ea48ca1488da4a1e9ac791245f17e97f6767e9a",
+      "bytes": 107436879
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Tuberculosis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:35Z",
+      "sha256": "eb2d5037ae211c711f3ba077b9781625dc72740e19f62acb85842c55c19cbc9e",
+      "bytes": 27144836
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Cirrhosis+of+the+liver%22+indications_and_usage:%22liver+cirrhosis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:36Z",
+      "sha256": "2006c1790d0c091ee7384514ded04ed72f5337e87aad58a233a517638340ed85",
+      "bytes": 13866814
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Malaria%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:37Z",
+      "sha256": "7945a89420bda2c40b23e32b2e018091341e795cc679218df2b5dd6274756513",
+      "bytes": 12048463
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Osteoarthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:41Z",
+      "sha256": "8f2fdf432ba1af7a165e089b5fd94aa449e51ce7c3f4f57bc5ce98ce1d27802a",
+      "bytes": 91464254
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Osteoarthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1769212800000%3B1%3D4d9ef14a-4812-4fcf-e054-00144ff8d46c",
+      "retrieved_at": "2026-12-31T01:53:46Z",
+      "sha256": "ee7362820e23e1b9f686cd9b37f0e9cc4a2fe409b31e5281f221bbfac9a5f347",
+      "bytes": 66997151
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Alcohol+use+disorders%22+indications_and_usage:%22alcoholism%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:47Z",
+      "sha256": "97fbb41c87fca2f3baba223f3f1f0422d3f8f079840e5b628012c1f00b2b47af",
+      "bytes": 15043136
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22COVID-19%22+indications_and_usage:%22SARS-CoV-2+infection%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:48Z",
+      "sha256": "66072e0ef4fe0082818710c45554e3f9f41ccecf2e5f2082e44d5d865265a468",
+      "bytes": 3458700
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Asthma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:51Z",
+      "sha256": "4f9dad4ca023f1d90d671ed4371c63e1b158422020cc2f32537aa12f9f07bb0a",
+      "bytes": 66947145
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Iron-deficiency+anaemia%22+indications_and_usage:%22iron-deficiency+anemia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:52Z",
+      "sha256": "de7d6cc17d72c2f5c30d15051b3522ac4f664581fc20096ecaf96da2668a930b",
+      "bytes": 1560988
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22HIV%2FAIDS%22+indications_and_usage:%22acquired+immunodeficiency+syndrome%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:53:52Z",
+      "sha256": "cedd91dcf4748a56bca8766b724c3936df420e5321c42b95a6faaf20644ccfef",
+      "bytes": 8187020
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Schizophrenia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:01Z",
+      "sha256": "81511ce62bce62c73c3a314e3f84dea062c700c693cfb5a5eed7d3f76275b7a5",
+      "bytes": 176815053
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Cardiomyopathy,+myocarditis+and+endocarditis%22+indications_and_usage:%22myocarditis%22+indications_and_usage:%22endocarditis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:04Z",
+      "sha256": "da7bde05bbe0ad051c23e9221b0da2f3c61733f79a312b1b3bf60250571bc1e4",
+      "bytes": 29398624
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Congenital+heart+anomalies%22+indications_and_usage:%22congenital+heart+defects%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:05Z",
+      "sha256": "9b846d64e9f006ec8f38ed3dbe13a8c9223da7849fceb909cd3f5a8e7e226010",
+      "bytes": 64490
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Meningitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:08Z",
+      "sha256": "44cc5212227908d214bd331c2fa0ecdde9d539ff5de433a47bff8e57a0fb1e4d",
+      "bytes": 59136168
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Meningitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1791936000000%3B1%3D4cdd7ac5-a52c-4766-afeb-1b5e567a328c",
+      "retrieved_at": "2026-12-31T01:54:09Z",
+      "sha256": "d260599f1ce74176e1867eb784c7bdb2eb90b6c39d0663a4301eedee1955c527",
+      "bytes": 6846978
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Bipolar+disorder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:16Z",
+      "sha256": "aed22bfe20141f026aea38d36d6ddefafb9d7671e3aa65fd8d1803d2d5f04e8f",
+      "bytes": 115626006
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Epilepsy%22+indications_and_usage:%22seizure+disorder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:25Z",
+      "sha256": "322691068b178362cbe291b50d87c9a943e017527593cc9d844157e6a9134a6f",
+      "bytes": 178827868
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Epilepsy%22+indications_and_usage:%22seizure+disorder%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1793059200000%3B1%3D78088f6a-06a3-422f-b336-4a57a24adc16",
+      "retrieved_at": "2026-12-31T01:54:27Z",
+      "sha256": "196679c7d57e3ddd7673715821d4b81abe0038da59fe8f9978f5f741c434625f",
+      "bytes": 23341589
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Protein-energy+malnutrition%22+indications_and_usage:%22undernutrition%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:28Z",
+      "sha256": "a38297f6dff06b00a30a9451170639503254b4dfbf64220bef55d370e3098153",
+      "bytes": 950654
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Rheumatic+heart+disease%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:28Z",
+      "sha256": "6c9bdad0eb5ef5450c9b492f8ebf638fdd3f8dc6f3f73fd4dbb7082c36e5b3cd",
+      "bytes": 67615
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Upper+respiratory+infections%22+indications_and_usage:%22common+cold%22+indications_and_usage:%22pharyngitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:30Z",
+      "sha256": "99767dfc0f4326b2cdffe7d70641013b478a851a055722a7eb6b599a72fe9b65",
+      "bytes": 23324073
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Upper+respiratory+infections%22+indications_and_usage:%22common+cold%22+indications_and_usage:%22pharyngitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1724284800000%3B1%3D08ee56d1-b11d-3e36-e063-6294a90acd5f",
+      "retrieved_at": "2026-12-31T01:54:31Z",
+      "sha256": "328b7408e7e0e8d8dc786fd253e2082d9a2f1b1d20d43d6223c50f0b5ddf15b5",
+      "bytes": 14749619
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Upper+respiratory+infections%22+indications_and_usage:%22common+cold%22+indications_and_usage:%22pharyngitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1751414400000%3B1%3D479a0c97-dbd9-47ad-9910-9dd4edf5136f",
+      "retrieved_at": "2026-12-31T01:54:32Z",
+      "sha256": "c913dfe19143acac2045671e5a6a09fd416863a3cc8bd440e8e5dde81f633abc",
+      "bytes": 14964612
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Upper+respiratory+infections%22+indications_and_usage:%22common+cold%22+indications_and_usage:%22pharyngitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1771286400000%3B1%3Dd5bbb5e1-ff09-4563-b2c6-149ab30e06ad",
+      "retrieved_at": "2026-12-31T01:54:33Z",
+      "sha256": "f49e49de33781db2ca50987543f932ca09b9198713b9906d02f3882db3775836",
+      "bytes": 17584952
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Upper+respiratory+infections%22+indications_and_usage:%22common+cold%22+indications_and_usage:%22pharyngitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1786320000000%3B1%3D8588617a-d4b8-4ab5-8b87-30e6f1121cc3",
+      "retrieved_at": "2026-12-31T01:54:35Z",
+      "sha256": "5953937e694f59da12bb3b529f61dbfed81a6d53ff1d379069b55ba823ae138e",
+      "bytes": 17330564
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Upper+respiratory+infections%22+indications_and_usage:%22common+cold%22+indications_and_usage:%22pharyngitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1796774400000%3B1%3D03138a6f-653a-f359-e063-6394a90ac5d6",
+      "retrieved_at": "2026-12-31T01:54:35Z",
+      "sha256": "b1b72d6e691828f276f89e0063fab3871a1b6e077ceda66a88da5623d891d833",
+      "bytes": 3821254
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Whooping+cough%22+indications_and_usage:%22pertussis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:36Z",
+      "sha256": "63ceaf8a323bed46f960ec06c99c334d5b99813ded9981937a6e773c321724d4",
+      "bytes": 1630130
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Periodontal+disease%22+indications_and_usage:%22periodontitis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:37Z",
+      "sha256": "3888a35671037cbcb1dbe3a15bc062134e0ac242db3ec0071e02b06d50991007",
+      "bytes": 1239533
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Gout%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:39Z",
+      "sha256": "5c704a9ea74a59489d830942be9ca64ff56cc780c808019a6502dd3f07b38754",
+      "bytes": 34419342
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Multiple+sclerosis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:41Z",
+      "sha256": "55af6d4ace3624477d771a85fa44deb50eeabc7e22d1b3410f7e937c3fa92d1b",
+      "bytes": 33283444
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Rheumatoid+arthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:46Z",
+      "sha256": "6d2d95c73c6f9db0aa7833c750ef3a7a34ef43433b98093d22e98e662c490efb",
+      "bytes": 88866953
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Rheumatoid+arthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1765929600000%3B1%3Dbf1afcd5-e1da-4874-981f-f252cb0b32c2",
+      "retrieved_at": "2026-12-31T01:54:52Z",
+      "sha256": "4bcc3913012e50bfcb39638a83eb2d6f315fc0df0451999dd024bf55bfc0f995",
+      "bytes": 106475561
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Rheumatoid+arthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1797897600000%3B1%3D470496f5-a71d-40b2-bf11-3a8d3d790962",
+      "retrieved_at": "2026-12-31T01:54:53Z",
+      "sha256": "45ccbbd7d6700cf56bd53bc9437eaf1e3de8383295d1ac39e7872acfe6cc0439",
+      "bytes": 1099784
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Acute+viral+hepatitis%22+indications_and_usage:%22hepatitis+A%22+indications_and_usage:%22hepatitis+B%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:54Z",
+      "sha256": "e19ad0fdb99ebe6721a3e2f342007587edd81f0e667f8cdd8ba08f41fdd42a7d",
+      "bytes": 12003992
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Eating+disorders%22+indications_and_usage:%22anorexia+nervosa%22+indications_and_usage:%22bulimia+nervosa%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:56Z",
+      "sha256": "e3eb1d825fd5121df9775f79d54139190900ba847e21ac3f1ce727ef716b9928",
+      "bytes": 32571246
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Endometriosis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:56Z",
+      "sha256": "ad83c63a2dd225283fd282bba07265e817d8d36356a899546f2e70a9684954ff",
+      "bytes": 1849106
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Uterine+fibroids%22+indications_and_usage:%22uterine+leiomyoma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:56Z",
+      "sha256": "fff12f63b4ad1a081ba66ed78f08dbcfb12c4f86fcb39a8539a3a14f7959c563",
+      "bytes": 549019
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Polycystic+ovary+syndrome%22+indications_and_usage:%22polyendocrine+metabolic+ovarian+syndrome%22+indications_and_usage:%22polycystic+ovarian+syndrome%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:57Z",
+      "sha256": "fff12f63b4ad1a081ba66ed78f08dbcfb12c4f86fcb39a8539a3a14f7959c563",
+      "bytes": 549019
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Pre-eclampsia%22+indications_and_usage:%22preeclampsia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:57Z",
+      "sha256": "3075f16939a0924f5c82813a716641ee2a45a6ceeaa0709570abfb45bc5c05bc",
+      "bytes": 1482159
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Postpartum+haemorrhage%22+indications_and_usage:%22postpartum+hemorrhage%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:54:57Z",
+      "sha256": "cf7e330c770e2874bf2d9cf17d070ffc3ac1c3907e757a0b16341282e8d83b23",
+      "bytes": 746972
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Erectile+dysfunction%22+indications_and_usage:%22impotence%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:00Z",
+      "sha256": "387dda86cea4ebfbc16b4bf76473e9a2967f0fdd81678c4217f68a53e3928380",
+      "bytes": 48289016
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Systemic+lupus+erythematosus%22+indications_and_usage:%22lupus%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:03Z",
+      "sha256": "977f29740aecc53fe5674584fc607a557783b868c7ad336dc6be9c6652314a7e",
+      "bytes": 26934702
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Systemic+sclerosis%22+indications_and_usage:%22scleroderma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:04Z",
+      "sha256": "d796eec79217b165edf2d3e68ed1a32d396910d3c4f003c4bb20f41c64fc27b3",
+      "bytes": 870153
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Osteoporosis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:05Z",
+      "sha256": "1d61fa97bea1af0088f3de7d449449e96fd840491a312d98920ac4d210063b21",
+      "bytes": 28525365
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Fibromyalgia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:10Z",
+      "sha256": "115249ca1a7c0600ddfb23242e689e68e2091ddbc519bdfb19bb9cfedc677adb",
+      "bytes": 86566304
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Primary+biliary+cholangitis%22+indications_and_usage:%22primary+biliary+cirrhosis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:11Z",
+      "sha256": "f89cbaa30f65bf8099703749f8c98605825eaed087b0c7e694b88b40e5b8222d",
+      "bytes": 2015193
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ankylosing+spondylitis%22+indications_and_usage:%22axial+spondyloarthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:15Z",
+      "sha256": "8752edebad965a1e907af3711771137afe1a3d025404c0c66fcba99a9095fcd9",
+      "bytes": 89205611
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Ankylosing+spondylitis%22+indications_and_usage:%22axial+spondyloarthritis%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000&skip=0&search_after=0%3D1790640000000%3B1%3D65eefd58-b166-4d71-ade6-45c8fdf86922",
+      "retrieved_at": "2026-12-31T01:55:18Z",
+      "sha256": "1ea52f387b5c3abb9247e871487b42460a9796bebf2bcf2daade9096eadcdd3e",
+      "bytes": 24722252
+    },
+    {
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Haemophilia+A%22+indications_and_usage:%22factor+VIII+deficiency%22+indications_and_usage:%22Hemophilia+A%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T01:55:18Z",
+      "sha256": "e316813329680f238bcac5ff39928e7becd7a773e03774be4a2e7a174689cca8",
+      "bytes": 3705649
+    }
+  ]
+}
