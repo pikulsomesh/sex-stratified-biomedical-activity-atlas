@@ -102,7 +102,9 @@ The first list holds 100 conditions: all site-specific cancers reported in the W
 
 ### 3.3 Sex categories
 
-Two levels are reported and never mixed. The **category of the condition** is assigned first by anatomy (for example prostate or ovarian cancer) and otherwise by the female share of global DALYs: at least 0.60 is female-predominant, at most 0.40 is male-predominant, and anything between is shared. A share of DALYs is not a share of cases. The **category of a record** comes from that record alone: sex words in a paper's title or abstract, in the indication text of an approval, or in a grant's title and, where the source publishes one, its abstract. A word showing that sex was mentioned does not show that results were analysed by sex.
+The main sex measure is the **sex category of the condition**: female, male or shared, fixed for each condition by one rule. Conditions tied to female or male anatomy or pregnancy are labelled by anatomy. Other conditions that WHO GHE 2023 estimates are labelled from age-standardised DALY rates: female if the female rate is at least 1.5 times the male rate, male if the male rate is at least 1.5 times the female rate, shared otherwise. Rates use each sex's own population, with the age structure of both sexes together as the standard. The oldest age band is 70 years and over, so age differences within it are not adjusted. A rate of DALYs is not a rate of cases. The remaining conditions follow a cited public source, and rows whose source gives no figure are marked. The mapping, with the rule that decided each row, is in [`config/sex_mapping.csv`](../config/sex_mapping.csv).
+
+A secondary measure, **records that mention sex**, reads sex words from each record alone: a paper's title or abstract, an approval's indication text, or a grant's title and, where the source publishes one, its abstract. A word shows that sex was mentioned, not that results were analysed by sex, and it does not say which sex a condition relates to.
 
 ### 3.4 Linking and counting
 
@@ -132,9 +134,9 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 
 | Category of condition | Conditions | Papers | US applications | EU medicines | Grants |
 |---|---:|---:|---:|---:|---:|
-| Female-specific or female-predominant | 29 | 5,513,362 | 503 | 265 | 43,200 |
-| Male-specific or male-predominant | 32 | 3,288,007 | 519 | 291 | 15,809 |
-| Shared by both sexes | 39 | 8,434,391 | 749 | 513 | 73,169 |
+| Female-specific or female-predominant | 27 | 4,695,629 | 474 | 243 | 30,446 |
+| Male-specific or male-predominant | 36 | 4,210,439 | 575 | 359 | 19,375 |
+| Shared by both sexes | 37 | 8,329,692 | 722 | 467 | 82,357 |
 | Unassigned or missing | 0 | n/c | n/c | n/c | n/c |
 
 Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
@@ -158,7 +160,7 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 |---|---:|---:|---:|---:|---:|
 | Breast cancer | Female-specific or female-predominant | 791,528 | 89 | 64 | 4,316 |
 | Trachea, bronchus and lung cancer | Male-specific or male-predominant | 453,288 | 84 | 63 | 2,307 |
-| Colorectal cancer | Shared by both sexes | 419,113 | 27 | 17 | 2,088 |
+| Colorectal cancer | Male-specific or male-predominant | 419,113 | 27 | 17 | 2,088 |
 | Leukaemia | Shared by both sexes | 416,670 | 98 | 84 | 2,583 |
 | Prostate cancer | Male-specific or male-predominant | 310,989 | 61 | 43 | 1,927 |
 | Liver cancer | Male-specific or male-predominant | 265,726 | 17 | 11 | 1,307 |

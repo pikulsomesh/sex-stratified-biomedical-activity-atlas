@@ -3,7 +3,7 @@
   "tables": {
     "condition_summary": {
       "rows": 100,
-      "sha256": "e824f898d3561ae8efd8a330514802e0e9323e7f61c4ce7a221c2d72b7ee6f28"
+      "sha256": "b5dd218b024245705ae427b21767a86d08f2bb753fd04db08526e094fd3f2e6c"
     },
     "papers_by_year": {
       "rows": 12924,

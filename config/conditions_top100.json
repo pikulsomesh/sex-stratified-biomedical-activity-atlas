@@ -13,7 +13,7 @@
   "Supplementary conditions that GHE does not report separately, listed by hand (18); they carry no burden value and are not ranked.",
   "The remaining 52 places go to other specific GHE causes, ordered by the better of their global or United States 2023 DALY rank. Injuries, residual \"other\" categories and broad groups are left out."
  ],
- "sex_rule": "Anatomical restriction first. Otherwise, for GHE causes, female share of global 2023 all-age DALYs >= 0.60 is female_predominant_or_specific, <= 0.40 is male_predominant_or_specific, else shared_or_sex_neutral. sex_basis prevalence_skew on GHE rows therefore reflects a share of DALYs, not of cases. Supplementary rows use a cited source (sex_evidence).",
+ "sex_rule": "Anatomy or pregnancy first. Otherwise, for WHO GHE causes, the ratio of female to male age-standardised DALY rates: 1.5 or more is female, 1/1.5 or less is male, else both. Other rows follow a cited source. Corrections go in config/sex_mapping.csv.",
  "match_field_values": "exact, close, broader (identifier covers more than the entry), narrower (covers less), partial (covers one part of a combined entry)",
  "code_note": "ICD ranges and lists identify the condition for record linkage. They are not a reproduction of the GHE cause definitions.",
  "empty_identifiers": {
@@ -195,8 +195,8 @@
    ],
    "category": "cancer",
    "is_cancer": true,
-   "sex_bucket": "shared_or_sex_neutral",
-   "sex_basis": "none",
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
    "burden_source": "WHO GHE 2023, cause code(s) 650",
    "ghe_codes": [
     650
@@ -1013,8 +1013,8 @@
    ],
    "category": "respiratory",
    "is_cancer": false,
-   "sex_bucket": "shared_or_sex_neutral",
-   "sex_basis": "none",
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
    "burden_source": "WHO GHE 2023, cause code(s) 1180",
    "ghe_codes": [
     1180
@@ -1041,8 +1041,8 @@
    ],
    "category": "cardiovascular",
    "is_cancer": false,
-   "sex_bucket": "shared_or_sex_neutral",
-   "sex_basis": "none",
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
    "burden_source": "WHO GHE 2023, cause code(s) 1142",
    "ghe_codes": [
     1142
@@ -1068,8 +1068,8 @@
    ],
    "category": "neurological",
    "is_cancer": false,
-   "sex_bucket": "female_predominant_or_specific",
-   "sex_basis": "prevalence_skew",
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
    "burden_source": "WHO GHE 2023, cause code(s) 950",
    "ghe_codes": [
     950
@@ -1403,8 +1403,8 @@
    "synonyms": [],
    "category": "musculoskeletal",
    "is_cancer": false,
-   "sex_bucket": "female_predominant_or_specific",
-   "sex_basis": "prevalence_skew",
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
    "burden_source": "WHO GHE 2023, cause code(s) 1360",
    "ghe_codes": [
     1360
@@ -1710,8 +1710,8 @@
    "synonyms": [],
    "category": "neurological",
    "is_cancer": false,
-   "sex_bucket": "shared_or_sex_neutral",
-   "sex_basis": "none",
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
    "burden_source": "WHO GHE 2023, cause code(s) 960",
    "ghe_codes": [
     960
