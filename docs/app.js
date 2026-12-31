@@ -293,7 +293,7 @@
     const shownCells = (c) => {
       const out = cells(c), e = entry(c);
       if (audit.size && e.female_case_share && e.case_source_url) {
-        out[out.length - 1] = el("span", null, share(c) + " ", A.link(e.case_source_url, `${e.case_measure || "cases"}, ${e.case_year}`));
+        out[out.length - 1] = el("span", null, share(c) + " ", A.link(e.case_source_url, [e.case_measure === "ratio_stated" ? "from a stated ratio" : e.case_measure || "cases", e.case_year === "not stated" ? "" : e.case_year].filter(Boolean).join(", ")));
       }
       return out;
     };
