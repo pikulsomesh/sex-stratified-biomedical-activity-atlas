@@ -102,3 +102,8 @@ def test_drug_label_search_is_ascii_only():
     search = fetch_fda.label_search({"id": "x", "name": "Sj\u00f6gren\u2019s syndrome",
                                      "synonyms": ["Sjogren's syndrome"]})
     assert search.isascii() and search.count("Sjogren's syndrome") == 1
+
+
+def test_prevention_disclaimers_are_negations():
+    text = "Diuretics do not prevent development of toxemia of pregnancy and there is no satisfactory evidence."
+    assert common.analyse_indication(text, common.term_regex(["toxemia of pregnancy"]))["negated"]

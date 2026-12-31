@@ -1029,7 +1029,9 @@
     "carcinoid syndrome diarrhea",
     "carcinoid syndrome diarrhoea",
     "chemotherapy-induced diarrhea",
-    "chemotherapy-induced diarrhoea"
+    "chemotherapy-induced diarrhoea",
+    "in the event of diarrhoea",
+    "in the event of diarrhea"
    ],
    "openalex_exclude": [
     "bovine viral diarrhea",

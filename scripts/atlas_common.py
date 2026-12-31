@@ -337,7 +337,9 @@ NEGATION = re.compile(
     r"|\bis\s+not\s+effective\b|\bdo\s+not\s+use\b"
     r"|\bnot\s+(?:been\s+)?(?:shown|demonstrated|found|proven)\s+(?:to\s+be\s+)?(?:effective|safe)\b"
     r"|\bnot\s+for\s+the\s+(?:treatment|relief|management|prevention)\b"
-    r"|\bno\s+(?:proven\s+)?(?:benefit|efficacy)\b", re.I)
+    r"|\bno\s+(?:proven\s+)?(?:benefit|efficacy)\b"
+    # "Diuretics do not prevent toxemia ... there is no satisfactory evidence that they are useful"
+    r"|\bdo(?:es)?\s+not\s+prevent\b|\bno\s+(?:satisfactory|adequate|convincing)\s+evidence\b", re.I)
 # A negation applies to its own clause, not to the whole sentence.
 CLAUSE_BREAK = re.compile(r",?\s*\b(?:but|however|although|though|whereas)\b", re.I)
 FEMALE = re.compile(r"\b(?:women|woman|females?|girls?)\b", re.I)
