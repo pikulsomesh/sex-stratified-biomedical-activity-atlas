@@ -17,7 +17,8 @@ jobs:
       - env:
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
         run: |
-          python scripts/audit_matching.py --out audit
+          python scripts/audit_matching.py --out audit || echo "audit exit $?"
+          python -c "import json; print('FAILED', json.load(open('audit/matching_counts.manifest.json')).get('failed'))"
           ls -la audit
           for f in audit/*.md audit/*.csv; do [ -f "$f" ] || continue; echo "@@FILE $f"; gzip -c "$f" | base64 -w 200; echo "@@END"; done
       - uses: actions/upload-artifact@v4
