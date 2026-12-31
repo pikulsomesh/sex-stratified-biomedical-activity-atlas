@@ -78,14 +78,14 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 | Source | Status | Records collected | Retrieved (UTC) | Link |
 |---|---:|---:|---:|---:|
 | OpenAlex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
-| openFDA | collected | 9,081 | 2026-12-31T03:17:08Z | <https://api.fda.gov/drug/label.json> |
-| EMA | collected | 1,533 | 2026-12-31T03:16:16Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
-| NIH RePORTER | collected | 177,054 | 2026-12-31T03:17:28Z | <https://api.reporter.nih.gov/v2/projects/search> |
-| UK Research and Innovation | collected | 21,834 | 2026-12-31T03:18:04Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
-| CORDIS (EU) | collected | 5,553 | 2026-12-31T03:16:53Z | <https://cordis.europa.eu/data/> |
-| Wellcome | collected | 5,499 | 2026-12-31T03:16:24Z | <https://registry.threesixtygiving.org/data.json> |
+| openFDA | collected | 9,081 | 2026-12-31T03:56:36Z | <https://api.fda.gov/drug/label.json> |
+| EMA | collected | 1,533 | 2026-12-31T03:56:04Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
+| NIH RePORTER | collected | 177,054 | 2026-12-31T03:56:55Z | <https://api.reporter.nih.gov/v2/projects/search> |
+| UK Research and Innovation | collected | 21,834 | 2026-12-31T03:57:44Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
+| CORDIS (EU) | collected | 5,553 | 2026-12-31T03:56:30Z | <https://cordis.europa.eu/data/> |
+| Wellcome | collected | 5,499 | 2026-12-31T03:56:11Z | <https://registry.threesixtygiving.org/data.json> |
 | Gates Foundation | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
-| 360Giving | collected | 34,133 | 2026-12-31T03:32:44Z | <https://registry.threesixtygiving.org/data.json> |
+| 360Giving | collected | 34,133 | 2026-12-31T04:12:45Z | <https://registry.threesixtygiving.org/data.json> |
 
 ### Years covered
 
@@ -106,11 +106,11 @@ The snapshot label 2026-11 names the data month; sources were read on the dates 
 
 | Category of condition | Conditions | Papers | Median per condition | US applications | Median per condition | EU medicines | Median per condition | Grant-years | Median per condition |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Female, by anatomy | 8 | 119,623 | 12,222 | 10 | 0 | 5 | 0 | 3,911 | 336 |
-| Female-predominant | 17 | 1,063,824 | 22,213 | 78 | 2 | 54 | 0 | 32,226 | 467 |
-| Shared by both sexes | 37 | 2,548,975 | 31,031 | 115 | 1 | 73 | 0 | 74,411 | 738 |
-| Male-predominant | 31 | 901,072 | 12,965 | 116 | 2 | 36 | 0 | 24,903 | 344 |
-| Male, by anatomy | 5 | 84,505 | 7,003 | 21 | 1 | 23 | 0 | 3,281 | 75 |
+| Female, by anatomy | 8 | 119,623 | 12,222 | 10 | 0 | 5 | 0 | 3,812 | 324 |
+| Female-predominant | 17 | 1,063,824 | 22,213 | 78 | 2 | 54 | 0 | 32,104 | 466 |
+| Shared by both sexes | 37 | 2,548,975 | 31,031 | 115 | 1 | 73 | 0 | 74,217 | 738 |
+| Male-predominant | 31 | 901,072 | 12,965 | 116 | 2 | 36 | 0 | 24,822 | 344 |
+| Male, by anatomy | 5 | 84,505 | 7,003 | 21 | 1 | 23 | 0 | 3,236 | 74 |
 
 Sums count condition-record pairs, so a large condition can dominate a group; the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
@@ -123,7 +123,7 @@ Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summ
 | Papers (sex terms in title or abstract) | 1,754,171 | 1,102,959 | 933,349 | 13,445,281 |
 | US applications (indication text) | 38 | 18 | 40 | 1,675 |
 | EU medicines (indication text) | 22 | 27 | 41 | 979 |
-| Grants (title and abstract where read) | 3,321 | 587 | 3,624 | 125,351 |
+| Grants (title and abstract where read) | 3,397 | 589 | 4,037 | 124,155 |
 
 ![Sex terms named on records, snapshot 2026-11](figures/sex_terms.svg)
 
@@ -133,21 +133,21 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 
 | Cancer type | Category | Papers | US applications | EU medicines | Grant-years |
 |---|---:|---:|---:|---:|---:|
-| Breast cancer | Female-predominant | 189,802 | 25 | 12 | 6,581 |
-| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 14 | 3,797 |
-| Colorectal cancer | Male-predominant | 102,116 | 7 | 1 | 2,952 |
-| Leukaemia | Shared by both sexes | 84,366 | 23 | 16 | 3,853 |
-| Liver cancer | Male-predominant | 68,912 | 4 | 2 | 2,077 |
-| Prostate cancer | Male, by anatomy | 64,073 | 19 | 23 | 3,018 |
-| Brain and nervous system cancer | Shared by both sexes | 38,220 | 5 | 2 | 2,036 |
-| Cervical cancer | Female, by anatomy | 36,682 | 4 | 1 | 1,024 |
-| Stomach cancer | Male-predominant | 36,086 | 4 | 3 | 448 |
-| Ovarian cancer | Female, by anatomy | 33,442 | 5 | 2 | 1,501 |
-| Pancreatic cancer | Shared by both sexes | 31,405 | 1 | 0 | 2,128 |
+| Breast cancer | Female-predominant | 189,802 | 25 | 12 | 6,530 |
+| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 14 | 3,780 |
+| Colorectal cancer | Male-predominant | 102,116 | 7 | 1 | 2,942 |
+| Leukaemia | Shared by both sexes | 84,366 | 23 | 16 | 3,852 |
+| Liver cancer | Male-predominant | 68,912 | 4 | 2 | 2,066 |
+| Prostate cancer | Male, by anatomy | 64,073 | 19 | 23 | 2,974 |
+| Brain and nervous system cancer | Shared by both sexes | 38,220 | 5 | 2 | 2,030 |
+| Cervical cancer | Female, by anatomy | 36,682 | 4 | 1 | 967 |
+| Stomach cancer | Male-predominant | 36,086 | 4 | 3 | 445 |
+| Ovarian cancer | Female, by anatomy | 33,442 | 5 | 2 | 1,493 |
+| Pancreatic cancer | Shared by both sexes | 31,405 | 1 | 0 | 2,127 |
 | Multiple myeloma | Shared by both sexes | 26,946 | 20 | 15 | 804 |
-| Kidney cancer | Male-predominant | 22,612 | 5 | 3 | 579 |
+| Kidney cancer | Male-predominant | 22,612 | 5 | 3 | 576 |
 | Thyroid cancer | Female-predominant | 22,213 | 3 | 0 | 276 |
-| Bladder cancer | Male-predominant | 20,282 | 5 | 1 | 615 |
+| Bladder cancer | Male-predominant | 20,282 | 5 | 1 | 608 |
 | Hodgkin lymphoma | Male-predominant | 18,250 | 5 | 0 | 323 |
 | Esophageal cancer | Male-predominant | 12,965 | 3 | 0 | 162 |
 | Non-Hodgkin lymphoma | Male-predominant | 12,272 | 5 | 0 | 224 |
@@ -155,11 +155,11 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 | Lip and oral cavity cancer | Male-predominant | 11,271 | 0 | 0 | 390 |
 | Mesothelioma | Male-predominant | 5,392 | 5 | 0 | 170 |
 | Cutaneous melanoma | Shared by both sexes | 5,183 | 0 | 0 | 112 |
-| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 3,393 | 0 | 0 | 167 |
+| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 3,393 | 0 | 0 | 165 |
 | Non-melanoma skin cancer | Male-predominant | 2,539 | 0 | 0 | 65 |
 | Laryngeal cancer | Male-predominant | 2,315 | 0 | 0 | 15 |
 | Testicular cancer | Male, by anatomy | 2,260 | 0 | 0 | 62 |
-| Uterine corpus (endometrial) cancer | Female, by anatomy | 1,783 | 1 | 0 | 303 |
+| Uterine corpus (endometrial) cancer | Female, by anatomy | 1,783 | 1 | 0 | 295 |
 | Penile cancer | Male, by anatomy | 1,341 | 0 | 0 | 25 |
 | Vulvar cancer | Female, by anatomy | 1,272 | 0 | 0 | 1 |
 | Nasopharyngeal cancer | Male-predominant | 1,248 | 2 | 2 | 96 |
@@ -200,7 +200,7 @@ Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.cs
 | human medicines mapped to a listed condition | EMA | 1,196 | 2,376 | 50.3 |
 | mapped indications that name a sex | openFDA | 96 | 1,771 | 5.4 |
 | mapped indications that name a sex | EMA | 90 | 1,069 | 8.4 |
-| award rows with a sex term in the title or abstract | NIH RePORTER | 13,869 | 177,054 | 7.8 |
+| award rows with a sex term in the title or abstract | NIH RePORTER | 18,879 | 177,054 | 10.7 |
 | grant rows with a recipient country | NIH RePORTER | 177,054 | 177,054 | 100.0 |
 | grant rows with an amount | NIH RePORTER | 152,042 | 177,054 | 85.9 |
 | award rows with a sex term in the title or abstract | UK Research and Innovation | 1,114 | 21,834 | 5.1 |

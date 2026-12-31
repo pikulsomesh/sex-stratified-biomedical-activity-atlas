@@ -2439,28 +2439,121 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,ISR,tuberculosis,international,European Commission: H2020,government,EU,cordis,1,,54470.0,2019,https://cordis.europa.eu/project/id/887845
 2026-11,IMN,dementia,international,Nesta,philanthropic,GB,360giving,1,,104386.15,2023,https://grantnav.threesixtygiving.org/grant/360G-nesta-0064I00001lx7yH
 2026-11,IND,alcohol-use-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,1631.03,2006,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-083244_Z_07_Z
+2026-11,IND,anxiety-disorders,domestic_government,India: ICMR,government,IN,dst_india,1,,18481.76,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,anxiety-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,3,,2672784.71,2010-2025,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-096735_E_11_Z
+2026-11,IND,asthma,domestic_government,India: DST,government,IN,dst_india,2,,97327.15,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,asthma,domestic_government,India: ICMR,government,IN,dst_india,2,,45283.55,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,autism-spectrum,domestic_government,India: DBT,government,IN,dst_india,3,,120803.09,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,autism-spectrum,domestic_government,India: DST,government,IN,dst_india,2,,61111.13,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,autism-spectrum,domestic_government,India: ICMR,government,IN,dst_india,2,,32575.99,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,bladder-cancer,domestic_government,India: ICMR,government,IN,dst_india,4,,87891.27,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,brain-cns-cancer,domestic_government,India: DST,government,IN,dst_india,1,,27386.8,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,brain-cns-cancer,domestic_government,India: ICMR,government,IN,dst_india,7,,218986.11,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,breast-cancer,domestic_government,India: DBT,government,IN,dst_india,1,,98258.82,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,breast-cancer,domestic_government,India: DRDO,government,IN,dst_india,1,,35750.18,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,breast-cancer,domestic_government,India: DST,government,IN,dst_india,21,,811214.88,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,breast-cancer,domestic_government,India: ICMR,government,IN,dst_india,31,,814497.39,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,cardiomyopathy-myocarditis-endocarditis,domestic_government,India: DST,government,IN,dst_india,1,,24656.79,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,cervical-cancer,domestic_government,India: DST,government,IN,dst_india,1,,14159.24,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,cervical-cancer,domestic_government,India: ICMR,government,IN,dst_india,7,,135254.84,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,chronic-kidney-disease,domestic_government,India: DST,government,IN,dst_india,1,,40928.54,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,chronic-kidney-disease,domestic_government,India: ICMR,government,IN,dst_india,14,,373968.53,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,colorectal-cancer,domestic_government,India: ICMR,government,IN,dst_india,3,,125428.95,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,congenital-heart-anomalies,domestic_government,India: DST,government,IN,dst_india,1,,36746.85,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,copd,domestic_government,India: DST,government,IN,dst_india,1,,21970.11,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: DBT,government,IN,dst_india,3,,79430.39,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: DSIR,government,IN,dst_india,1,,21666.77,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: DST,government,IN,dst_india,5,,155329.11,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: ICMR,government,IN,dst_india,29,,761608.79,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,covid-19,international,NIH: NCIRD,government,US,nih,1,2650000.0,,2022-2026,https://reporter.nih.gov/project-details/10619668
 2026-11,IND,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,1835276.02,2021,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-223547_Z_21_Z
+2026-11,IND,dementia,domestic_government,India: DST,government,IN,dst_india,2,,72551.19,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,dementia,domestic_government,India: ICMR,government,IN,dst_india,7,,421039.61,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,dementia,international,NIH: NIA,government,US,nih,1,215961.0,,2026,https://reporter.nih.gov/project-details/11284387
 2026-11,IND,dementia,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,48390.81,2002-2003,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-070513_Z_03_Z
+2026-11,IND,depressive-disorders,domestic_government,India: DST,government,IN,dst_india,1,,31308.49,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,depressive-disorders,domestic_government,India: ICMR,government,IN,dst_india,9,,192379.3,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,depressive-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,4,,4825781.81,2003-2026,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-073154_Z_03_Z
+2026-11,IND,diabetes-mellitus,domestic_government,India: DST,government,IN,dst_india,8,,305956.53,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,diabetes-mellitus,domestic_government,India: ICMR,government,IN,dst_india,43,,1748302.86,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,diabetes-mellitus,international,NIH: FIC,government,US,nih,1,317445.0,,2026,https://reporter.nih.gov/project-details/11291274
 2026-11,IND,diabetes-mellitus,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,86385.36,2011-2014,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-097685_Z_11_Z
+2026-11,IND,diarrheal-diseases,domestic_government,India: ICMR,government,IN,dst_india,3,,109298.05,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,diarrheal-diseases,international,NIH: NIAID,government,US,nih,1,481984.0,,2023-2026,https://reporter.nih.gov/project-details/10674072
 2026-11,IND,diarrheal-diseases,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,549343.88,2000,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-063144_C_00_Z
+2026-11,IND,edentulism,domestic_government,India: ICMR,government,IN,dst_india,1,,5330.03,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,endometrial-cancer,domestic_government,India: ICMR,government,IN,dst_india,1,,39357.7,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,endometriosis,domestic_government,India: ICMR,government,IN,dst_india,5,,199605.16,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,epilepsy,domestic_government,India: DBT,government,IN,dst_india,1,,77675.39,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,epilepsy,domestic_government,India: ICMR,government,IN,dst_india,10,,266967.15,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,epilepsy,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,44476.33,2003-2006,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-073154_Z_03_Z
+2026-11,IND,esophageal-cancer,domestic_government,India: ICMR,government,IN,dst_india,2,,47623.57,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,gallbladder-biliary-cancer,domestic_government,India: ICMR,government,IN,dst_india,1,,3791.69,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,hearing-loss,domestic_government,India: DST,government,IN,dst_india,1,,31622.66,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,hiv-aids,international,The Wellcome Trust,philanthropic,GB,wellcome,5,,39010.4,2001-2007,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-066787_Z_02_Z
+2026-11,IND,iron-deficiency-anemia,domestic_government,India: ICMR,government,IN,dst_india,2,,12100.9,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,ischemic-heart-disease,domestic_government,India: ICMR,government,IN,dst_india,8,,246513.72,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,ischemic-heart-disease,international,NIH: FIC,government,US,nih,1,1246811.0,,2022-2025,https://reporter.nih.gov/project-details/10447834
+2026-11,IND,ischemic-stroke,domestic_government,India: DST,government,IN,dst_india,1,,32001.83,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,ischemic-stroke,domestic_government,India: ICMR,government,IN,dst_india,2,,41394.38,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,kidney-cancer,domestic_government,India: ICMR,government,IN,dst_india,1,,22013.44,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,leukemia,domestic_government,India: DBT,government,IN,dst_india,2,,139859.03,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,leukemia,domestic_government,India: DST,government,IN,dst_india,2,,90989.62,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,leukemia,domestic_government,India: ICMR,government,IN,dst_india,16,,509147.54,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,lip-oral-cavity-cancer,domestic_government,India: DBT,government,IN,dst_india,5,,224153.61,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,lip-oral-cavity-cancer,domestic_government,India: DST,government,IN,dst_india,3,,106037.2,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,lip-oral-cavity-cancer,domestic_government,India: ICMR,government,IN,dst_india,4,,74425.37,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,liver-cancer,domestic_government,India: DST,government,IN,dst_india,2,,87696.27,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,liver-cancer,domestic_government,India: ICMR,government,IN,dst_india,7,,92917.95,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,lung-cancer,domestic_government,India: DBT,government,IN,dst_india,2,,77935.38,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,lung-cancer,domestic_government,India: DST,government,IN,dst_india,2,,68066.17,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,lung-cancer,domestic_government,India: ICMR,government,IN,dst_india,10,,213428.57,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,malaria,domestic_government,India: DBT,government,IN,dst_india,2,,63765.32,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,malaria,domestic_government,India: DST,government,IN,dst_india,3,,126988.96,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,malaria,domestic_government,India: ICMR,government,IN,dst_india,11,,319595.77,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,malaria,international,The Wellcome Trust,philanthropic,GB,wellcome,12,,2938099.64,2000-2015,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-063057_Z_00_Z
 2026-11,IND,measles,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,70622.45,2004,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-075784_B_04_Z
+2026-11,IND,meningitis,domestic_government,India: ICMR,government,IN,dst_india,1,,9403.38,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,migraine,domestic_government,India: ICMR,government,IN,dst_india,1,,22175.94,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,multiple-myeloma,domestic_government,India: DST,government,IN,dst_india,1,,64761.99,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,multiple-myeloma,domestic_government,India: ICMR,government,IN,dst_india,3,,54838.6,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,multiple-sclerosis,domestic_government,India: ICMR,government,IN,dst_india,1,,16726.75,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,non-melanoma-skin-cancer,domestic_government,India: ICMR,government,IN,dst_india,1,,23887.62,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,opioid-use-disorders,domestic_government,India: ICMR,government,IN,dst_india,3,,91065.46,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,osteoarthritis,domestic_government,India: ICMR,government,IN,dst_india,4,,142545.71,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,osteoporosis,domestic_government,India: DST,government,IN,dst_india,1,,59876.13,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,osteoporosis,domestic_government,India: ICMR,government,IN,dst_india,3,,91130.45,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,osteoporosis,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,39133.06,2016,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-203124_Z_16_Z
+2026-11,IND,ovarian-cancer,domestic_government,India: DBT,government,IN,dst_india,1,,100620.5,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,ovarian-cancer,domestic_government,India: ICMR,government,IN,dst_india,2,,45976.9,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,pancreatic-cancer,domestic_government,India: ICMR,government,IN,dst_india,4,,135038.17,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,parkinson-disease,domestic_government,India: DST,government,IN,dst_india,1,,53841.93,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,periodontal-disease,domestic_government,India: ICMR,government,IN,dst_india,1,,27939.31,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,pertussis,domestic_government,India: ICMR,government,IN,dst_india,1,,25512.63,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,pertussis,international,NIH: FIC,government,US,nih,1,209728.0,,2022-2024,https://reporter.nih.gov/project-details/10366052
+2026-11,IND,polycystic-ovary-syndrome,domestic_government,India: ICMR,government,IN,dst_india,6,,292013.95,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,preeclampsia,domestic_government,India: DST,government,IN,dst_india,1,,34222.67,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,preeclampsia,domestic_government,India: ICMR,government,IN,dst_india,6,,163150.83,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,preeclampsia,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,2391834.56,2023,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-227191_A_23_Z
 2026-11,IND,preterm-birth-complications,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,250526.77,2010,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-095210_Z_10_Z
+2026-11,IND,prostate-cancer,domestic_government,India: DST,government,IN,dst_india,2,,80502.9,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,prostate-cancer,domestic_government,India: ICMR,government,IN,dst_india,6,,127888.13,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,rheumatic-heart-disease,domestic_government,India: ICMR,government,IN,dst_india,1,,19294.26,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,rheumatoid-arthritis,domestic_government,India: DST,government,IN,dst_india,3,,112374.72,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,rheumatoid-arthritis,domestic_government,India: ICMR,government,IN,dst_india,2,,27776.81,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,schizophrenia,domestic_government,India: ICMR,government,IN,dst_india,1,,13108.4,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,schizophrenia,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,508884.97,2024,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-324650_Z_25_Z
+2026-11,IND,stomach-cancer,domestic_government,India: ICMR,government,IN,dst_india,4,,66441.15,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,systemic-lupus-erythematosus,domestic_government,India: DST,government,IN,dst_india,1,,150378.25,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,systemic-lupus-erythematosus,domestic_government,India: ICMR,government,IN,dst_india,2,,63299.48,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,thyroid-cancer,domestic_government,India: ICMR,government,IN,dst_india,1,,3683.35,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,tuberculosis,domestic_government,India: DBT,government,IN,dst_india,8,,992695.78,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,tuberculosis,domestic_government,India: DST,government,IN,dst_india,5,,1192810.09,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,tuberculosis,domestic_government,India: ICMR,government,IN,dst_india,41,,2929705.42,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,tuberculosis,international,NIH: FIC,government,US,nih,1,209728.0,,2022-2024,https://reporter.nih.gov/project-details/10366052
 2026-11,IND,tuberculosis,international,The Wellcome Trust,philanthropic,GB,wellcome,11,,5292133.6,2001-2015,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-063169_Z_00_Z
+2026-11,IND,viral-hepatitis-acute,domestic_government,India: DST,government,IN,dst_india,1,,33356.0,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,viral-hepatitis-acute,domestic_government,India: ICMR,government,IN,dst_india,1,,52780.26,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,ISL,anxiety-disorders,international,European Commission: H2020,government,EU,cordis,1,,1702436.97,2019,https://cordis.europa.eu/project/id/859246
 2026-11,ISL,anxiety-disorders,international,European Commission: HORIZON,government,EU,cordis,1,,81705.0,2023,https://cordis.europa.eu/project/id/101114006
 2026-11,ISL,copd,international,European Commission: H2020,government,EU,cordis,2,,2777970.0,2017-2020,https://cordis.europa.eu/project/id/761828
