@@ -9,15 +9,15 @@ snapshot_id,dimension,source,metric,numerator,denominator,percent,source_url
 2026-11,sex,nih,award rows with a sex term in the title or abstract,27762,240265,11.6,https://api.reporter.nih.gov/v2/projects/search
 2026-11,countries,nih,grant rows with a recipient country,240265,240265,100.0,https://api.reporter.nih.gov/v2/projects/search
 2026-11,grants,nih,grant rows with an amount,207081,240265,86.2,https://api.reporter.nih.gov/v2/projects/search
-2026-11,sex,ukri,award rows with a sex term in the title or abstract,1496,28096,5.3,https://gtr.ukri.org/find-research-and-innovation/bulk-download
-2026-11,countries,ukri,grant rows with a recipient country,0,28096,0.0,https://gtr.ukri.org/find-research-and-innovation/bulk-download
-2026-11,grants,ukri,grant rows with an amount,20731,28096,73.8,https://gtr.ukri.org/find-research-and-innovation/bulk-download
-2026-11,sex,cordis,award rows with a sex term in the title or abstract,218,7168,3.0,https://cordis.europa.eu/data/
-2026-11,countries,cordis,grant rows with a recipient country,7168,7168,100.0,https://cordis.europa.eu/data/
-2026-11,grants,cordis,grant rows with an amount,7168,7168,100.0,https://cordis.europa.eu/data/
-2026-11,sex,wellcome,award rows with a sex term in the title or abstract,256,7425,3.4,https://registry.threesixtygiving.org/data.json
-2026-11,countries,wellcome,grant rows with a recipient country,7425,7425,100.0,https://registry.threesixtygiving.org/data.json
-2026-11,grants,wellcome,grant rows with an amount,7425,7425,100.0,https://registry.threesixtygiving.org/data.json
+2026-11,sex,ukri,award rows with a sex term in the title or abstract,1496,28040,5.3,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-11,countries,ukri,grant rows with a recipient country,0,28040,0.0,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-11,grants,ukri,grant rows with an amount,20693,28040,73.8,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-11,sex,cordis,award rows with a sex term in the title or abstract,218,7167,3.0,https://cordis.europa.eu/data/
+2026-11,countries,cordis,grant rows with a recipient country,7167,7167,100.0,https://cordis.europa.eu/data/
+2026-11,grants,cordis,grant rows with an amount,7167,7167,100.0,https://cordis.europa.eu/data/
+2026-11,sex,wellcome,award rows with a sex term in the title or abstract,256,7418,3.5,https://registry.threesixtygiving.org/data.json
+2026-11,countries,wellcome,grant rows with a recipient country,7418,7418,100.0,https://registry.threesixtygiving.org/data.json
+2026-11,grants,wellcome,grant rows with an amount,7418,7418,100.0,https://registry.threesixtygiving.org/data.json
 2026-11,sex,360giving,award rows with a sex term in the title or abstract,934,52128,1.8,https://registry.threesixtygiving.org/data.json
 2026-11,countries,360giving,grant rows with a recipient country,14452,52128,27.7,https://registry.threesixtygiving.org/data.json
 2026-11,grants,360giving,grant rows with an amount,52128,52128,100.0,https://registry.threesixtygiving.org/data.json

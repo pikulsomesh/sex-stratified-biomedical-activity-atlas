@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T06:31:18Z",
+  "generated_at": "2026-12-31T07:34:18Z",
   "status": "ok",
   "source": "nih",
   "mode": "full",
@@ -34580,7 +34580,7 @@
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T06:29:34Z",
+      "retrieved_at": "2026-12-31T06:29:35Z",
       "sha256": "a94d04ba2d9cb81b78fa72398b9b09502577ce3236a232fe82d4dd6b71343301",
       "bytes": 2052314
     },
