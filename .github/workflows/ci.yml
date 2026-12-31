@@ -27,11 +27,15 @@ jobs:
       - run: python scripts/ci_checks.py
       - run: pytest -q
   # GitHub does not count the check run of a dispatched run towards a pull request's
-  # required check, so for those runs the result of the job above is also written as a
-  # commit status with the same name. Nothing else gets write access.
+  # required check. So when the monthly refresh dispatches this workflow on its own
+  # branch, the result of the job above is also written as a commit status with the
+  # same name. No other branch or person's run gets one.
   report:
     needs: checks
-    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+    if: >-
+      ${{ always() && github.event_name == 'workflow_dispatch'
+      && startsWith(github.ref, 'refs/heads/refresh/')
+      && github.actor == 'github-actions[bot]' }}
     runs-on: ubuntu-latest
     permissions:
       statuses: write

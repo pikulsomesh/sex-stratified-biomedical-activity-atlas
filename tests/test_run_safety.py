@@ -197,6 +197,13 @@ def test_leaves_the_pull_request_open_without_a_pass(tmp_path, result):
 def test_dispatched_checks_report_under_the_required_name():
     jobs = workflow("ci.yml")["jobs"]
     assert jobs["report"]["needs"] == "checks"
+    # Only the monthly refresh's own branch, dispatched by the workflow.
+    condition = " ".join(jobs["report"]["if"].split())
+    for part in ("github.event_name == 'workflow_dispatch'",
+                 "&& startsWith(github.ref, 'refs/heads/refresh/')",
+                 "&& github.actor == 'github-actions[bot]'"):
+        assert part in condition
+    assert "||" not in condition
     assert jobs["report"]["permissions"] == {"statuses": "write"}
     assert "context=checks" in jobs["report"]["steps"][0]["run"]
 
