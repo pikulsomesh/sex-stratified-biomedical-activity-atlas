@@ -1,0 +1,28 @@
+{
+  "title": "Sex-Stratified Biomedical Activity Atlas",
+  "upload_type": "dataset",
+  "description": "A descriptive, reproducible observatory of public biomedical activity records (research papers, drug approvals and grants) by sex terms, condition and country, with monthly snapshots and a list of data gaps.",
+  "creators": [
+    {
+      "name": "Mohapatra, Somesh",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "CC BY 4.0 covers this project's own tables, text and figures. Source code is under the MIT License. Third-party data keeps its own terms and is not relicensed, including World Health Organization values: see LICENSE-DATA and DATA_SOURCES.md in the files.",
+  "keywords": [
+    "sex-disaggregated data",
+    "bibliometrics",
+    "research funding",
+    "drug approvals",
+    "disease burden"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

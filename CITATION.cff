@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this atlas, please cite it as below."
+title: "Sex-Stratified Biomedical Activity Atlas"
+type: software
+authors:
+  - family-names: "Mohapatra"
+    given-names: "Somesh"
+    affiliation: "Independent Researcher"
+abstract: >-
+  A descriptive, reproducible observatory of public biomedical activity records
+  (research papers, drug approvals and grants) by sex terms, condition and
+  country, with monthly snapshots and a list of data gaps. The MIT license
+  covers the code; derived tables and text are under CC BY 4.0; third-party data
+  keeps its own terms (see LICENSE-DATA and DATA_SOURCES.md).
+repository-code: "https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas"
+url: "https://pikulsomesh.github.io/sex-stratified-biomedical-activity-atlas/"
+license: MIT
+keywords:
+  - "sex-disaggregated data"
+  - "bibliometrics"
+  - "research funding"
+  - "drug approvals"
+  - "disease burden"

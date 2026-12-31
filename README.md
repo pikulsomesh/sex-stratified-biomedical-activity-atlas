@@ -28,6 +28,15 @@ Conditions that are anatomically restricted to one sex are recorded separately
 from conditions whose prevalence differs by sex, so the two are not read as the
 same thing.
 
+## Author, citation and reuse
+
+Somesh Mohapatra, Independent Researcher. To cite the atlas, use
+[`CITATION.cff`](CITATION.cff); `.zenodo.json` holds the matching record for a
+Zenodo deposit. Code is under the MIT License and this project's tables and
+text under CC BY 4.0. Data from other organizations, including World Health
+Organization (WHO) values, keeps its own terms: see
+[`LICENSE-DATA`](LICENSE-DATA).
+
 ## Neutrality statement
 
 This project reports counts, coverage rates, missingness and methodological

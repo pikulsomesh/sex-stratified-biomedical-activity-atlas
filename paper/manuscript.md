@@ -1,6 +1,6 @@
 # A Sex-Stratified Atlas of Public Biomedical Activity Records Across Conditions and Countries
 
-**Author:** *to be confirmed*
+**Author:** Somesh Mohapatra, Independent Researcher
 
 **Status:** working draft. Numbers appear only after a data snapshot has been built.
 

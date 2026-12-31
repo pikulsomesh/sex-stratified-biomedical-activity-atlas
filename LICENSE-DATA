@@ -3,10 +3,27 @@ produced by this project are licensed under the Creative Commons Attribution
 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/legalcode
 
-This licence covers only this project's own contribution. It does not cover
-config/burden_who_ghe2023.csv, which stays under the World Health
-Organization's dataset terms (see DATA_SOURCES.md). Records obtained
-from upstream sources remain subject to the terms of those sources, listed in
-DATA_SOURCES.md and in each snapshot manifest.
+Credit: Somesh Mohapatra, Sex-Stratified Biomedical Activity Atlas.
 
 Source code is licensed separately under the MIT License (see LICENSE).
+
+Third-party data keeps its own terms
+------------------------------------
+Neither licence above covers data that comes from another organization. The
+terms of each source are listed in DATA_SOURCES.md and in each snapshot
+manifest. In particular:
+
+- World Health Organization (WHO) values stay under WHO's dataset terms, which
+  allow copying and extraction for public health purposes with
+  acknowledgement and require written permission for other additions or
+  deletions. They are in config/burden_who_ghe2023.csv, in the burden and rate
+  columns of data/snapshots/*/country_condition.csv (and the rates per 100,000
+  computed from them), and in any copy of those files.
+- European Medicines Agency data is reused with the agency acknowledged.
+- UK Research and Innovation data is under the Open Government Licence v3.0.
+- CORDIS data is (c) European Union, CC BY 4.0.
+- Gates Foundation terms were not verified; only counts and sums are included.
+- Natural Earth country outlines in docs/world.js are public domain.
+
+To share a copy without WHO values, leave out
+config/burden_who_ghe2023.csv and data/snapshots/*/country_condition.csv.
