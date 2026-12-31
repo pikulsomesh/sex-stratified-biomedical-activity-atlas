@@ -1,4 +1,4 @@
-# Temporary: counts generics among EU rows of one run.
+# Temporary: ingredient strings of one run.
 name: probe-audit
 on:
   push:
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
-          name: rows-ema
+          pattern: rows-{fda,ema}
           path: rows
           run-id: 52900872646
           github-token: ${{ github.token }}

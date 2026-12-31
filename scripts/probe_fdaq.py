@@ -1,11 +1,14 @@
-# Temporary: how many counted EU medicines are generics or biosimilars.
-import csv, collections, glob
+# Temporary: what ingredient strings look like.
+import csv, glob, random, re
 csv.field_size_limit(10**9)
-path = [p for p in glob.glob("rows/**/ema.csv", recursive=True)][0]
-rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
-counted = [r for r in rows if r["mapping_status"] == "mapped" and r["medicine_status"].strip().lower().startswith("authoris")]
-print("EMA pairs", len(counted))
-for col in ("generic_or_hybrid", "biosimilar"):
-    print("VALUES", col, dict(collections.Counter(r[col] for r in counted)))
-gen = [r for r in counted if r["generic_or_hybrid"].strip().lower() in ("true", "yes", "1")]
-print("EXAMPLES", [(r["name_of_medicine"], r["condition_id"]) for r in gen[:8]])
+for name, col in (("fda", "active_ingredients"), ("ema", "active_substance")):
+    path = glob.glob(f"rows/**/{name}.csv", recursive=True)[0]
+    vals = sorted({r[col] for r in csv.DictReader(open(path, newline="", encoding="utf-8")) if r.get("mapping_status") == "mapped"})
+    print(name.upper(), "distinct strings", len(vals), "empty", sum(not v for v in vals))
+    multi = [v for v in vals if re.search(r"[;,/+|]| and ", v)]
+    random.seed(1)
+    print("MULTI", len(multi))
+    for v in random.sample(multi, min(30, len(multi))):
+        print("S|", v[:160])
+    for v in random.sample(vals, min(15, len(vals))):
+        print("T|", v[:100])
