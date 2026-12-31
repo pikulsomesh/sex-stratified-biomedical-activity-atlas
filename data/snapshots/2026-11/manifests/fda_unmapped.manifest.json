@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T05:50:38Z",
+  "generated_at": "2026-12-31T06:27:36Z",
   "source": "fda",
   "license_note": "openFDA content is CC0 1.0 unless otherwise noted (open.fda.gov/license). Do not imply FDA endorsement.",
   "output": {
@@ -130,8 +130,8 @@
       "bytes": 16713696
     },
     {
-      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Bladder+cancer%22+indications_and_usage:%22urothelial+bladder+cancer%22+indications_and_usage:%22NMIBC%22+indications_and_usage:%22MIBC%22+indications_and_usage:%22urothelial+carcinoma%22+indications_and_usage:%22urothelial+cancer%22+indications_and_usage:%22carcinoma+of+the+bladder%22+indications_and_usage:%22transitional+cell+carcinoma+of+the+bladder%22+indications_and_usage:%22carcinoma+in+situ+of+the+urinary+bladder%22+indications_and_usage:%22carcinoma+in+situ+of+the+bladder%22+indications_and_usage:%22bladder+urothelial+carcinoma%22+indications_and_usage:%22bladder+tumor%22+indications_and_usage:%22bladder+tumour%22+indications_and_usage:%22Bladder+carcinoma%22+indications_and_usage:%22Bladder+neoplasm%22+indications_and_usage:%22cancer+of+the+Bladder%22+indications_and_usage:%22urothelial+bladder+carcinoma%22+indications_and_usage:%22urothelial+bladder+neoplasm%22+indications_and_usage:%22cancer+of+the+urothelial+bladder%22+indications_and_usage:%22urothelial+neoplasm%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
-      "retrieved_at": "2026-12-31T04:25:01Z",
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Bladder+cancer%22+indications_and_usage:%22urothelial+bladder+cancer%22+indications_and_usage:%22NMIBC%22+indications_and_usage:%22MIBC%22+indications_and_usage:%22urothelial+carcinoma%22+indications_and_usage:%22urothelial+cancer%22+indications_and_usage:%22carcinoma+of+the+bladder%22+indications_and_usage:%22transitional+cell+carcinoma+of+the+bladder%22+indications_and_usage:%22carcinoma+in+situ+of+the+urinary+bladder%22+indications_and_usage:%22carcinoma+in+situ+of+the+bladder%22+indications_and_usage:%22bladder+urothelial+carcinoma%22+indications_and_usage:%22bladder+tumor%22+indications_and_usage:%22bladder+tumour%22+indications_and_usage:%22transitional+cell+carcinoma+of+the+urothelial+tract%22+indications_and_usage:%22Bladder+carcinoma%22+indications_and_usage:%22Bladder+neoplasm%22+indications_and_usage:%22cancer+of+the+Bladder%22+indications_and_usage:%22urothelial+bladder+carcinoma%22+indications_and_usage:%22urothelial+bladder+neoplasm%22+indications_and_usage:%22cancer+of+the+urothelial+bladder%22+indications_and_usage:%22urothelial+neoplasm%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T06:26:03Z",
       "sha256": "b11b659d445fad50ffbe21c70361cbceec614f829630f244faaddecf628affc0",
       "bytes": 8404794
     },
@@ -166,10 +166,10 @@
       "bytes": 14353359
     },
     {
-      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Non-Hodgkin+lymphoma%22+indications_and_usage:%22DLBCL%22+indications_and_usage:%22non-Hodgkin%27s+lymphoma%22+indications_and_usage:%22non-Hodgkins+lymphoma%22+indications_and_usage:%22nonhodgkin+lymphoma%22+indications_and_usage:%22large+B-cell+lymphoma%22+indications_and_usage:%22high-grade+B-cell+lymphoma%22+indications_and_usage:%22follicular+lymphoma%22+indications_and_usage:%22mantle+cell+lymphoma%22+indications_and_usage:%22marginal+zone+lymphoma%22+indications_and_usage:%22Burkitt+lymphoma%22+indications_and_usage:%22Burkitt%27s+lymphoma%22+indications_and_usage:%22T-cell+lymphoma%22+indications_and_usage:%22small+lymphocytic+lymphoma%22+indications_and_usage:%22mycosis+fungoides%22+indications_and_usage:%22anaplastic+large+cell+lymphoma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
-      "retrieved_at": "2026-12-31T04:25:12Z",
-      "sha256": "59139aab2d2f8f0cd21e21e4d47434b895740a15cf0e7927b254b853dcd9c0d8",
-      "bytes": 57291663
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Non-Hodgkin+lymphoma%22+indications_and_usage:%22DLBCL%22+indications_and_usage:%22non-Hodgkin%27s+lymphoma%22+indications_and_usage:%22non-Hodgkins+lymphoma%22+indications_and_usage:%22nonhodgkin+lymphoma%22+indications_and_usage:%22large+B-cell+lymphoma%22+indications_and_usage:%22high-grade+B-cell+lymphoma%22+indications_and_usage:%22follicular+lymphoma%22+indications_and_usage:%22mantle+cell+lymphoma%22+indications_and_usage:%22marginal+zone+lymphoma%22+indications_and_usage:%22Burkitt+lymphoma%22+indications_and_usage:%22Burkitt%27s+lymphoma%22+indications_and_usage:%22T-cell+lymphoma%22+indications_and_usage:%22small+lymphocytic+lymphoma%22+indications_and_usage:%22mycosis+fungoides%22+indications_and_usage:%22anaplastic+large+cell+lymphoma%22+indications_and_usage:%22lymphoblastic+lymphoma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T06:26:09Z",
+      "sha256": "ef5fa04eb70158b424839fc57886cdeeefa7f3303d203ad9caf91ed6a69af633",
+      "bytes": 58938612
     },
     {
       "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22Multiple+myeloma%22+indications_and_usage:%22plasma+cell+myeloma%22+indications_and_usage:%22RRMM%22+indications_and_usage:%22myelomatosis%22+indications_and_usage:%22smoldering+myeloma%22+indications_and_usage:%22smouldering+myeloma%22+indications_and_usage:%22relapsed+or+refractory+myeloma%22+indications_and_usage:%22relapsed+refractory+myeloma%22+indications_and_usage:%22refractory+myeloma%22+indications_and_usage:%22newly+diagnosed+myeloma%22+indications_and_usage:%22myeloma+patients%22+indications_and_usage:%22patients+with+myeloma%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
@@ -436,8 +436,8 @@
       "bytes": 26070940
     },
     {
-      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22COVID-19%22+indications_and_usage:%22SARS-CoV-2+infection%22+indications_and_usage:%22SARS-CoV-2%22+indications_and_usage:%22COVID%22+indications_and_usage:%22COVID19%22+indications_and_usage:%22coronavirus+disease+2019%22+indications_and_usage:%222019-nCoV%22+indications_and_usage:%222019+novel+coronavirus%22+indications_and_usage:%22novel+coronavirus+pneumonia%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
-      "retrieved_at": "2026-12-31T04:28:25Z",
+      "url": "https://api.fda.gov/drug/label.json?search=%28indications_and_usage:%22COVID-19%22+indications_and_usage:%22SARS-CoV-2+infection%22+indications_and_usage:%22SARS-CoV-2%22+indications_and_usage:%22COVID%22+indications_and_usage:%22COVID19%22+indications_and_usage:%22coronavirus+disease+2019%22+indications_and_usage:%222019-nCoV%22+indications_and_usage:%222019+novel+coronavirus%22+indications_and_usage:%22novel+coronavirus+pneumonia%22+indications_and_usage:%22SARS-CoV2%22%29+AND+_exists_:openfda.application_number&sort=effective_time:asc&limit=1000",
+      "retrieved_at": "2026-12-31T06:27:00Z",
       "sha256": "66072e0ef4fe0082818710c45554e3f9f41ccecf2e5f2082e44d5d865265a468",
       "bytes": 3458700
     },

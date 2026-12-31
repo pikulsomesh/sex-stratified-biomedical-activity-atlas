@@ -1,13 +1,13 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T05:54:27Z",
+  "generated_at": "2026-12-31T06:32:21Z",
   "status": "ok",
   "source": "cordis",
   "mode": "full",
   "license": "CC BY 4.0",
   "license_note": "cordis.europa.eu/about/legal (checked 2026-12-30). Attribute European Union, CORDIS.",
   "redistribution": "rows",
-  "matched_condition_records": 7163,
+  "matched_condition_records": 7168,
   "conditions": 100,
   "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
   "match_scope": "title and abstract or description",
@@ -23,8 +23,8 @@
   ],
   "output": {
     "file": "cordis.csv",
-    "rows": 7163,
-    "sha256": "a9d022cd5b4e580d9a60435c8c3828a39bf41bf0b4f6b5e05d526d548820de72"
+    "rows": 7168,
+    "sha256": "1ec4d581854c4d7d2beb92b47d6d2e071436c841061d5cacbfaab55484b85953"
   },
   "requests": [
     {

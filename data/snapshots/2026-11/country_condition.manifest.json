@@ -15,19 +15,21 @@
   },
   "government_registry_checked_on": "2026-12-31",
   "rows": 24900,
-  "funder_rows": 6281,
+  "funder_rows": 6283,
   "unmapped_countries": [
-    "Greater Manchester"
+    "Greater Manchester",
+    "United Kingdom of Great Britain and Northern Ireland (the)",
+    "United States of America (the)"
   ],
   "records_without_recipient_country": {
-    "ukri": 28084,
-    "360giving": 37673,
+    "ukri": 28096,
+    "360giving": 37676,
     "fwf": 222,
-    "cihr": 27437,
+    "cihr": 27439,
     "rcn": 202
   },
-  "sha256": "72aa2c083d6e3c2a0e9bc4126eff6f71d24cc1d3751656db3166d8daadcccab7",
-  "funder_sha256": "d47aedeec139dd7ae93631bf2c83a18fd184583a2bc2ce133ffac8e07c83f731",
+  "sha256": "16adca88c8e83f717308a3503153527b5c272a6bab9b9f1b9b739b7b97af66b1",
+  "funder_sha256": "4f4a0a977b9be58cfc3823cd32261b6c118abdddc56c88d6e57ba3e79a6322b9",
   "caveats": [
     "A record found means a term appears in the grant text, not that the grant is mainly about the condition.",
     "No record found does not mean not funded: budgets for institutes, in-house research and health programmes are not grant records.",

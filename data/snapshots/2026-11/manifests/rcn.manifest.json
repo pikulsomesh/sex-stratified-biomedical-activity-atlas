@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T05:49:02Z",
+  "generated_at": "2026-12-31T06:25:30Z",
   "status": "ok",
   "source": "rcn",
   "mode": "full",
@@ -22,7 +22,7 @@
   "output": {
     "file": "rcn.csv",
     "rows": 202,
-    "sha256": "0d712bbce90e8ad12cee734a46a37c18b6ca71a70d02fb3f4e071f4bddb0fd08"
+    "sha256": "274e44f42e860912c5e8e97961e5d5c919bcba94817d19f58cc4d7ba76bc0e08"
   },
   "requests": [
     {
@@ -33,7 +33,7 @@
     },
     {
       "url": "https://raw.githubusercontent.com/Forskningsradet/open-data/main/datasets/soknader2/dataset.csv",
-      "retrieved_at": "2026-12-31T05:48:58Z",
+      "retrieved_at": "2026-12-31T06:25:27Z",
       "sha256": "5bd7ac2cfca44dfa6cba85bf644b172227fabf25114c28d22fa5a779f9d78485",
       "bytes": 54010790
     }
