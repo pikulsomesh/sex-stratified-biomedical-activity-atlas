@@ -1,15 +1,15 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T03:56:11Z",
+  "generated_at": "2026-12-31T04:25:54Z",
   "status": "ok",
   "source": "wellcome",
   "mode": "full",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_note": "Rows only if the 360Giving registry declares an open licence.",
   "redistribution": "rows",
-  "matched_condition_records": 5499,
+  "matched_condition_records": 7421,
   "conditions": 100,
-  "conditions_sha256": "0a66459342b656947b335a1e21584c477d77ab31c9f6afffa8e3843d033d165c",
+  "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
   "match_scope": "title and abstract or description",
   "fiscal_years": null,
   "fx": {
@@ -27,8 +27,8 @@
   "gaps": [],
   "output": {
     "file": "wellcome.csv",
-    "rows": 5499,
-    "sha256": "e1c00ee52b91745a2bd2aaf50581ce9b48f95d8ae0631ab433c2db229eb110d8"
+    "rows": 7421,
+    "sha256": "a6902719581c310f73d8fb7cc9cf6753425742de0008182b838cbfc5da4140b0"
   },
   "requests": [
     {
