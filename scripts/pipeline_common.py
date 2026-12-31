@@ -1,0 +1,59 @@
+"""Helpers shared by the joining, metrics and paper scripts."""
+from __future__ import annotations
+
+import csv
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+BUCKETS = ["female_predominant_or_specific", "male_predominant_or_specific",
+           "shared_or_sex_neutral", "unassigned_or_missing"]
+BUCKET_SHORT = {"female_predominant_or_specific": "female", "male_predominant_or_specific": "male",
+                "shared_or_sex_neutral": "both", "unassigned_or_missing": "none"}
+GRANT_SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
+ALL_SOURCES = ["openalex", "fda", "ema", *GRANT_SOURCES]
+
+
+def rows_dir(month: str, raw: Path = ROOT / "data" / "raw") -> Path:
+    """Record-level collector output. Git ignores it; aggregates are committed."""
+    return raw / month / "rows"
+
+
+def read_csv(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    csv.field_size_limit(10_000_000)
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def write_csv(path: Path, columns: list[str], rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n",
+                                extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def load_conditions(root: Path = ROOT) -> list[dict]:
+    data = read_json(root / "config" / "conditions_top100.json")
+    return data["conditions"] if isinstance(data, dict) else data
+
+
+def number(value) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def year_of(text: str) -> str:
+    match = re.match(r"(19|20)\d{2}", str(text or ""))
+    return match.group(0) if match else ""

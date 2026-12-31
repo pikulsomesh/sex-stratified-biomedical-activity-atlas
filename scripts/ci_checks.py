@@ -143,12 +143,39 @@ def check_snapshots() -> list[str]:
     return problems
 
 
+def check_aggregates() -> list[str]:
+    """Every published table row carries a snapshot id and a source link."""
+    problems: list[str] = []
+    for index_path in sorted(ROOT.glob("data/snapshots/*/snapshot.json")):
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        for name, expected in index.get("tables", {}).items():
+            path = index_path.parent / f"{name}.csv"
+            rel = path.relative_to(ROOT)
+            if not path.is_file():
+                problems.append(f"{rel}: listed in snapshot.json but missing")
+                continue
+            if hashlib.sha256(path.read_bytes()).hexdigest() != expected["sha256"]:
+                problems.append(f"{rel}: sha256 does not match snapshot.json")
+            with path.open(newline="", encoding="utf-8") as handle:
+                reader = csv.DictReader(handle)
+                fields = reader.fieldnames or []
+                if "snapshot_id" not in fields or "source_url" not in fields:
+                    problems.append(f"{rel}: needs snapshot_id and source_url columns")
+                    continue
+                for number, row in enumerate(reader, 2):
+                    if not row["snapshot_id"] or not row["source_url"]:
+                        problems.append(f"{rel}:{number}: empty snapshot_id or source_url")
+                        break
+    return problems
+
+
 def main() -> int:
     checks = {
         "secrets and emails": check_secrets,
         "tone": check_tone,
         "configuration": check_config,
         "snapshots": check_snapshots,
+        "traceability": check_aggregates,
     }
     failed = False
     for name, check in checks.items():

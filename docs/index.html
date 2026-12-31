@@ -4,15 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sex-Stratified Biomedical Activity Atlas</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
-</style>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Sex-Stratified Biomedical Activity Atlas</h1>
-<p>A descriptive observatory of public biomedical records.</p>
-<p><strong>No data snapshot has been published yet.</strong></p>
-<p><a href="https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas">Source repository</a></p>
+<header class="top">
+  <a href="./" class="brand">Sex-Stratified Biomedical Activity Atlas</a>
+  <nav><a href="#conditions">Conditions</a> <a href="#coverage-section">Coverage</a> <a href="#sources-section">Sources</a> <a href="https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas">Code and paper</a></nav>
+</header>
+<div class="layout">
+<button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters" hidden>Filters</button>
+<aside id="filters" class="filters" aria-label="Filters" hidden>
+  <form id="filter-form">
+    <fieldset class="f-group">
+      <legend class="f-head">Condition</legend>
+      <label class="f-sub">Category of condition <select id="bucket"></select></label>
+      <label class="f-sub">Group <select id="group">
+        <option value="">All conditions</option>
+        <option value="cancer">Cancers, by type</option>
+        <option value="other">Other conditions</option>
+      </select></label>
+      <label class="f-sub">One condition <select id="condition"></select></label>
+    </fieldset>
+    <fieldset class="f-group">
+      <legend class="f-head">Record</legend>
+      <label class="f-sub">Sex named on the record <select id="record"></select></label>
+      <label class="f-sub">Approval jurisdiction <select id="jurisdiction">
+        <option value="">United States and European Union</option>
+        <option value="US">United States</option>
+        <option value="EU_EEA">European Union and European Economic Area</option>
+      </select></label>
+      <label class="f-sub">Funder type <select id="funder"></select></label>
+      <label class="f-sub">Author or recipient country <select id="country"></select></label>
+    </fieldset>
+    <fieldset class="f-group">
+      <legend class="f-head">Time window</legend>
+      <label class="f-sub">From year <select id="from"></select></label>
+      <label class="f-sub">To year <select id="to"></select></label>
+      <p class="muted small">Paper counts start in 2000; approval and grant years depend on the source.</p>
+    </fieldset>
+  </form>
+</aside>
+<main>
+  <h1>What public records show, by sex category, condition and country</h1>
+  <p class="lede">Counts of research papers, drug approvals and research grants. This site reports counts, coverage and missing data only. It makes no claims about causes, intent or fairness, and it is not medical, legal or policy advice.</p>
+  <p id="snapshot" class="muted small"></p>
+  <p id="empty" class="banner"><strong>No data snapshot has been published yet.</strong></p>
+  <div id="app" hidden>
+    <p id="notes" class="muted small"></p>
+    <div id="totals" class="tiles"></div>
+    <section>
+      <h2>Top 20 conditions</h2>
+      <label class="inline">Measure <select id="measure">
+        <option value="papers">Papers</option>
+        <option value="approvals">Approved products</option>
+        <option value="grants">Grants</option>
+      </select></label>
+      <div id="chart" class="viz"></div>
+    </section>
+    <section id="detail" class="detail" hidden></section>
+    <section id="conditions">
+      <h2>All conditions</h2>
+      <p class="muted small">Select a condition name for yearly values, countries and source links. "n/c" means not collected.</p>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+    <section id="coverage-section">
+      <h2>Coverage and missing data</h2>
+      <div class="table-wrap"><table id="coverage"></table></div>
+    </section>
+    <section id="sources-section">
+      <h2>Sources in this snapshot</h2>
+      <div class="table-wrap"><table id="sources"></table></div>
+    </section>
+  </div>
+</main>
+</div>
+<footer>
+  <p><a href="https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas">Source code, data files and manuscript draft</a></p>
+  <p>Code is under the MIT License; derived tables under CC BY 4.0; source records keep their own terms. Not medical, legal or policy advice. Built with the help of an AI assistant.</p>
+</footer>
+<script src="app.js"></script>
 </body>
 </html>

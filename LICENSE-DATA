@@ -3,7 +3,9 @@ produced by this project are licensed under the Creative Commons Attribution
 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/legalcode
 
-This licence covers only this project's own contribution. Records obtained
+This licence covers only this project's own contribution. It does not cover
+config/burden_who_ghe2023.csv, which stays under the World Health
+Organization's dataset terms (see DATA_SOURCES.md). Records obtained
 from upstream sources remain subject to the terms of those sources, listed in
 DATA_SOURCES.md and in each snapshot manifest.
 

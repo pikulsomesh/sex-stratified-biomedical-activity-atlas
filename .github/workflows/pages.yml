@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "data/snapshots/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,8 +21,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
+      - name: Assemble the site with the latest data slices
+        run: |
+          cp -r docs _site
+          if [ -d data/snapshots/latest ]; then cp -r data/snapshots/latest _site/data; fi
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: docs
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

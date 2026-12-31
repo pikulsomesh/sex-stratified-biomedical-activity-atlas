@@ -1,0 +1,2659 @@
+{
+ "schema_version": "1.0",
+ "generated": "2026-12-30",
+ "identifier_sources": {
+  "mondo": "Mondo release 2026-12-01, queried through EBI Ontology Lookup Service (https://www.ebi.ac.uk/ols4/ontologies/mondo), CC BY 4.0",
+  "mesh": "NLM MeSH RDF lookup (https://id.nlm.nih.gov/mesh/), checked 2026-12-30",
+  "icd10": "WHO ICD-10 2019 browser (https://icd.who.int/browse10/2019/en)",
+  "icd11": "WHO ICD-11 MMS 2026-01 simple tabulation (https://icdcdn.who.int/static/releasefiles/2026-01/SimpleTabulation-ICD-11-MMS-en.zip)"
+ },
+ "selection_rule": [
+  "All site-specific cancers reported by WHO GHE 2023 (28).",
+  "Sex-restricted GHE causes: maternal conditions, benign prostatic hyperplasia (2).",
+  "Supplementary conditions that GHE does not report separately, listed by hand (18); they carry no burden value and are not ranked.",
+  "The remaining 52 places go to other specific GHE causes, ordered by the better of their global or United States 2023 DALY rank. Injuries, residual \"other\" categories and broad groups are left out."
+ ],
+ "sex_rule": "Anatomical restriction first. Otherwise, for GHE causes, female share of global 2023 all-age DALYs >= 0.60 is female_predominant_or_specific, <= 0.40 is male_predominant_or_specific, else shared_or_sex_neutral. sex_basis prevalence_skew on GHE rows therefore reflects a share of DALYs, not of cases. Supplementary rows use a cited source (sex_evidence).",
+ "match_field_values": "exact, close, broader (identifier covers more than the entry), narrower (covers less), partial (covers one part of a combined entry)",
+ "code_note": "ICD ranges and lists identify the condition for record linkage. They are not a reproduction of the GHE cause definitions.",
+ "empty_identifiers": {
+  "mondo_id": {
+   "count": 5,
+   "ids": [
+    "lower-respiratory-infections",
+    "preterm-birth-complications",
+    "back-neck-pain",
+    "edentulism",
+    "postpartum-hemorrhage"
+   ]
+  },
+  "mesh_id": {
+   "count": 3,
+   "ids": [
+    "lower-respiratory-infections",
+    "hypertensive-heart-disease",
+    "upper-respiratory-infections"
+   ]
+  },
+  "icd10": {
+   "count": 0,
+   "ids": []
+  },
+  "icd11": {
+   "count": 2,
+   "ids": [
+    "non-hodgkin-lymphoma",
+    "leukemia"
+   ]
+  }
+ },
+ "conditions": [
+  {
+   "id": "lip-oral-cavity-cancer",
+   "name": "Lip and oral cavity cancer",
+   "mondo_id": "MONDO:0023644",
+   "mesh_id": "D009062",
+   "icd10": "C00-C08",
+   "icd11": "2B60-2B68,2B6E",
+   "synonyms": [
+    "oral cancer",
+    "mouth cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 621",
+   "ghe_codes": [
+    621
+   ],
+   "female_daly_share_global": 0.276,
+   "female_daly_share_us": 0.324,
+   "selection_basis": "cancer_site",
+   "mondo_match": "narrower",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "nasopharyngeal-cancer",
+   "name": "Nasopharyngeal cancer",
+   "mondo_id": "MONDO:0015459",
+   "mesh_id": "D000077274",
+   "icd10": "C11",
+   "icd11": "2B6B",
+   "synonyms": [
+    "nasopharynx cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 622",
+   "ghe_codes": [
+    622
+   ],
+   "female_daly_share_global": 0.263,
+   "female_daly_share_us": 0.279,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "other-pharyngeal-cancer",
+   "name": "Oropharyngeal, hypopharyngeal and other pharyngeal cancer",
+   "mondo_id": "MONDO:0005517",
+   "mesh_id": "D010610",
+   "icd10": "C09-C10,C12-C14",
+   "icd11": "2B69,2B6A,2B6C,2B6D",
+   "synonyms": [
+    "oropharyngeal cancer",
+    "hypopharyngeal cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 623",
+   "ghe_codes": [
+    623
+   ],
+   "female_daly_share_global": 0.167,
+   "female_daly_share_us": 0.19,
+   "selection_basis": "cancer_site",
+   "mondo_match": "broader",
+   "mesh_match": "broader",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "esophageal-cancer",
+   "name": "Esophageal cancer",
+   "mondo_id": "MONDO:0007576",
+   "mesh_id": "D004938",
+   "icd10": "C15",
+   "icd11": "2B70",
+   "synonyms": [
+    "oesophageal cancer",
+    "oesophagus cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 630",
+   "ghe_codes": [
+    630
+   ],
+   "female_daly_share_global": 0.265,
+   "female_daly_share_us": 0.193,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "stomach-cancer",
+   "name": "Stomach cancer",
+   "mondo_id": "MONDO:0001056",
+   "mesh_id": "D013274",
+   "icd10": "C16",
+   "icd11": "2B72",
+   "synonyms": [
+    "gastric cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 640",
+   "ghe_codes": [
+    640
+   ],
+   "female_daly_share_global": 0.343,
+   "female_daly_share_us": 0.395,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "colorectal-cancer",
+   "name": "Colorectal cancer",
+   "mondo_id": "MONDO:0005575",
+   "mesh_id": "D015179",
+   "icd10": "C18-C21",
+   "icd11": "2B90-2B92",
+   "synonyms": [
+    "colon cancer",
+    "rectal cancer",
+    "bowel cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 650",
+   "ghe_codes": [
+    650
+   ],
+   "female_daly_share_global": 0.43,
+   "female_daly_share_us": 0.433,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "liver-cancer",
+   "name": "Liver cancer",
+   "mondo_id": "MONDO:0002691",
+   "mesh_id": "D008113",
+   "icd10": "C22",
+   "icd11": "2C12",
+   "synonyms": [
+    "hepatocellular carcinoma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 660",
+   "ghe_codes": [
+    660
+   ],
+   "female_daly_share_global": 0.281,
+   "female_daly_share_us": 0.331,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "pancreatic-cancer",
+   "name": "Pancreatic cancer",
+   "mondo_id": "MONDO:0009831",
+   "mesh_id": "D010190",
+   "icd10": "C25",
+   "icd11": "2C10",
+   "synonyms": [
+    "pancreas cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 670",
+   "ghe_codes": [
+    670
+   ],
+   "female_daly_share_global": 0.438,
+   "female_daly_share_us": 0.459,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "lung-cancer",
+   "name": "Trachea, bronchus and lung cancer",
+   "mondo_id": "MONDO:0008903",
+   "mesh_id": "D008175",
+   "icd10": "C33-C34",
+   "icd11": "2C24,2C25",
+   "synonyms": [
+    "lung cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 680",
+   "ghe_codes": [
+    680
+   ],
+   "female_daly_share_global": 0.312,
+   "female_daly_share_us": 0.467,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "melanoma-skin",
+   "name": "Cutaneous melanoma",
+   "mondo_id": "MONDO:0005012",
+   "mesh_id": "D000096142",
+   "icd10": "C43",
+   "icd11": "2C30",
+   "synonyms": [
+    "malignant skin melanoma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 691",
+   "ghe_codes": [
+    691
+   ],
+   "female_daly_share_global": 0.428,
+   "female_daly_share_us": 0.368,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "non-melanoma-skin-cancer",
+   "name": "Non-melanoma skin cancer",
+   "mondo_id": "MONDO:0002656",
+   "mesh_id": "D000099313",
+   "icd10": "C44",
+   "icd11": "2C31-2C32",
+   "synonyms": [
+    "keratinocyte carcinoma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 692",
+   "ghe_codes": [
+    692
+   ],
+   "female_daly_share_global": 0.393,
+   "female_daly_share_us": 0.328,
+   "selection_basis": "cancer_site",
+   "mondo_match": "close",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "breast-cancer",
+   "name": "Breast cancer",
+   "mondo_id": "MONDO:0007254",
+   "mesh_id": "D001943",
+   "icd10": "C50",
+   "icd11": "2C60-2C6Z",
+   "synonyms": [
+    "breast carcinoma",
+    "mammary cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 700",
+   "ghe_codes": [
+    700
+   ],
+   "female_daly_share_global": 0.979,
+   "female_daly_share_us": 0.988,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "cervical-cancer",
+   "name": "Cervical cancer",
+   "mondo_id": "MONDO:0002974",
+   "mesh_id": "D002583",
+   "icd10": "C53",
+   "icd11": "2C77",
+   "synonyms": [
+    "cervix uteri cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 710",
+   "ghe_codes": [
+    710
+   ],
+   "female_daly_share_global": 1.0,
+   "female_daly_share_us": 1.0,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "endometrial-cancer",
+   "name": "Uterine corpus (endometrial) cancer",
+   "mondo_id": "MONDO:0011962",
+   "mesh_id": "D016889",
+   "icd10": "C54",
+   "icd11": "2C76",
+   "synonyms": [
+    "corpus uteri cancer",
+    "uterine cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 720",
+   "ghe_codes": [
+    720
+   ],
+   "female_daly_share_global": 1.0,
+   "female_daly_share_us": 1.0,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "ovarian-cancer",
+   "name": "Ovarian cancer",
+   "mondo_id": "MONDO:0008170",
+   "mesh_id": "D010051",
+   "icd10": "C56",
+   "icd11": "2C73",
+   "synonyms": [
+    "ovary cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 730",
+   "ghe_codes": [
+    730
+   ],
+   "female_daly_share_global": 1.0,
+   "female_daly_share_us": 1.0,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "prostate-cancer",
+   "name": "Prostate cancer",
+   "mondo_id": "MONDO:0008315",
+   "mesh_id": "D011471",
+   "icd10": "C61",
+   "icd11": "2C82",
+   "synonyms": [
+    "prostatic cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 740",
+   "ghe_codes": [
+    740
+   ],
+   "female_daly_share_global": 0.0,
+   "female_daly_share_us": 0.0,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "testicular-cancer",
+   "name": "Testicular cancer",
+   "mondo_id": "MONDO:0005447",
+   "mesh_id": "D013736",
+   "icd10": "C62",
+   "icd11": "2C80",
+   "synonyms": [
+    "testis cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 742",
+   "ghe_codes": [
+    742
+   ],
+   "female_daly_share_global": 0.0,
+   "female_daly_share_us": 0.0,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "kidney-cancer",
+   "name": "Kidney cancer",
+   "mondo_id": "MONDO:0002367",
+   "mesh_id": "D007680",
+   "icd10": "C64-C66",
+   "icd11": "2C90",
+   "synonyms": [
+    "renal cell carcinoma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 745",
+   "ghe_codes": [
+    745
+   ],
+   "female_daly_share_global": 0.345,
+   "female_daly_share_us": 0.311,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "bladder-cancer",
+   "name": "Bladder cancer",
+   "mondo_id": "MONDO:0001187",
+   "mesh_id": "D001749",
+   "icd10": "C67",
+   "icd11": "2C94",
+   "synonyms": [
+    "urothelial bladder cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 750",
+   "ghe_codes": [
+    750
+   ],
+   "female_daly_share_global": 0.244,
+   "female_daly_share_us": 0.276,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "brain-cns-cancer",
+   "name": "Brain and nervous system cancer",
+   "mondo_id": "MONDO:0002714",
+   "mesh_id": "D016543",
+   "icd10": "C70-C72",
+   "icd11": "2A00-2A02",
+   "synonyms": [
+    "brain cancer",
+    "glioma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 751",
+   "ghe_codes": [
+    751
+   ],
+   "female_daly_share_global": 0.427,
+   "female_daly_share_us": 0.433,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "gallbladder-biliary-cancer",
+   "name": "Gallbladder and biliary tract cancer",
+   "mondo_id": "MONDO:0003060",
+   "mesh_id": "D001661",
+   "icd10": "C23-C24",
+   "icd11": "2C13-2C18",
+   "synonyms": [
+    "cholangiocarcinoma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 752",
+   "ghe_codes": [
+    752
+   ],
+   "female_daly_share_global": 0.599,
+   "female_daly_share_us": 0.581,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "laryngeal-cancer",
+   "name": "Laryngeal cancer",
+   "mondo_id": "MONDO:0002358",
+   "mesh_id": "D007822",
+   "icd10": "C32",
+   "icd11": "2C23",
+   "synonyms": [
+    "larynx cancer"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 753",
+   "ghe_codes": [
+    753
+   ],
+   "female_daly_share_global": 0.121,
+   "female_daly_share_us": 0.2,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "thyroid-cancer",
+   "name": "Thyroid cancer",
+   "mondo_id": "MONDO:0002108",
+   "mesh_id": "D013964",
+   "icd10": "C73",
+   "icd11": "2D10",
+   "synonyms": [
+    "thyroid carcinoma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 754",
+   "ghe_codes": [
+    754
+   ],
+   "female_daly_share_global": 0.63,
+   "female_daly_share_us": 0.517,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "mesothelioma",
+   "name": "Mesothelioma",
+   "mondo_id": "MONDO:0005065",
+   "mesh_id": "D008654",
+   "icd10": "C45",
+   "icd11": "2C26.0,2C51.2",
+   "synonyms": [
+    "malignant mesothelioma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 755",
+   "ghe_codes": [
+    755
+   ],
+   "female_daly_share_global": 0.312,
+   "female_daly_share_us": 0.283,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "hodgkin-lymphoma",
+   "name": "Hodgkin lymphoma",
+   "mondo_id": "MONDO:0004952",
+   "mesh_id": "D006689",
+   "icd10": "C81",
+   "icd11": "2B30",
+   "synonyms": [
+    "Hodgkin disease"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 761",
+   "ghe_codes": [
+    761
+   ],
+   "female_daly_share_global": 0.382,
+   "female_daly_share_us": 0.376,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "non-hodgkin-lymphoma",
+   "name": "Non-Hodgkin lymphoma",
+   "mondo_id": "MONDO:0018908",
+   "mesh_id": "D008228",
+   "icd10": "C82-C86",
+   "icd11": "",
+   "synonyms": [
+    "NHL"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 762",
+   "ghe_codes": [
+    762
+   ],
+   "female_daly_share_global": 0.4,
+   "female_daly_share_us": 0.397,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "multiple-myeloma",
+   "name": "Multiple myeloma",
+   "mondo_id": "MONDO:0009693",
+   "mesh_id": "D009101",
+   "icd10": "C90",
+   "icd11": "2A83.1",
+   "synonyms": [
+    "plasma cell myeloma"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 763",
+   "ghe_codes": [
+    763
+   ],
+   "female_daly_share_global": 0.44,
+   "female_daly_share_us": 0.436,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "leukemia",
+   "name": "Leukaemia",
+   "mondo_id": "MONDO:0005059",
+   "mesh_id": "D007938",
+   "icd10": "C91-C95",
+   "icd11": "",
+   "synonyms": [
+    "leukemia",
+    "Leukemia"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 770",
+   "ghe_codes": [
+    770
+   ],
+   "female_daly_share_global": 0.426,
+   "female_daly_share_us": 0.401,
+   "selection_basis": "cancer_site",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "maternal-conditions",
+   "name": "Maternal conditions",
+   "mondo_id": "MONDO:0024575",
+   "mesh_id": "D011248",
+   "icd10": "O00-O99",
+   "icd11": "JA00-JB6Z",
+   "synonyms": [
+    "pregnancy complications",
+    "obstetric conditions"
+   ],
+   "category": "maternal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 420",
+   "ghe_codes": [
+    420
+   ],
+   "female_daly_share_global": 1.0,
+   "female_daly_share_us": 1.0,
+   "selection_basis": "sex_restricted_cause",
+   "mondo_match": "close",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "benign-prostatic-hyperplasia",
+   "name": "Benign prostatic hyperplasia",
+   "mondo_id": "MONDO:0010811",
+   "mesh_id": "D011470",
+   "icd10": "N40",
+   "icd11": "GA90",
+   "synonyms": [
+    "enlarged prostate",
+    "BPH"
+   ],
+   "category": "genitourinary",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "WHO GHE 2023, cause code(s) 1280",
+   "ghe_codes": [
+    1280
+   ],
+   "female_daly_share_global": 0.0,
+   "female_daly_share_us": 0.0,
+   "selection_basis": "sex_restricted_cause",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "ischemic-heart-disease",
+   "name": "Ischaemic heart disease",
+   "mondo_id": "MONDO:0005010",
+   "mesh_id": "D017202",
+   "icd10": "I20-I25",
+   "icd11": "BA40-BA6Z",
+   "synonyms": [
+    "coronary heart disease",
+    "coronary artery disease",
+    "myocardial infarction",
+    "Ischemic heart disease"
+   ],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1130",
+   "ghe_codes": [
+    1130
+   ],
+   "female_daly_share_global": 0.374,
+   "female_daly_share_us": 0.356,
+   "selection_basis": "burden_rank",
+   "mondo_match": "close",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "lower-respiratory-infections",
+   "name": "Lower respiratory infections",
+   "mondo_id": "",
+   "mesh_id": "",
+   "icd10": "J09-J22",
+   "icd11": "CA40-CA4Z",
+   "synonyms": [
+    "pneumonia",
+    "bronchiolitis"
+   ],
+   "category": "respiratory_infection",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 390",
+   "ghe_codes": [
+    390
+   ],
+   "female_daly_share_global": 0.444,
+   "female_daly_share_us": 0.461,
+   "selection_basis": "burden_rank",
+   "mondo_match": "",
+   "mesh_match": "",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "opioid-use-disorders",
+   "name": "Opioid use disorders",
+   "mondo_id": "MONDO:0005530",
+   "mesh_id": "D009293",
+   "icd10": "F11",
+   "icd11": "6C43",
+   "synonyms": [
+    "opioid dependence"
+   ],
+   "category": "substance_use",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 871",
+   "ghe_codes": [
+    871
+   ],
+   "female_daly_share_global": 0.367,
+   "female_daly_share_us": 0.367,
+   "selection_basis": "burden_rank",
+   "mondo_match": "narrower",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "preterm-birth-complications",
+   "name": "Preterm birth complications",
+   "mondo_id": "",
+   "mesh_id": "D047928",
+   "icd10": "P07",
+   "icd11": "KA21.3-KA21.4",
+   "synonyms": [
+    "prematurity"
+   ],
+   "category": "neonatal",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 500",
+   "ghe_codes": [
+    500
+   ],
+   "female_daly_share_global": 0.447,
+   "female_daly_share_us": 0.474,
+   "selection_basis": "burden_rank",
+   "mondo_match": "",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "back-neck-pain",
+   "name": "Back and neck pain",
+   "mondo_id": "",
+   "mesh_id": "D001416",
+   "icd10": "M54",
+   "icd11": "ME84",
+   "synonyms": [
+    "low back pain",
+    "neck pain"
+   ],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1380",
+   "ghe_codes": [
+    1380
+   ],
+   "female_daly_share_global": 0.618,
+   "female_daly_share_us": 0.548,
+   "selection_basis": "burden_rank",
+   "mondo_match": "",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "diabetes-mellitus",
+   "name": "Diabetes mellitus",
+   "mondo_id": "MONDO:0005015",
+   "mesh_id": "D003920",
+   "icd10": "E10-E14",
+   "icd11": "5A10-5A14",
+   "synonyms": [
+    "diabetes"
+   ],
+   "category": "metabolic",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 800",
+   "ghe_codes": [
+    800
+   ],
+   "female_daly_share_global": 0.457,
+   "female_daly_share_us": 0.426,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "copd",
+   "name": "Chronic obstructive pulmonary disease",
+   "mondo_id": "MONDO:0005002",
+   "mesh_id": "D029424",
+   "icd10": "J40-J44",
+   "icd11": "CA22",
+   "synonyms": [
+    "COPD",
+    "emphysema"
+   ],
+   "category": "respiratory",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1180",
+   "ghe_codes": [
+    1180
+   ],
+   "female_daly_share_global": 0.442,
+   "female_daly_share_us": 0.524,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "hemorrhagic-stroke",
+   "name": "Haemorrhagic stroke",
+   "mondo_id": "MONDO:1060199",
+   "mesh_id": "D000083302",
+   "icd10": "I60-I62",
+   "icd11": "8B00-8B01",
+   "synonyms": [
+    "intracerebral hemorrhage",
+    "subarachnoid hemorrhage",
+    "Hemorrhagic stroke"
+   ],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1142",
+   "ghe_codes": [
+    1142
+   ],
+   "female_daly_share_global": 0.413,
+   "female_daly_share_us": 0.461,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "dementia",
+   "name": "Alzheimer disease and other dementias",
+   "mondo_id": "MONDO:0001627",
+   "mesh_id": "D003704",
+   "icd10": "F00-F03,G30-G31",
+   "icd11": "8A20,6D80-6D86",
+   "synonyms": [
+    "Alzheimer disease",
+    "dementia"
+   ],
+   "category": "neurological",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 950",
+   "ghe_codes": [
+    950
+   ],
+   "female_daly_share_global": 0.643,
+   "female_daly_share_us": 0.635,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "anxiety-disorders",
+   "name": "Anxiety disorders",
+   "mondo_id": "MONDO:0005618",
+   "mesh_id": "D001008",
+   "icd10": "F40-F41",
+   "icd11": "6B00-6B0Z",
+   "synonyms": [
+    "anxiety"
+   ],
+   "category": "mental",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 880",
+   "ghe_codes": [
+    880
+   ],
+   "female_daly_share_global": 0.606,
+   "female_daly_share_us": 0.637,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "ischemic-stroke",
+   "name": "Ischaemic stroke",
+   "mondo_id": "MONDO:1060198",
+   "mesh_id": "D000083242",
+   "icd10": "I63",
+   "icd11": "8B11",
+   "synonyms": [
+    "cerebral infarction",
+    "Ischemic stroke"
+   ],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1141",
+   "ghe_codes": [
+    1141
+   ],
+   "female_daly_share_global": 0.461,
+   "female_daly_share_us": 0.541,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "depressive-disorders",
+   "name": "Depressive disorders",
+   "mondo_id": "MONDO:0002009",
+   "mesh_id": "D003866",
+   "icd10": "F32-F33",
+   "icd11": "6A70-6A7Z",
+   "synonyms": [
+    "depression",
+    "major depressive disorder"
+   ],
+   "category": "mental",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 830",
+   "ghe_codes": [
+    830
+   ],
+   "female_daly_share_global": 0.602,
+   "female_daly_share_us": 0.627,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "diarrheal-diseases",
+   "name": "Diarrhoeal diseases",
+   "mondo_id": "MONDO:0001673",
+   "mesh_id": "D003967",
+   "icd10": "A00-A09",
+   "icd11": "1A00-1A40",
+   "synonyms": [
+    "diarrhea",
+    "gastroenteritis",
+    "Diarrheal diseases"
+   ],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 110",
+   "ghe_codes": [
+    110
+   ],
+   "female_daly_share_global": 0.484,
+   "female_daly_share_us": 0.538,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "chronic-kidney-disease",
+   "name": "Chronic kidney disease",
+   "mondo_id": "MONDO:0005300",
+   "mesh_id": "D051436",
+   "icd10": "N18",
+   "icd11": "GB61",
+   "synonyms": [
+    "CKD"
+   ],
+   "category": "genitourinary",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1272+1273",
+   "ghe_codes": [
+    1272,
+    1273
+   ],
+   "female_daly_share_global": 0.455,
+   "female_daly_share_us": 0.469,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "hearing-loss",
+   "name": "Hearing loss",
+   "mondo_id": "MONDO:0005365",
+   "mesh_id": "D034381",
+   "icd10": "H90-H91",
+   "icd11": "AB50-AB5Z",
+   "synonyms": [
+    "deafness"
+   ],
+   "category": "sense_organ",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1080",
+   "ghe_codes": [
+    1080
+   ],
+   "female_daly_share_global": 0.499,
+   "female_daly_share_us": 0.46,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "migraine",
+   "name": "Migraine",
+   "mondo_id": "MONDO:0005277",
+   "mesh_id": "D008881",
+   "icd10": "G43",
+   "icd11": "8A80",
+   "synonyms": [],
+   "category": "neurological",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 990",
+   "ghe_codes": [
+    990
+   ],
+   "female_daly_share_global": 0.687,
+   "female_daly_share_us": 0.732,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "birth-asphyxia-trauma",
+   "name": "Birth asphyxia and birth trauma",
+   "mondo_id": "MONDO:0006663",
+   "mesh_id": "D001238",
+   "icd10": "P10-P15,P20-P21",
+   "icd11": "KB21",
+   "synonyms": [
+    "neonatal encephalopathy"
+   ],
+   "category": "neonatal",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 510",
+   "ghe_codes": [
+    510
+   ],
+   "female_daly_share_global": 0.44,
+   "female_daly_share_us": 0.417,
+   "selection_basis": "burden_rank",
+   "mondo_match": "close",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "hypertensive-heart-disease",
+   "name": "Hypertensive heart disease",
+   "mondo_id": "MONDO:0001302",
+   "mesh_id": "",
+   "icd10": "I11",
+   "icd11": "BA01",
+   "synonyms": [],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1120",
+   "ghe_codes": [
+    1120
+   ],
+   "female_daly_share_global": 0.498,
+   "female_daly_share_us": 0.429,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "tuberculosis",
+   "name": "Tuberculosis",
+   "mondo_id": "MONDO:0018076",
+   "mesh_id": "D014376",
+   "icd10": "A15-A19",
+   "icd11": "1B10-1B1Z",
+   "synonyms": [
+    "TB"
+   ],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 30",
+   "ghe_codes": [
+    30
+   ],
+   "female_daly_share_global": 0.385,
+   "female_daly_share_us": 0.362,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "cirrhosis",
+   "name": "Cirrhosis of the liver",
+   "mondo_id": "MONDO:0005155",
+   "mesh_id": "D008103",
+   "icd10": "K70,K74",
+   "icd11": "DB93.1",
+   "synonyms": [
+    "liver cirrhosis"
+   ],
+   "category": "digestive",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1230",
+   "ghe_codes": [
+    1230
+   ],
+   "female_daly_share_global": 0.281,
+   "female_daly_share_us": 0.372,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria",
+   "mondo_id": "MONDO:0005136",
+   "mesh_id": "D008288",
+   "icd10": "B50-B54",
+   "icd11": "1F40-1F4Z",
+   "synonyms": [],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 220",
+   "ghe_codes": [
+    220
+   ],
+   "female_daly_share_global": 0.468,
+   "female_daly_share_us": null,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "osteoarthritis",
+   "name": "Osteoarthritis",
+   "mondo_id": "MONDO:0005178",
+   "mesh_id": "D010003",
+   "icd10": "M15-M19",
+   "icd11": "FA00-FA05",
+   "synonyms": [],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1360",
+   "ghe_codes": [
+    1360
+   ],
+   "female_daly_share_global": 0.615,
+   "female_daly_share_us": 0.585,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "alcohol-use-disorders",
+   "name": "Alcohol use disorders",
+   "mondo_id": "MONDO:0007079",
+   "mesh_id": "D000437",
+   "icd10": "F10",
+   "icd11": "6C40",
+   "synonyms": [
+    "alcoholism"
+   ],
+   "category": "substance_use",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 860",
+   "ghe_codes": [
+    860
+   ],
+   "female_daly_share_global": 0.177,
+   "female_daly_share_us": 0.304,
+   "selection_basis": "burden_rank",
+   "mondo_match": "narrower",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "covid-19",
+   "name": "COVID-19",
+   "mondo_id": "MONDO:0100096",
+   "mesh_id": "D000086382",
+   "icd10": "U07.1",
+   "icd11": "RA01",
+   "synonyms": [
+    "SARS-CoV-2 infection"
+   ],
+   "category": "respiratory_infection",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 395",
+   "ghe_codes": [
+    395
+   ],
+   "female_daly_share_global": 0.45,
+   "female_daly_share_us": 0.505,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "asthma",
+   "name": "Asthma",
+   "mondo_id": "MONDO:0004979",
+   "mesh_id": "D001249",
+   "icd10": "J45-J46",
+   "icd11": "CA23",
+   "synonyms": [],
+   "category": "respiratory",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1190",
+   "ghe_codes": [
+    1190
+   ],
+   "female_daly_share_global": 0.515,
+   "female_daly_share_us": 0.548,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "iron-deficiency-anemia",
+   "name": "Iron-deficiency anaemia",
+   "mondo_id": "MONDO:0001356",
+   "mesh_id": "D018798",
+   "icd10": "D50",
+   "icd11": "3A00",
+   "synonyms": [
+    "iron-deficiency anemia",
+    "Iron-deficiency anemia"
+   ],
+   "category": "nutritional",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 580",
+   "ghe_codes": [
+    580
+   ],
+   "female_daly_share_global": 0.639,
+   "female_daly_share_us": 0.693,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "hiv-aids",
+   "name": "HIV/AIDS",
+   "mondo_id": "MONDO:0005109",
+   "mesh_id": "D015658",
+   "icd10": "B20-B24",
+   "icd11": "1C60-1C62",
+   "synonyms": [
+    "HIV",
+    "acquired immunodeficiency syndrome"
+   ],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 100",
+   "ghe_codes": [
+    100
+   ],
+   "female_daly_share_global": 0.455,
+   "female_daly_share_us": 0.258,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "schizophrenia",
+   "name": "Schizophrenia",
+   "mondo_id": "MONDO:0005090",
+   "mesh_id": "D012559",
+   "icd10": "F20",
+   "icd11": "6A20",
+   "synonyms": [],
+   "category": "mental",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 850",
+   "ghe_codes": [
+    850
+   ],
+   "female_daly_share_global": 0.465,
+   "female_daly_share_us": 0.472,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "cocaine-use-disorders",
+   "name": "Cocaine use disorders",
+   "mondo_id": "MONDO:0005186",
+   "mesh_id": "D019970",
+   "icd10": "F14",
+   "icd11": "6C45",
+   "synonyms": [
+    "cocaine dependence"
+   ],
+   "category": "substance_use",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 872",
+   "ghe_codes": [
+    872
+   ],
+   "female_daly_share_global": 0.265,
+   "female_daly_share_us": 0.248,
+   "selection_basis": "burden_rank",
+   "mondo_match": "narrower",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "edentulism",
+   "name": "Edentulism (tooth loss)",
+   "mondo_id": "",
+   "mesh_id": "D009066",
+   "icd10": "K08.1",
+   "icd11": "DA0A.1",
+   "synonyms": [
+    "tooth loss"
+   ],
+   "category": "oral",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1500",
+   "ghe_codes": [
+    1500
+   ],
+   "female_daly_share_global": 0.581,
+   "female_daly_share_us": 0.544,
+   "selection_basis": "burden_rank",
+   "mondo_match": "",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "neonatal-sepsis",
+   "name": "Neonatal sepsis and infections",
+   "mondo_id": "MONDO:0700217",
+   "mesh_id": "D000071074",
+   "icd10": "P35-P39",
+   "icd11": "KA60",
+   "synonyms": [],
+   "category": "neonatal",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 520",
+   "ghe_codes": [
+    520
+   ],
+   "female_daly_share_global": 0.441,
+   "female_daly_share_us": 0.451,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "cardiomyopathy-myocarditis-endocarditis",
+   "name": "Cardiomyopathy, myocarditis and endocarditis",
+   "mondo_id": "MONDO:0004994",
+   "mesh_id": "D009202",
+   "icd10": "I30-I33,I38,I40,I42",
+   "icd11": "BC43,BC42,BB40",
+   "synonyms": [
+    "myocarditis",
+    "endocarditis"
+   ],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1150",
+   "ghe_codes": [
+    1150
+   ],
+   "female_daly_share_global": 0.337,
+   "female_daly_share_us": 0.373,
+   "selection_basis": "burden_rank",
+   "mondo_match": "partial",
+   "mesh_match": "partial",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "congenital-heart-anomalies",
+   "name": "Congenital heart anomalies",
+   "mondo_id": "MONDO:0005453",
+   "mesh_id": "D006330",
+   "icd10": "Q20-Q28",
+   "icd11": "LA80-LA8Z",
+   "synonyms": [
+    "congenital heart defects"
+   ],
+   "category": "congenital",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1440",
+   "ghe_codes": [
+    1440
+   ],
+   "female_daly_share_global": 0.454,
+   "female_daly_share_us": 0.424,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "parkinson-disease",
+   "name": "Parkinson disease",
+   "mondo_id": "MONDO:0005180",
+   "mesh_id": "D010300",
+   "icd10": "G20",
+   "icd11": "8A00.0",
+   "synonyms": [],
+   "category": "neurological",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 960",
+   "ghe_codes": [
+    960
+   ],
+   "female_daly_share_global": 0.43,
+   "female_daly_share_us": 0.375,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "meningitis",
+   "name": "Meningitis",
+   "mondo_id": "MONDO:0021108",
+   "mesh_id": "D008581",
+   "icd10": "G00-G03",
+   "icd11": "1D01",
+   "synonyms": [],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 170",
+   "ghe_codes": [
+    170
+   ],
+   "female_daly_share_global": 0.452,
+   "female_daly_share_us": 0.43,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "autism-spectrum",
+   "name": "Autism and Asperger syndrome",
+   "mondo_id": "MONDO:0005258",
+   "mesh_id": "D000067877",
+   "icd10": "F84",
+   "icd11": "6A02",
+   "synonyms": [
+    "autism spectrum disorder"
+   ],
+   "category": "mental",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 900",
+   "ghe_codes": [
+    900
+   ],
+   "female_daly_share_global": 0.269,
+   "female_daly_share_us": 0.276,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "amphetamine-use-disorders",
+   "name": "Amphetamine use disorders",
+   "mondo_id": "MONDO:0003969",
+   "mesh_id": "D019969",
+   "icd10": "F15",
+   "icd11": "6C46",
+   "synonyms": [
+    "stimulant use disorder"
+   ],
+   "category": "substance_use",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 873",
+   "ghe_codes": [
+    873
+   ],
+   "female_daly_share_global": 0.311,
+   "female_daly_share_us": 0.284,
+   "selection_basis": "burden_rank",
+   "mondo_match": "narrower",
+   "mesh_match": "close",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "bipolar-disorder",
+   "name": "Bipolar disorder",
+   "mondo_id": "MONDO:0004985",
+   "mesh_id": "D001714",
+   "icd10": "F31",
+   "icd11": "6A60-6A6Z",
+   "synonyms": [],
+   "category": "mental",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 840",
+   "ghe_codes": [
+    840
+   ],
+   "female_daly_share_global": 0.512,
+   "female_daly_share_us": 0.504,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "epilepsy",
+   "name": "Epilepsy",
+   "mondo_id": "MONDO:0005027",
+   "mesh_id": "D004827",
+   "icd10": "G40-G41",
+   "icd11": "8A60-8A68",
+   "synonyms": [
+    "seizure disorder"
+   ],
+   "category": "neurological",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 970",
+   "ghe_codes": [
+    970
+   ],
+   "female_daly_share_global": 0.425,
+   "female_daly_share_us": 0.467,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "protein-energy-malnutrition",
+   "name": "Protein-energy malnutrition",
+   "mondo_id": "MONDO:0001371",
+   "mesh_id": "D011502",
+   "icd10": "E40-E46",
+   "icd11": "5B50-5B54,5B71",
+   "synonyms": [
+    "undernutrition"
+   ],
+   "category": "nutritional",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 550",
+   "ghe_codes": [
+    550
+   ],
+   "female_daly_share_global": 0.479,
+   "female_daly_share_us": 0.455,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "gallbladder-biliary-disease",
+   "name": "Gallbladder and biliary diseases",
+   "mondo_id": "MONDO:0004868",
+   "mesh_id": "D001660",
+   "icd10": "K80-K83",
+   "icd11": "DC10-DC1Z",
+   "synonyms": [
+    "gallstones",
+    "cholelithiasis"
+   ],
+   "category": "digestive",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1246",
+   "ghe_codes": [
+    1246
+   ],
+   "female_daly_share_global": 0.583,
+   "female_daly_share_us": 0.571,
+   "selection_basis": "burden_rank",
+   "mondo_match": "close",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "rheumatic-heart-disease",
+   "name": "Rheumatic heart disease",
+   "mondo_id": "MONDO:0006955",
+   "mesh_id": "D012214",
+   "icd10": "I01,I05-I09",
+   "icd11": "1B41,BC20",
+   "synonyms": [],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1110",
+   "ghe_codes": [
+    1110
+   ],
+   "female_daly_share_global": 0.55,
+   "female_daly_share_us": 0.578,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "upper-respiratory-infections",
+   "name": "Upper respiratory infections",
+   "mondo_id": "MONDO:0004867",
+   "mesh_id": "",
+   "icd10": "J00-J06",
+   "icd11": "CA00-CA07",
+   "synonyms": [
+    "common cold",
+    "pharyngitis"
+   ],
+   "category": "respiratory_infection",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 400",
+   "ghe_codes": [
+    400
+   ],
+   "female_daly_share_global": 0.49,
+   "female_daly_share_us": 0.508,
+   "selection_basis": "burden_rank",
+   "mondo_match": "broader",
+   "mesh_match": "",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "pertussis",
+   "name": "Whooping cough (pertussis)",
+   "mondo_id": "MONDO:0005077",
+   "mesh_id": "D014917",
+   "icd10": "A37",
+   "icd11": "1C12",
+   "synonyms": [
+    "whooping cough"
+   ],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 130",
+   "ghe_codes": [
+    130
+   ],
+   "female_daly_share_global": 0.518,
+   "female_daly_share_us": 0.458,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "periodontal-disease",
+   "name": "Periodontal disease",
+   "mondo_id": "MONDO:0002635",
+   "mesh_id": "D010510",
+   "icd10": "K05",
+   "icd11": "DA0C",
+   "synonyms": [
+    "periodontitis"
+   ],
+   "category": "oral",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1490",
+   "ghe_codes": [
+    1490
+   ],
+   "female_daly_share_global": 0.494,
+   "female_daly_share_us": 0.476,
+   "selection_basis": "burden_rank",
+   "mondo_match": "close",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "non-migraine-headache",
+   "name": "Non-migraine headache",
+   "mondo_id": "MONDO:0021146",
+   "mesh_id": "D020773",
+   "icd10": "G44",
+   "icd11": "8A81",
+   "synonyms": [
+    "tension-type headache"
+   ],
+   "category": "neurological",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 1000",
+   "ghe_codes": [
+    1000
+   ],
+   "female_daly_share_global": 0.594,
+   "female_daly_share_us": 0.595,
+   "selection_basis": "burden_rank",
+   "mondo_match": "broader",
+   "mesh_match": "broader",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "gout",
+   "name": "Gout",
+   "mondo_id": "MONDO:0005393",
+   "mesh_id": "D006073",
+   "icd10": "M10",
+   "icd11": "FA25",
+   "synonyms": [],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1370",
+   "ghe_codes": [
+    1370
+   ],
+   "female_daly_share_global": 0.253,
+   "female_daly_share_us": 0.213,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "measles",
+   "name": "Measles",
+   "mondo_id": "MONDO:0004619",
+   "mesh_id": "D008457",
+   "icd10": "B05",
+   "icd11": "1F03",
+   "synonyms": [],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 150",
+   "ghe_codes": [
+    150
+   ],
+   "female_daly_share_global": 0.465,
+   "female_daly_share_us": null,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "multiple-sclerosis",
+   "name": "Multiple sclerosis",
+   "mondo_id": "MONDO:0005301",
+   "mesh_id": "D009103",
+   "icd10": "G35",
+   "icd11": "8A40",
+   "synonyms": [],
+   "category": "neurological",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 980",
+   "ghe_codes": [
+    980
+   ],
+   "female_daly_share_global": 0.638,
+   "female_daly_share_us": 0.678,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "rheumatoid-arthritis",
+   "name": "Rheumatoid arthritis",
+   "mondo_id": "MONDO:0008383",
+   "mesh_id": "D001172",
+   "icd10": "M05-M06",
+   "icd11": "FA20",
+   "synonyms": [],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 1350",
+   "ghe_codes": [
+    1350
+   ],
+   "female_daly_share_global": 0.719,
+   "female_daly_share_us": 0.732,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "viral-hepatitis-acute",
+   "name": "Acute viral hepatitis",
+   "mondo_id": "MONDO:0006011",
+   "mesh_id": "D006525",
+   "icd10": "B15-B17",
+   "icd11": "1E50",
+   "synonyms": [
+    "hepatitis A",
+    "hepatitis B"
+   ],
+   "category": "infectious",
+   "is_cancer": false,
+   "sex_bucket": "shared_or_sex_neutral",
+   "sex_basis": "none",
+   "burden_source": "WHO GHE 2023, cause code(s) 185",
+   "ghe_codes": [
+    185
+   ],
+   "female_daly_share_global": 0.487,
+   "female_daly_share_us": 0.356,
+   "selection_basis": "burden_rank",
+   "mondo_match": "broader",
+   "mesh_match": "broader",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "eating-disorders",
+   "name": "Eating disorders",
+   "mondo_id": "MONDO:0005451",
+   "mesh_id": "D001068",
+   "icd10": "F50",
+   "icd11": "6B80-6B8Z",
+   "synonyms": [
+    "anorexia nervosa",
+    "bulimia nervosa"
+   ],
+   "category": "mental",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "WHO GHE 2023, cause code(s) 890",
+   "ghe_codes": [
+    890
+   ],
+   "female_daly_share_global": 0.686,
+   "female_daly_share_us": 0.714,
+   "selection_basis": "burden_rank",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "endometriosis",
+   "name": "Endometriosis",
+   "mondo_id": "MONDO:0005133",
+   "mesh_id": "D004715",
+   "icd10": "N80",
+   "icd11": "GA10",
+   "synonyms": [],
+   "category": "reproductive",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "uterine-fibroids",
+   "name": "Uterine fibroids",
+   "mondo_id": "MONDO:0007886",
+   "mesh_id": "D007889",
+   "icd10": "D25",
+   "icd11": "2E86.0",
+   "synonyms": [
+    "uterine leiomyoma"
+   ],
+   "category": "reproductive",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "broader",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "polycystic-ovary-syndrome",
+   "name": "Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome)",
+   "mondo_id": "MONDO:0008487",
+   "mesh_id": "D011085",
+   "icd10": "E28.2",
+   "icd11": "5A80.1",
+   "synonyms": [
+    "polycystic ovary syndrome",
+    "polycystic ovarian syndrome",
+    "PCOS",
+    "polyendocrine metabolic ovarian syndrome",
+    "PMOS"
+   ],
+   "category": "reproductive",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "preeclampsia",
+   "name": "Pre-eclampsia",
+   "mondo_id": "MONDO:0005081",
+   "mesh_id": "D011225",
+   "icd10": "O14",
+   "icd11": "JA24",
+   "synonyms": [
+    "preeclampsia"
+   ],
+   "category": "maternal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": "maternal-conditions",
+   "sex_evidence": null
+  },
+  {
+   "id": "postpartum-hemorrhage",
+   "name": "Postpartum haemorrhage",
+   "mondo_id": "",
+   "mesh_id": "D006473",
+   "icd10": "O72",
+   "icd11": "JA43",
+   "synonyms": [
+    "postpartum hemorrhage",
+    "Postpartum hemorrhage"
+   ],
+   "category": "maternal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "",
+   "mesh_match": "exact",
+   "parent_id": "maternal-conditions",
+   "sex_evidence": null
+  },
+  {
+   "id": "vulvar-cancer",
+   "name": "Vulvar cancer",
+   "mondo_id": "MONDO:0001528",
+   "mesh_id": "D014846",
+   "icd10": "C51",
+   "icd11": "2C70",
+   "synonyms": [
+    "cancer of the vulva"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "penile-cancer",
+   "name": "Penile cancer",
+   "mondo_id": "MONDO:0001325",
+   "mesh_id": "D010412",
+   "icd10": "C60",
+   "icd11": "2C81",
+   "synonyms": [
+    "cancer of the penis"
+   ],
+   "category": "cancer",
+   "is_cancer": true,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "erectile-dysfunction",
+   "name": "Erectile dysfunction",
+   "mondo_id": "MONDO:0005362",
+   "mesh_id": "D007172",
+   "icd10": "N48.4",
+   "icd11": "HA01.1",
+   "synonyms": [
+    "impotence"
+   ],
+   "category": "reproductive",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "anatomical",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": null
+  },
+  {
+   "id": "systemic-lupus-erythematosus",
+   "name": "Systemic lupus erythematosus",
+   "mondo_id": "MONDO:0007915",
+   "mesh_id": "D008180",
+   "icd10": "M32",
+   "icd11": "4A40.0",
+   "synonyms": [
+    "lupus",
+    "SLE"
+   ],
+   "category": "autoimmune",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/genetics/condition/systemic-lupus-erythematosus/",
+    "note": "Source states females develop SLE about nine times more often than males.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "sjogren-syndrome",
+   "name": "Sjogren syndrome",
+   "mondo_id": "MONDO:0010030",
+   "mesh_id": "D012859",
+   "icd10": "M35.0",
+   "icd11": "4A43.2",
+   "synonyms": [
+    "Sjogren disease"
+   ],
+   "category": "autoimmune",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/genetics/condition/sjogren-syndrome/",
+    "note": "Source states women develop it about 10 times more often than men.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "systemic-sclerosis",
+   "name": "Systemic sclerosis",
+   "mondo_id": "MONDO:0005100",
+   "mesh_id": "D012595",
+   "icd10": "M34",
+   "icd11": "4A42",
+   "synonyms": [
+    "scleroderma"
+   ],
+   "category": "autoimmune",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/genetics/condition/systemic-scleroderma/",
+    "note": "Source states women are four times more likely to develop it than men.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "hashimoto-thyroiditis",
+   "name": "Hashimoto (autoimmune) thyroiditis",
+   "mondo_id": "MONDO:0007699",
+   "mesh_id": "D050031",
+   "icd10": "E06.3",
+   "icd11": "5A03.20",
+   "synonyms": [
+    "autoimmune thyroiditis"
+   ],
+   "category": "autoimmune",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hashimotos-disease",
+    "note": "Source states it is 4 to 10 times more common in women than men.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "osteoporosis",
+   "name": "Osteoporosis",
+   "mondo_id": "MONDO:0005298",
+   "mesh_id": "D010024",
+   "icd10": "M80-M81",
+   "icd11": "FB83.1",
+   "synonyms": [],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/ency/article/000360.htm",
+    "note": "Source states older women are the most likely to have bone loss.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "fibromyalgia",
+   "name": "Fibromyalgia",
+   "mondo_id": "MONDO:0005546",
+   "mesh_id": "D005356",
+   "icd10": "M79.7",
+   "icd11": "MG30.01",
+   "synonyms": [],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/genetics/condition/fibromyalgia/",
+    "note": "Source states it seems to affect women more than men.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "primary-biliary-cholangitis",
+   "name": "Primary biliary cholangitis",
+   "mondo_id": "MONDO:0005388",
+   "mesh_id": "D008105",
+   "icd10": "K74.3",
+   "icd11": "DB96.1",
+   "synonyms": [
+    "primary biliary cirrhosis"
+   ],
+   "category": "autoimmune",
+   "is_cancer": false,
+   "sex_bucket": "female_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://www.niddk.nih.gov/health-information/liver-disease/primary-biliary-cholangitis/definition-facts",
+    "note": "Source gives about 58 per 100,000 U.S. women and 15 per 100,000 U.S. men.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "ankylosing-spondylitis",
+   "name": "Ankylosing spondylitis",
+   "mondo_id": "MONDO:0005306",
+   "mesh_id": "D013167",
+   "icd10": "M45",
+   "icd11": "FA92.0",
+   "synonyms": [
+    "axial spondyloarthritis"
+   ],
+   "category": "musculoskeletal",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/ency/article/000420.htm",
+    "note": "Source states it affects more males than females.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "hemophilia-a",
+   "name": "Haemophilia A",
+   "mondo_id": "MONDO:0010602",
+   "mesh_id": "D006467",
+   "icd10": "D66",
+   "icd11": "3B10.0",
+   "synonyms": [
+    "factor VIII deficiency",
+    "Hemophilia A"
+   ],
+   "category": "blood",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/genetics/condition/hemophilia/",
+    "note": "Source states hemophilia occurs much more commonly in males than in females.",
+    "retrieved": "2026-12-30"
+   }
+  },
+  {
+   "id": "abdominal-aortic-aneurysm",
+   "name": "Abdominal aortic aneurysm",
+   "mondo_id": "MONDO:0005350",
+   "mesh_id": "D017544",
+   "icd10": "I71.3-I71.4",
+   "icd11": "BD50.4",
+   "synonyms": [
+    "AAA"
+   ],
+   "category": "cardiovascular",
+   "is_cancer": false,
+   "sex_bucket": "male_predominant_or_specific",
+   "sex_basis": "prevalence_skew",
+   "burden_source": "not separately reported in WHO GHE 2023",
+   "ghe_codes": [],
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
+   "selection_basis": "supplementary",
+   "mondo_match": "exact",
+   "mesh_match": "exact",
+   "parent_id": null,
+   "sex_evidence": {
+    "url": "https://medlineplus.gov/ency/article/000162.htm",
+    "note": "Source states it is most often seen in males over age 60 with risk factors.",
+    "retrieved": "2026-12-30"
+   }
+  }
+ ]
+}

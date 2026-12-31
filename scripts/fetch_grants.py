@@ -64,17 +64,16 @@ DEFAULT_CONFIG = {
 }
 
 # rows_ok: record-level rows may be committed to a public repository.
-# None of these pages could be opened when the collectors were written.
 LICENSES = {
     "nih": {"rows_ok": True, "license": "US government work (public domain)",
-            "note": "Abstract text is written by applicants and is not stored. "
-                    "Not re-read on the source site; confirm before release."},
-    "ukri": {"rows_ok": True, "license": "Open Government Licence v3.0 (expected)",
-             "note": "Attribute UK Research and Innovation, Gateway to Research. "
-                     "Not re-read on the source site; confirm before release."},
-    "cordis": {"rows_ok": True, "license": "CC BY 4.0 (expected, Decision 2011/833/EU)",
-               "note": "Attribute European Union, CORDIS. "
-                       "Not re-read on the source site; confirm before release."},
+            "note": "nih.gov states most of its information is public domain (checked "
+                    "2026-12-30). Abstract text is written by applicants and is not stored."},
+    "ukri": {"rows_ok": True, "license": "Open Government Licence",
+             "note": "Stated on the Gateway to Research about page (checked 2026-12-30). "
+                     "Attribute UK Research and Innovation, Gateway to Research."},
+    "cordis": {"rows_ok": True, "license": "CC BY 4.0",
+               "note": "cordis.europa.eu/about/legal (checked 2026-12-30). "
+                       "Attribute European Union, CORDIS."},
     "wellcome": {"rows_ok": False, "license": "not verified",
                  "note": "Rows only if the 360Giving registry declares an open licence."},
     "gates": {"rows_ok": False, "license": "not verified",

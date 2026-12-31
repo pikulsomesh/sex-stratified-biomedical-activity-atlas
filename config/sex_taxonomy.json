@@ -1,0 +1,92 @@
+{
+ "schema_version": "1.0",
+ "generated": "2026-12-30",
+ "labels": [
+  {
+   "id": "female_predominant_or_specific",
+   "label": "Female-specific or female-predominant"
+  },
+  {
+   "id": "male_predominant_or_specific",
+   "label": "Male-specific or male-predominant"
+  },
+  {
+   "id": "shared_or_sex_neutral",
+   "label": "Shared by both sexes"
+  },
+  {
+   "id": "unassigned_or_missing",
+   "label": "Unassigned or missing"
+  }
+ ],
+ "sex_basis_values": {
+  "anatomical": "The condition is tied to sex-specific anatomy or pregnancy",
+  "prevalence_skew": "Occurs in both sexes with a documented imbalance",
+  "none": "No restriction or imbalance applied"
+ },
+ "two_levels": "condition_level is the sex_bucket in conditions_top100.json. record_level is assigned to each paper, approval or grant from that record alone. Report the two separately; never fill a record_level value from the condition_level value.",
+ "record_level_rules": [
+  {
+   "order": 1,
+   "if": "a structured sex or gender field or an explicit restriction names female terms only",
+   "bucket": "female_predominant_or_specific"
+  },
+  {
+   "order": 2,
+   "if": "the same names male terms only",
+   "bucket": "male_predominant_or_specific"
+  },
+  {
+   "order": 3,
+   "if": "both female and male terms, or a phrase meaning both sexes",
+   "bucket": "shared_or_sex_neutral"
+  },
+  {
+   "order": 4,
+   "if": "no sex or gender information, or the source field is unavailable",
+   "bucket": "unassigned_or_missing"
+  }
+ ],
+ "terms": {
+  "female": [
+   "female",
+   "females",
+   "woman",
+   "women",
+   "girl",
+   "girls"
+  ],
+  "male": [
+   "male",
+   "males",
+   "man",
+   "men",
+   "boy",
+   "boys"
+  ],
+  "both": [
+   "both sexes",
+   "both genders",
+   "men and women",
+   "women and men",
+   "male and female",
+   "female and male"
+  ]
+ },
+ "matching": "Case-insensitive whole words only, so \"male\" does not match inside \"female\". Keep the matched raw term and the source field.",
+ "restriction_phrases_for_labels": [
+  "indicated in women",
+  "indicated in adult women",
+  "in females",
+  "postmenopausal women",
+  "premenopausal women",
+  "indicated in men",
+  "in adult males"
+ ],
+ "caveats": [
+  "A term in a title or abstract shows that sex was mentioned, not that results were analysed by sex.",
+  "A restriction phrase in a label can refer to one indication or a safety statement; read it with its section.",
+  "Sources use \"sex\" and \"gender\" inconsistently. The raw term is kept. These four buckets do not separately represent intersex or transgender populations.",
+  "prevalence_skew does not mean the condition is exclusive to one sex."
+ ]
+}

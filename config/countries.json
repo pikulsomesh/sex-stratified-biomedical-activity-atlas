@@ -1,0 +1,2596 @@
+{
+ "schema_version": "1.0",
+ "generated": "2026-12-30",
+ "sources": {
+  "iso_3166_1": "pycountry 26.2.16 (packages the Debian iso-codes data; LGPL-2.1)",
+  "eu_eea_membership": "https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/names-european-union-european-economic-area-countries_en.pdf (document dated 25 March 2026)"
+ },
+ "fields": {
+  "approval_jurisdiction": "Jurisdiction of a regulatory approval",
+  "entity_country": "ISO alpha-2 of an institution or funder headquarters; separate from approval_jurisdiction"
+ },
+ "approval_jurisdictions": [
+  {
+   "code": "US",
+   "regulator": "U.S. Food and Drug Administration (FDA)",
+   "phase": 1,
+   "countries": [
+    "US"
+   ]
+  },
+  {
+   "code": "EU_EEA",
+   "regulator": "European Commission on European Medicines Agency (EMA) opinion, centrally authorised medicines",
+   "phase": 1,
+   "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IS",
+    "IT",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+   ],
+   "note": "National and decentralised authorisations are not covered by EMA central data"
+  },
+  {
+   "code": "JP",
+   "regulator": "Pharmaceuticals and Medical Devices Agency (PMDA)",
+   "phase": 2,
+   "countries": [
+    "JP"
+   ]
+  },
+  {
+   "code": "UK",
+   "regulator": "Medicines and Healthcare products Regulatory Agency (MHRA)",
+   "phase": 2,
+   "countries": [
+    "GB"
+   ]
+  },
+  {
+   "code": "CA",
+   "regulator": "Health Canada",
+   "phase": 2,
+   "countries": [
+    "CA"
+   ]
+  },
+  {
+   "code": "IN",
+   "regulator": "Central Drugs Standard Control Organisation (CDSCO)",
+   "phase": 2,
+   "countries": [
+    "IN"
+   ]
+  }
+ ],
+ "entity_country_aliases": {
+  "EL": "GR",
+  "UK": "GB",
+  "USA": "US"
+ },
+ "non_iso_codes": [
+  {
+   "alpha2": "XK",
+   "name": "Kosovo",
+   "note": "user-assigned code used by some databases; not part of ISO 3166-1"
+  }
+ ],
+ "countries": [
+  {
+   "alpha2": "AD",
+   "alpha3": "AND",
+   "numeric": "020",
+   "name": "Andorra",
+   "iso_name": "Andorra",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AE",
+   "alpha3": "ARE",
+   "numeric": "784",
+   "name": "United Arab Emirates",
+   "iso_name": "United Arab Emirates",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AF",
+   "alpha3": "AFG",
+   "numeric": "004",
+   "name": "Afghanistan",
+   "iso_name": "Afghanistan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AG",
+   "alpha3": "ATG",
+   "numeric": "028",
+   "name": "Antigua and Barbuda",
+   "iso_name": "Antigua and Barbuda",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AI",
+   "alpha3": "AIA",
+   "numeric": "660",
+   "name": "Anguilla",
+   "iso_name": "Anguilla",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AL",
+   "alpha3": "ALB",
+   "numeric": "008",
+   "name": "Albania",
+   "iso_name": "Albania",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AM",
+   "alpha3": "ARM",
+   "numeric": "051",
+   "name": "Armenia",
+   "iso_name": "Armenia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AO",
+   "alpha3": "AGO",
+   "numeric": "024",
+   "name": "Angola",
+   "iso_name": "Angola",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AQ",
+   "alpha3": "ATA",
+   "numeric": "010",
+   "name": "Antarctica",
+   "iso_name": "Antarctica",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AR",
+   "alpha3": "ARG",
+   "numeric": "032",
+   "name": "Argentina",
+   "iso_name": "Argentina",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AS",
+   "alpha3": "ASM",
+   "numeric": "016",
+   "name": "American Samoa",
+   "iso_name": "American Samoa",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AT",
+   "alpha3": "AUT",
+   "numeric": "040",
+   "name": "Austria",
+   "iso_name": "Austria",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "AU",
+   "alpha3": "AUS",
+   "numeric": "036",
+   "name": "Australia",
+   "iso_name": "Australia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AW",
+   "alpha3": "ABW",
+   "numeric": "533",
+   "name": "Aruba",
+   "iso_name": "Aruba",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AX",
+   "alpha3": "ALA",
+   "numeric": "248",
+   "name": "Åland Islands",
+   "iso_name": "Åland Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "AZ",
+   "alpha3": "AZE",
+   "numeric": "031",
+   "name": "Azerbaijan",
+   "iso_name": "Azerbaijan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BA",
+   "alpha3": "BIH",
+   "numeric": "070",
+   "name": "Bosnia and Herzegovina",
+   "iso_name": "Bosnia and Herzegovina",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BB",
+   "alpha3": "BRB",
+   "numeric": "052",
+   "name": "Barbados",
+   "iso_name": "Barbados",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BD",
+   "alpha3": "BGD",
+   "numeric": "050",
+   "name": "Bangladesh",
+   "iso_name": "Bangladesh",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BE",
+   "alpha3": "BEL",
+   "numeric": "056",
+   "name": "Belgium",
+   "iso_name": "Belgium",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "BF",
+   "alpha3": "BFA",
+   "numeric": "854",
+   "name": "Burkina Faso",
+   "iso_name": "Burkina Faso",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BG",
+   "alpha3": "BGR",
+   "numeric": "100",
+   "name": "Bulgaria",
+   "iso_name": "Bulgaria",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "BH",
+   "alpha3": "BHR",
+   "numeric": "048",
+   "name": "Bahrain",
+   "iso_name": "Bahrain",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BI",
+   "alpha3": "BDI",
+   "numeric": "108",
+   "name": "Burundi",
+   "iso_name": "Burundi",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BJ",
+   "alpha3": "BEN",
+   "numeric": "204",
+   "name": "Benin",
+   "iso_name": "Benin",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BL",
+   "alpha3": "BLM",
+   "numeric": "652",
+   "name": "Saint Barthélemy",
+   "iso_name": "Saint Barthélemy",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BM",
+   "alpha3": "BMU",
+   "numeric": "060",
+   "name": "Bermuda",
+   "iso_name": "Bermuda",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BN",
+   "alpha3": "BRN",
+   "numeric": "096",
+   "name": "Brunei Darussalam",
+   "iso_name": "Brunei Darussalam",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BO",
+   "alpha3": "BOL",
+   "numeric": "068",
+   "name": "Bolivia",
+   "iso_name": "Bolivia, Plurinational State of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BQ",
+   "alpha3": "BES",
+   "numeric": "535",
+   "name": "Bonaire, Sint Eustatius and Saba",
+   "iso_name": "Bonaire, Sint Eustatius and Saba",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BR",
+   "alpha3": "BRA",
+   "numeric": "076",
+   "name": "Brazil",
+   "iso_name": "Brazil",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BS",
+   "alpha3": "BHS",
+   "numeric": "044",
+   "name": "Bahamas",
+   "iso_name": "Bahamas",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BT",
+   "alpha3": "BTN",
+   "numeric": "064",
+   "name": "Bhutan",
+   "iso_name": "Bhutan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BV",
+   "alpha3": "BVT",
+   "numeric": "074",
+   "name": "Bouvet Island",
+   "iso_name": "Bouvet Island",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BW",
+   "alpha3": "BWA",
+   "numeric": "072",
+   "name": "Botswana",
+   "iso_name": "Botswana",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BY",
+   "alpha3": "BLR",
+   "numeric": "112",
+   "name": "Belarus",
+   "iso_name": "Belarus",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "BZ",
+   "alpha3": "BLZ",
+   "numeric": "084",
+   "name": "Belize",
+   "iso_name": "Belize",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CA",
+   "alpha3": "CAN",
+   "numeric": "124",
+   "name": "Canada",
+   "iso_name": "Canada",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": "CA"
+  },
+  {
+   "alpha2": "CC",
+   "alpha3": "CCK",
+   "numeric": "166",
+   "name": "Cocos (Keeling) Islands",
+   "iso_name": "Cocos (Keeling) Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CD",
+   "alpha3": "COD",
+   "numeric": "180",
+   "name": "Congo, The Democratic Republic of the",
+   "iso_name": "Congo, The Democratic Republic of the",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CF",
+   "alpha3": "CAF",
+   "numeric": "140",
+   "name": "Central African Republic",
+   "iso_name": "Central African Republic",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CG",
+   "alpha3": "COG",
+   "numeric": "178",
+   "name": "Congo",
+   "iso_name": "Congo",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CH",
+   "alpha3": "CHE",
+   "numeric": "756",
+   "name": "Switzerland",
+   "iso_name": "Switzerland",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CI",
+   "alpha3": "CIV",
+   "numeric": "384",
+   "name": "Côte d'Ivoire",
+   "iso_name": "Côte d'Ivoire",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CK",
+   "alpha3": "COK",
+   "numeric": "184",
+   "name": "Cook Islands",
+   "iso_name": "Cook Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CL",
+   "alpha3": "CHL",
+   "numeric": "152",
+   "name": "Chile",
+   "iso_name": "Chile",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CM",
+   "alpha3": "CMR",
+   "numeric": "120",
+   "name": "Cameroon",
+   "iso_name": "Cameroon",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CN",
+   "alpha3": "CHN",
+   "numeric": "156",
+   "name": "China",
+   "iso_name": "China",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CO",
+   "alpha3": "COL",
+   "numeric": "170",
+   "name": "Colombia",
+   "iso_name": "Colombia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CR",
+   "alpha3": "CRI",
+   "numeric": "188",
+   "name": "Costa Rica",
+   "iso_name": "Costa Rica",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CU",
+   "alpha3": "CUB",
+   "numeric": "192",
+   "name": "Cuba",
+   "iso_name": "Cuba",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CV",
+   "alpha3": "CPV",
+   "numeric": "132",
+   "name": "Cabo Verde",
+   "iso_name": "Cabo Verde",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CW",
+   "alpha3": "CUW",
+   "numeric": "531",
+   "name": "Curaçao",
+   "iso_name": "Curaçao",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CX",
+   "alpha3": "CXR",
+   "numeric": "162",
+   "name": "Christmas Island",
+   "iso_name": "Christmas Island",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "CY",
+   "alpha3": "CYP",
+   "numeric": "196",
+   "name": "Cyprus",
+   "iso_name": "Cyprus",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "CZ",
+   "alpha3": "CZE",
+   "numeric": "203",
+   "name": "Czechia",
+   "iso_name": "Czechia",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "DE",
+   "alpha3": "DEU",
+   "numeric": "276",
+   "name": "Germany",
+   "iso_name": "Germany",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "DJ",
+   "alpha3": "DJI",
+   "numeric": "262",
+   "name": "Djibouti",
+   "iso_name": "Djibouti",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "DK",
+   "alpha3": "DNK",
+   "numeric": "208",
+   "name": "Denmark",
+   "iso_name": "Denmark",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "DM",
+   "alpha3": "DMA",
+   "numeric": "212",
+   "name": "Dominica",
+   "iso_name": "Dominica",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "DO",
+   "alpha3": "DOM",
+   "numeric": "214",
+   "name": "Dominican Republic",
+   "iso_name": "Dominican Republic",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "DZ",
+   "alpha3": "DZA",
+   "numeric": "012",
+   "name": "Algeria",
+   "iso_name": "Algeria",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "EC",
+   "alpha3": "ECU",
+   "numeric": "218",
+   "name": "Ecuador",
+   "iso_name": "Ecuador",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "EE",
+   "alpha3": "EST",
+   "numeric": "233",
+   "name": "Estonia",
+   "iso_name": "Estonia",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "EG",
+   "alpha3": "EGY",
+   "numeric": "818",
+   "name": "Egypt",
+   "iso_name": "Egypt",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "EH",
+   "alpha3": "ESH",
+   "numeric": "732",
+   "name": "Western Sahara",
+   "iso_name": "Western Sahara",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ER",
+   "alpha3": "ERI",
+   "numeric": "232",
+   "name": "Eritrea",
+   "iso_name": "Eritrea",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ES",
+   "alpha3": "ESP",
+   "numeric": "724",
+   "name": "Spain",
+   "iso_name": "Spain",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "ET",
+   "alpha3": "ETH",
+   "numeric": "231",
+   "name": "Ethiopia",
+   "iso_name": "Ethiopia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "FI",
+   "alpha3": "FIN",
+   "numeric": "246",
+   "name": "Finland",
+   "iso_name": "Finland",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "FJ",
+   "alpha3": "FJI",
+   "numeric": "242",
+   "name": "Fiji",
+   "iso_name": "Fiji",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "FK",
+   "alpha3": "FLK",
+   "numeric": "238",
+   "name": "Falkland Islands (Malvinas)",
+   "iso_name": "Falkland Islands (Malvinas)",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "FM",
+   "alpha3": "FSM",
+   "numeric": "583",
+   "name": "Micronesia, Federated States of",
+   "iso_name": "Micronesia, Federated States of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "FO",
+   "alpha3": "FRO",
+   "numeric": "234",
+   "name": "Faroe Islands",
+   "iso_name": "Faroe Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "FR",
+   "alpha3": "FRA",
+   "numeric": "250",
+   "name": "France",
+   "iso_name": "France",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "GA",
+   "alpha3": "GAB",
+   "numeric": "266",
+   "name": "Gabon",
+   "iso_name": "Gabon",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GB",
+   "alpha3": "GBR",
+   "numeric": "826",
+   "name": "United Kingdom",
+   "iso_name": "United Kingdom",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": "UK"
+  },
+  {
+   "alpha2": "GD",
+   "alpha3": "GRD",
+   "numeric": "308",
+   "name": "Grenada",
+   "iso_name": "Grenada",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GE",
+   "alpha3": "GEO",
+   "numeric": "268",
+   "name": "Georgia",
+   "iso_name": "Georgia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GF",
+   "alpha3": "GUF",
+   "numeric": "254",
+   "name": "French Guiana",
+   "iso_name": "French Guiana",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GG",
+   "alpha3": "GGY",
+   "numeric": "831",
+   "name": "Guernsey",
+   "iso_name": "Guernsey",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GH",
+   "alpha3": "GHA",
+   "numeric": "288",
+   "name": "Ghana",
+   "iso_name": "Ghana",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GI",
+   "alpha3": "GIB",
+   "numeric": "292",
+   "name": "Gibraltar",
+   "iso_name": "Gibraltar",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GL",
+   "alpha3": "GRL",
+   "numeric": "304",
+   "name": "Greenland",
+   "iso_name": "Greenland",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GM",
+   "alpha3": "GMB",
+   "numeric": "270",
+   "name": "Gambia",
+   "iso_name": "Gambia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GN",
+   "alpha3": "GIN",
+   "numeric": "324",
+   "name": "Guinea",
+   "iso_name": "Guinea",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GP",
+   "alpha3": "GLP",
+   "numeric": "312",
+   "name": "Guadeloupe",
+   "iso_name": "Guadeloupe",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GQ",
+   "alpha3": "GNQ",
+   "numeric": "226",
+   "name": "Equatorial Guinea",
+   "iso_name": "Equatorial Guinea",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GR",
+   "alpha3": "GRC",
+   "numeric": "300",
+   "name": "Greece",
+   "iso_name": "Greece",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "GS",
+   "alpha3": "SGS",
+   "numeric": "239",
+   "name": "South Georgia and the South Sandwich Islands",
+   "iso_name": "South Georgia and the South Sandwich Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GT",
+   "alpha3": "GTM",
+   "numeric": "320",
+   "name": "Guatemala",
+   "iso_name": "Guatemala",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GU",
+   "alpha3": "GUM",
+   "numeric": "316",
+   "name": "Guam",
+   "iso_name": "Guam",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GW",
+   "alpha3": "GNB",
+   "numeric": "624",
+   "name": "Guinea-Bissau",
+   "iso_name": "Guinea-Bissau",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "GY",
+   "alpha3": "GUY",
+   "numeric": "328",
+   "name": "Guyana",
+   "iso_name": "Guyana",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "HK",
+   "alpha3": "HKG",
+   "numeric": "344",
+   "name": "Hong Kong",
+   "iso_name": "Hong Kong",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "HM",
+   "alpha3": "HMD",
+   "numeric": "334",
+   "name": "Heard Island and McDonald Islands",
+   "iso_name": "Heard Island and McDonald Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "HN",
+   "alpha3": "HND",
+   "numeric": "340",
+   "name": "Honduras",
+   "iso_name": "Honduras",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "HR",
+   "alpha3": "HRV",
+   "numeric": "191",
+   "name": "Croatia",
+   "iso_name": "Croatia",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "HT",
+   "alpha3": "HTI",
+   "numeric": "332",
+   "name": "Haiti",
+   "iso_name": "Haiti",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "HU",
+   "alpha3": "HUN",
+   "numeric": "348",
+   "name": "Hungary",
+   "iso_name": "Hungary",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "ID",
+   "alpha3": "IDN",
+   "numeric": "360",
+   "name": "Indonesia",
+   "iso_name": "Indonesia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "IE",
+   "alpha3": "IRL",
+   "numeric": "372",
+   "name": "Ireland",
+   "iso_name": "Ireland",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "IL",
+   "alpha3": "ISR",
+   "numeric": "376",
+   "name": "Israel",
+   "iso_name": "Israel",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "IM",
+   "alpha3": "IMN",
+   "numeric": "833",
+   "name": "Isle of Man",
+   "iso_name": "Isle of Man",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "IN",
+   "alpha3": "IND",
+   "numeric": "356",
+   "name": "India",
+   "iso_name": "India",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": "IN"
+  },
+  {
+   "alpha2": "IO",
+   "alpha3": "IOT",
+   "numeric": "086",
+   "name": "British Indian Ocean Territory",
+   "iso_name": "British Indian Ocean Territory",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "IQ",
+   "alpha3": "IRQ",
+   "numeric": "368",
+   "name": "Iraq",
+   "iso_name": "Iraq",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "IR",
+   "alpha3": "IRN",
+   "numeric": "364",
+   "name": "Iran",
+   "iso_name": "Iran, Islamic Republic of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "IS",
+   "alpha3": "ISL",
+   "numeric": "352",
+   "name": "Iceland",
+   "iso_name": "Iceland",
+   "eu_member": false,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "IT",
+   "alpha3": "ITA",
+   "numeric": "380",
+   "name": "Italy",
+   "iso_name": "Italy",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "JE",
+   "alpha3": "JEY",
+   "numeric": "832",
+   "name": "Jersey",
+   "iso_name": "Jersey",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "JM",
+   "alpha3": "JAM",
+   "numeric": "388",
+   "name": "Jamaica",
+   "iso_name": "Jamaica",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "JO",
+   "alpha3": "JOR",
+   "numeric": "400",
+   "name": "Jordan",
+   "iso_name": "Jordan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "JP",
+   "alpha3": "JPN",
+   "numeric": "392",
+   "name": "Japan",
+   "iso_name": "Japan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": "JP"
+  },
+  {
+   "alpha2": "KE",
+   "alpha3": "KEN",
+   "numeric": "404",
+   "name": "Kenya",
+   "iso_name": "Kenya",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KG",
+   "alpha3": "KGZ",
+   "numeric": "417",
+   "name": "Kyrgyzstan",
+   "iso_name": "Kyrgyzstan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KH",
+   "alpha3": "KHM",
+   "numeric": "116",
+   "name": "Cambodia",
+   "iso_name": "Cambodia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KI",
+   "alpha3": "KIR",
+   "numeric": "296",
+   "name": "Kiribati",
+   "iso_name": "Kiribati",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KM",
+   "alpha3": "COM",
+   "numeric": "174",
+   "name": "Comoros",
+   "iso_name": "Comoros",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KN",
+   "alpha3": "KNA",
+   "numeric": "659",
+   "name": "Saint Kitts and Nevis",
+   "iso_name": "Saint Kitts and Nevis",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KP",
+   "alpha3": "PRK",
+   "numeric": "408",
+   "name": "North Korea",
+   "iso_name": "Korea, Democratic People's Republic of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KR",
+   "alpha3": "KOR",
+   "numeric": "410",
+   "name": "South Korea",
+   "iso_name": "Korea, Republic of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KW",
+   "alpha3": "KWT",
+   "numeric": "414",
+   "name": "Kuwait",
+   "iso_name": "Kuwait",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KY",
+   "alpha3": "CYM",
+   "numeric": "136",
+   "name": "Cayman Islands",
+   "iso_name": "Cayman Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "KZ",
+   "alpha3": "KAZ",
+   "numeric": "398",
+   "name": "Kazakhstan",
+   "iso_name": "Kazakhstan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LA",
+   "alpha3": "LAO",
+   "numeric": "418",
+   "name": "Laos",
+   "iso_name": "Lao People's Democratic Republic",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LB",
+   "alpha3": "LBN",
+   "numeric": "422",
+   "name": "Lebanon",
+   "iso_name": "Lebanon",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LC",
+   "alpha3": "LCA",
+   "numeric": "662",
+   "name": "Saint Lucia",
+   "iso_name": "Saint Lucia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LI",
+   "alpha3": "LIE",
+   "numeric": "438",
+   "name": "Liechtenstein",
+   "iso_name": "Liechtenstein",
+   "eu_member": false,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "LK",
+   "alpha3": "LKA",
+   "numeric": "144",
+   "name": "Sri Lanka",
+   "iso_name": "Sri Lanka",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LR",
+   "alpha3": "LBR",
+   "numeric": "430",
+   "name": "Liberia",
+   "iso_name": "Liberia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LS",
+   "alpha3": "LSO",
+   "numeric": "426",
+   "name": "Lesotho",
+   "iso_name": "Lesotho",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "LT",
+   "alpha3": "LTU",
+   "numeric": "440",
+   "name": "Lithuania",
+   "iso_name": "Lithuania",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "LU",
+   "alpha3": "LUX",
+   "numeric": "442",
+   "name": "Luxembourg",
+   "iso_name": "Luxembourg",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "LV",
+   "alpha3": "LVA",
+   "numeric": "428",
+   "name": "Latvia",
+   "iso_name": "Latvia",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "LY",
+   "alpha3": "LBY",
+   "numeric": "434",
+   "name": "Libya",
+   "iso_name": "Libya",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MA",
+   "alpha3": "MAR",
+   "numeric": "504",
+   "name": "Morocco",
+   "iso_name": "Morocco",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MC",
+   "alpha3": "MCO",
+   "numeric": "492",
+   "name": "Monaco",
+   "iso_name": "Monaco",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MD",
+   "alpha3": "MDA",
+   "numeric": "498",
+   "name": "Moldova",
+   "iso_name": "Moldova, Republic of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ME",
+   "alpha3": "MNE",
+   "numeric": "499",
+   "name": "Montenegro",
+   "iso_name": "Montenegro",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MF",
+   "alpha3": "MAF",
+   "numeric": "663",
+   "name": "Saint Martin (French part)",
+   "iso_name": "Saint Martin (French part)",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MG",
+   "alpha3": "MDG",
+   "numeric": "450",
+   "name": "Madagascar",
+   "iso_name": "Madagascar",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MH",
+   "alpha3": "MHL",
+   "numeric": "584",
+   "name": "Marshall Islands",
+   "iso_name": "Marshall Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MK",
+   "alpha3": "MKD",
+   "numeric": "807",
+   "name": "North Macedonia",
+   "iso_name": "North Macedonia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ML",
+   "alpha3": "MLI",
+   "numeric": "466",
+   "name": "Mali",
+   "iso_name": "Mali",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MM",
+   "alpha3": "MMR",
+   "numeric": "104",
+   "name": "Myanmar",
+   "iso_name": "Myanmar",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MN",
+   "alpha3": "MNG",
+   "numeric": "496",
+   "name": "Mongolia",
+   "iso_name": "Mongolia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MO",
+   "alpha3": "MAC",
+   "numeric": "446",
+   "name": "Macao",
+   "iso_name": "Macao",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MP",
+   "alpha3": "MNP",
+   "numeric": "580",
+   "name": "Northern Mariana Islands",
+   "iso_name": "Northern Mariana Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MQ",
+   "alpha3": "MTQ",
+   "numeric": "474",
+   "name": "Martinique",
+   "iso_name": "Martinique",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MR",
+   "alpha3": "MRT",
+   "numeric": "478",
+   "name": "Mauritania",
+   "iso_name": "Mauritania",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MS",
+   "alpha3": "MSR",
+   "numeric": "500",
+   "name": "Montserrat",
+   "iso_name": "Montserrat",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MT",
+   "alpha3": "MLT",
+   "numeric": "470",
+   "name": "Malta",
+   "iso_name": "Malta",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "MU",
+   "alpha3": "MUS",
+   "numeric": "480",
+   "name": "Mauritius",
+   "iso_name": "Mauritius",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MV",
+   "alpha3": "MDV",
+   "numeric": "462",
+   "name": "Maldives",
+   "iso_name": "Maldives",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MW",
+   "alpha3": "MWI",
+   "numeric": "454",
+   "name": "Malawi",
+   "iso_name": "Malawi",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MX",
+   "alpha3": "MEX",
+   "numeric": "484",
+   "name": "Mexico",
+   "iso_name": "Mexico",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MY",
+   "alpha3": "MYS",
+   "numeric": "458",
+   "name": "Malaysia",
+   "iso_name": "Malaysia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "MZ",
+   "alpha3": "MOZ",
+   "numeric": "508",
+   "name": "Mozambique",
+   "iso_name": "Mozambique",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NA",
+   "alpha3": "NAM",
+   "numeric": "516",
+   "name": "Namibia",
+   "iso_name": "Namibia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NC",
+   "alpha3": "NCL",
+   "numeric": "540",
+   "name": "New Caledonia",
+   "iso_name": "New Caledonia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NE",
+   "alpha3": "NER",
+   "numeric": "562",
+   "name": "Niger",
+   "iso_name": "Niger",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NF",
+   "alpha3": "NFK",
+   "numeric": "574",
+   "name": "Norfolk Island",
+   "iso_name": "Norfolk Island",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NG",
+   "alpha3": "NGA",
+   "numeric": "566",
+   "name": "Nigeria",
+   "iso_name": "Nigeria",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NI",
+   "alpha3": "NIC",
+   "numeric": "558",
+   "name": "Nicaragua",
+   "iso_name": "Nicaragua",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NL",
+   "alpha3": "NLD",
+   "numeric": "528",
+   "name": "Netherlands",
+   "iso_name": "Netherlands",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "NO",
+   "alpha3": "NOR",
+   "numeric": "578",
+   "name": "Norway",
+   "iso_name": "Norway",
+   "eu_member": false,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "NP",
+   "alpha3": "NPL",
+   "numeric": "524",
+   "name": "Nepal",
+   "iso_name": "Nepal",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NR",
+   "alpha3": "NRU",
+   "numeric": "520",
+   "name": "Nauru",
+   "iso_name": "Nauru",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NU",
+   "alpha3": "NIU",
+   "numeric": "570",
+   "name": "Niue",
+   "iso_name": "Niue",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "NZ",
+   "alpha3": "NZL",
+   "numeric": "554",
+   "name": "New Zealand",
+   "iso_name": "New Zealand",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "OM",
+   "alpha3": "OMN",
+   "numeric": "512",
+   "name": "Oman",
+   "iso_name": "Oman",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PA",
+   "alpha3": "PAN",
+   "numeric": "591",
+   "name": "Panama",
+   "iso_name": "Panama",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PE",
+   "alpha3": "PER",
+   "numeric": "604",
+   "name": "Peru",
+   "iso_name": "Peru",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PF",
+   "alpha3": "PYF",
+   "numeric": "258",
+   "name": "French Polynesia",
+   "iso_name": "French Polynesia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PG",
+   "alpha3": "PNG",
+   "numeric": "598",
+   "name": "Papua New Guinea",
+   "iso_name": "Papua New Guinea",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PH",
+   "alpha3": "PHL",
+   "numeric": "608",
+   "name": "Philippines",
+   "iso_name": "Philippines",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PK",
+   "alpha3": "PAK",
+   "numeric": "586",
+   "name": "Pakistan",
+   "iso_name": "Pakistan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PL",
+   "alpha3": "POL",
+   "numeric": "616",
+   "name": "Poland",
+   "iso_name": "Poland",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "PM",
+   "alpha3": "SPM",
+   "numeric": "666",
+   "name": "Saint Pierre and Miquelon",
+   "iso_name": "Saint Pierre and Miquelon",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PN",
+   "alpha3": "PCN",
+   "numeric": "612",
+   "name": "Pitcairn",
+   "iso_name": "Pitcairn",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PR",
+   "alpha3": "PRI",
+   "numeric": "630",
+   "name": "Puerto Rico",
+   "iso_name": "Puerto Rico",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PS",
+   "alpha3": "PSE",
+   "numeric": "275",
+   "name": "Palestine, State of",
+   "iso_name": "Palestine, State of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PT",
+   "alpha3": "PRT",
+   "numeric": "620",
+   "name": "Portugal",
+   "iso_name": "Portugal",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "PW",
+   "alpha3": "PLW",
+   "numeric": "585",
+   "name": "Palau",
+   "iso_name": "Palau",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "PY",
+   "alpha3": "PRY",
+   "numeric": "600",
+   "name": "Paraguay",
+   "iso_name": "Paraguay",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "QA",
+   "alpha3": "QAT",
+   "numeric": "634",
+   "name": "Qatar",
+   "iso_name": "Qatar",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "RE",
+   "alpha3": "REU",
+   "numeric": "638",
+   "name": "Réunion",
+   "iso_name": "Réunion",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "RO",
+   "alpha3": "ROU",
+   "numeric": "642",
+   "name": "Romania",
+   "iso_name": "Romania",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "RS",
+   "alpha3": "SRB",
+   "numeric": "688",
+   "name": "Serbia",
+   "iso_name": "Serbia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "RU",
+   "alpha3": "RUS",
+   "numeric": "643",
+   "name": "Russian Federation",
+   "iso_name": "Russian Federation",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "RW",
+   "alpha3": "RWA",
+   "numeric": "646",
+   "name": "Rwanda",
+   "iso_name": "Rwanda",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SA",
+   "alpha3": "SAU",
+   "numeric": "682",
+   "name": "Saudi Arabia",
+   "iso_name": "Saudi Arabia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SB",
+   "alpha3": "SLB",
+   "numeric": "090",
+   "name": "Solomon Islands",
+   "iso_name": "Solomon Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SC",
+   "alpha3": "SYC",
+   "numeric": "690",
+   "name": "Seychelles",
+   "iso_name": "Seychelles",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SD",
+   "alpha3": "SDN",
+   "numeric": "729",
+   "name": "Sudan",
+   "iso_name": "Sudan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SE",
+   "alpha3": "SWE",
+   "numeric": "752",
+   "name": "Sweden",
+   "iso_name": "Sweden",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "SG",
+   "alpha3": "SGP",
+   "numeric": "702",
+   "name": "Singapore",
+   "iso_name": "Singapore",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SH",
+   "alpha3": "SHN",
+   "numeric": "654",
+   "name": "Saint Helena, Ascension and Tristan da Cunha",
+   "iso_name": "Saint Helena, Ascension and Tristan da Cunha",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SI",
+   "alpha3": "SVN",
+   "numeric": "705",
+   "name": "Slovenia",
+   "iso_name": "Slovenia",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "SJ",
+   "alpha3": "SJM",
+   "numeric": "744",
+   "name": "Svalbard and Jan Mayen",
+   "iso_name": "Svalbard and Jan Mayen",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SK",
+   "alpha3": "SVK",
+   "numeric": "703",
+   "name": "Slovakia",
+   "iso_name": "Slovakia",
+   "eu_member": true,
+   "eea_member": true,
+   "approval_jurisdiction": "EU_EEA"
+  },
+  {
+   "alpha2": "SL",
+   "alpha3": "SLE",
+   "numeric": "694",
+   "name": "Sierra Leone",
+   "iso_name": "Sierra Leone",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SM",
+   "alpha3": "SMR",
+   "numeric": "674",
+   "name": "San Marino",
+   "iso_name": "San Marino",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SN",
+   "alpha3": "SEN",
+   "numeric": "686",
+   "name": "Senegal",
+   "iso_name": "Senegal",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SO",
+   "alpha3": "SOM",
+   "numeric": "706",
+   "name": "Somalia",
+   "iso_name": "Somalia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SR",
+   "alpha3": "SUR",
+   "numeric": "740",
+   "name": "Suriname",
+   "iso_name": "Suriname",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SS",
+   "alpha3": "SSD",
+   "numeric": "728",
+   "name": "South Sudan",
+   "iso_name": "South Sudan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ST",
+   "alpha3": "STP",
+   "numeric": "678",
+   "name": "Sao Tome and Principe",
+   "iso_name": "Sao Tome and Principe",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SV",
+   "alpha3": "SLV",
+   "numeric": "222",
+   "name": "El Salvador",
+   "iso_name": "El Salvador",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SX",
+   "alpha3": "SXM",
+   "numeric": "534",
+   "name": "Sint Maarten (Dutch part)",
+   "iso_name": "Sint Maarten (Dutch part)",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SY",
+   "alpha3": "SYR",
+   "numeric": "760",
+   "name": "Syria",
+   "iso_name": "Syrian Arab Republic",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "SZ",
+   "alpha3": "SWZ",
+   "numeric": "748",
+   "name": "Eswatini",
+   "iso_name": "Eswatini",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TC",
+   "alpha3": "TCA",
+   "numeric": "796",
+   "name": "Turks and Caicos Islands",
+   "iso_name": "Turks and Caicos Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TD",
+   "alpha3": "TCD",
+   "numeric": "148",
+   "name": "Chad",
+   "iso_name": "Chad",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TF",
+   "alpha3": "ATF",
+   "numeric": "260",
+   "name": "French Southern Territories",
+   "iso_name": "French Southern Territories",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TG",
+   "alpha3": "TGO",
+   "numeric": "768",
+   "name": "Togo",
+   "iso_name": "Togo",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TH",
+   "alpha3": "THA",
+   "numeric": "764",
+   "name": "Thailand",
+   "iso_name": "Thailand",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TJ",
+   "alpha3": "TJK",
+   "numeric": "762",
+   "name": "Tajikistan",
+   "iso_name": "Tajikistan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TK",
+   "alpha3": "TKL",
+   "numeric": "772",
+   "name": "Tokelau",
+   "iso_name": "Tokelau",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TL",
+   "alpha3": "TLS",
+   "numeric": "626",
+   "name": "Timor-Leste",
+   "iso_name": "Timor-Leste",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TM",
+   "alpha3": "TKM",
+   "numeric": "795",
+   "name": "Turkmenistan",
+   "iso_name": "Turkmenistan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TN",
+   "alpha3": "TUN",
+   "numeric": "788",
+   "name": "Tunisia",
+   "iso_name": "Tunisia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TO",
+   "alpha3": "TON",
+   "numeric": "776",
+   "name": "Tonga",
+   "iso_name": "Tonga",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TR",
+   "alpha3": "TUR",
+   "numeric": "792",
+   "name": "Türkiye",
+   "iso_name": "Türkiye",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TT",
+   "alpha3": "TTO",
+   "numeric": "780",
+   "name": "Trinidad and Tobago",
+   "iso_name": "Trinidad and Tobago",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TV",
+   "alpha3": "TUV",
+   "numeric": "798",
+   "name": "Tuvalu",
+   "iso_name": "Tuvalu",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TW",
+   "alpha3": "TWN",
+   "numeric": "158",
+   "name": "Taiwan",
+   "iso_name": "Taiwan, Province of China",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "TZ",
+   "alpha3": "TZA",
+   "numeric": "834",
+   "name": "Tanzania",
+   "iso_name": "Tanzania, United Republic of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "UA",
+   "alpha3": "UKR",
+   "numeric": "804",
+   "name": "Ukraine",
+   "iso_name": "Ukraine",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "UG",
+   "alpha3": "UGA",
+   "numeric": "800",
+   "name": "Uganda",
+   "iso_name": "Uganda",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "UM",
+   "alpha3": "UMI",
+   "numeric": "581",
+   "name": "United States Minor Outlying Islands",
+   "iso_name": "United States Minor Outlying Islands",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "US",
+   "alpha3": "USA",
+   "numeric": "840",
+   "name": "United States",
+   "iso_name": "United States",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": "US"
+  },
+  {
+   "alpha2": "UY",
+   "alpha3": "URY",
+   "numeric": "858",
+   "name": "Uruguay",
+   "iso_name": "Uruguay",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "UZ",
+   "alpha3": "UZB",
+   "numeric": "860",
+   "name": "Uzbekistan",
+   "iso_name": "Uzbekistan",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VA",
+   "alpha3": "VAT",
+   "numeric": "336",
+   "name": "Holy See (Vatican City State)",
+   "iso_name": "Holy See (Vatican City State)",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VC",
+   "alpha3": "VCT",
+   "numeric": "670",
+   "name": "Saint Vincent and the Grenadines",
+   "iso_name": "Saint Vincent and the Grenadines",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VE",
+   "alpha3": "VEN",
+   "numeric": "862",
+   "name": "Venezuela",
+   "iso_name": "Venezuela, Bolivarian Republic of",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VG",
+   "alpha3": "VGB",
+   "numeric": "092",
+   "name": "Virgin Islands, British",
+   "iso_name": "Virgin Islands, British",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VI",
+   "alpha3": "VIR",
+   "numeric": "850",
+   "name": "Virgin Islands, U.S.",
+   "iso_name": "Virgin Islands, U.S.",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VN",
+   "alpha3": "VNM",
+   "numeric": "704",
+   "name": "Vietnam",
+   "iso_name": "Viet Nam",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "VU",
+   "alpha3": "VUT",
+   "numeric": "548",
+   "name": "Vanuatu",
+   "iso_name": "Vanuatu",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "WF",
+   "alpha3": "WLF",
+   "numeric": "876",
+   "name": "Wallis and Futuna",
+   "iso_name": "Wallis and Futuna",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "WS",
+   "alpha3": "WSM",
+   "numeric": "882",
+   "name": "Samoa",
+   "iso_name": "Samoa",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "YE",
+   "alpha3": "YEM",
+   "numeric": "887",
+   "name": "Yemen",
+   "iso_name": "Yemen",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "YT",
+   "alpha3": "MYT",
+   "numeric": "175",
+   "name": "Mayotte",
+   "iso_name": "Mayotte",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ZA",
+   "alpha3": "ZAF",
+   "numeric": "710",
+   "name": "South Africa",
+   "iso_name": "South Africa",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ZM",
+   "alpha3": "ZMB",
+   "numeric": "894",
+   "name": "Zambia",
+   "iso_name": "Zambia",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  },
+  {
+   "alpha2": "ZW",
+   "alpha3": "ZWE",
+   "numeric": "716",
+   "name": "Zimbabwe",
+   "iso_name": "Zimbabwe",
+   "eu_member": false,
+   "eea_member": false,
+   "approval_jurisdiction": null
+  }
+ ]
+}

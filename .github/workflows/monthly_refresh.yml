@@ -8,15 +8,97 @@ on:
         description: "Snapshot month as YYYY-MM (blank means the prior month)"
         required: false
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 concurrency:
   group: monthly-refresh
 jobs:
-  refresh:
+  month:
+    runs-on: ubuntu-latest
+    outputs:
+      month: ${{ steps.pick.outputs.month }}
+    steps:
+      - id: pick
+        env:
+          INPUT_MONTH: ${{ inputs.month }}
+        run: |
+          month="${INPUT_MONTH:-$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)}"
+          [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "Bad month"; exit 1; }
+          echo "month=$month" >> "$GITHUB_OUTPUT"
+
+  collect:
+    needs: month
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    # UK grant data needs one request per project; a slow or failed run does not
+    # block the other sources, and the snapshot records it as not collected.
+    continue-on-error: ${{ matrix.source == 'ukri' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [openalex, fda, ema, grants, ukri]
+    env:
+      MONTH: ${{ needs.month.outputs.month }}
+      SOURCE: ${{ matrix.source }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # Responses already fetched are reused if a run has to be repeated.
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ env.MONTH }}-${{ matrix.source }}-${{ github.run_id }}
+          restore-keys: raw-${{ env.MONTH }}-${{ matrix.source }}-
+      # OpenAlex runs in full mode only: full plus incremental would exceed the
+      # free daily allowance, and a full pull also picks up late indexing.
+      - name: Collect
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+        run: |
+          rows="data/raw/$MONTH/rows"
+          mkdir -p "$rows"
+          common=(--month "$MONTH" --conditions config/conditions_top100.json --out "$rows")
+          status=0
+          case "$SOURCE" in
+            openalex) python scripts/fetch_openalex.py "${common[@]}" || status=$? ;;
+            fda|ema) python "scripts/fetch_${SOURCE}.py" "${common[@]}" --mode incremental || status=$? ;;
+            grants) python scripts/fetch_grants.py "${common[@]}" --sources nih,cordis,wellcome,gates,360giving || status=$? ;;
+            ukri) python scripts/fetch_grants.py "${common[@]}" --sources ukri || status=$? ;;
+          esac
+          if [ "$SOURCE" = openalex ] && [ "$status" = 3 ]; then
+            echo "::warning::openalex skipped: required key is not set"
+          elif [ "$SOURCE" = grants ] && { [ "$status" = 2 ] || [ "$status" = 3 ]; }; then
+            # A failed funder source writes a manifest saying so and no table.
+            echo "::warning::one or more grant sources were not collected"
+          elif [ "$status" != 0 ]; then
+            exit "$status"
+          fi
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/raw
+          key: raw-${{ env.MONTH }}-${{ matrix.source }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rows-${{ matrix.source }}
+          path: data/raw/${{ env.MONTH }}/rows/
+          if-no-files-found: ignore
+          retention-days: 90
+
+  publish:
+    needs: [month, collect]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      MONTH: ${{ needs.month.outputs.month }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -25,44 +107,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Choose snapshot month
-        env:
-          INPUT_MONTH: ${{ inputs.month }}
-        run: |
-          month="${INPUT_MONTH:-$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)}"
-          [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "Bad month"; exit 1; }
-          echo "MONTH=$month" >> "$GITHUB_ENV"
-      # Responses already paid for are reused if a run has to be repeated.
-      - uses: actions/cache@v4
+      - uses: actions/download-artifact@v4
         with:
-          path: data/raw
-          key: raw-${{ env.MONTH }}-${{ github.run_id }}
-          restore-keys: raw-${{ env.MONTH }}-
-      # OpenAlex runs in full mode only: full plus incremental would exceed the
-      # free daily allowance, and a full pull also picks up late indexing.
-      - name: Run collectors
-        env:
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
-        run: |
-          for name in openalex fda ema grants; do
-            status=0
-            extra=()
-            if [ "$name" = fda ] || [ "$name" = ema ]; then extra=(--mode incremental); fi
-            python "scripts/fetch_${name}.py" --month "$MONTH" "${extra[@]}" \
-              --conditions config/conditions_top100.json \
-              --out "data/snapshots/$MONTH" || status=$?
-            if [ "$name" = openalex ] && [ "$status" = 3 ]; then
-              echo "::warning::openalex skipped: required key is not set"
-              echo "- openalex: skipped (required key not set)" >> "$GITHUB_STEP_SUMMARY"
-            elif [ "$name" = grants ] && { [ "$status" = 2 ] || [ "$status" = 3 ]; }; then
-              # A failed funder source writes a manifest saying so and no table.
-              echo "::warning::one or more grant sources were not collected"
-              echo "- grants: partly collected, see the manifests" >> "$GITHUB_STEP_SUMMARY"
-            elif [ "$status" != 0 ]; then
-              exit "$status"
-            fi
-          done
+          pattern: rows-*
+          merge-multiple: true
+          path: data/raw/${{ env.MONTH }}/rows
       - name: Join, measure and render
         run: |
           python scripts/normalize_and_join.py --month "$MONTH"
@@ -76,14 +125,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
+          if [ -z "$(git status --porcelain data/snapshots paper)" ]; then
             echo "No changes"; exit 0
           fi
           branch="refresh/${MONTH}-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add data docs paper
+          git add data/snapshots paper
           git commit -m "Monthly snapshot ${MONTH}"
           git push -u origin "$branch"
           url=$(gh pr create --base main --head "$branch" \
@@ -93,6 +142,7 @@ jobs:
           gh workflow run ci.yml --ref "$branch"
           sleep 30
           gh pr merge --auto --squash "$url" || { sleep 120; gh pr merge --squash "$url"; }
+          state=""
           for _ in $(seq 1 60); do
             state=$(gh pr view "$url" --json state --jq .state)
             [ "$state" = "MERGED" ] && break

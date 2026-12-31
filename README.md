@@ -3,7 +3,9 @@
 A descriptive, reproducible data observatory of what public records show about
 biomedical activity, refreshed monthly.
 
-**Status:** under construction. No data snapshot has been published yet.
+**Dashboard:** <https://pikulsomesh.github.io/sex-stratified-biomedical-activity-atlas/>
+
+**Manuscript draft:** [`paper/manuscript.md`](paper/manuscript.md). Data terms and credits: [`DATA_SOURCES.md`](DATA_SOURCES.md).
 
 ## Scope
 
@@ -53,33 +55,51 @@ medical, legal or policy advice.
 | `scripts/` | Collectors, joining, metrics, paper rendering and checks |
 | `data/snapshots/YYYY-MM/` | Monthly aggregates and query manifests with checksums |
 | `paper/` | Manuscript draft and references |
-| `docs/` | Static dashboard published with GitHub Pages |
+| `docs/` | Static dashboard published with GitHub Pages, with light and dark modes |
 | `tests/` | Tests for the scripts |
 
 ## Running locally
 
 ```bash
 pip install -r requirements.txt
-python scripts/ci_checks.py   # secret scan, tone check, schema validation
+python scripts/ci_checks.py   # secret scan, tone check, schema and traceability checks
 pytest -q
+
+python scripts/fetch_openalex.py --month 2026-11 --out data/raw/2026-11/rows
+python scripts/fetch_fda.py --month 2026-11 --out data/raw/2026-11/rows --mode incremental
+python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows --mode incremental
+python scripts/fetch_grants.py --month 2026-11 --out data/raw/2026-11/rows
+python scripts/normalize_and_join.py --month 2026-11
+python scripts/build_metrics.py --month 2026-11
+python scripts/render_paper.py --month 2026-11
 ```
+
+Collector details are in [`scripts/README.md`](scripts/README.md) and
+[`scripts/README_grants.md`](scripts/README_grants.md).
 
 ## API keys
 
 The OpenAlex collector reads `OPENALEX_API_KEY` from the environment or from a
-local `.env` file that git ignores. For the monthly workflow, add it as a
+local `.env` file that git ignores. The monthly workflow reads it from a
 repository Actions secret with that name. Never commit a key.
 
 ## Monthly refresh
 
 On the 2nd of each month at 06:00 Coordinated Universal Time (UTC), a workflow
-collects the prior month, validates schemas and row-count drift, opens a pull
-request, and merges it only if the required check passes. A source whose key is
-missing is skipped and recorded as skipped.
+collects the sources, builds the tables, validates them, opens a pull request
+and merges it only if the required check passes. It stops before the pull
+request if a source's record count falls by more than 30% or more than doubles.
+OpenAlex counts are pulled again in full each month, which fits the free daily
+allowance and picks up late indexing. A source that could not be collected is
+listed as such, and its values are left empty rather than zero.
+
+Committed data are aggregate tables and query manifests with checksums.
+Record-level files are kept as workflow artifacts for 90 days.
 
 ## Licences
 
 - Code: MIT (`LICENSE`).
 - Documentation and derived aggregates: CC BY 4.0, Creative Commons Attribution
   4.0 International (`LICENSE-DATA`).
-- Upstream records keep the terms of their sources.
+- Upstream records and the World Health Organization burden reference keep
+  their own terms (`DATA_SOURCES.md`).
