@@ -58,7 +58,10 @@ def parse_ghe(data: bytes, conditions: list[dict], sheet: str = "All ages"):
     if sheet not in book.sheetnames:
         raise LayoutError(f"GHE workbook has no sheet {sheet!r}: {book.sheetnames}")
     countries, daly, population = {}, collections.defaultdict(dict), collections.defaultdict(dict)
-    for values in book[sheet].iter_rows(values_only=True):
+    table = book[sheet]
+    # WHO's file declares a one-cell sheet size; read the cells that are there.
+    table.reset_dimensions()
+    for values in table.iter_rows(values_only=True):
         if len(values) < 8:
             continue
         if not countries:
