@@ -1,0 +1,842 @@
+#!/usr/bin/env python3
+"""Grant collectors: NIH RePORTER, UKRI Gateway to Research, EU CORDIS,
+Wellcome, Gates Foundation and other 360Giving publishers.
+
+Writes data/snapshots/<month>/<source>.csv and <source>.manifest.json.
+Needs atlas_common.py (shared with the other collectors) in the same folder;
+openpyxl is needed only for XLSX files.
+
+Exit codes: 0 all sources written, 2 at least one source failed (request cap included).
+No source needs a key, so the workflow's "skipped" code 3 is never returned.
+"""
+from __future__ import annotations
+
+import argparse
+import bisect
+import collections
+import csv
+import datetime as dt
+import io
+import json
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
+from pathlib import Path
+
+from atlas_common import (BudgetExhausted, Client, FetchError, add_snapshot_args,
+                          build_url, condition_terms, finish_args, load_conditions,
+                          month_window, sha256_bytes, term_regex, utcnow,
+                          write_outputs)
+
+SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
+
+COLUMNS = [
+    "condition_id", "snapshot_id", "source", "record_type", "grant_id",
+    "source_record_id", "title", "funder_name", "funder_type", "funder_country",
+    "recipient_name", "recipient_country", "award_date", "start_date", "end_date",
+    "fiscal_year", "amount_basis", "amount_reported", "reported_currency",
+    "fx_rate_to_usd", "fx_snapshot_date", "annual_award_usd",
+    "total_commitment_usd", "outlay_usd", "grant_count", "n_conditions_matched",
+    "is_subproject", "matched_term", "license", "source_url",
+]
+
+ANNUAL = "annual_fiscal_year_award"
+TOTAL = "total_multi_year_commitment"
+
+DEFAULT_CONFIG = {
+    "nih_url": "https://api.reporter.nih.gov/v2/projects/search",
+    "gtr_url": "https://gtr.ukri.org/gtr/api",
+    "cordis_urls": {
+        "HORIZON": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
+        "H2020": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",
+    },
+    "gates_url": "https://www.gatesfoundation.org/wp-content/uploads/2026/08/BMGF-Grants.csv",
+    "registry_url": "https://registry.threesixtygiving.org/data.json",
+    # Used only if the registry lists no Wellcome file. Wellcome renames it on update.
+    "wellcome_url": "https://cms.wellcome.org/sites/default/files/2026-09/"
+                    "Wellcome-grants-awarded-1-October-2000-to-9-September-2026.xlsx",
+    "ecb_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    # Empty list = every 360Giving publisher with an open licence (except Wellcome).
+    "360giving_publishers": [],
+}
+
+# rows_ok: record-level rows may be committed to a public repository.
+# None of these pages could be opened when the collectors were written.
+LICENSES = {
+    "nih": {"rows_ok": True, "license": "US government work (public domain)",
+            "note": "Abstract text is written by applicants and is not stored. "
+                    "Not re-read on the source site; confirm before release."},
+    "ukri": {"rows_ok": True, "license": "Open Government Licence v3.0 (expected)",
+             "note": "Attribute UK Research and Innovation, Gateway to Research. "
+                     "Not re-read on the source site; confirm before release."},
+    "cordis": {"rows_ok": True, "license": "CC BY 4.0 (expected, Decision 2011/833/EU)",
+               "note": "Attribute European Union, CORDIS. "
+                       "Not re-read on the source site; confirm before release."},
+    "wellcome": {"rows_ok": False, "license": "not verified",
+                 "note": "Rows only if the 360Giving registry declares an open licence."},
+    "gates": {"rows_ok": False, "license": "not verified",
+              "note": "Terms of use not read; only counts and sums are written."},
+    "360giving": {"rows_ok": False, "license": "per dataset (see datasets)",
+                  "note": "Rows only for datasets the registry lists as CC0, CC BY or OGL."},
+}
+
+GOVERNMENT_WORDS = re.compile(
+    r"\b(council|department|ministry|authority|lottery|government|borough|"
+    r"executive|agency)\b", re.I)
+
+
+class SchemaError(FetchError):
+    """A source no longer has the fields the parser needs."""
+
+
+# --- HTTP ---------------------------------------------------------------------
+
+def urllib_post(url: str, headers: dict, data: bytes):
+    request = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            return response.status, dict(response.headers), response.read()
+    except urllib.error.HTTPError as err:
+        return err.code, dict(err.headers), err.read()
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as err:
+        return 0, {}, str(err).encode()
+
+
+class GrantClient(Client):
+    """atlas_common.Client plus a cached, throttled JSON POST."""
+
+    def __init__(self, *args, post_transport=urllib_post, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.post_transport = post_transport
+        self.queries: list[dict] = []
+
+    def post_json(self, url: str, payload: dict):
+        data = json.dumps(payload, sort_keys=True).encode()
+        path = None
+        if self.cache_dir:
+            path = self.cache_dir / f"{sha256_bytes(url.encode() + data)[:32]}.post"
+        if path and path.is_file():
+            body = path.read_bytes()
+            stamp = dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc)
+            retrieved = stamp.strftime("%Y-%m-%dT%H:%M:%SZ")
+        else:
+            previous, previous_headers = self.transport, self.headers
+            self.headers = {**previous_headers, "Content-Type": "application/json",
+                            "Accept": "application/json"}
+            self.transport = lambda u, h: self.post_transport(u, h, data)
+            try:
+                body, _ = self._send(url, url)
+            finally:
+                self.transport, self.headers = previous, previous_headers
+            retrieved = utcnow()
+            if path:
+                self.cache_dir.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(body)
+        record = {"url": url, "retrieved_at": retrieved,
+                  "sha256": sha256_bytes(body), "bytes": len(body)}
+        self.requests.append(record)
+        self.queries.append({"url": url, "payload": payload, "sha256": record["sha256"]})
+        return json.loads(body.decode("utf-8-sig"))
+
+
+# --- small parsers ------------------------------------------------------------
+
+def money(value) -> float | None:
+    """'$1,234,567', '1234567,50', 1234.5 -> float; blank or junk -> None."""
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = re.sub(r"[^\d,.\-]", "", str(value))
+    if re.fullmatch(r"-?\d+,\d{1,2}", text):
+        text = text.replace(",", ".")
+    else:
+        text = text.replace(",", "")
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
+def iso_date(value) -> str:
+    """YYYY-MM-DD, or YYYY-MM / YYYY when the source gives no more precision."""
+    if value in (None, ""):
+        return ""
+    if isinstance(value, (dt.datetime, dt.date)):
+        return value.strftime("%Y-%m-%d")
+    if isinstance(value, (int, float)):
+        if 1900 <= value <= 2100:
+            return str(int(value))
+        return (dt.datetime(1970, 1, 1) + dt.timedelta(milliseconds=value)).strftime("%Y-%m-%d")
+    text = str(value).strip()
+    match = re.match(r"(\d{4})-(\d{2})(?:-(\d{2}))?", text)
+    if match:
+        return "-".join(part for part in match.groups() if part)
+    for pattern, out in (("%d/%m/%Y", "%Y-%m-%d"), ("%B %Y", "%Y-%m"), ("%b %Y", "%Y-%m"),
+                         ("%d %B %Y", "%Y-%m-%d"), ("%Y%m", "%Y-%m")):
+        try:
+            return dt.datetime.strptime(text, pattern).strftime(out)
+        except ValueError:
+            pass
+    return text if re.fullmatch(r"\d{4}", text) else ""
+
+
+def pick(row: dict, *names):
+    """First non-empty value among column aliases (case-insensitive)."""
+    lowered = {str(k).strip().lower(): v for k, v in row.items() if k is not None}
+    for name in names:
+        value = lowered.get(name.lower())
+        if value not in (None, ""):
+            return value
+    return ""
+
+
+def table_rows(data: bytes, required: tuple, label: str):
+    """Rows of a CSV or XLSX whose header may sit below a preamble.
+
+    `required` is a tuple of alias tuples; each needs one matching header cell.
+    """
+    if data[:2] == b"PK":
+        import openpyxl
+        book = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+        raw = book.worksheets[0].iter_rows(values_only=True)
+    else:
+        try:
+            text = data.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = data.decode("cp1252", "replace")
+        csv.field_size_limit(10_000_000)
+        raw = csv.reader(io.StringIO(text, newline=""))
+    header, seen = None, []
+    for index, values in enumerate(raw):
+        cells = ["" if v is None else v for v in values]
+        if header is None:
+            names = [str(c).strip() for c in cells]
+            lowered = {n.lower() for n in names}
+            if all(any(a.lower() in lowered for a in group) for group in required):
+                header = names
+            else:
+                seen.append(names[:8])
+                if index >= 20:
+                    break
+            continue
+        if any(str(c).strip() for c in cells):
+            yield dict(zip(header, cells))
+    if header is None:
+        raise SchemaError(f"{label}: no header row with {required}; first rows {seen[:3]}")
+
+
+# --- currency -----------------------------------------------------------------
+
+class Fx:
+    """One ECB reference-rate snapshot: the last published day on or before `as_of`."""
+
+    def __init__(self, data: bytes, as_of: str):
+        if data[:2] == b"PK":
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                data = archive.read(archive.namelist()[0])
+        rows = [r for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig"))) if r.get("Date")]
+        rows.sort(key=lambda r: r["Date"])
+        index = bisect.bisect_right([r["Date"] for r in rows], as_of)
+        if not index:
+            raise SchemaError(f"ECB file has no rate on or before {as_of}")
+        row = rows[index - 1]
+        self.date = row["Date"]
+        per_eur = {k.strip(): money(v) for k, v in row.items() if k and k != "Date"}
+        per_eur["EUR"] = 1.0
+        if not per_eur.get("USD"):
+            raise SchemaError("ECB row has no USD rate")
+        self.to_usd = {c: per_eur["USD"] / v for c, v in per_eur.items() if v}
+
+    def rate(self, currency: str) -> float | None:
+        return self.to_usd.get((currency or "").upper())
+
+
+def record(source_record_id, *, fx: Fx, basis: str, amount, currency: str, outlay=None, **fields):
+    """Build one award record with USD columns. Blank money stays blank."""
+    rate = fx.rate(currency)
+    amount, outlay = money(amount), money(outlay)
+
+    def usd(value):
+        return "" if value is None or rate is None else round(value * rate, 2)
+
+    row = dict.fromkeys(COLUMNS, "")
+    row.update(fields)
+    row.update({
+        "record_type": "award", "source_record_id": str(source_record_id),
+        "amount_basis": basis,
+        "amount_reported": "" if amount is None else round(amount, 2),
+        "reported_currency": (currency or "").upper(),
+        "fx_rate_to_usd": "" if rate is None else round(rate, 6),
+        "fx_snapshot_date": fx.date,
+        "annual_award_usd": usd(amount) if basis == ANNUAL else "",
+        "total_commitment_usd": usd(amount) if basis == TOTAL else "",
+        "outlay_usd": usd(outlay), "grant_count": 1,
+        "is_subproject": row.get("is_subproject") or 0,
+    })
+    return row
+
+
+class Matchers:
+    def __init__(self, conditions: list[dict]):
+        self.items = []
+        for condition in conditions:
+            terms = condition_terms(condition)
+            if terms:
+                self.items.append((condition["id"], terms, term_regex(terms)))
+
+    def match(self, text: str):
+        for condition_id, _, pattern in self.items:
+            found = pattern.search(text)
+            if found:
+                yield condition_id, found.group(0).lower()
+
+
+def tagged(row: dict, condition_id: str, term: str) -> dict:
+    return {**row, "condition_id": condition_id, "matched_term": term}
+
+
+# --- NIH RePORTER -------------------------------------------------------------
+
+NIH_FIELDS = ["ApplId", "SubprojectId", "FiscalYear", "ProjectNum", "CoreProjectNum",
+              "ProjectTitle", "AbstractText", "Organization", "AwardAmount",
+              "AgencyIcAdmin", "AwardNoticeDate", "ProjectStartDate",
+              "ProjectEndDate", "ProjectDetailUrl"]
+NIH_PAGE, NIH_MAX = 500, 15_000
+
+
+def nih_search(client: GrantClient, url: str, criteria: dict, window: tuple, gaps: list):
+    """All results for criteria, splitting the notice-date window above 15,000."""
+    def page(offset, extra):
+        reply = client.post_json(url, {
+            "criteria": {**criteria, **extra}, "include_fields": NIH_FIELDS,
+            "offset": offset, "limit": NIH_PAGE})
+        if "results" not in reply or "total" not in reply.get("meta", {}):
+            raise SchemaError(f"NIH reply lacks meta.total/results: {sorted(reply)}")
+        return reply
+
+    def run(extra, low, high, first=None):
+        first = first or page(0, extra)
+        total = first["meta"]["total"]
+        if total > NIH_MAX and low < high:
+            middle = low + (high - low) // 2
+            for a, b in ((low, middle), (middle + dt.timedelta(days=1), high)):
+                yield from run({"award_notice_date": {"from_date": a.isoformat(),
+                                                      "to_date": b.isoformat()}}, a, b)
+            return
+        if total > NIH_MAX:
+            gaps.append(f"NIH: {total} results on {low}; only {NIH_MAX} can be paged")
+        yield from first["results"]
+        for offset in range(NIH_PAGE, min(total, NIH_MAX), NIH_PAGE):
+            yield from page(offset, extra)["results"]
+
+    whole = page(0, {})
+    expected, seen = whole["meta"]["total"], set()
+    for project in run({}, *window, first=whole):
+        if project.get("appl_id") not in seen:
+            seen.add(project.get("appl_id"))
+            yield project
+    if len(seen) < expected:
+        gaps.append(f"NIH: {expected - len(seen)} of {expected} results not retrieved "
+                    f"for {criteria['advanced_text_search']['search_text'][:60]}")
+
+
+def collect_nih(client, config, matchers, fx, args, gaps):
+    out, dropped = [], 0
+    if args.mode == "incremental":
+        _, first, last = month_window(args.month)[0]
+        periods = [({"award_notice_date": {"from_date": first, "to_date": last}},
+                    (dt.date.fromisoformat(first), dt.date.fromisoformat(last)))]
+    else:
+        periods = [({"fiscal_years": [fy]}, (dt.date(fy - 1, 10, 1), dt.date(fy, 9, 30)))
+                   for fy in args.fiscal_years]
+    for condition_id, terms, pattern in matchers.items:
+        text = " OR ".join(f'"{t}"' for t in terms)
+        for period, window in periods:
+            criteria = {**period, "advanced_text_search": {
+                "operator": "advanced", "search_field": "projecttitle,abstracttext",
+                "search_text": text}}
+            for project in nih_search(client, config["nih_url"], criteria, window, gaps):
+                found = pattern.search(f"{project.get('project_title') or ''}\n"
+                                       f"{project.get('abstract_text') or ''}")
+                if not found:
+                    dropped += 1
+                    continue
+                org = project.get("organization") or {}
+                ic = project.get("agency_ic_admin") or {}
+                sub = bool(project.get("subproject_id"))
+                appl_id = project.get("appl_id")
+                row = record(
+                    appl_id, fx=fx, basis=ANNUAL, currency="USD",
+                    # A subproject's money is already inside its parent award.
+                    amount=None if sub else project.get("award_amount"),
+                    grant_id=project.get("core_project_num") or project.get("project_num") or "",
+                    title=project.get("project_title") or "",
+                    funder_name="NIH: " + (ic.get("abbreviation") or ic.get("name") or "unknown"),
+                    funder_type="government", funder_country="US",
+                    recipient_name=org.get("org_name") or "",
+                    recipient_country=org.get("org_country") or "",
+                    award_date=iso_date(project.get("award_notice_date")),
+                    start_date=iso_date(project.get("project_start_date")),
+                    end_date=iso_date(project.get("project_end_date")),
+                    fiscal_year=project.get("fiscal_year") or "",
+                    is_subproject=int(sub),
+                    source_url=project.get("project_detail_url")
+                    or f"https://reporter.nih.gov/project-details/{appl_id}")
+                out.append(tagged(row, condition_id, found.group(0).lower()))
+    if dropped:
+        gaps.append(f"NIH: {dropped} API hits dropped because no term is in title or abstract")
+    return out
+
+
+# --- UKRI Gateway to Research -------------------------------------------------
+
+def listing(value, key):
+    """GtR wraps lists as {"links": {"link": [...]}} and similar."""
+    inner = (value or {}).get(key) if isinstance(value, dict) else value
+    return inner if isinstance(inner, list) else [inner] if inner else []
+
+
+def collect_ukri(client, config, matchers, fx, args, gaps):
+    base = config["gtr_url"]
+    projects, hits = {}, collections.defaultdict(dict)
+    for condition_id, terms, pattern in matchers.items:
+        for term in terms:
+            number, pages = 1, 1
+            while number <= pages:
+                reply, _ = client.get_json(build_url(
+                    f"{base}/projects", {"q": f'"{term}"', "p": number, "s": 100}))
+                if "totalPages" not in reply:
+                    raise SchemaError(f"GtR reply lacks totalPages: {sorted(reply)}")
+                pages = reply["totalPages"]
+                for project in listing(reply, "project"):
+                    found = pattern.search(f"{project.get('title') or ''}\n"
+                                           f"{project.get('abstractText') or ''}")
+                    if found:
+                        projects[project["id"]] = project
+                        hits[project["id"]][condition_id] = found.group(0).lower()
+                number += 1
+    out, unfunded, categories = [], 0, collections.Counter()
+    for project_id, project in projects.items():
+        reply, _ = client.get_json(f"{base}/projects/{urllib.parse.quote(project_id)}/funds?s=100")
+        commitment = outlay = None
+        currency, starts, ends = "GBP", [], []
+        for fund in listing(reply, "fund"):
+            value = fund.get("valuePounds") or {}
+            amount = money(value.get("amount"))
+            category = fund.get("category") or ""
+            currency = value.get("currencyCode") or currency
+            if amount is None:
+                continue
+            if category.startswith("INCOME") or not category:
+                commitment = (commitment or 0) + amount
+                starts.append(iso_date(fund.get("start")))
+                ends.append(iso_date(fund.get("end")))
+            elif category.startswith("EXPENDITURE"):
+                outlay = (outlay or 0) + amount
+            else:
+                categories[category] += 1
+        for link in listing(project.get("links"), "link"):
+            if link.get("rel") == "FUND":
+                starts.append(iso_date(link.get("start")))
+                ends.append(iso_date(link.get("end")))
+        starts, ends = [d for d in starts if d], [d for d in ends if d]
+        unfunded += commitment is None
+        identifiers = listing(project.get("identifiers"), "identifier")
+        reference = identifiers[0].get("value", "") if identifiers else ""
+        lead = [p for p in listing(project.get("participantValues"), "participant")
+                if p.get("role") == "LEAD_PARTICIPANT"]
+        row = record(
+            project_id, fx=fx, basis=TOTAL, amount=commitment, outlay=outlay,
+            currency=currency, grant_id=reference or project_id,
+            title=project.get("title") or "",
+            funder_name="UKRI: " + (project.get("leadFunder") or "unknown"),
+            funder_type="government", funder_country="GB",
+            recipient_name=lead[0].get("organisationName", "") if lead else "",
+            award_date=min(starts) if starts else "",
+            start_date=min(starts) if starts else "",
+            end_date=max(ends) if ends else "",
+            source_url=("https://gtr.ukri.org/projects?ref=" + urllib.parse.quote(reference, safe=""))
+            if reference else f"{base}/projects/{project_id}")
+        out.extend(tagged(row, cid, term) for cid, term in hits[project_id].items())
+    if unfunded:
+        gaps.append(f"UKRI: {unfunded} matched projects publish no award amount")
+    if categories:
+        gaps.append(f"UKRI: fund categories not summed: {dict(categories)}")
+    gaps.append("UKRI: recipient_country is not in the project record; award_date is the start date")
+    return out
+
+
+# --- EU CORDIS ----------------------------------------------------------------
+
+def zip_table(archive: zipfile.ZipFile, name: str, required: tuple):
+    members = [m for m in archive.namelist() if m.rsplit("/", 1)[-1].lower() == name]
+    if not members:
+        raise SchemaError(f"CORDIS zip has no {name}: {archive.namelist()}")
+    csv.field_size_limit(10_000_000)
+    with archive.open(members[0]) as handle:
+        text = io.TextIOWrapper(handle, encoding="utf-8-sig", newline="")
+        reader = csv.DictReader(text, delimiter=";", quotechar='"')
+        missing = [c for c in required if c not in (reader.fieldnames or [])]
+        if missing:
+            raise SchemaError(f"CORDIS {name} lacks columns {missing}")
+        yield from reader
+
+
+def collect_cordis(client, config, matchers, fx, args, gaps):
+    out, iso2 = [], {"EL": "GR", "UK": "GB"}
+    for programme, url in config["cordis_urls"].items():
+        body, _ = client.get(url)
+        with zipfile.ZipFile(io.BytesIO(body)) as archive:
+            coordinators = {}
+            for org in zip_table(archive, "organization.csv",
+                                 ("projectID", "role", "country", "name")):
+                if org["role"].lower() == "coordinator":
+                    coordinators[org["projectID"]] = (org["name"], org["country"])
+            for project in zip_table(archive, "project.csv",
+                                     ("id", "title", "objective", "ecMaxContribution")):
+                matches = list(matchers.match(f"{project['title']}\n{project['objective']}"))
+                if not matches:
+                    continue
+                name, country = coordinators.get(project["id"], ("", ""))
+                row = record(
+                    project["id"], fx=fx, basis=TOTAL, currency="EUR",
+                    amount=project["ecMaxContribution"], grant_id=project["id"],
+                    title=project["title"], funder_name=f"European Commission: {programme}",
+                    funder_type="government", funder_country="EU",
+                    recipient_name=name, recipient_country=iso2.get(country, country),
+                    award_date=iso_date(project.get("ecSignatureDate")),
+                    start_date=iso_date(project.get("startDate")),
+                    end_date=iso_date(project.get("endDate")),
+                    source_url=f"https://cordis.europa.eu/project/id/{project['id']}")
+                out.extend(tagged(row, cid, term) for cid, term in matches)
+    gaps.append("CORDIS: ecMaxContribution is the EU ceiling, not money paid; "
+                "no outlays are published in these files")
+    return out
+
+
+# --- 360Giving, Wellcome, Gates -----------------------------------------------
+
+def open_license(url: str) -> bool:
+    url = (url or "").lower()
+    if "creativecommons.org/publicdomain/zero" in url or "open-government-licence" in url:
+        return True
+    return "creativecommons.org/licenses/by/" in url
+
+
+def registry_datasets(client, config) -> list[dict]:
+    reply, _ = client.get_json(config["registry_url"])
+    if not isinstance(reply, list) or not reply or "distribution" not in reply[0]:
+        raise SchemaError("360Giving registry is not a list of datasets")
+    out = []
+    for item in reply:
+        urls = [d.get("downloadURL") for d in item.get("distribution") or []]
+        urls = [u for u in urls if u and u.lower().startswith("https://")]
+        if urls:
+            out.append({"publisher": (item.get("publisher") or {}).get("name") or "",
+                        "title": item.get("title") or "", "license": item.get("license") or "",
+                        "urls": urls})
+    return out
+
+
+def grant_rows_360(data: bytes, label: str):
+    if data.lstrip()[:1] in (b"{", b"["):
+        document = json.loads(data.decode("utf-8-sig"))
+        grants = document.get("grants", []) if isinstance(document, dict) else document
+        for grant in grants:
+            org = (grant.get("recipientOrganization") or [{}])[0]
+            funder = (grant.get("fundingOrganization") or [{}])[0]
+            planned = (grant.get("plannedDates") or [{}])[0]
+            yield {"Identifier": grant.get("id"), "Title": grant.get("title"),
+                   "Description": grant.get("description"), "Currency": grant.get("currency"),
+                   "Amount Awarded": grant.get("amountAwarded"),
+                   "Award Date": grant.get("awardDate"),
+                   "Planned Dates:Start Date": planned.get("startDate"),
+                   "Planned Dates:End Date": planned.get("endDate"),
+                   "Recipient Org:Name": org.get("name"),
+                   "Recipient Org:Country": org.get("addressCountry"),
+                   "Funding Org:Name": funder.get("name")}
+    else:
+        yield from table_rows(data, (("Title",), ("Amount Awarded", "Amount")), label)
+
+
+def parse_360(data: bytes, matchers, fx, *, funder, funder_type, license_url, url, seen):
+    out = []
+    for grant in grant_rows_360(data, funder):
+        title = str(pick(grant, "Title"))
+        matches = list(matchers.match(f"{title}\n{pick(grant, 'Description')}"))
+        if not matches:
+            continue
+        identifier = str(pick(grant, "Identifier", "Internal ID", "Grant ID"))
+        key = identifier or sha256_bytes(json.dumps(grant, default=str).encode())[:16]
+        if key in seen:
+            continue
+        seen.add(key)
+        link = (f"https://grantnav.threesixtygiving.org/grant/{urllib.parse.quote(identifier)}"
+                if identifier.startswith("360G-") else url)
+        row = record(
+            key, fx=fx, basis=TOTAL, currency=str(pick(grant, "Currency") or "GBP"),
+            amount=pick(grant, "Amount Awarded", "Amount"), grant_id=identifier, title=title,
+            funder_name=str(pick(grant, "Funding Org:Name") or funder),
+            funder_type=funder_type, funder_country="GB",
+            recipient_name=str(pick(grant, "Recipient Org:Name")),
+            recipient_country=str(pick(grant, "Recipient Org:Country Code",
+                                       "Recipient Org:Country")),
+            award_date=iso_date(pick(grant, "Award Date")),
+            start_date=iso_date(pick(grant, "Planned Dates:Start Date")),
+            end_date=iso_date(pick(grant, "Planned Dates:End Date")),
+            license=license_url, source_url=link)
+        out.extend(tagged(row, cid, term) for cid, term in matches)
+    return out
+
+
+def collect_wellcome(client, config, matchers, fx, args, gaps, meta):
+    url, license_url = config["wellcome_url"], ""
+    try:
+        found = [d for d in registry_datasets(client, config) if "wellcome" in d["publisher"].lower()]
+    except (FetchError, ValueError) as err:
+        found = []
+        gaps.append(f"Wellcome: 360Giving registry unavailable ({err})")
+    if found:
+        url, license_url = found[0]["urls"][0], found[0]["license"]
+    else:
+        gaps.append("Wellcome: used the configured file URL; it may be out of date")
+    body, _ = client.get(url)
+    meta["datasets"] = [{"publisher": "Wellcome", "url": url, "license": license_url or "unknown"}]
+    meta["license"] = license_url or "not verified"
+    meta["rows_ok"] = open_license(license_url)
+    return parse_360(body, matchers, fx, funder="Wellcome", funder_type="philanthropic",
+                     license_url=license_url, url=url, seen=set())
+
+
+def collect_360giving(client, config, matchers, fx, args, gaps, meta):
+    wanted = [w.lower() for w in config["360giving_publishers"]]
+    datasets = registry_datasets(client, config)
+    out, seen, used, closed, failed = [], set(), [], 0, []
+    for dataset in datasets:
+        name = dataset["publisher"].lower()
+        if "wellcome" in name or (wanted and not any(w in name for w in wanted)):
+            continue
+        if not open_license(dataset["license"]):
+            closed += 1
+            continue
+        funder_type = ("government" if GOVERNMENT_WORDS.search(dataset["publisher"])
+                       else "philanthropic")
+        for url in dataset["urls"]:
+            try:
+                body, _ = client.get(url)
+                out += parse_360(body, matchers, fx, funder=dataset["publisher"],
+                                 funder_type=funder_type, license_url=dataset["license"],
+                                 url=url, seen=seen)
+                used.append({"publisher": dataset["publisher"], "url": url,
+                             "license": dataset["license"], "funder_type": funder_type})
+            except BudgetExhausted:
+                raise
+            except Exception as err:  # one bad publisher file must not stop the rest
+                failed.append(f"{dataset['publisher']}: {type(err).__name__}: {str(err)[:120]}")
+    for name in wanted:
+        if not any(name in d["publisher"].lower() for d in datasets):
+            gaps.append(f"360Giving: configured publisher not in the registry: {name}")
+    if closed:
+        gaps.append(f"360Giving: {closed} datasets skipped, licence not CC0, CC BY or OGL")
+    gaps.extend(f"360Giving file failed: {f}" for f in failed)
+    gaps.append("360Giving: funder_type comes from the publisher name; grants include "
+                "service and community awards, not only research")
+    meta["datasets"], meta["rows_ok"] = used, True
+    return out
+
+
+def collect_gates(client, config, matchers, fx, args, gaps):
+    body, _ = client.get(config["gates_url"])
+    out = []
+    rows = table_rows(body, (("PURPOSE",), ("AMOUNT COMMITTED",)), "Gates")
+    for index, grant in enumerate(rows):
+        purpose = str(pick(grant, "PURPOSE"))
+        matches = list(matchers.match(purpose))
+        if not matches:
+            continue
+        identifier = str(pick(grant, "GRANT ID")) or f"row-{index}"
+        row = record(
+            identifier, fx=fx, basis=TOTAL, currency="USD",
+            amount=pick(grant, "AMOUNT COMMITTED"), grant_id=identifier, title=purpose,
+            funder_name="Gates Foundation", funder_type="philanthropic", funder_country="US",
+            recipient_name=str(pick(grant, "GRANTEE")),
+            recipient_country=str(pick(grant, "GRANTEE COUNTRY")),
+            award_date=iso_date(pick(grant, "DATE COMMITTED")),
+            source_url=config["gates_url"])
+        out.extend(tagged(row, cid, term) for cid, term in matches)
+    gaps.append("Gates: matching uses the one-line purpose only, so counts are a lower bound")
+    return out
+
+
+# --- output -------------------------------------------------------------------
+
+def collapse_fund_requests(requests: list[dict], base: str) -> list[dict]:
+    """One manifest line for the thousands of per-project GtR fund lookups."""
+    funds = [r for r in requests if "/funds" in r["url"]]
+    if len(funds) < 2:
+        return requests
+    digest = "\n".join(sorted(f"{r['url']} {r['sha256']}" for r in funds))
+    return [r for r in requests if "/funds" not in r["url"]] + [{
+        "url": f"{base}/projects/{{id}}/funds?s=100 ({len(funds)} requests)",
+        "retrieved_at": max(r["retrieved_at"] for r in funds),
+        "sha256": sha256_bytes(digest.encode()),
+        "bytes": sum(r["bytes"] for r in funds)}]
+
+def aggregate(rows: list[dict], dataset_url: str) -> list[dict]:
+    """Counts and sums per condition, funder, country and year; no record detail."""
+    keys = ["condition_id", "snapshot_id", "source", "funder_name", "funder_type", "funder_country",
+            "recipient_country", "fiscal_year", "amount_basis", "reported_currency",
+            "fx_rate_to_usd", "fx_snapshot_date", "license"]
+    sums = ["amount_reported", "annual_award_usd", "total_commitment_usd", "outlay_usd"]
+    groups = {}
+    for row in rows:
+        year = str(row["award_date"])[:4]
+        key = tuple(year if k == "fiscal_year" else row[k] for k in keys)
+        group = groups.get(key)
+        if group is None:
+            group = groups[key] = {**dict.fromkeys(COLUMNS, ""), **dict(zip(keys, key)),
+                                   "record_type": "aggregate_by_award_year",
+                                   "grant_count": 0, "source_url": dataset_url}
+        group["grant_count"] += 1
+        for column in sums:
+            if row[column] != "":
+                group[column] = round((group[column] or 0) + row[column], 2)
+    return [groups[k] for k in sorted(groups, key=str)]
+
+
+def finalise(rows, source, args):
+    """Month filter, snapshot id and multi-condition count."""
+    if args.mode == "incremental" and source != "nih":
+        rows = [r for r in rows if str(r["award_date"]).startswith(args.month)]
+    matched = collections.defaultdict(set)
+    for row in rows:
+        matched[row["source_record_id"]].add(row["condition_id"])
+    for row in rows:
+        row.update(source=source, snapshot_id=args.month,
+                   n_conditions_matched=len(matched[row["source_record_id"]]))
+    return sorted(rows, key=lambda r: (r["condition_id"], r["source_record_id"]))
+
+
+def run_source(source, client, config, matchers, fx, args) -> int:
+    gaps: list[str] = []
+    meta = dict(LICENSES[source])
+    collector = {"nih": collect_nih, "ukri": collect_ukri, "cordis": collect_cordis,
+                 "wellcome": collect_wellcome, "gates": collect_gates,
+                 "360giving": collect_360giving}[source]
+    extra = (meta,) if source in ("wellcome", "360giving") else ()
+    rows = finalise(collector(client, config, matchers, fx, args, gaps, *extra), source, args)
+    matched = len(rows)
+    rows_ok = meta["rows_ok"] or source in args.rows_ok
+    for row in rows:
+        row["license"] = row["license"] or meta["license"]
+    if not rows_ok:
+        dataset = {"gates": config["gates_url"]}.get(source) or next(
+            (d["url"] for d in meta.get("datasets", [])), config["registry_url"])
+        rows = aggregate(rows, dataset)
+    blank = sum(1 for r in rows if r["record_type"] == "award" and r["amount_reported"] == "")
+    unconverted = sum(1 for r in rows if r["reported_currency"] and r["fx_rate_to_usd"] == "")
+    if blank:
+        gaps.append(f"{blank} rows have no amount")
+    if unconverted:
+        gaps.append(f"{unconverted} rows have a currency with no ECB rate; USD left blank")
+    name = source + ("_incremental" if args.mode == "incremental" else "")
+    manifest = {
+        "status": "ok", "source": source, "mode": args.mode,
+        "license": meta["license"], "license_note": meta["note"],
+        "redistribution": "rows" if rows_ok else "aggregates_only",
+        "matched_condition_records": matched,
+        "conditions": len(matchers.items),
+        "conditions_sha256": sha256_bytes(Path(args.conditions).read_bytes()),
+        "match_scope": "purpose" if source == "gates" else "title and abstract or description",
+        "fiscal_years": args.fiscal_years if source == "nih" and args.mode == "full" else None,
+        "fx": {"source_url": config["ecb_url"], "snapshot_date": fx.date},
+        "queries": client.queries, "datasets": meta.get("datasets", []), "gaps": gaps,
+    }
+    write_outputs(args.out, args.month, name, COLUMNS, rows, manifest,
+                  collapse_fund_requests(client.requests, config["gtr_url"]))
+    print(f"{source}: {len(rows)} rows ({manifest['redistribution']}), "
+          f"{matched} condition matches, {len(gaps)} gap notes")
+    for gap in gaps[:8]:
+        print(f"  gap: {gap}")
+    return len(rows)
+
+
+def fiscal_years(value: str) -> list[int]:
+    first, _, last = value.partition("-")
+    return list(range(int(first), int(last or first) + 1))
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_snapshot_args(parser)
+    parser.add_argument("--mode", choices=["full", "incremental"], default="full")
+    parser.add_argument("--sources", default=",".join(SOURCES))
+    parser.add_argument("--fiscal-years", type=fiscal_years,
+                        help="NIH, e.g. 2021-2026 (default: the last six)")
+    parser.add_argument("--offset", type=int, default=0, help="first condition")
+    parser.add_argument("--limit", type=int, help="number of conditions")
+    parser.add_argument("--source-config", type=Path, help="JSON overriding URLs and publishers")
+    parser.add_argument("--fx-file", type=Path, help="local eurofxref-hist zip or csv")
+    parser.add_argument("--rows-ok", default="", help="sources whose terms you have read, "
+                        "e.g. gates; writes record rows for them")
+    parser.add_argument("--max-requests", type=int, help="per source")
+    args = finish_args(parser.parse_args(argv))
+    args.sources = [s.strip() for s in args.sources.split(",") if s.strip()]
+    args.rows_ok = {s.strip() for s in args.rows_ok.split(",") if s.strip()}
+    unknown = (set(args.sources) | args.rows_ok) - set(SOURCES)
+    if unknown:
+        parser.error(f"unknown source(s): {sorted(unknown)}")
+    if not args.fiscal_years:
+        year, month = int(args.month[:4]), int(args.month[5:])
+        current = year + (month >= 10)
+        args.fiscal_years = list(range(current - 5, current + 1))
+    return args
+
+
+def main(argv=None, transport=None, post_transport=urllib_post, sleep=None) -> int:
+    args = parse_args(argv)
+    config = dict(DEFAULT_CONFIG)
+    if args.source_config:
+        config.update(json.loads(args.source_config.read_text(encoding="utf-8")))
+    matchers = Matchers(load_conditions(args.conditions, args.offset, args.limit))
+    extra = {}
+    if transport:
+        extra["transport"] = transport
+    if sleep:
+        extra["sleep"] = sleep
+
+    def client(source, **kwargs):
+        headers = {"Accept": "application/vnd.rcuk.gtr.json-v7"} if source == "ukri" else None
+        interval = {"nih": 1.0, "ukri": 0.25}.get(source, 0.5)
+        return GrantClient(args.raw / args.month / "grants" / source, headers=headers,
+                           min_interval=interval, max_requests=args.max_requests,
+                           post_transport=post_transport, **{**extra, **kwargs})
+
+    as_of = month_window(args.month)[0][2]
+    data = (args.fx_file.read_bytes() if args.fx_file
+            else client("fx").get(config["ecb_url"])[0])
+    fx = Fx(data, as_of)
+
+    failures = []
+    for source in args.sources:
+        try:
+            run_source(source, client(source), config, matchers, fx, args)
+        except Exception as err:  # write a failed manifest, never a partial CSV
+            failures.append(source)
+            args.out.mkdir(parents=True, exist_ok=True)
+            name = source + ("_incremental" if args.mode == "incremental" else "")
+            (args.out / f"{name}.csv").unlink(missing_ok=True)
+            (args.out / f"{name}.manifest.json").write_text(json.dumps({
+                "snapshot_id": args.month, "generated_at": utcnow(), "status": "failed",
+                "source": source, "error": f"{type(err).__name__}: {err}"}, indent=2) + "\n")
+            print(f"{source}: FAILED {type(err).__name__}: {err}", file=sys.stderr)
+    return 2 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

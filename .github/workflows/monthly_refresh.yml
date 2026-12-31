@@ -52,9 +52,13 @@ jobs:
             python "scripts/fetch_${name}.py" --month "$MONTH" "${extra[@]}" \
               --conditions config/conditions_top100.json \
               --out "data/snapshots/$MONTH" || status=$?
-            if [ "$status" = 3 ]; then
-              echo "::warning::${name} skipped: required key is not set"
-              echo "- ${name}: skipped (required key not set)" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$name" = openalex ] && [ "$status" = 3 ]; then
+              echo "::warning::openalex skipped: required key is not set"
+              echo "- openalex: skipped (required key not set)" >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$name" = grants ] && { [ "$status" = 2 ] || [ "$status" = 3 ]; }; then
+              # A failed funder source writes a manifest saying so and no table.
+              echo "::warning::one or more grant sources were not collected"
+              echo "- grants: partly collected, see the manifests" >> "$GITHUB_STEP_SUMMARY"
             elif [ "$status" != 0 ]; then
               exit "$status"
             fi
