@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T07:27:48Z",
+  "generated_at": "2026-12-31T14:52:15Z",
   "status": "ok",
   "source": "rcn",
   "mode": "full",
@@ -33,7 +33,7 @@
     },
     {
       "url": "https://raw.githubusercontent.com/Forskningsradet/open-data/main/datasets/soknader2/dataset.csv",
-      "retrieved_at": "2026-12-31T07:27:45Z",
+      "retrieved_at": "2026-12-31T14:52:12Z",
       "sha256": "5bd7ac2cfca44dfa6cba85bf644b172227fabf25114c28d22fa5a779f9d78485",
       "bytes": 54010790
     }

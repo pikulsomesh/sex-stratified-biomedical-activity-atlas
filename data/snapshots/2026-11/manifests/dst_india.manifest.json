@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T07:28:00Z",
+  "generated_at": "2026-12-31T14:52:32Z",
   "status": "ok",
   "source": "dst_india",
   "mode": "full",
@@ -80,7 +80,7 @@
   "requests": [
     {
       "url": "https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf",
-      "retrieved_at": "2026-12-31T07:27:48Z",
+      "retrieved_at": "2026-12-31T14:52:11Z",
       "sha256": "5a563eb6507b9344fe9a491b7690ae9bfd07ff332532a4dddc4533e8b24cb9cb",
       "bytes": 4417204
     },
