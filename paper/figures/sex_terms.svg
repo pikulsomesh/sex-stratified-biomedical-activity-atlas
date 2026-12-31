@@ -29,10 +29,10 @@
 <rect x="190.5" y="146" width="547.5" height="20" fill="#D6D5D4"/>
 <text x="140.0" y="180.0" fill="#4B4B4B" font-size="11" >female terms only 2.1% · male terms only 2.5% · both 3.8% · no sex term 91.6% · n = 1,069</text>
 <text x="132.0" y="204.0" fill="#4B4B4B" font-size="12" text-anchor="end">Grants</text>
-<rect x="140.0" y="190" width="15.1" height="20" fill="#A31F34"/>
-<rect x="157.1" y="190" width="3.3" height="20" fill="#1F5A96"/>
-<rect x="160.4" y="190" width="21.2" height="20" fill="#8A8B8C"/>
-<rect x="183.7" y="190" width="554.3" height="20" fill="#D6D5D4"/>
-<text x="140.0" y="224.0" fill="#4B4B4B" font-size="11" >female terms only 2.9% · male terms only 0.6% · both 3.9% · no sex term 92.7% · n = 79,723</text>
+<rect x="140.0" y="190" width="12.7" height="20" fill="#A31F34"/>
+<rect x="154.7" y="190" width="2.6" height="20" fill="#1F5A96"/>
+<rect x="157.3" y="190" width="14.0" height="20" fill="#8A8B8C"/>
+<rect x="173.3" y="190" width="564.7" height="20" fill="#D6D5D4"/>
+<text x="140.0" y="224.0" fill="#4B4B4B" font-size="11" >female terms only 2.4% · male terms only 0.4% · both 2.7% · no sex term 94.4% · n = 135,690</text>
 <text x="12.0" y="246.0" fill="#4B4B4B" font-size="11" >Snapshot 2026-11. Sources and query links: data/snapshots/2026-11/.</text>
 </svg>

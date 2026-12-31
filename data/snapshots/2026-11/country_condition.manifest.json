@@ -3,31 +3,24 @@
   "status": "ok",
   "grant_sources": {
     "nih": "ok",
-    "ukri": "not_run",
+    "ukri": "ok",
     "cordis": "ok",
     "wellcome": "ok",
     "gates": "ok",
-    "360giving": "not_run",
+    "360giving": "ok",
     "dst_india": "not_run"
   },
   "government_registry_checked_on": "2026-12-30",
   "rows": 19900,
-  "funder_rows": 4221,
-  "unmapped_countries": [
-    "BURKINA",
-    "Bosnia-Herzegovina",
-    "CONGO DEM REP",
-    "Cote d'Ivoire",
-    "Palestinian Territories",
-    "TANZANIA U REP"
-  ],
+  "funder_rows": 5388,
+  "unmapped_countries": [],
   "records_without_recipient_country": {
-    "nih": 20,
-    "wellcome": 5,
-    "gates": 1
+    "ukri": 21834,
+    "gates": 1,
+    "360giving": 23859
   },
-  "sha256": "c2427c03d34aadef733ccabda6ba5019ea00b59e7ea023687a269e8aa0c4f194",
-  "funder_sha256": "6f021697d22ea7a9a5df4be70830f158278cf0123512cc11ebe474310c21e1c0",
+  "sha256": "383c1527991bffff5400ad27fe941060f7124e63a5c523938ff51cd378dcfb73",
+  "funder_sha256": "4f9d6520c33f4ce2ce4053c5521898d46e7f7e5e95fee60ee9c6d01f6d9ceb8d",
   "caveats": [
     "A record found means a term appears in the grant text, not that the grant is mainly about the condition.",
     "No record found does not mean not funded: budgets for institutes, in-house research and health programmes are not grant records.",
