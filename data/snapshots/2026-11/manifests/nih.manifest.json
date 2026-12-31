@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T02:15:10Z",
+  "generated_at": "2026-12-31T03:17:28Z",
   "status": "ok",
   "source": "nih",
   "mode": "full",
@@ -9,7 +9,7 @@
   "redistribution": "rows",
   "matched_condition_records": 177054,
   "conditions": 100,
-  "conditions_sha256": "d870b379a245be1f43b948e1d1592b7f5cda891ed0de2bb68aaa00e6c57637ce",
+  "conditions_sha256": "9a7fea98cd255befc6063221c3d71a87575742cf6a26ce42e2f31f1d888c9931",
   "match_scope": "title and abstract or description",
   "fiscal_years": [
     2022,
