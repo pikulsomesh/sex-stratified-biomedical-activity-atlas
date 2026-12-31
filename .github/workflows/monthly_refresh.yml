@@ -31,14 +31,15 @@ jobs:
   collect:
     needs: month
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    # UK grant data needs one request per project; a slow or failed run does not
-    # block the other sources, and the snapshot records it as not collected.
-    continue-on-error: ${{ matrix.source == 'ukri' || matrix.source == 'burden' }}
+    # Open grant data from many small publishers and UK awards can be slow. A slow
+    # or failed run of those does not block the other sources; the snapshot records
+    # them as not collected.
+    timeout-minutes: ${{ matrix.source == '360giving' && 90 || 350 }}
+    continue-on-error: ${{ contains(fromJSON('["ukri","360giving","burden","charity"]'), matrix.source) }}
     strategy:
       fail-fast: false
       matrix:
-        source: [openalex, fda, ema, grants, ukri, burden]
+        source: [openalex, fda, ema, nih, cordis, charity, 360giving, ukri, burden]
     env:
       MONTH: ${{ needs.month.outputs.month }}
       SOURCE: ${{ matrix.source }}
@@ -53,7 +54,11 @@ jobs:
         with:
           path: data/raw
           key: raw-${{ env.MONTH }}-${{ matrix.source }}-${{ github.run_id }}
-          restore-keys: raw-${{ env.MONTH }}-${{ matrix.source }}-
+          restore-keys: |
+            raw-${{ env.MONTH }}-${{ matrix.source }}-
+            raw-${{ env.MONTH }}-grants-
+      # Tables left in a restored cache must not pass for this run's output.
+      - run: rm -rf "data/raw/$MONTH/rows"
       # OpenAlex runs in full mode only: full plus incremental would exceed the
       # free daily allowance, and a full pull also picks up late indexing.
       - name: Collect
@@ -69,13 +74,13 @@ jobs:
           case "$SOURCE" in
             openalex) python scripts/fetch_openalex.py "${common[@]}" || status=$? ;;
             fda|ema) python "scripts/fetch_${SOURCE}.py" "${common[@]}" || status=$? ;;
-            grants) python scripts/fetch_grants.py "${common[@]}" --sources nih,cordis,wellcome,gates,360giving || status=$? ;;
-            ukri) python scripts/fetch_grants.py "${common[@]}" --sources ukri || status=$? ;;
+            nih|cordis|360giving|ukri) python scripts/fetch_grants.py "${common[@]}" --sources "$SOURCE" || status=$? ;;
+            charity) python scripts/fetch_grants.py "${common[@]}" --sources wellcome,gates || status=$? ;;
             burden) python scripts/fetch_burden.py "${common[@]}" || status=$? ;;
           esac
           if [ "$SOURCE" = openalex ] && [ "$status" = 3 ]; then
             echo "::warning::openalex skipped: required key is not set"
-          elif [ "$SOURCE" = grants ] && { [ "$status" = 2 ] || [ "$status" = 3 ]; }; then
+          elif [ "$SOURCE" = charity ] && [ "$status" = 2 ]; then
             # A failed funder source writes a manifest saying so and no table.
             echo "::warning::one or more grant sources were not collected"
           elif [ "$status" != 0 ]; then

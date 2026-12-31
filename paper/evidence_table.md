@@ -18,7 +18,9 @@ Checked 2026-12-30. Reading depth:
 | feldman2019 | Trials | 43,135 articles; 13,165 registry records | Female fraction below prevalence in 7 of 11 categories (study-weighted) | Full |
 | steinberg2021 | Trials | 20,020 US trials, 2000–2020 | Mixed direction by category | Full |
 | dekker2021 | Trials / EMA | 22 dossiers, 2011–2015 approvals | Women 41% of phase III patients | Full |
-| zaaijer2026 | Approvals | 195 FDA drugs, 2015–2023 | 67% met or exceeded expected female participation | Secondary |
+| zaaijer2026 | Approvals | 195 FDA drugs, 2015–2023 | 1.5 times the approvals for female-predominant indications; 67% met or exceeded expected female participation | Full (end cut) |
+| bird2026 | Trials / commentary | Commentary on the evidence base for women | 41.2% female in 1,433 trials (second-hand from Sosinsky 2022) | Full |
+| patwardhan2024 | Burden by sex | GBD 2021, 20 leading causes, 1990–2021 | Male rates higher for 13 causes, female for 7 | Full |
 | hong2022 | Labeling | 39 approvals, 2019–2020 | Sex-stratified safety in 1 of 39 labels | Full |
 | zucker2020 | Safety | 86 drugs | Pharmacokinetic and adverse reaction direction matched in 88% of 59 | Full (end cut) |
 | rushovich2023 | Safety | FDA adverse event reports, 2014–2019 | Gap 45.1% unadjusted, 15.0% adjusted for use | Full |
@@ -61,10 +63,10 @@ Checked 2026-12-30. Reading depth:
 | nihreporterapi2026 | RePORTER limit | Data element document | Agency coverage; category lag | Full |
 | ihme2020agreement | License limit | User agreement | No redistribution; non-commercial users only | Full |
 
-## Left out
+## Notes
 
-- A 2026 *Science Advances* article on women's health evidence and a *Lancet Public Health* analysis of burden by sex: their pages did not load, so neither is cited.
-- Zaaijer and Groen's approval-rate ratio: the two secondary accounts give different numbers, so none is quoted.
+- zaaijer2026, bird2026 and patwardhan2024 did not load through the web fetch tool and were opened in a desktop browser on 2026-12-30. For zaaijer2026 the text was cut partway through the Methods.
+- zaaijer2026 reports two ratios: 1.5 times (female-predominant against male-predominant indications) and 5.5 times (women-specific against male-specific indications). Only the first is quoted.
 
 ## Not covered
 
