@@ -1,7 +1,14 @@
 name: checks
 on:
   push:
+  # A data refresh pull request changes only these paths and gets its check from a
+  # dispatched run. Without the filter, GitHub holds a second run for approval on
+  # pull requests opened by the workflow, and the required check never completes.
   pull_request:
+    paths-ignore:
+      - "data/snapshots/**"
+      - "paper/manuscript.md"
+      - "paper/figures/**"
   workflow_dispatch:
 permissions:
   contents: read

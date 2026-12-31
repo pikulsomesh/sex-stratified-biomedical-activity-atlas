@@ -22,7 +22,7 @@ SOURCE_HOME = {
     "fda": "https://api.fda.gov/drug/label.json",
     "ema": "https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json",
     "nih": "https://api.reporter.nih.gov/v2/projects/search",
-    "ukri": "https://gtr.ukri.org/gtr/api/projects",
+    "ukri": "https://gtr.ukri.org/api/v3/awards",
     "cordis": "https://cordis.europa.eu/data/",
     "wellcome": "https://registry.threesixtygiving.org/data.json",
     "gates": "https://www.gatesfoundation.org/about/committed-grants",
