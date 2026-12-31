@@ -10,6 +10,9 @@ on:
       openalex_run:
         description: "Reuse the OpenAlex table of an earlier run id (saves the daily allowance)"
         required: false
+      skip:
+        description: "Sources not collected in this run, comma separated (for example ukri,360giving)"
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -61,8 +64,13 @@ jobs:
       - run: rm -rf "data/raw/$MONTH/rows"
       # OpenAlex runs in full mode only: full plus incremental would exceed the
       # free daily allowance, and a full pull also picks up late indexing.
+      # The step limit is shorter than the job limit, so a source that runs out of
+      # time fails on its own, keeps its cached responses and lets publishing go on.
       - name: Collect
-        if: ${{ !(matrix.source == 'openalex' && inputs.openalex_run != '') }}
+        if: >-
+          ${{ !(matrix.source == 'openalex' && inputs.openalex_run != '') &&
+          !contains(format(',{0},', inputs.skip), format(',{0},', matrix.source)) }}
+        timeout-minutes: ${{ matrix.source == '360giving' && 75 || 320 }}
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
@@ -110,9 +118,12 @@ jobs:
     env:
       MONTH: ${{ needs.month.outputs.month }}
     steps:
+      # The branch tip, not the commit at dispatch time, so a queued run builds on
+      # the data an earlier run has just merged.
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
