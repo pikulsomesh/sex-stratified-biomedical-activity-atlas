@@ -35,15 +35,15 @@
 <text x="12.0" y="332.0" fill="#222222" font-size="12" font-weight="600">EU medicines</text>
 <text x="167.0" y="353.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
 <rect x="175" y="342" width="165.0" height="14" rx="3" fill="#A31F34"/>
-<text x="346.0" y="353.0" fill="#222222" font-size="12" >0.5 (total 9)</text>
+<text x="346.0" y="353.0" fill="#222222" font-size="12" >0.5 (total 8)</text>
 <text x="167.0" y="375.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>
-<text x="181.0" y="375.0" fill="#222222" font-size="12" >0 (total 54)</text>
+<text x="181.0" y="375.0" fill="#222222" font-size="12" >0 (total 44)</text>
 <text x="167.0" y="397.0" fill="#4B4B4B" font-size="12" text-anchor="end">Shared by both sexes (37)</text>
-<text x="181.0" y="397.0" fill="#222222" font-size="12" >0 (total 109)</text>
+<text x="181.0" y="397.0" fill="#222222" font-size="12" >0 (total 83)</text>
 <text x="167.0" y="419.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male-predominant (31)</text>
-<text x="181.0" y="419.0" fill="#222222" font-size="12" >0 (total 56)</text>
+<text x="181.0" y="419.0" fill="#222222" font-size="12" >0 (total 51)</text>
 <text x="167.0" y="441.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
-<text x="181.0" y="441.0" fill="#222222" font-size="12" >0 (total 23)</text>
+<text x="181.0" y="441.0" fill="#222222" font-size="12" >0 (total 21)</text>
 <text x="12.0" y="474.0" fill="#222222" font-size="12" font-weight="600">Grant-years</text>
 <text x="167.0" y="495.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
 <rect x="175" y="484" width="85.9" height="14" rx="3" fill="#A31F34"/>

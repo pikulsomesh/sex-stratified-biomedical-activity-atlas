@@ -3,15 +3,15 @@
   "tables": {
     "condition_summary": {
       "rows": 100,
-      "sha256": "27810ed9da20ede8a6245ada36cba6ee41f508c5858c93335502890ff84e524a"
+      "sha256": "61038a4c27f4fdf46ae4e88ab50413af1331fb8486f3239701756f4bd0d24b33"
     },
     "papers_by_year": {
       "rows": 12924,
       "sha256": "909c81bcf2daba3ed49a12c6ae6cf660effb30b9f7058ce8f617c6f35ef07247"
     },
     "approvals_by_year": {
-      "rows": 1922,
-      "sha256": "e0816165b2757c89da0eb2bc7cf023a9b8508b80b7cbac97dc573114134d55d3"
+      "rows": 1857,
+      "sha256": "64978851c0c88ea88ded71cb7c00814aeac8b790c955478cf1e890bdae0bb213"
     },
     "grants_by_year": {
       "rows": 8048,
@@ -19,7 +19,7 @@
     },
     "country_counts": {
       "rows": 19673,
-      "sha256": "15a8848660d5ab248f54d2bceef0e6f3f9d00c38b1ecd8ac1b41efc0b4c915d1"
+      "sha256": "5c54e71cd0f13741a61820c593e8d2b7df3c088fb8fb440f52290cb1b5c6028b"
     },
     "topics": {
       "rows": 1000,
@@ -27,12 +27,12 @@
     },
     "coverage": {
       "rows": 22,
-      "sha256": "13907b067c0feff633f76b7004410cbbb557d5cda84d5cf3a5ab37c4f42d42b3"
+      "sha256": "750a3cf4db31ad243e4a684b2afd63e65a696083312ad8fc595f8a8e3bbce0bd"
     },
     "source_rows": {
       "rows": 9,
-      "sha256": "1ede8fb6f21d2b6899d912a4662298e036ec5d5ff4fca6cfe734d37757f1ace1"
+      "sha256": "aca9e2e805f8f8e6da0b69db139f357b14d407def6246681a6983ed7c874fb35"
     }
   },
-  "code_commit": "88e27f1221c11e03ab822aa5867975232f715d98"
+  "code_commit": "12056bded159ad9c16d705254194d1b6e6a9a55d"
 }

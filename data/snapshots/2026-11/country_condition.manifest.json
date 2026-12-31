@@ -10,7 +10,7 @@
     "360giving": "ok",
     "dst_india": "ok"
   },
-  "government_registry_checked_on": "2026-12-30",
+  "government_registry_checked_on": "2026-12-31",
   "rows": 24900,
   "funder_rows": 6064,
   "unmapped_countries": [
@@ -20,7 +20,7 @@
     "ukri": 28084,
     "360giving": 37673
   },
-  "sha256": "dc7536350527d69c9dd69bceb9fd0e364282a89af6ac07dbb1b6d2ef0011605c",
+  "sha256": "dcb00469d7f616458c2e623362c148e0ee3e3bf12c1caa0302bc6edbc1c9f7ba",
   "funder_sha256": "342eaff034a3a90e83fe05a0a6500ace92f7223b60b4a5c336f42ca6a5f0c254",
   "caveats": [
     "A record found means a term appears in the grant text, not that the grant is mainly about the condition.",
