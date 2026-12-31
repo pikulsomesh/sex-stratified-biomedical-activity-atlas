@@ -2511,8 +2511,8 @@
    "mesh_match": "exact",
    "parent_id": null,
    "sex_evidence": {
-    "url": "https://medlineplus.gov/ency/article/000360.htm",
-    "note": "Source states older women are the most likely to have bone loss.",
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db405.htm",
+    "note": "Source gives 19.6% of women and 4.4% of men aged 50 and over with osteoporosis, 2017-2018.",
     "retrieved": "2026-12-30"
    }
   },
@@ -2537,8 +2537,8 @@
    "mesh_match": "exact",
    "parent_id": null,
    "sex_evidence": {
-    "url": "https://medlineplus.gov/genetics/condition/fibromyalgia/",
-    "note": "Source states it seems to affect women more than men.",
+    "url": "https://archive.cdc.gov/www_cdc_gov/arthritis/types/fibromyalgia.htm",
+    "note": "Source (an archived page) states women are twice as likely to have it as men.",
     "retrieved": "2026-12-30"
    }
   },
@@ -2622,8 +2622,8 @@
    "mesh_match": "exact",
    "parent_id": null,
    "sex_evidence": {
-    "url": "https://medlineplus.gov/genetics/condition/hemophilia/",
-    "note": "Source states hemophilia occurs much more commonly in males than in females.",
+    "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/hemophilia/communitycounts/registry-report/sex.html",
+    "note": "Source counts 42 female and 1,813 male registry participants with haemophilia A, 2014.",
     "retrieved": "2026-12-30"
    }
   },
@@ -2650,8 +2650,8 @@
    "mesh_match": "exact",
    "parent_id": null,
    "sex_evidence": {
-    "url": "https://medlineplus.gov/ency/article/000162.htm",
-    "note": "Source states it is most often seen in males over age 60 with risk factors.",
+    "url": "https://uspstf.ahrq.gov/uspstf/document/evidence-summary/abdominal-aortic-aneurysm-screening",
+    "note": "Source gives 1.3% of women and 7.6% of men with a screen-detected aneurysm in one trial in England.",
     "retrieved": "2026-12-30"
    }
   }

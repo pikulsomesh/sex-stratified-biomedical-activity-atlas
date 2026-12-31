@@ -56,7 +56,7 @@
       el("thead", null, el("tr", null, headers.map((h) => el("th", { scope: "col", text: h })))),
       el("tbody", null, rows.map((r) => el("tr", null, r.map((v, i) => el("td", { "data-label": headers[i] }, v instanceof Node ? v : String(v)))))));
   };
-  C.panel = function ({ title, note, body, table, file, sources, foot, level }) {
+  C.panel = function ({ title, note, body, table, file, sources, foot, level, tables, queries }) {
     const chart = el("div", { class: "panel-body" }, body);
     const tools = el("div", { class: "panel-tools" });
     let view = null;
@@ -77,36 +77,46 @@
       });
       tools.append(toggle, download);
     }
-    const caption = el("figcaption", null, foot ? el("span", { text: foot + " " }) : null, C.sourceLine(sources));
+    const caption = el("figcaption", null, foot ? el("span", { text: foot + " " }) : null, C.sourceLine(sources, tables, queries));
     return el("figure", { class: "panel" },
       el("div", { class: "panel-head" }, el("div", null, el(level || "h2", { text: title }), note ? el("p", { class: "muted small", text: note }) : null), tools),
       chart, caption);
   };
-  C.sourceLine = function (sources) {
+  /* Where the numbers come from: each source's terms, the snapshot files and the query records. */
+  C.sourceLine = function (sources, tables, queries) {
     const box = el("span");
-    if (!sources || !sources.length) return box;
-    box.append(sources.length > 1 ? "Sources: " : "Source: ");
-    sources.forEach((id, i) => {
-      const s = A.SOURCES[id];
-      if (i) box.append(", ");
-      box.append(A.link(s.terms, s.name));
-    });
-    box.append(A.data.snapshot ? `. Snapshot ${A.data.snapshot}.` : ". No snapshot yet.");
+    const list = (label, links) => {
+      box.append(label);
+      links.forEach((link, i) => { if (i) box.append(", "); box.append(link); });
+      box.append(". ");
+    };
+    const ids = sources || [];
+    const folder = (kind) => `${A.REPO}/${kind}/main/data/snapshots/${A.data.snapshot}`;
+    if (ids.length) list(ids.length > 1 ? "Sources: " : "Source: ", ids.map((id) => A.link(A.SOURCES[id].terms, A.SOURCES[id].name)));
+    if (!A.data.snapshot) {
+      if (ids.length) box.append("No snapshot yet.");
+      return box;
+    }
+    if (tables && tables.length) list("Numbers: ", tables.map((t) => A.link(`${folder("blob")}/${t}.csv`, `${t}.csv`)));
+    const records = ids.filter((id) => A.usable(id)).map((id) => A.link(`${folder("blob")}/manifests/${id}.manifest.json`, A.SOURCES[id].name));
+    // With many sources, one link to the folder keeps the caption short.
+    if (records.length) list("Query records: ", records.length > 2 ? [A.link(`${folder("tree")}/manifests`, "one file per source")] : records);
+    if (queries && queries.length) list("This condition: ", queries.map(([url, text]) => A.link(url, text)));
+    if (ids.length || (tables && tables.length)) box.append(`Snapshot ${A.data.snapshot}.`);
     return box;
   };
   C.empty = (text) => el("p", { class: "empty-note", text: text || "Not collected yet." });
 
   /* ---------- sex terms: one 100% bar per kind of record ---------- */
   function swatch(cls) { return svg("svg", { width: 14, height: 14, "aria-hidden": "true" }, svg("rect", { class: cls, x: 1, y: 1, width: 12, height: 12, rx: 2 })); }
-  C.sexLegend = function (extra, labels = A.RECORD, buckets = A.BUCKETS) {
+  C.sexLegend = function (extra) {
     return el("ul", { class: "legend" },
-      buckets.map((b) => el("li", null, swatch("seg-" + b), labels[b])),
+      A.BUCKETS.map((b) => el("li", null, swatch("seg-" + b), A.RECORD[b])),
       extra === false ? null : el("li", null, swatch("seg-nc"), "Not collected"));
   };
-  C.sexBar = function (name, note, split, unit, labels = A.RECORD, buckets = A.BUCKETS) {
-    const short = (b) => (A.SHORT[b] === "none" ? "no term" : A.SHORT[b] === "both" && labels !== A.RECORD ? "shared" : A.SHORT[b]);
+  C.sexBar = function (name, note, split, unit) {
     const holder = el("div", { class: "sexrow" }, el("div", { class: "name" }, name, el("small", { text: note })));
-    const total = split ? buckets.reduce((a, b) => a + split[b], 0) : 0;
+    const total = split ? A.BUCKETS.reduce((a, b) => a + split[b], 0) : 0;
     const bar = svg("svg", { class: "stack", width: "100%", height: 26, preserveAspectRatio: "none", viewBox: "0 0 1000 26", role: "img" });
     if (!total) {
       bar.setAttribute("aria-label", `${name}: ${split ? "no records" : "not collected"}`);
@@ -115,15 +125,15 @@
       return holder;
     }
     const pct = (v) => (v / total >= 0.001 || !v ? (100 * v / total).toFixed(1) : "<0.1") + "%";
-    bar.setAttribute("aria-label", `${name}: ` + buckets.map((b) => `${labels[b]} ${pct(split[b])}`).join(", "));
+    bar.setAttribute("aria-label", `${name}: ` + A.BUCKETS.map((b) => `${A.RECORD[b]} ${pct(split[b])}`).join(", "));
     let x = 0;
-    for (const b of buckets) {
+    for (const b of A.BUCKETS) {
       const w = 1000 * split[b] / total;
       if (!w) continue;
-      bar.append(svg("rect", { class: "seg-" + b, x: x + 2, y: 3, width: Math.max(w - 4, 1), height: 20, "data-tip": `${name}\n${labels[b]}: ${A.fmt(split[b])} (${pct(split[b])})` }));
+      bar.append(svg("rect", { class: "seg-" + b, x: x + 2, y: 3, width: Math.max(w - 4, 1), height: 20, "data-tip": `${name}\n${A.RECORD[b]}: ${A.fmt(split[b])} (${pct(split[b])})` }));
       x += w;
     }
-    holder.append(bar, el("div", { class: "nums", text: buckets.map((b) => `${short(b)} ${pct(split[b])}`).join(" · ") + ` · ${A.fmt(total)} ${unit}` }));
+    holder.append(bar, el("div", { class: "nums", text: A.BUCKETS.map((b) => `${A.SHORT[b] === "none" ? "no term" : A.SHORT[b]} ${pct(split[b])}`).join(" · ") + ` · ${A.fmt(total)} ${unit}` }));
     return holder;
   };
 

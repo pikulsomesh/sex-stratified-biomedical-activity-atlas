@@ -76,6 +76,33 @@ def years_covered(rows, keep) -> str:
     return f"{min(years)} to {max(years)}" if years else "n/c"
 
 
+def sensitivity(summary, measures, nested) -> list[str]:
+    """Medians by group when the rate cut-off moves; anatomy and cited rows stay put."""
+    other = {r["condition_id"]: r
+             for r in pc.read_csv(pc.ROOT / "config" / "sex_cutoff_labels.csv")}
+    if not other:
+        return []
+    shown = [n for n in ("Papers", "US applications", "Grant-years") if measures[n] is not None]
+    body = []
+    for cutoff, column in (("1.25", "group_at_1_25"), ("1.5", None), ("1.85", "group_at_1_85")):
+        groups = collections.defaultdict(list)
+        for row in summary:
+            cid = row["condition_id"]
+            label = other.get(cid, {}).get(column or "", "")
+            group = {"female": "Female-predominant", "male": "Male-predominant",
+                     "both": "Shared by both sexes"}.get(label) or group_of(row)
+            if cid not in nested:
+                groups[group].append(cid)
+        for group in GROUPS[1:4]:
+            ids = groups[group]
+            body.append([f"{cutoff}: {group}", len(ids)] + [
+                f"{statistics.median(measures[n][i] for i in ids):,.0f}" if ids else "n/c"
+                for n in shown])
+    return [f"**Other cut-offs.** The groups decided by a rate change when the cut-off moves from "
+            f"1.5. Medians per condition, {WINDOW[0]} to {WINDOW[1]}:",
+            table(["Cut-off and group", "Conditions"] + [f"{n}, median" for n in shown], body)]
+
+
 def results(month: str, folder: Path, figures: Path) -> str:
     summary = pc.read_csv(folder / "condition_summary.csv")
     coverage = pc.read_csv(folder / "coverage.csv")
@@ -136,6 +163,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
     out.append("Sums count condition-record pairs, so a large condition can dominate a group; "
                "the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are "
                "left out because maternal conditions already contains them.")
+    out += sensitivity(summary, measures, nested)
     out.append(f"Source files: [`condition_summary.csv`]({base}/condition_summary.csv), "
                f"[`papers_by_year.csv`]({base}/papers_by_year.csv), "
                f"[`approvals_by_year.csv`]({base}/approvals_by_year.csv) and "

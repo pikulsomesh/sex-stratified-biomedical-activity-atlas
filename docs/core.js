@@ -11,6 +11,21 @@
     shared_or_sex_neutral: { chip: "S", label: "Shared by both sexes" },
     unassigned_or_missing: { chip: "U", label: "Unassigned or missing" },
   };
+  /* The main sex view: a fixed group for each condition, from anatomy or a documented imbalance. */
+  A.GROUPS = {
+    female_anatomical: { chip: "FA", short: "Female anatomy", label: "Female-specific anatomy or pregnancy" },
+    female_predominant: { chip: "FP", short: "Female-predominant", label: "Female-predominant, both sexes affected" },
+    shared: { chip: "S", short: "Shared", label: "Shared by both sexes" },
+    male_predominant: { chip: "MP", short: "Male-predominant", label: "Male-predominant, both sexes affected" },
+    male_anatomical: { chip: "MA", short: "Male anatomy", label: "Male-specific anatomy" },
+  };
+  A.groupOf = (c) => {
+    const anatomy = c.sex_basis === "anatomical";
+    if (c.sex_bucket === "female_predominant_or_specific") return anatomy ? "female_anatomical" : "female_predominant";
+    if (c.sex_bucket === "male_predominant_or_specific") return anatomy ? "male_anatomical" : "male_predominant";
+    return "shared";
+  };
+  A.isAnatomical = (c) => A.groupOf(c).endsWith("_anatomical");
   A.RECORD = {
     female_predominant_or_specific: "Female terms only",
     male_predominant_or_specific: "Male terms only",
@@ -72,6 +87,25 @@
     return response.json();
   }
 
+  A.parseCSV = parseCSV;
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch !== '"') cell += ch;
+        else if (text[i + 1] === '"') { cell += '"'; i++; }
+        else quoted = false;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (ch !== "\r") cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    const head = rows.shift() || [];
+    return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+  }
   A.load = async function () {
     const catalogue = await getJSON("conditions.json");
     if (!catalogue) throw new Error("conditions.json");
@@ -80,6 +114,9 @@
     A.data.byId = new Map(A.data.conditions.map((c) => [c.id, c]));
     /* Added when the site is built; never in the repository. */
     A.data.ratios = await getJSON("data/sex_ratios.json").catch(() => null);
+    /* Optional: case shares and near-cut-off marks for the mapping table. */
+    const audit = await fetch("sex_mapping_audit.csv").then((r) => (r.ok ? r.text() : "")).catch(() => "");
+    A.data.audit = new Map(parseCSV(audit).map((r) => [r.condition_id, r]));
     const summary = await getJSON("data/condition_summary.json");
     if (!summary) { A.data.state = "none"; return; }
     const rest = await Promise.all(A.TABLES.slice(1).map((t) => getJSON(`data/${t}.json`)));
@@ -114,7 +151,7 @@
 
   A.filtered = function (f) {
     return A.data.conditions.filter((c) =>
-      (!f.bucket || c.sex_bucket === f.bucket) &&
+      (!f.sex || A.groupOf(c) === f.sex) &&
       (!f.condition || c.id === f.condition) &&
       (!f.group || (f.group === "cancer") === c.is_cancer));
   };
@@ -196,6 +233,24 @@
     }
     return total;
   };
+
+  /* The middle value across conditions that have one, so groups of different sizes compare. */
+  A.median = function (conditions, measure, f) {
+    const values = conditions.map((c) => A.value(c, measure, f)).filter((v) => v !== null).sort((a, b) => a - b);
+    if (!values.length) return { n: 0, median: null };
+    const mid = values.length >> 1;
+    return { n: values.length, median: values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2 };
+  };
+
+  /* First and last year present in one yearly table, for axis and filter labels. */
+  A.span = function (table, keep) {
+    const years = A.data[table].filter((r) => Number(r.year) > 1900 && (!keep || keep(r))).map((r) => Number(r.year));
+    return years.length ? [years.reduce((a, b) => Math.min(a, b)), years.reduce((a, b) => Math.max(a, b))] : null;
+  };
+
+  /* Search text without accents, possessives or apostrophes: "Parkinson's" finds "Parkinson". */
+  A.fold = (s) => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[\u2019']s\b/g, "").replace(/[\u2019']/g, "").replace(/[-\s]+/g, " ").trim();
 
   /* Record sex split for one kind of record over a set of conditions. */
   A.sexSplit = function (conditions, measure, f) {

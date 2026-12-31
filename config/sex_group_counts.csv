@@ -1,0 +1,5 @@
+choice,female_anatomical,female_predominant,shared,male_predominant,male_anatomical,no_estimate,total
+cut_off_1.25,10,22,21,42,5,0,100
+cut_off_1.5,10,17,37,31,5,0,100
+cut_off_1.85,10,11,52,22,5,0,100
+us_rates_cut_off_1.5,10,15,38,31,5,1,100

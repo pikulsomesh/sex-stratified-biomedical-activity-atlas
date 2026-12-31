@@ -153,7 +153,7 @@ def rule_row(condition: dict, ratio, ghe_page: str) -> dict:
                 "evidence": evidence, "evidence_url": ghe_page}
     source = condition.get("sex_evidence")
     if source:
-        numbered = re.search(r"per 100,000|\btimes\b", source["note"])
+        numbered = re.search(r"per 100,000|\btimes\b|\btwice\b|\d%|registry participants", source["note"])
         return {**base, "rule_category": stored,
                 "basis": "cited_ratio" if numbered else "cited_statement",
                 "evidence": source["note"], "evidence_url": source["url"]}

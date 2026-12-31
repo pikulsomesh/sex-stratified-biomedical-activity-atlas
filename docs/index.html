@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sex-Stratified Biomedical Activity Atlas</title>
-<meta name="description" content="What public records show on research papers, drug approvals and grants, by sex terms on the record, condition and country, with missing data marked.">
+<meta name="description" content="What public records show on research papers, drug approvals and grants, by condition, the condition's sex group and country, with missing data marked.">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -28,8 +28,8 @@
   <form id="filter-form">
     <fieldset class="f-group">
       <legend class="f-head">Condition</legend>
-      <label class="f-sub">Sex category of condition <select id="f-bucket" name="bucket"></select></label>
-      <label class="f-sub">Group <select id="f-group" name="group">
+      <label class="f-sub">Group by sex <select id="f-sex" name="sex"></select></label>
+      <label class="f-sub">Cancer or other <select id="f-group" name="group">
         <option value="">All 100 conditions</option>
         <option value="cancer">30 cancer types</option>
         <option value="other">70 other conditions</option>
@@ -38,7 +38,7 @@
     </fieldset>
     <fieldset class="f-group">
       <legend class="f-head">Records that mention sex</legend>
-      <label class="f-sub">Terms named on the record <select id="f-record" name="record"></select></label>
+      <label class="f-sub">Words on the record <select id="f-record" name="record"></select></label>
     </fieldset>
     <fieldset class="f-group">
       <legend class="f-head">Years</legend>
@@ -46,6 +46,7 @@
         <label class="f-sub">From <select id="f-from" name="from"></select></label>
         <label class="f-sub">To <select id="f-to" name="to"></select></label>
       </div>
+      <p id="f-years-note" class="muted small"></p>
     </fieldset>
     <p id="f-reason" class="muted small" hidden></p>
     <button type="button" id="f-reset" class="link">Clear all filters</button>
@@ -55,7 +56,7 @@
 <main id="main" tabindex="-1">
   <p id="banner" class="banner" hidden></p>
   <div id="chips" class="chips" hidden></div>
-  <div id="view"></div>
+  <div id="view"><p class="loading" role="status">Loading the data…</p></div>
   <noscript><p class="banner">This page needs JavaScript to draw its charts. The data files are in the project repository.</p></noscript>
 </main>
 </div>

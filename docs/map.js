@@ -5,8 +5,10 @@
   const { el, svg } = A;
   const WORLD = window.ATLAS_WORLD;
 
-  const CLASSES = ["0", "1 to 9", "10 to 99", "100 to 999", "1,000 to 9,999", "10,000 to 99,999", "100,000 or more"];
-  const classOf = (v) => (v <= 0 ? 0 : Math.min(Math.floor(Math.log10(v)) + 1, 6));
+  // The top of the scale is split further: most large countries are past 100,000 papers.
+  const CLASSES = ["0", "1 to 9", "10 to 99", "100 to 999", "1,000 to 9,999", "10,000 to 99,999", "100,000 to 299,999", "300,000 to 999,999", "1,000,000 or more"];
+  const CUTS = [1, 10, 100, 1000, 10000, 100000, 300000, 1000000];
+  const classOf = (v) => CUTS.filter((c) => v >= c).length;
   A.MAP_LAYERS = {
     paper_affiliation: { label: "Paper author affiliations", short: "Authors", unit: "condition-paper pairs", sources: ["openalex"],
       note: "A paper with authors in several countries counts once in each." },
@@ -157,7 +159,7 @@
         world.node, legend, readout, side);
 
       return A.charts.panel({
-        title: info.label, level, file: `countries-${layer}`, sources: info.sources,
+        title: info.label, level, file: `countries-${layer}`, sources: info.sources, tables: ["country_counts"],
         note: `${conditions.length === 1 ? conditions[0].name : conditions.length + " conditions"} · ${info.unit} · all years, all records`,
         foot: `${info.note} Counts are not adjusted for population. Boundaries imply no position on status. Map: Natural Earth.`,
         body,

@@ -25,24 +25,7 @@
   const state = { measure: "dalys_per_100k" };
   let loading = null;
 
-  function parseCSV(text) {
-    const rows = [];
-    let row = [], cell = "", quoted = false;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (quoted) {
-        if (ch !== '"') cell += ch;
-        else if (text[i + 1] === '"') { cell += '"'; i++; }
-        else quoted = false;
-      } else if (ch === '"') quoted = true;
-      else if (ch === ",") { row.push(cell); cell = ""; }
-      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
-      else if (ch !== "\r") cell += ch;
-    }
-    if (cell || row.length) { row.push(cell); rows.push(row); }
-    const head = rows.shift() || [];
-    return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
-  }
+  const parseCSV = A.parseCSV;
   async function optional(path, parse) {
     try {
       const response = await fetch(path);
@@ -108,7 +91,9 @@
     }
 
     const order = [...rows].filter((r) => num(r[state.measure]) !== null).sort((a, b) => b[state.measure] - a[state.measure]).map((r) => r.iso2);
-    const classOf = (v) => measure.cuts.filter((c) => v >= c).length + 1;
+    // Six burden steps spread over the map's eight colors.
+    const STEPS = [1, 3, 4, 6, 7, 8];
+    const classOf = (v) => STEPS[measure.cuts.filter((c) => v >= c).length];
     const burdenMap = A.worldMap({
       label: `World map of ${measure.label} for ${condition.name}`, order,
       classFor: (code) => (value(code) === null ? "knc" : "k" + classOf(value(code))),
@@ -141,19 +126,19 @@
     host.replaceChildren(
       el("div", { class: hasBurden ? "grid2 maps" : "maps" },
         !hasBurden ? "" : C.panel({
-          title: "Disease burden", note: `${condition.name} · ${measure.label} · the legend runs from low to high`, sources: [],
+          title: "Disease burden", note: `${condition.name} · ${measure.label} · the legend runs from low to high`, sources: [], tables: ["country_condition"],
           foot: `Source: World Health Organization, Global Health Estimates ${data.year}, disability-adjusted life years by cause and country${data.accessed ? `, accessed ${data.accessed}` : ""}; data from WHO Member States. Rates per 100,000 are calculated by the atlas from WHO figures. WHO figures keep WHO's terms, not CC BY 4.0. WHO has not endorsed this project. Gray with a dashed edge: no estimate.`,
           body: el("div", null, el("div", { class: "map-bar" }, toggle, burdenMap.regions), burdenMap.node,
-            el("ul", { class: "map-legend" }, measure.classes.map((label, k) => el("li", null, el("i", { class: "k" + (k + 1) }), label)), el("li", null, el("i", { class: "knc" }), "No estimate"))),
+            el("ul", { class: "map-legend" }, measure.classes.map((label, k) => el("li", null, el("i", { class: "k" + STEPS[k] }), label)), el("li", null, el("i", { class: "knc" }), "No estimate"))),
         }),
         C.panel({
-          title: "Government grant records", note: `${condition.name} · what was found, not what exists`, sources,
+          title: "Government grant records", note: `${condition.name} · what was found, not what exists`, sources, tables: ["country_condition", "country_condition_funders"],
           foot: `No record found does not mean not funded: institute budgets, in-house research and health programmes are not grant records.${data.checked ? ` Sources searched on ${data.checked}.` : ""}`,
           body: el("div", null, el("div", { class: "map-bar" }, govMap.regions), govMap.node, statusLegend(used)),
         })),
       el("figure", { class: "panel" }, readout),
       C.panel({
-        title: "Country by country", file: `burden-and-grants-${conditionId}`, sources: [],
+        title: "Country by country", file: `burden-and-grants-${conditionId}`, sources: [], tables: ["country_condition", "country_condition_funders"],
         note: (hasBurden ? "Sorted by DALYs per 100,000." : "Sorted by government grants found.") + " Grant years differ between sources, so amounts are not comparable across countries.",
         body: hasData ? el("div", { class: "table-wrap tall" }, C.table(headers, tableRows, "stackable words")) : C.empty("Not collected yet."),
         table: { headers: headers.concat(["ISO3"]), rows: sorted.map((r) => [r.country, ...cells(r).map((v) => v ?? ""), r.iso3]) },
