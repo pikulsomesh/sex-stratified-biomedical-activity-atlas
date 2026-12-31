@@ -17,11 +17,7 @@ from test_pipeline import MONTH, make_root, run  # noqa: E402
 @pytest.fixture
 def root(tmp_path, monkeypatch):
     root = make_root(tmp_path)
-    out = run(root)
-    path = out / "manifests" / "nih.manifest.json"
-    path.write_text(json.dumps({"gaps": [
-        "NIH: 3 of 1000 results not retrieved for x", "NIH: 4 of 500 results not retrieved for y",
-        "NIH: 9 API hits dropped because no term is in title or abstract"]}))
+    run(root)
     monkeypatch.setattr(pc, "ROOT", root)
     return root
 
@@ -40,9 +36,8 @@ def test_tables_state_years_and_leave_out_contained_conditions(root):
     text = manuscript(root)
     assert "| United States | 40 | 40.0% |" in text and "| France | 999" not in text
     assert "counts once for each country" in text
-    assert "In 2 queries" in text and "7 of 1,500 results were not retrieved" in text
     assert "1.5, US rates: Female-predominant" in text
-    assert "each row links to its source or to the query records" in text
+    assert "data/snapshots/" not in text.split("<!-- BEGIN:results -->")[1].split("<!-- END:results -->")[0]
 
 
 def test_appendix_lists_every_condition_and_is_replaced_not_repeated(root):
@@ -61,10 +56,6 @@ def test_an_older_month_never_rewrites_the_manuscript(root):
     before = manuscript(root)
     assert render_paper.main(["--month", MONTH]) == 0
     assert manuscript(root) == before
-
-
-def test_no_shortfall_sentence_without_gaps(tmp_path):
-    assert render_paper.nih_shortfall(tmp_path) == ""
 
 
 def test_funder_amounts_stay_in_separate_columns(monkeypatch):

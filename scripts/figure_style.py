@@ -63,25 +63,6 @@ def _page(width, height, title, note, body):
         "</svg>"]) + "\n"
 
 
-def bar_chart(title: str, pairs: list[tuple[str, float]], note: str,
-              fills: list[str] | None = None, legend: list[tuple[str, str]] | None = None) -> str:
-    """A horizontal bar chart. Bars without a sex meaning stay dark gray."""
-    width, left, step = 760, 270, 24
-    peak = max((v for _, v in pairs), default=0) or 1
-    top = 58 if legend else 34
-    body = _legend(legend, left, 34) if legend else []
-    for index, (label, value) in enumerate(pairs):
-        y = top + index * step
-        fill = fills[index] if fills else GRAY_DARK
-        length = max((width - left - 90) * value / peak, 1 if value else 0)
-        body.append(_text(left - 8, y + 13, textwrap.shorten(label, 40, placeholder=" ..."),
-                          GRAY_DARK, extra='text-anchor="end"'))
-        body.append(f'<rect x="{left}" y="{y + 2}" width="{length:.1f}" height="14" rx="3" '
-                    f'fill="{fill}"/>')
-        body.append(_text(left + length + 6, y + 13, f"{int(value):,}"))
-    return _page(width, top + 28 + step * len(pairs), title, note, body)
-
-
 def group_chart(title: str, panels: list[tuple[str, list[tuple[str, float, float]]]],
                 note: str) -> str:
     """Small multiples, one per measure. Each row is (sex group, median, total); every panel
@@ -103,26 +84,6 @@ def group_chart(title: str, panels: list[tuple[str, list[tuple[str, float, float
             y += step
         y += 12
     return _page(width, y + 22, title, note, body)
-
-
-def sex_split_chart(title: str, rows: list[tuple[str, list[float]]], note: str) -> str:
-    """One 100% bar per kind of record: female only, male only, both, no term."""
-    width, left, right, step = 760, 205, 20, 44
-    body = _legend(zip(SEX_LABELS, SEX_FILLS), left, 34)
-    for index, (label, values) in enumerate(rows):
-        y, total, x = 58 + index * step, sum(values) or 1, float(left)
-        body.append(_text(left - 8, y + 14, label, GRAY_DARK, extra='text-anchor="end"'))
-        for value, fill in zip(values, SEX_FILLS):
-            length = (width - left - right) * value / total
-            if length:
-                gap = 2 if length > 4 else 0
-                body.append(f'<rect x="{x:.1f}" y="{y}" width="{length - gap:.1f}" height="20" '
-                            f'fill="{fill}"/>')
-                x += length
-        parts = " · ".join(f"{name.lower()} {100 * v / total:.1f}%"
-                           for name, v in zip(SEX_LABELS, values))
-        body.append(_text(left, y + 34, f"{parts} · n = {int(sum(values)):,}", GRAY_DARK, 11))
-    return _page(width, 80 + step * len(rows), title, note, body)
 
 
 def world_map(title: str, counts: dict[str, float], note: str,

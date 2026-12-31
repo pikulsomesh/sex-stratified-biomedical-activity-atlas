@@ -12,9 +12,9 @@ values back out.
 publication counts are due to be collected again.
 """
 import argparse
+import collections
 import csv
 import json
-import statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -54,12 +54,11 @@ def table(head, rows):
 
 
 def interval(entry):
-    """The multiple and its interval, with the number of conditions on each side. A
-    comparison whose interval has no upper limit cannot be read either way."""
-    sides = f"{entry['n_female']} and {entry['n_male']} conditions"
+    """The multiple and its interval. A comparison whose interval has no upper limit
+    cannot be read either way."""
     if entry["high"] is None or entry["ratio"] is None:
-        return f"too uncertain to compare ({sides})"
-    return f"{shown(entry['ratio'])} ({shown(entry['low'])} to {shown(entry['high'])}); {sides}"
+        return "n/e"
+    return f"{shown(entry['ratio'])} ({shown(entry['low'])} to {shown(entry['high'])})"
 
 
 def money_or_count(value, unit):
@@ -100,101 +99,91 @@ def collect(results: Path, without_research: bool) -> dict:
             "groups": {k: int(v) for k, v in counts.items() if k != "mapping"}}
 
 
+def publication_sentence(d: dict) -> str:
+    found = [c for c in d["comparisons"] if c["measure"] == "papers" and c["burden"] == "main"
+             and c["low"] is not None and c["high"] is not None]
+    if not found:
+        return ""
+    below = [c for c in found if c["p"] < 0.05]
+    if not below:
+        return f" The same holds for the {len(found)} publication multiples."
+    names = "; ".join(f"definition {c['definition']}, {c['estimator']} {shown(c['ratio'])} "
+                      f"({shown(c['low'])} to {shown(c['high'])})" for c in below)
+    return (f" For publications, {len(below)} of {len(found)} multiples differ from random "
+            f"relabelling at that level: {names}.")
+
+
+def finding_sentence(d: dict, main: list[dict], below: int, apart: int) -> str:
+    """The headline of the main comparison; publications join it when they read the same way."""
+    papers = [c for c in d["comparisons"] if c["measure"] == "papers" and c["burden"] == "main"
+              and c["low"] is not None and c["high"] is not None]
+    if papers and not below and not apart \
+            and all(c["p"] >= 0.05 and c["low"] <= 1 <= c["high"] for c in papers):
+        return (f"For publications, research funding and drugs, none of the {len(main) + len(papers)} median "
+                "and pooled multiples that can be estimated differs from random relabelling at the 5% level, "
+                "and every 95% interval includes 1.")
+    return (f"For research funding and drugs, {below or 'none'} of the {len(main)} median and pooled multiples "
+            "that can be estimated differ from random relabelling at the 5% level, and "
+            + ("every 95% interval includes 1." if not apart else f"{apart} 95% intervals exclude 1.")
+            + publication_sentence(d))
+
+
+def direction_sentence(d: dict, total: dict) -> str:
+    """Which side has the larger raw total, definition by definition."""
+    said = collections.defaultdict(list)
+    for x, _, _ in DEFS:
+        pairs = [(total[(m["id"], x)]["female"], total[(m["id"], x)]["male"]) for m in d["measures"]]
+        if all(f > m for f, m in pairs):
+            said["is higher on every measure"].append(x)
+        elif all(f < m for f, m in pairs):
+            said["is lower on every measure"].append(x)
+        else:
+            said["is higher on some measures and lower on others"].append(x)
+    parts = [f"under {' and '.join(letters)} it {words}" for words, letters in said.items()]
+    text = "; ".join(parts)
+    return "Before dividing by burden, the female-side total depends on the definition: " + text + "."
+
+
 def paper_section(d: dict, results: Path) -> str:
     cell = {(c["measure"], c["definition"], c["burden"], c["estimator"]): c for c in d["comparisons"]}
     total = {(t["measure"], t["definition"]): t for t in d["totals"]}
     letters = [x for x, _, _ in DEFS]
-    head = ["Measure"] + [f"{x}. {t}" for x, _, t in DEFS]
-    rows = lambda burden, estimator: [
-        [m["label"]] + [interval(cell[(m["id"], x, burden, estimator)]) for x in letters]
-        for m in d["measures"]]
-    counts = d["groups"]
-    links = {(x["x"], x["y"]): x for x in read(results / "activity_links.csv")}
-    countries = read(results / "countries_by_condition.csv")
-    median = lambda k: st.median(float(x[k]) for x in countries)
-    words = [STATEMENTS[m] for m in dict.fromkeys(m["statement"] for m in d["measures"])]
-    statements = " and ".join([", ".join(words[:-1]), words[-1]] if len(words) > 1 else words)
+    first = d["measures"][0]["id"]
+    sides = [f"{cell[(first, x, 'main', 'median')]['n_female']} v {cell[(first, x, 'main', 'median')]['n_male']}"
+             for x in letters]
+    head = ["Measure"] + [f"{x} ({n})" for x, n in zip(letters, sides)]
+    rows = lambda burden: [[m["label"]] + [interval(cell[(m["id"], x, burden, "median")]) for x in letters]
+                           for m in d["measures"]]
+    main = [c for c in d["comparisons"] if c["burden"] == "main" and c["measure"] != "papers"
+            and c["low"] is not None and c["high"] is not None]
+    below = sum(c["p"] < 0.05 for c in main)
+    apart = sum(c["low"] > 1 or c["high"] < 1 for c in main)
+    link = {(x["x"], x["y"]): x for x in read(results / "activity_links.csv")}[("nih_usd", "fda")]
+    note = ("Columns give the definition and the number of female-side and male-side conditions. "
+            "n/e: not estimable, because the interval has no upper limit.")
+    if not apart:
+        note += " Pooled multiples lead to the same reading and are published with the data."
     md = [
-        "### Comparing conditions that affect women with conditions that affect men", "",
-        f"Snapshot {d['snapshot']}, repository commit `{d['repository_commit'][:7]}`.", "",
-        "A common remark is that diseases of women receive less funding and less research, and so have fewer drugs. "
-        f"We compare what the records show for {statements}. We report multiples with their uncertainty and make no "
-        "statement about why.", "",
+        "### 4.7 Female-linked and male-linked conditions relative to burden", "",
+        finding_sentence(d, main, below, apart)
+        + " The intervals are wide, so these results do not show that the two sides are equal.", "",
+        "Median female-to-male multiple per unit of burden (95% interval):", "",
     ]
-    if not d["includes_research"]:
-        md += ["Research publications are not compared here: publication counts are due to be collected again with "
-               "the current term lists.", ""]
-    md += [
-        "#### Measures", "",
-        "*Burden* is the number of DALYs a condition causes, taken from the WHO Global Health Estimates for 2023. "
-        "Each activity is divided by burden. Funding is the annual value of NIH awards, fiscal years 2023 to 2025. "
-        + ("Research is the number of papers a year, 2019 to 2023. " if d["includes_research"] else "")
-        + "Drugs are new drug and biologics applications approved by the FDA and still marketed, centrally "
-        "authorised medicines in the EU, and the distinct active ingredients each set contains (salt forms and "
-        "biosimilar name suffixes removed). Generics are not counted in either; biosimilars are counted in both. "
-        "The EMA file has no field for hybrid medicines, so any are counted. "
-        "NIH and FDA figures are divided by US DALYs, EU figures by the DALYs of the 27 European Union member states (EU-27)"
-        + (" and papers by global DALYs." if d["includes_research"] else "."), "",
-        "#### Which conditions count", "",
-        "\"Diseases of women\" can mean several sets, so each is reported. "
-        "**A**: conditions of the sex organs and pregnancy, female against male. "
-        "**B**: A with breast cancer added to the female side. "
-        "**C**: conditions whose burden rate is higher in one sex under the atlas mapping rule, breast cancer excluded. "
-        "**D**: A, B and C together. Endometriosis, uterine fibroids and polycystic ovary syndrome have no burden "
-        "figure of their own, so they are in none of the per-burden comparisons.", "",
-        f"The mapping places {counts['F_anat']} conditions under female anatomy, {counts['M_anat']} under male "
-        f"anatomy, {counts['F_skew']} as female-predominant besides breast cancer, {counts['M_skew']} as "
-        f"male-predominant and {counts['shared']} as shared. Pre-eclampsia and postpartum haemorrhage are not counted separately, because "
-        "maternal conditions contains them. Only conditions with a burden figure enter the comparisons.", "",
-        "#### How each comparison is made", "",
-        "A *multiple* is the female figure divided by the male figure: below 1 means less on the female side. The "
-        "*median* multiple compares the middle condition of each group; the *pooled* multiple compares group total "
-        "activity over group total DALYs. The interval in brackets is a 95 percent bootstrap interval (conditions "
-        "redrawn with replacement within each side, 10,000 draws). The *p value* is the share of 10,000 random "
-        "relabellings of the same conditions that give a multiple at least as far from 1. An interval that "
-        "includes 1, or a large p value, means these conditions do not show a difference in either direction; it "
-        "does not show that the two sides are equal.", "",
-        "#### Results", "",
-        f"Of {d['tests']} median and pooled multiples in the main comparison that have a limited interval, {d['tests_below_5_percent']} differ "
-        f"from random labelling at the 5 percent level; about {round(d['tests'] * 0.05)} would be expected to by "
-        "chance alone.", "",
-        "Median multiple (95 percent interval):", "",
-    ]
-    md += table(head, rows("main", "median"))
-    md += ["", "Pooled multiple (95 percent interval):", ""]
-    md += table(head, rows("main", "pooled"))
-    md += ["", "The result changes with whose burden is used. The same medians with the other burden region (global "
-               "in place of US and EU, US in place of global):", ""]
-    md += table(head, rows("other", "median"))
-    md += ["", "Totals before dividing by burden (female side / male side):", ""]
-    md += table(head, [["Conditions (female / male)"] + [
-        f"{total[(d['measures'][0]['id'], x)]['n_female']} / {total[(d['measures'][0]['id'], x)]['n_male']}" for x in letters]] + [[m["label"]] + [
+    md += table(head, rows("main"))
+    md += ["", note, "",
+           "The same medians using the other burden region (global in place of US and EU"
+           + (", US in place of global):" if d["includes_research"] else "):"), ""]
+    md += table(head, rows("other"))
+    md += ["", direction_sentence(d, total), "",
+           "Totals before dividing by burden (female side / male side):", ""]
+    md += table(head[:1] + letters, [["Conditions"] + [
+        f"{total[(first, x)]['n_female']} / {total[(first, x)]['n_male']}" for x in letters]] + [[m["label"]] + [
         f"{money_or_count(total[(m['id'], x)]['female'], m['unit'])} / "
         f"{money_or_count(total[(m['id'], x)]['male'], m['unit'])}" for x in letters] for m in d["measures"]])
-    link = links[("nih_usd", "fda")]
-    md += ["", "#### Do research funding and drugs go together?", "",
-           f"Across {link['conditions']} conditions, those with more NIH money also have more FDA applications (rank "
-           f"correlation {link['spearman_raw']}, where 1 means the same ordering). This is an association. These "
-           "records cannot show that less funding leads to fewer drugs.", ""]
-    if d["includes_research"]:
-        md += ["#### Countries", "",
-               f"For the middle condition, the US accounts for {median('us_share_papers'):.0%} of author-country "
-               f"entries and {median('us_share_dalys'):.0%} of DALYs. Countries that each supply under 1 percent of "
-               f"a condition's papers hold {median('dalys_in_countries_under_1pct_of_papers'):.0%} of its DALYs. The "
-               f"author country is unknown for {median('unknown_country_share'):.0%}.", ""]
-    md += ["#### Limits", "",
-           "- Records are matched to conditions by words, which misses some and includes passing mentions.",
-           "- A whole NIH award is credited to every condition it mentions, and in a check by an AI model about 3 in 10 matched NIH grants only mention the condition in passing (section 3.5). Mirin (2021) used the NIH's own spending "
-           "categories and reported that in 25 of 34 sex-dominant diseases, a female-dominant one was funded below "
-           "what its burden predicts or a male-dominant one above it [@mirin2021].",
-           "- Burden is measured in DALYs only, from all-age counts. Deaths are not analysed.",
-           "- Conditions with good treatments have fewer DALYs, which raises their drugs per DALY. These data cannot "
-           "separate that.",
-           "- FDA dates are an application's first approval, not the date a use was added.",
-           "- Conditions without their own burden figure, among them several female-skewed ones, are left out.",
-           "- Menopause, contraception and infertility are not in the condition list.",
-           "- Group A compares very few conditions, and so does B on the male side. With fewer than five conditions on a side, "
-           "read a multiple as a description of those conditions only.", ""]
+    md += ["", f"Across {link['conditions']} conditions, those with more NIH funding also tend to have more FDA "
+           f"applications (rank correlation "
+           f"{float(link['spearman_raw']):.2f}, where 1 means the same ordering). This is an association and does not "
+           "show that funding determines approvals.", ""]
     return "\n".join(md)
 
 

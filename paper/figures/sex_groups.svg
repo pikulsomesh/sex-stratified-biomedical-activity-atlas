@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
 <rect width="760" height="640" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
-<text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Median records per condition, by sex group, 2022 to 2025</text>
+<text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Median records per condition, by category, 2022 to 2025</text>
 <text x="12.0" y="48.0" fill="#222222" font-size="12" font-weight="600">Papers</text>
 <text x="167.0" y="69.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
 <rect x="175" y="58" width="170.9" height="14" rx="3" fill="#A31F34"/>
@@ -60,6 +60,6 @@
 <text x="167.0" y="583.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
 <rect x="175" y="572" width="21.1" height="14" rx="3" fill="#1F5A96"/>
 <text x="202.1" y="583.0" fill="#222222" font-size="12" >80 (total 3,290)</text>
-<text x="12.0" y="616.0" fill="#4B4B4B" font-size="11" >Number of conditions in brackets after each group; group total after each median. Each panel has its own scale. Snapshot</text>
-<text x="12.0" y="630.0" fill="#4B4B4B" font-size="11" >2026-11.</text>
+<text x="12.0" y="616.0" fill="#4B4B4B" font-size="11" >Number of conditions in brackets after each category; category total after each median. Each panel has its own scale.</text>
+<text x="12.0" y="630.0" fill="#4B4B4B" font-size="11" >Snapshot 2026-11.</text>
 </svg>
