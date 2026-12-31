@@ -18,16 +18,13 @@ Exit codes: 0 done; 2 partial (outputs written, `complete: false` or see the man
 3 skipped because a required key is absent (OpenAlex only; `--allow-unkeyed` for small tests);
 1 error.
 
-Repo placement: `scripts/`, `tests/`, this file as `scripts/README.md`,
-`workflows/collector_smoke.yml` under `.github/workflows/`. Add the lines in `gitignore.txt`
-to `.gitignore`.
-
 ## Status
 
-The offline tests pass on synthetic fixtures. **No collector has run against a live API yet**
-(the build sandbox's network settings block the data hosts), so there are no real row counts,
-and response field names (above all in the EMA JSON file) are taken from documentation.
-`collector_smoke.yml` runs all three live in GitHub Actions and prints row counts.
+The monthly GitHub Actions workflow ([`monthly_refresh.yml`](../.github/workflows/monthly_refresh.yml))
+runs these collectors against the live sources on the 2nd of each month, and can be started by
+hand. The first published snapshot, 2026-11, came from that workflow. Row counts are in each
+snapshot's `source_rows.csv` and manifests. The offline tests use synthetic fixtures;
+`collector_smoke.yml` runs small live checks.
 
 ## When a monthly run publishes
 

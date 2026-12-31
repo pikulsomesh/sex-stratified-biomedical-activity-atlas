@@ -40,7 +40,6 @@ States. WHO has not endorsed this project.
 | Gates Foundation committed grants | The [terms of use](https://www.gatesfoundation.org/terms-of-use) limit use to noncommercial and internal purposes and bar copying, distribution, derived works and automated collection. Their wording also bars linking. | Committed grants database on gatesfoundation.org |
 | Institute for Health Metrics and Evaluation (IHME) burden results | The [free user agreement](https://www.healthdata.org/Data-tools-practices/data-practices/ihme-free-charge-non-commercial-user-agreement) excludes for-profit organisations and their employees and bars redistribution. Not used at all. | IHME |
 | India: Central Drugs Standard Control Organization (CDSCO) records | [Copyright policy](https://cdsco.gov.in/opencms/opencms/en/Copyright-Policy/): no reproduction without permission. Not collected. | cdsco.gov.in |
-| India: Department of Science and Technology grant directory | Website copyright policy unread (page did not load). Not collected. | dst.gov.in |
 
 ## Classifications, identifiers and maps
 

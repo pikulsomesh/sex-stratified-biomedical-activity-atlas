@@ -270,9 +270,12 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
                              ("grant_funder", "funder_country")):
         placed = [{**r, field: r[field] or "unknown"} for r in grants]
         for key, count, members in group_count(placed, ["condition_id", field], count_grants):
+            # One source: its manifest holds the queries. Several: the folder of manifests.
+            found = {m["source"] for m in members}
+            link = manifest_ref + (f"{found.pop()}.manifest.json" if len(found) == 1 else "")
             countries.append({"snapshot_id": month, "condition_id": key["condition_id"],
                               "dimension": dimension, "country": key[field],
-                              "count": count, "source_url": manifest_ref})
+                              "count": count, "source_url": link})
     topics = []
     for cid, members in sorted(papers.topics.items()):
         for r in sorted(members, key=lambda r: -int(r["count"]))[:10]:

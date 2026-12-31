@@ -107,3 +107,11 @@ def test_drug_label_search_is_ascii_only():
 def test_prevention_disclaimers_are_negations():
     text = "Diuretics do not prevent development of toxemia of pregnancy and there is no satisfactory evidence."
     assert common.analyse_indication(text, common.term_regex(["toxemia of pregnancy"]))["negated"]
+
+
+def test_every_paper_query_variant_searches_the_same_terms():
+    from pipeline_common import load_conditions
+    import fetch_openalex
+    for condition in load_conditions():
+        used = {tuple(fetch_openalex.build_query(condition, v)[1]) for v in fetch_openalex.VARIANTS}
+        assert len(used) == 1, condition["id"]

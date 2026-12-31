@@ -8,7 +8,9 @@ authors:
     affiliation: "Independent Researcher"
 abstract: >-
   A descriptive, reproducible observatory of public biomedical activity records
-  (research papers, drug approvals and grants) by sex terms, condition and
+  (research papers, drug approvals and grants) by five sex
+  groups of conditions (female anatomy, female-predominant, shared,
+  male-predominant, male anatomy), condition and
   country, with monthly snapshots and a list of data gaps. The MIT license
   covers the code; derived tables and text are under CC BY 4.0; third-party data
   keeps its own terms (see LICENSE-DATA and DATA_SOURCES.md).

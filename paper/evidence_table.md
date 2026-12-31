@@ -18,7 +18,7 @@ Checked 2026-12-30. Reading depth:
 | feldman2019 | Trials | 43,135 articles; 13,165 registry records | Female fraction below prevalence in 7 of 11 categories (study-weighted) | Full |
 | steinberg2021 | Trials | 20,020 US trials, 2000–2020 | Mixed direction by category | Full |
 | dekker2021 | Trials / EMA | 22 dossiers, 2011–2015 approvals | Women 41% of phase III patients | Full |
-| zaaijer2026 | Approvals | 195 FDA drugs, 2015–2023 | 1.5 times the approvals for female-predominant indications; 67% met or exceeded expected female participation | Full (end cut) |
+| zaaijer2026 | Approvals | 195 FDA drugs, 2015–2023 | 1.5 times the approvals for female-predominant indications; 5.5 times for female-specific against male-specific; in 67% of pivotal trials female enrollment exceeded or did not differ significantly from the expected share | Full (end cut) |
 | bird2026 | Trials / commentary | Commentary on the evidence base for women | 41.2% female in 1,433 trials (second-hand from Sosinsky 2022) | Full |
 | patwardhan2024 | Burden by sex | GBD 2021, 20 leading causes, 1990–2021 | Male rates higher for 13 causes, female for 7 | Full |
 | hong2022 | Labeling | 39 approvals, 2019–2020 | Sex-stratified safety in 1 of 39 labels | Full |
@@ -43,10 +43,10 @@ Checked 2026-12-30. Reading depth:
 | head2016 | Funders | 7,398 UK awards, 1997–2013 | Hand classification of awards | Full |
 | evans2014 | Burden vs output | 111 conditions | Global burden weakly related to output | Full |
 | yegros2020 | Burden vs output | 134 diseases | Output concentrated on high-income burden | Full |
-| schmallenbach2025 | Burden vs output | 8.6M publication links, 1999–2021 | LLM mapping; no sex stratification | Full (end cut) |
+| schmallenbach2025 | Burden vs output | 8.6 million publications, 1999–2021 | LLM mapping; no sex stratification | Full (end cut) |
 | lerchenmuller2026 | Burden vs output by sex (preprint) | 8M+ publications, 125 causes | Closer alignment with mortality than disability | Partial (preprint landing page) |
 | whoobservatory2026 | Observatory | Grants, 2023 | 13 reporting funders; one disease focus per grant | Full |
-| wefradar2026 | Observatory | 10 conditions plus prostate | Closest in number of dimensions | Full |
+| wefradar2026 | Observatory | 10 conditions plus prostate | Closest in number of dimensions; counts launches, funding by region, no update schedule stated (rechecked 2026-12-31) | Full |
 | wefwhit2026 | Observatory | Public tracker | Nine initial conditions | Partial (news story, not the platform) |
 | vasilevsky2026 | Taxonomy | Mondo | Cross-vocabulary disease terms | Abstract |
 | gbd2024 | Taxonomy / burden | GBD 2021 | 371 diseases and injuries | Partial (used for scope only) |
@@ -66,7 +66,7 @@ Checked 2026-12-30. Reading depth:
 ## Notes
 
 - zaaijer2026, bird2026 and patwardhan2024 did not load through the web fetch tool and were opened in a desktop browser on 2026-12-30. For zaaijer2026 the text was cut partway through the Methods.
-- zaaijer2026 reports two ratios: 1.5 times (female-predominant against male-predominant indications) and 5.5 times (women-specific against male-specific indications). Only the first is quoted.
+- zaaijer2026 reports two ratios: 1.5 times (female-predominant against male-predominant indications) and 5.5 times (women-specific against male-specific indications). Both are quoted. Its 67% figure includes trials with no significant difference from the expected share.
 
 ## Not covered
 

@@ -11,8 +11,10 @@ biomedical activity, refreshed monthly.
 
 The atlas organizes public records along six dimensions:
 
-1. **Sex/gender category:** female predominant or specific, male predominant or
-   specific, shared or sex neutral, and unassigned or missing.
+1. **Sex group of the condition:** female anatomy, female-predominant, shared,
+   male-predominant and male anatomy, assigned by one published rule
+   ([`config/sex_mapping.csv`](config/sex_mapping.csv)). Whether a record itself
+   mentions sex is reported separately, as a secondary measure.
 2. **Condition:** 100 core conditions to start, expandable to 1,000. Cancers are
    reported by type (for example breast, prostate, colorectal and lung), never
    as one pooled "cancer" row in the primary tables.
@@ -79,6 +81,7 @@ python scripts/fetch_openalex.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_fda.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_grants.py --month 2026-11 --out data/raw/2026-11/rows
+python scripts/fetch_india.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/normalize_and_join.py --month 2026-11
 python scripts/build_metrics.py --month 2026-11
 python scripts/build_country_table.py --month 2026-11

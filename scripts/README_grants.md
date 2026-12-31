@@ -16,24 +16,13 @@ No API keys are needed.
 
 ## Status
 
-The offline tests pass on synthetic fixtures. **No source has been queried live**: the build
-sandbox's network settings block the grant hosts and the ECB, so there are no real row
-counts yet. URLs, field names and column names come from documentation and public code.
-A parser that does not find its fields fails that source and writes no CSV.
-`workflows/grants_smoke.yml` runs every source live in GitHub Actions for two narrow
-conditions; run it before the first full refresh.
-
-## Repository placement
-
-| Here | In the repository |
-|---|---|
-| `scripts/fetch_grants.py` | `scripts/` (next to `atlas_common.py`) |
-| `tests/test_grants.py` | `tests/` |
-| `config/grant_smoke_conditions.json` | `config/` |
-| `workflows/grants_smoke.yml` | `.github/workflows/` |
-| `README.md` | `scripts/README_grants.md` |
-
-Add `openpyxl` to the requirements. `data/raw/` (resume cache) stays gitignored.
+The monthly GitHub Actions workflow ([`monthly_refresh.yml`](../.github/workflows/monthly_refresh.yml))
+runs this collector live each month for NIH RePORTER, UKRI, CORDIS, Wellcome and 360Giving. The
+Gates Foundation is off by default and is not collected. `fetch_india.py` runs in the same
+workflow and reads the Indian government's 2022-23 project directory for the country table.
+Record counts are in each snapshot's `source_rows.csv` and manifests. A parser that does not
+find its fields fails that source and writes no CSV. The offline tests use synthetic fixtures;
+`grants_smoke.yml` runs the sources live for two narrow conditions.
 
 ## Output
 
@@ -63,12 +52,12 @@ months can be exchange-rate movement alone. No inflation adjustment.
 ### Counting rules
 
 - A grant matching several conditions appears once under each (`n_conditions_matched`).
-  Do not sum across conditions.
+  A sum over conditions counts condition-grant pairs, not grants.
 - NIH rows are award-years; count projects by distinct `grant_id`. Subproject rows carry no
   money because the parent award already includes it.
 - Matching is the condition name and synonyms in title plus abstract or description
-  (Gates: the one-line purpose). Upper-case synonyms of four letters or fewer are ignored,
-  and a plural-only mention does not match. A match means the term appears, not that the
+  (Gates: the one-line purpose). Upper-case abbreviations of four letters or
+  fewer are ignored unless `config/condition_terms.json` allows them, and plurals match. A match means the term appears, not that the
   grant is mainly about the condition.
 - `recipient_country` is as the source publishes it: ISO-2 for CORDIS, English names for
   NIH and Gates, blank for UKRI. Normalise against `config/countries.json` when joining.
@@ -77,10 +66,10 @@ months can be exchange-rate movement alone. No inflation adjustment.
 
 ## Licenses
 
-**None of these terms pages could be read from the build sandbox.** Confirm each before the
-first public release.
+The terms as read at each source, with the credit to give, are in
+[`DATA_SOURCES.md`](../DATA_SOURCES.md), which takes precedence over this summary.
 
-| Source | Expected license | Written by default |
+| Source | License | Written by default |
 |---|---|---|
 | NIH RePORTER | US government work, public domain; abstracts not stored | rows |
 | UKRI Gateway to Research | Open Government Licence v3.0, with attribution | rows |
@@ -95,7 +84,8 @@ first public release.
 - No open, machine-readable source for company (`private`) grants is collected, so that
   funder type is empty. Dimensions and Lens are commercial options; neither is used and no
   account was created.
-- No Japanese, Chinese, Indian, Canadian or Australian funder yet.
+- No Japanese, Chinese, Canadian or Australian funder yet. India is read by `fetch_india.py`
+  (one directory year, project titles only) and feeds only the country table.
 - CORDIS covers Horizon 2020 and Horizon Europe only.
 - UKRI and CORDIS publish no monthly change feed; incremental mode filters on start or
   signature date and misses late-published awards. Use full snapshots for trends.

@@ -4,7 +4,7 @@ This section states how records are found, what each check measures and how to r
 
 ### Condition terms
 
-Each condition is searched by its name and synonyms from the condition list. A name with a bracketed part is searched as two phrases. For names ending in "cancer", the forms "... carcinoma", "... neoplasm" and "cancer of the ..." are added; this is a rule of this project, not taken from a published filter, and the `name_only` count shows what the synonyms and added forms contribute. Approval and grant matching also accepts a plural "s". Sources map diseases differently: one study reported 94.9% article-level accuracy for a large language model and 67.0% for a code crosswalk [@schmallenbach2025], so matching is checked rather than assumed.
+Each condition is searched by its name and synonyms from the condition list. A name with a bracketed part is searched as two phrases. For names ending in "cancer", the forms "... carcinoma", "... neoplasm" and "cancer of the ..." are added; this is a rule of this project, not taken from a published filter, and the `name_only` count shows what the synonyms and added forms contribute. Approval and grant matching also accepts a plural "s". Sources map diseases differently: one study reported 94.9% article-level accuracy for a large language model and 67.0% for a code crosswalk, both checked for cardiovascular diseases only [@schmallenbach2025], so matching is checked rather than assumed.
 
 For PubMed, each condition with a MeSH identifier is also searched by its heading, which by default includes narrower headings [@nlmretrieval]. Phrases are searched as adjacent words in any order. The counts give the recall and precision of the text terms measured against MeSH indexing. Indexing is not ground truth: it has been automated for all MEDLINE journals since April 2022, with human review of selected sets [@nlmindexfaq], so results are also split at 2022.
 
@@ -31,6 +31,6 @@ Grant records count a sex when its words appear in the title, at least four time
 ### Reporting rules
 
 - Give numerator and denominator with every share.
-- Do not add counts across conditions: one record can match several. NIH states the same for its own spending categories [@nihrcdc2026].
+- Lead with per-condition counts and the median condition of each group. One record can match several conditions, so a sum over conditions counts condition-record pairs, not unique records. Where a sum is shown, say so beside it, leave out conditions nested inside another listed condition, and never present it as a total of papers, products or grants. The US National Institutes of Health likewise notes that its own spending categories overlap and cannot be added [@nihrcdc2026].
 - Keep "mentioned", "subjects recorded" and "analysed" in separate columns [@woitowich2020; @garciasifuentes2021].
 - Say that the atlas counts records, not participants. In earlier trial work, results differed between counting each study once and counting each participant once [@feldman2019].

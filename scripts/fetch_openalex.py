@@ -64,7 +64,12 @@ def build_query(condition: dict, variant: str) -> tuple[str, list[str]]:
     excluded = [common.clean_term(t) for t in lists.get("openalex_exclude", [])]
     broad = {t.lower() for t in lists.get("openalex_broad", [])} if excluded else set()
 
-    def assemble(chosen):
+    # Every variant of a condition must search the same terms, so the length limit
+    # is applied with the longest suffix of any variant, not with this variant's own.
+    longest = max(("".join(f" AND {SEX_QUERIES[n]}" for n in suffix)
+                   for suffix in [*VARIANTS.values(), *SENSITIVITY_VARIANTS.values()]), key=len)
+
+    def assemble(chosen, extra=extra):
         plain = [t for t in chosen if t.lower() not in broad]
         narrowed = [t for t in chosen if t.lower() in broad]
         parts = [any_of(plain)] if plain else []
@@ -74,7 +79,7 @@ def build_query(condition: dict, variant: str) -> tuple[str, list[str]]:
 
     used = []
     for term in terms:
-        if used and len(assemble([*used, term])) > MAX_QUERY_CHARS:
+        if used and len(assemble([*used, term], longest)) > MAX_QUERY_CHARS:
             break
         used.append(term)
     return assemble(used), used

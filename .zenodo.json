@@ -1,7 +1,7 @@
 {
   "title": "Sex-Stratified Biomedical Activity Atlas",
   "upload_type": "dataset",
-  "description": "A descriptive, reproducible observatory of public biomedical activity records (research papers, drug approvals and grants) by sex terms, condition and country, with monthly snapshots and a list of data gaps.",
+  "description": "A descriptive, reproducible observatory of public biomedical activity records (research papers, drug approvals and grants) by five sex groups of conditions (female anatomy, female-predominant, shared, male-predominant, male anatomy), condition and country, with monthly snapshots and a list of data gaps.",
   "creators": [
     {
       "name": "Mohapatra, Somesh",
