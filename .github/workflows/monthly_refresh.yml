@@ -135,6 +135,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      # The typeface of the paper's figures (same widths as Arial), so a monthly run draws them alike.
+      - run: fc-list | grep -qi "liberation sans" || (sudo apt-get update -q && sudo apt-get install -y -q fonts-liberation)
       - uses: actions/download-artifact@v4
         with:
           pattern: rows-*

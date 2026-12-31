@@ -12,7 +12,7 @@
   /* Amounts with no sex meaning */
   --amount: #4B4B4B; --amount-soft: #DADADA;
   /* Map: record counts, one hue, light to dark */
-  --m1: #CBDDF0; --m2: #A9C5E4; --m3: #86ABD6; --m4: #6390C5; --m5: #4176B0; --m6: #1F5A96; --m7: #143F6D; --m8: #092241;
+  --m1: #F6E3E6; --m2: #EBC0C6; --m3: #D88A96; --m4: #C4586A; --m5: #A31F34; --m6: #8A0F25; --m7: #750014; --m8: #45000C;
   /* The five condition groups: anatomy in full strength, predominance in the light tint. */
   --fa: #750014; --fp: #D88A96; --sh: #8A8B8C; --mp: #8FB3D9; --ma: #17467A;
   --on-fa: #FFFFFF; --on-fp: #1B1B1B; --on-sh: #111111; --on-mp: #111111; --on-ma: #FFFFFF;
@@ -27,7 +27,7 @@
   --accent: #D1475C; --accent-text: #D88A96; --link: #8FB3D9; --focus: #8FB3D9;
   --s-female: #D24A5E; --s-male: #5B8FD0; --s-both: #C2C0BF; --s-none: #454545; --g1: #C2C0BF; --g2: #8A8B8C; --g3: #5A5A5A;
   --amount: #B4B4B4; --amount-soft: #3A3A3A;
-  --m1: #2A405C; --m2: #36557C; --m3: #436B9D; --m4: #5082BF; --m5: #6E9DD6; --m6: #95BAE6; --m7: #BED6F1; --m8: #EAF3FC;
+  --m1: #4A1C24; --m2: #66232F; --m3: #85293A; --m4: #A63247; --m5: #C8455A; --m6: #DD7484; --m7: #EDAAB4; --m8: #FAE1E5;
   --fa: #D24A5E; --fp: #EDB3BC; --sh: #8A8B8C; --mp: #BDD5F0; --ma: #5B8FD0;
   --on-fa: #111111; --on-fp: #111111; --on-sh: #111111; --on-mp: #111111; --on-ma: #111111;
   --zero: #161616; --nc-bg: #222222; --nc-line: #5A5A5A; --sea: #131313;
@@ -69,7 +69,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--link); text-
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
 h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.25; }
-h1 { border-left: 4px solid var(--accent); padding-left: 12px; font-size: 1.65em; margin: 4px 0 8px; }
+h1 { font-size: 1.65em; margin: 4px 0 8px; }
 h2 { font-size: 1.15em; margin: 0 0 4px; }
 h3 { font-size: 1em; margin: 12px 0 4px; }
 .lede { max-width: 72ch; color: var(--muted); margin: 0 0 8px; }

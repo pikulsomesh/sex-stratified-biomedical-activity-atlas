@@ -100,7 +100,7 @@ Each cell gives the category total, with the median per condition in brackets. T
 | Male-predominant | 31 | 1,183,078 (22,541) | 136 (2) | 52 (0) | 40,085 (522) |
 | Male, by anatomy | 5 | 90,198 (8,315) | 20 (0) | 21 (0) | 3,290 (80) |
 
-![Median records per condition, by category, 2022 to 2025](figures/sex_groups.svg)
+![Conditions shared by both sexes have the highest median publications and grant-years, and conditions of male anatomy the lowest. Median records per condition, by category, 2022 to 2025. Each bar is the median; its label gives the median and, in parentheses, the category total. The number after a category is its number of conditions. Each panel has its own scale. Snapshot 2026-11.](figures/sex_groups.svg "Median records per condition, by category, 2022 to 2025")
 
 Group medians depend on where the cutoff is set and on whose rates are used. Medians per condition, 2022 to 2025:
 
@@ -193,7 +193,7 @@ The United States has the largest share of any country: 22.3% of condition-publi
 
 A record counts once for each country it lists, so percentages can add to more than 100.
 
-![Author affiliation country, publications, 2000 to 2026, world map](figures/papers_by_country_map.svg)
+![The United States has the most condition-publication pairs. Author affiliation country, publications, 2000 to 2026, by country; a record counts once for each country it lists. White means none found; gray shapes have no country code. Not adjusted for population. k, thousand; M, million. Map: Natural Earth. Snapshot 2026-11.](figures/papers_by_country_map.svg "Author affiliation country, publications, 2000 to 2026, world map")
 
 **Grant recipient country, grants, 1998 to 2027.**
 
@@ -215,7 +215,7 @@ A record counts once for each country it lists, so percentages can add to more t
 
 UK Research and Innovation records no recipient country, so its grants count as "No country recorded".
 
-![Grant recipient country, grants, 1998 to 2027, world map](figures/grants_by_country_map.svg)
+![The United States has the most condition-grant pairs. Grant recipient country, grants, 1998 to 2027, by country; a record counts once for each country it lists. White means none in the funders collected; gray shapes have no country code. Not adjusted for population. k, thousand; M, million. Map: Natural Earth. Snapshot 2026-11.](figures/grants_by_country_map.svg "Grant recipient country, grants, 1998 to 2027, world map")
 
 ### 4.6 Records that mention sex
 
@@ -235,6 +235,8 @@ Most records name neither sex. The table covers the 85 conditions that are not t
 ### 4.7 Female-linked and male-linked conditions relative to burden
 
 With each measure divided by the burden of its own region (US for NIH and FDA, EU for EU medicines, global for publications), none of the 44 median and pooled multiples that can be estimated differs from random relabeling at the 5% level, and each of their 95% intervals includes 1. The intervals are wide, so these results do not show that the two sides are equal.
+
+![With each measure divided by its own region’s burden, every median interval includes 1. Median female-to-male multiple per unit of burden with its 95% interval, for definitions A to D. Circles use the measure’s own burden region and squares the other region (global in place of US and EU, US in place of global). Right of the dashed line, the female-linked side has more activity per unit of burden. Arrowheads mark intervals that run past the axis. n/e, not estimable, because the interval has no upper limit.](figures/multiples.svg "Female-to-male multiples per unit of burden")
 
 Median female-to-male multiple per unit of burden (95% interval):
 

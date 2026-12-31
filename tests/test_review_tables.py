@@ -5,10 +5,11 @@ import sys
 from pathlib import Path
 
 import pytest
+from matplotlib.colors import to_hex
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import figure_style as fs  # noqa: E402
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT / "paper")]
+import figures as fs  # noqa: E402
 import pipeline_common as pc  # noqa: E402
 import render_paper  # noqa: E402
 from test_pipeline import MONTH, make_root, run  # noqa: E402
@@ -82,16 +83,29 @@ def test_map_steps_and_colors_match_the_website():
     assert [int(c) for c in cuts.split(",")] == fs.CUTS
     assert json.loads(re.search(r"const CLASSES = (\[.*?\]);", script).group(1)) == fs.CLASSES
     styles = (ROOT / "docs" / "style.css").read_text(encoding="utf-8")
-    assert re.findall(r"--m[1-8]: (#\w{6})", styles)[:8] == fs.RAMP
-    svg = fs.world_map("t", {"US": 1_200_000, "FR": 300_000}, "n", white="none here")
-    assert svg.count(f'fill="{fs.RAMP[7]}"') >= 2 and "White = none here" in svg
+    assert re.findall(r"--m[1-8]: (#\w{6})", styles)[:8] == fs.style.RAMP
+    assert [fs.map_fill(v) for v in (0, 1, 1_200_000)] == ["#FFFFFF", fs.style.RAMP[0], fs.style.RAMP[7]]
+    figure = fs.world_map({"US": 1_200_000, "FR": 300_000})
+    drawn = {to_hex(p.get_facecolor()).upper() for axes in figure.axes for p in axes.patches}
+    assert {fs.style.RAMP[6], fs.style.RAMP[7]} <= drawn
 
 
 def test_bars_use_one_solid_color_per_sex_group():
     assert [fs.group_fill(g) for g in render_paper.GROUPS] == [
         fs.RED, fs.RED, fs.GRAY, fs.BLUE, fs.BLUE]
-    svg = fs.group_chart("t", [("Papers", [("Female, by anatomy (8)", 0.5, 5)])], "n")
-    assert "0.5 (total 5)" in svg and "pattern" not in svg
+    figure = fs.group_chart([("Papers", [("Female, by anatomy (8)", 0.5, 5)])])
+    axes = figure.axes[0]
+    assert "0.5 (5)" in [t.get_text() for t in axes.texts] and not any(p.get_hatch() for p in axes.patches)
+
+
+def test_comparison_figure_draws_every_estimate_and_words_its_takeaway():
+    data = fs.comparison_data()
+    figure = fs.ratio_chart(data)
+    medians = [c for c in data["comparisons"] if c["estimator"] == "median"]
+    shown = sum(c["high"] is not None and c["ratio"] is not None for c in medians)
+    points = sum(line.get_marker() in ("o", "s") for axes in figure.axes[:4] for line in axes.lines)
+    assert len(figure.axes) == 5 and points == shown
+    assert fs.ratio_caption(data).startswith("With each measure divided by its own region")
 
 
 def test_stricter_grant_count_is_blank_unless_every_row_has_it():

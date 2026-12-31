@@ -7,10 +7,14 @@ import collections
 import datetime
 import re
 import statistics
+import sys
 from pathlib import Path
 
 import pipeline_common as pc
-from figure_style import group_chart, median_text, world_map
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "paper"))
+import style  # noqa: E402
+from figures import group_chart, median_text, world_map  # noqa: E402
 
 BEGIN, END = "<!-- BEGIN:results -->", "<!-- END:results -->"
 # The table of every condition. The section is added at the end of the manuscript if absent.
@@ -303,17 +307,19 @@ def results(month: str, folder: Path, figures: Path) -> str:
             row.append(f"{cell(sum(values))} ({median_text(statistics.median(values))})"
                        if values else "n/c")
         body.append(row)
-    out += leading_categories(panels)
+    leading = leading_categories(panels)
+    out += leading
     out.append("Each cell gives the category total, with the median per condition in brackets. "
                "Totals add condition-record pairs, so a few large conditions can dominate a "
                "category.")
     out.append(table(["Category of condition", "Conditions", *measures], body))
     if panels:
         title = f"Median records per condition, by category, {WINDOW[0]} to {WINDOW[1]}"
-        (figures / "sex_groups.svg").write_text(group_chart(title, list(panels.items()),
-            "Number of conditions in brackets after each category; category total after each "
-            "median. Each panel has its own scale. " + note), encoding="utf-8")
-        out.append(f"![{title}](figures/sex_groups.svg)")
+        style.save(group_chart(list(panels.items())), figures / "sex_groups.svg")
+        caption = " ".join([*leading, f"{title}. Each bar is the median; its label gives the median and, in "
+                            "parentheses, the category total. The number after a category is its number of "
+                            "conditions. Each panel has its own scale.", note])
+        out.append(f'![{caption}](figures/sex_groups.svg "{title}")')
     out += sensitivity(summary, measures, nested)
 
     out += funders(grants, nested)
@@ -359,11 +365,14 @@ def results(month: str, folder: Path, figures: Path) -> str:
         if grant:
             out += no_recipient_note(coverage)
         placed = {code: n for code, n in counter.items() if len(code) == 2 and code != "EU"}
-        (figures / f"{slug}_map.svg").write_text(
-            world_map(title, placed, f"{unit}; a record counts once for each country. " + note,
-                      white="none in the funders collected" if grant else "none found"),
-            encoding="utf-8")
-        out.append(f"![{title}, world map](figures/{slug}_map.svg)")
+        style.save(world_map(placed), figures / f"{slug}_map.svg")
+        lead = country_name(max((c for c in placed), key=lambda c: (placed[c], c)))
+        lead = f"The {lead}" if lead.startswith("United ") else lead
+        white = "none in the funders collected" if grant else "none found"
+        caption = (f"{lead} has the most {unit.lower()}. {title}, by country; a record counts once for each "
+                   f"country it lists. White means {white}; gray shapes have no country code. Not adjusted "
+                   f"for population. k, thousand; M, million. Map: Natural Earth. {note}")
+        out.append(f'![{caption}](figures/{slug}_map.svg "{title}, world map")')
 
     out.append("### 4.6 Records that mention sex")
     # Sex words say little about a condition tied to one sex by anatomy or pregnancy.

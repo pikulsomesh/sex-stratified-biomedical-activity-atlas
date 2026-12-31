@@ -15,9 +15,14 @@ import argparse
 import collections
 import csv
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "paper"))
+import figures  # noqa: E402
+import style  # noqa: E402
+FIGURE_NAME = "Female-to-male multiples per unit of burden"
 BEGIN, END = "<!-- BEGIN:comparisons -->", "<!-- END:comparisons -->"
 DEFS = [("A", "A female anatomy vs male anatomy", "Sex organs and pregnancy"),
         ("B", "B female anatomy + breast vs male anatomy", "The same, plus breast cancer"),
@@ -192,6 +197,7 @@ def paper_section(d: dict, results: Path) -> str:
         "### 4.7 Female-linked and male-linked conditions relative to burden", "",
         finding_sentence(d, main, below, apart)
         + " The intervals are wide, so these results do not show that the two sides are equal.", "",
+        f'![{figures.ratio_caption(d)}](figures/multiples.svg "{FIGURE_NAME}")', "",
         "Median female-to-male multiple per unit of burden (95% interval):", "",
     ]
     md += table(head, rows("main"))
@@ -230,6 +236,8 @@ def main():
         at = text.index("## 5. ")
         text = text[:at] + block + "\n\n" + text[at:]
     paper.write_text(text, encoding="utf-8")
+    (args.repo / "paper" / "figures").mkdir(exist_ok=True)
+    style.save(figures.ratio_chart(data), args.repo / "paper" / "figures" / "multiples.svg")
     print(f"{data['tests_below_5_percent']} of {data['tests']} main comparisons below p 0.05")
 
 
