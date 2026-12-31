@@ -155,19 +155,20 @@ FAKE_GH = """#!/bin/sh
 echo "$@" >> "$LOG"
 case "$1 $2" in
   "pr create") echo https://example.invalid/pr/1 ;;
-  "pr view") echo "$STATE" ;;
+  "pr view") echo MERGED ;;
+  api*) echo "$RESULT" ;;
 esac
 """
 
 
-def run_merge_step(tmp_path, state: str):
+def run_merge_step(tmp_path, result: str):
     bin_dir, repo, origin = tmp_path / "bin", tmp_path / "work", tmp_path / "origin.git"
     bin_dir.mkdir()
     for name, body in (("gh", FAKE_GH), ("sleep", "#!/bin/sh\n")):
         (bin_dir / name).write_text(body)
         (bin_dir / name).chmod(0o755)
     env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
-           "LOG": str(tmp_path / "gh.log"), "STATE": state, "MONTH": MONTH,
+           "LOG": str(tmp_path / "gh.log"), "RESULT": result, "MONTH": MONTH,
            "GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_REPOSITORY": "o/r"}
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com"]
     subprocess.run([*git, "init", "-q", "--bare", str(origin)], check=True)
@@ -180,16 +181,24 @@ def run_merge_step(tmp_path, state: str):
     return done, (tmp_path / "gh.log").read_text()
 
 
-def test_deploys_only_when_the_pull_request_merged(tmp_path):
-    done, log = run_merge_step(tmp_path, "MERGED")
+def test_merges_only_after_the_checks_status_succeeds(tmp_path):
+    done, log = run_merge_step(tmp_path, "success")
     assert done.returncode == 0, done.stdout + done.stderr
-    assert log.index("workflow run ci.yml") < log.index("pr merge --auto") < log.index("pages.yml")
+    assert log.index("workflow run ci.yml") < log.index("pr merge") < log.index("pages.yml")
 
 
-def test_no_plain_merge_when_the_pull_request_stays_open(tmp_path):
-    done, log = run_merge_step(tmp_path, "OPEN")
+@pytest.mark.parametrize("result", ["failure", ""])
+def test_leaves_the_pull_request_open_without_a_pass(tmp_path, result):
+    done, log = run_merge_step(tmp_path, result)
     assert done.returncode == 1
-    assert log.count("pr merge") == 1 and "pages.yml" not in log
+    assert "pr merge" not in log and "pages.yml" not in log
+
+
+def test_dispatched_checks_report_under_the_required_name():
+    jobs = workflow("ci.yml")["jobs"]
+    assert jobs["report"]["needs"] == "checks"
+    assert jobs["report"]["permissions"] == {"statuses": "write"}
+    assert "context=checks" in jobs["report"]["steps"][0]["run"]
 
 
 def test_required_sources_stop_the_job_and_optional_ones_do_not():
