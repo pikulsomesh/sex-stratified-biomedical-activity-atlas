@@ -13,6 +13,7 @@
   <a href="#/overview" class="brand">Sex-Stratified Biomedical Activity Atlas</a>
   <nav aria-label="Views">
     <a href="#/overview">Overview</a>
+    <a href="#/mapping">Sex mapping</a>
     <a href="#/conditions">Conditions</a>
     <a href="#/map">World map</a>
     <a href="#/burden">Funding<span class="long"> by country</span></a>
@@ -27,7 +28,7 @@
   <form id="filter-form">
     <fieldset class="f-group">
       <legend class="f-head">Condition</legend>
-      <label class="f-sub">Category of condition <select id="f-bucket" name="bucket"></select></label>
+      <label class="f-sub">Sex category of condition <select id="f-bucket" name="bucket"></select></label>
       <label class="f-sub">Group <select id="f-group" name="group">
         <option value="">All 100 conditions</option>
         <option value="cancer">30 cancer types</option>
@@ -36,8 +37,8 @@
       <label class="f-sub">One condition <select id="f-condition" name="condition"></select></label>
     </fieldset>
     <fieldset class="f-group">
-      <legend class="f-head">Sex terms on the record</legend>
-      <label class="f-sub">Named on the record <select id="f-record" name="record"></select></label>
+      <legend class="f-head">Records that mention sex</legend>
+      <label class="f-sub">Terms named on the record <select id="f-record" name="record"></select></label>
     </fieldset>
     <fieldset class="f-group">
       <legend class="f-head">Years</legend>

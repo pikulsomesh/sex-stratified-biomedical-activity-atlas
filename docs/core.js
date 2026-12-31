@@ -18,7 +18,14 @@
     unassigned_or_missing: "No sex term",
   };
   A.SHORT = { female_predominant_or_specific: "female", male_predominant_or_specific: "male", shared_or_sex_neutral: "both", unassigned_or_missing: "none" };
-  A.BASIS = { anatomical: "anatomical", prevalence_skew: "prevalence skew", none: "no restriction or imbalance applied" };
+  /* How each condition's sex category was decided. */
+  A.BASIS = {
+    anatomical: "anatomy or pregnancy", burden_rate: "WHO rate ratio",
+    cited_ratio: "cited source with a figure", cited_statement: "cited source, no figure",
+    user_correction: "author's correction", no_evidence: "no evidence found",
+    prevalence_skew: "documented imbalance", none: "no restriction or imbalance",
+  };
+  A.basisOf = (c) => A.BASIS[c.sex_rule_basis] || A.BASIS[c.sex_basis] || c.sex_basis;
   A.FUNDERS = ["government", "private", "philanthropic"];
   A.GRANT_SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"];
   A.SOURCES = {
@@ -71,6 +78,8 @@
     const list = Array.isArray(catalogue) ? catalogue : catalogue.conditions;
     A.data.conditions = list.map((c) => ({ ...c, is_cancer: c.is_cancer === true || c.is_cancer === "true" }));
     A.data.byId = new Map(A.data.conditions.map((c) => [c.id, c]));
+    /* Added when the site is built; never in the repository. */
+    A.data.ratios = await getJSON("data/sex_ratios.json").catch(() => null);
     const summary = await getJSON("data/condition_summary.json");
     if (!summary) { A.data.state = "none"; return; }
     const rest = await Promise.all(A.TABLES.slice(1).map((t) => getJSON(`data/${t}.json`)));

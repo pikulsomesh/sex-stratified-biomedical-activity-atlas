@@ -98,14 +98,15 @@
 
   /* ---------- sex terms: one 100% bar per kind of record ---------- */
   function swatch(cls) { return svg("svg", { width: 14, height: 14, "aria-hidden": "true" }, svg("rect", { class: cls, x: 1, y: 1, width: 12, height: 12, rx: 2 })); }
-  C.sexLegend = function (extra) {
+  C.sexLegend = function (extra, labels = A.RECORD, buckets = A.BUCKETS) {
     return el("ul", { class: "legend" },
-      A.BUCKETS.map((b) => el("li", null, swatch("seg-" + b), A.RECORD[b])),
+      buckets.map((b) => el("li", null, swatch("seg-" + b), labels[b])),
       extra === false ? null : el("li", null, swatch("seg-nc"), "Not collected"));
   };
-  C.sexBar = function (name, note, split, unit) {
+  C.sexBar = function (name, note, split, unit, labels = A.RECORD, buckets = A.BUCKETS) {
+    const short = (b) => (A.SHORT[b] === "none" ? "no term" : A.SHORT[b] === "both" && labels !== A.RECORD ? "shared" : A.SHORT[b]);
     const holder = el("div", { class: "sexrow" }, el("div", { class: "name" }, name, el("small", { text: note })));
-    const total = split ? A.BUCKETS.reduce((a, b) => a + split[b], 0) : 0;
+    const total = split ? buckets.reduce((a, b) => a + split[b], 0) : 0;
     const bar = svg("svg", { class: "stack", width: "100%", height: 26, preserveAspectRatio: "none", viewBox: "0 0 1000 26", role: "img" });
     if (!total) {
       bar.setAttribute("aria-label", `${name}: ${split ? "no records" : "not collected"}`);
@@ -114,15 +115,15 @@
       return holder;
     }
     const pct = (v) => (v / total >= 0.001 || !v ? (100 * v / total).toFixed(1) : "<0.1") + "%";
-    bar.setAttribute("aria-label", `${name}: ` + A.BUCKETS.map((b) => `${A.RECORD[b]} ${pct(split[b])}`).join(", "));
+    bar.setAttribute("aria-label", `${name}: ` + buckets.map((b) => `${labels[b]} ${pct(split[b])}`).join(", "));
     let x = 0;
-    for (const b of A.BUCKETS) {
+    for (const b of buckets) {
       const w = 1000 * split[b] / total;
       if (!w) continue;
-      bar.append(svg("rect", { class: "seg-" + b, x: x + 2, y: 3, width: Math.max(w - 4, 1), height: 20, "data-tip": `${name}\n${A.RECORD[b]}: ${A.fmt(split[b])} (${pct(split[b])})` }));
+      bar.append(svg("rect", { class: "seg-" + b, x: x + 2, y: 3, width: Math.max(w - 4, 1), height: 20, "data-tip": `${name}\n${labels[b]}: ${A.fmt(split[b])} (${pct(split[b])})` }));
       x += w;
     }
-    holder.append(bar, el("div", { class: "nums", text: A.BUCKETS.map((b) => `${A.SHORT[b] === "none" ? "no term" : A.SHORT[b]} ${pct(split[b])}`).join(" · ") + ` · ${A.fmt(total)} ${unit}` }));
+    holder.append(bar, el("div", { class: "nums", text: buckets.map((b) => `${short(b)} ${pct(split[b])}`).join(" · ") + ` · ${A.fmt(total)} ${unit}` }));
     return holder;
   };
 

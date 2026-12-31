@@ -7,7 +7,10 @@
   const $ = (id) => document.getElementById(id);
 
   const FILTERS = ["bucket", "group", "condition", "record", "from", "to"];
+  const SEXES = ["female_predominant_or_specific", "male_predominant_or_specific", "shared_or_sex_neutral"];
+  const CATEGORY_LABEL = Object.fromEntries(SEXES.map((b) => [b, A.CATEGORY[b].label]));
   const USES = {
+    mapping: ["bucket", "group", "condition"],
     overview: ["bucket", "group", "condition", "from", "to"],
     conditions: FILTERS,
     condition: ["from", "to"],
@@ -18,8 +21,9 @@
     data: [],
   };
   const REASON = {
-    overview: "The overview already splits records by sex terms.",
-    condition: "This page shows one condition, split by sex terms.",
+    overview: "The overview splits records by the condition's sex category.",
+    condition: "This page shows one condition.",
+    mapping: "The mapping does not change by year or by the words on a record.",
     map: "Country counts are not split by sex terms or year.",
     burden: "Grant records by country are shown for one condition, all years.",
     coverage: "Coverage describes the whole snapshot.",
@@ -63,6 +67,29 @@
   const head = (title, lede) => [el("h1", { text: title }), el("p", { class: "lede", text: lede })];
   const sourcesFor = (ids) => ids.filter((id) => A.data.state !== "ok" || A.usable(id));
 
+  /* Primary view: records grouped by the sex category of the condition they matched. */
+  function categoryPanel(conditions, f) {
+    const rows = [], bars = [];
+    for (const m of A.MEASURES) {
+      let split = null;
+      for (const b of SEXES) {
+        const v = A.sum(conditions.filter((c) => c.sex_bucket === b), m.id, f);
+        if (v !== null) (split = split || Object.fromEntries(SEXES.map((k) => [k, 0])))[b] = v;
+      }
+      bars.push(C.sexBar(m.label, "by the condition matched", split, m.unit, CATEGORY_LABEL, SEXES));
+      if (split) SEXES.forEach((b) => rows.push([m.label, CATEGORY_LABEL[b], split[b], m.unit]));
+    }
+    return C.panel({
+      title: "Records by the sex category of the condition", file: "condition-category",
+      note: "Each condition is mapped to female, male or both by a stated rule; its records count under that category.",
+      body: el("div", null, C.sexLegend(false, CATEGORY_LABEL, SEXES), bars,
+        el("p", { class: "small" }, el("a", { href: hashFor("mapping"), text: "See and correct the mapping" }))),
+      table: { headers: ["Records", "Category of condition", "Count", "Unit"], rows },
+      sources: sourcesFor(["openalex", "fda", "ema", ...A.GRANT_SOURCES]),
+      foot: "A category describes the condition, not the people in a study. Sums count condition-record pairs.",
+    });
+  }
+
   function sexPanel(conditions, f, level) {
     const rows = [], bars = [];
     for (const m of A.MEASURES) {
@@ -71,8 +98,8 @@
       if (split) A.BUCKETS.forEach((b) => rows.push([m.label, A.RECORD[b], split[b], m.unit]));
     }
     return C.panel({
-      title: "Which sex terms do records name?", level, file: "sex-terms",
-      note: "Each record is classed from its own words, not from the condition it matched.",
+      title: "Records that mention sex", level, file: "sex-terms",
+      note: "A secondary measure, read from each record's own words. It does not say which sex a condition relates to.",
       body: el("div", null, C.sexLegend(), bars),
       table: { headers: ["Records", "Sex terms named", "Count", "Unit"], rows },
       sources: sourcesFor(["openalex", "fda", "ema", ...A.GRANT_SOURCES]),
@@ -90,15 +117,15 @@
         el("p", { class: "muted small", text: `${list.length} conditions, ${cancers} of them cancer types` }),
         el("div", { class: "dot-grid" }, list.map((c) => el("a", {
           class: `dot${c.is_cancer ? " cancer" : ""}${shown.has(c.id) ? "" : " off"}`, href: hashFor("condition", c.id),
-          "aria-label": c.name, "data-tip": `${c.name}\nBasis: ${A.BASIS[c.sex_basis] || c.sex_basis}`,
+          "aria-label": c.name, "data-tip": `${c.name}\nDecided by: ${A.basisOf(c)}`,
         }))));
     });
     return C.panel({
-      title: "The condition list", file: "condition-list",
+      title: "Which conditions fall in each category", file: "condition-list",
       note: "One square per condition, grouped by the category of the condition (not by what its records say).",
       body: el("div", null, el("ul", { class: "legend" }, el("li", null, el("span", { class: "key cancer" }), "Cancer type"), el("li", null, el("span", { class: "key" }), "Other condition")), el("div", { class: "dots" }, columns)),
-      table: { headers: ["Condition", "Category", "Basis", "Cancer type"], rows: A.data.conditions.map((c) => [c.name, A.CATEGORY[c.sex_bucket].label, A.BASIS[c.sex_basis] || c.sex_basis, c.is_cancer ? "yes" : "no"]) },
-      foot: "Categories come from anatomy or a documented imbalance; see Data and methods.",
+      table: { headers: ["Condition", "Category", "Decided by", "Cancer type"], rows: A.data.conditions.map((c) => [c.name, A.CATEGORY[c.sex_bucket].label, A.basisOf(c), c.is_cancer ? "yes" : "no"]) },
+      foot: "Categories come from anatomy, a rate ratio or a cited source; see Sex mapping.",
     });
   }
 
@@ -113,7 +140,7 @@
     const countries = A.data.state === "ok" && A.collected("papers")
       ? A.countryTotals("paper_affiliation", new Set(conditions.map((c) => c.id))).totals.size : null;
     const view = [
-      ...head("What public records show, by sex terms, condition and country",
+      ...head("What public records show, by sex category, condition and country",
         "Research papers, drug approvals and research grants for 100 conditions, with 30 cancer types kept separate. Counts, coverage and missing data only."),
       el("p", { class: "muted small", text: A.data.snapshot ? `Data snapshot ${A.data.snapshot}. ${collectedSources} of ${Object.keys(A.SOURCES).length} sources collected.` : `No data snapshot yet. 0 of ${Object.keys(A.SOURCES).length} sources collected.` }),
       el("div", { class: "cards" },
@@ -123,9 +150,10 @@
         card("EU medicines", total("ema"), "condition-product pairs", hashFor("records")),
         card("Grants", total("grants"), "condition-grant pairs", hashFor("records")),
         card("Author countries", pooled ? "not pooled" : countries, "countries with a paper", hashFor("map"))),
-      pooled ? el("figure", { class: "panel" }, el("h2", { text: "Which sex terms do records name?" }), pooledNote()) : sexPanel(conditions, f),
-      pooled ? null : A.mapPanel({ conditions, state, compact: true }),
+      pooled ? el("figure", { class: "panel" }, el("h2", { text: "Records by the sex category of the condition" }), pooledNote()) : categoryPanel(conditions, f),
       waffle(conditions),
+      pooled ? null : A.mapPanel({ conditions, state, compact: true }),
+      pooled ? null : sexPanel(conditions, f),
     ];
     return view;
   }
@@ -186,6 +214,43 @@
         table: { headers: columns.map((c) => c.label).concat(["Category"]), rows: all.map((r) => [r.name, ...columns.slice(1).map((c) => (r[c.id] === null ? "not collected" : r[c.id])), A.CATEGORY[r.c.sex_bucket].label]) },
         sources: sourcesFor(["openalex", "fda", "ema", ...A.GRANT_SOURCES]),
         foot: "F, M and S mark the category of the condition.",
+      }),
+    ];
+  }
+
+  /* ---------- sex mapping ---------- */
+  /* Female over male rate, only for rows the rule decided from rates. */
+  function ratioText(c) {
+    const found = A.data.ratios && A.data.ratios.ratios;
+    const v = found && c.sex_rule_basis !== "anatomical" ? found[c.id] : null;
+    return v === null || v === undefined ? null : v.toFixed(2);
+  }
+
+  function mappingView(f) {
+    const conditions = [...A.filtered(f)].sort((a, b) => a.name.localeCompare(b.name));
+    const cells = (c) => [A.CATEGORY[c.sex_bucket].label, A.basisOf(c), ratioText(c) || (c.sex_rule_basis === "burden_rate" ? "not available" : "not used")];
+    const headers = ["Condition", "Category", "Decided by", "Female to male rate ratio", "Evidence"];
+    const edit = `${A.REPO}/edit/main/config/sex_mapping.csv`;
+    return [
+      ...head("Sex mapping", "Which sex each condition is mapped to, and why. This is the main sex measure of the atlas."),
+      C.panel({
+        title: "The rule", sources: [],
+        body: el("ul", null, [
+          "Conditions tied to female or male anatomy or pregnancy are labelled by anatomy.",
+          "Other conditions that the World Health Organization (WHO) estimates: female if the female rate of disability-adjusted life years (DALY) is at least 1.5 times the male rate, male if the reverse, shared otherwise.",
+          "Rates use each sex's own population and the same age mix for both. The oldest age band is 70 and over, so age differences inside it remain.",
+          "The rest follow a cited public source. Rows without a figure in the source are marked.",
+        ].map((t) => el("li", { text: t }))),
+      }),
+      C.panel({
+        title: `Mapping of ${conditions.length} conditions`, file: "sex-mapping", sources: [],
+        note: "A ratio above 1 means a higher rate in females; below 1, in males. The cut points are 1.50 and 0.67.",
+        body: el("div", null,
+          el("p", { class: "small" }, "To change a row, ", A.link(edit, "edit the mapping file"), ": put female, male or both in your_category and a reason in your_reason."),
+          el("div", { class: "table-wrap tall" }, C.table(headers, conditions.map((c) => [conditionLink(c), ...cells(c),
+            c.sex_url ? A.link(c.sex_url, c.sex_reason || "source") : el("span", { text: c.sex_reason || "" })]), "stackable words"))),
+        table: { headers, rows: conditions.map((c) => [c.name, ...cells(c), c.sex_reason || ""]) },
+        foot: "Ratios are computed by the atlas from WHO Global Health Estimates; WHO figures keep WHO's terms. WHO has not endorsed this project.",
       }),
     ];
   }
@@ -290,8 +355,9 @@
     return [
       el("p", { class: "small" }, el("a", { href: hashFor("conditions"), text: "All conditions" })),
       el("h1", { text: c.name }),
-      el("p", { class: "lede" }, chip(c), `${A.CATEGORY[c.sex_bucket].label}. Basis: ${A.BASIS[c.sex_basis] || c.sex_basis}.`,
-        c.sex_evidence ? " Evidence is listed in the condition file." : ""),
+      el("p", { class: "lede" }, chip(c), `${A.CATEGORY[c.sex_bucket].label}. Decided by: ${A.basisOf(c)}. ${c.sex_reason || ""}`),
+      el("p", { class: "small" }, ratioText(c) === null ? null : `Female to male DALY rate ratio: ${ratioText(c)} (age-standardised, World Health Organization). `,
+        c.sex_url ? A.link(c.sex_url, "Source") : null, " ", el("a", { href: hashFor("mapping"), text: "Full mapping" })),
       el("p", { class: "ids" }, code("Mondo", c.mondo_id), code("MeSH", c.mesh_id), code("ICD-10", c.icd10), code("ICD-11", c.icd11)),
       c.synonyms && c.synonyms.length ? el("p", { class: "muted small", text: "Also searched as: " + c.synonyms.join(", ") }) : null,
       sources,
@@ -392,8 +458,8 @@
       ...head("Data and methods", "Files, definitions, counting rules and terms of reuse."),
       text("Downloads", el("div", null, files, el("p", null, A.link(A.REPO, "Code, configuration and manuscript draft")))),
       text("Two different ideas of sex", el("div", null,
-        el("p", { text: "Condition category: a fixed label on each condition. Anatomical means tied to sex-specific anatomy or pregnancy. Prevalence skew means a documented imbalance; for conditions ranked by the World Health Organization it is a female share of disability-adjusted life years of 0.60 or more, or 0.40 or less, not a share of cases." }),
-        el("p", { text: "Sex terms on the record: words found in a paper's title or abstract, an approval's indication text or a grant's title and abstract. Female terms: female, women, girls and their singulars. Male terms: male, men, boys and their singulars. A term shows mention, not analysis by sex. These groups do not separately represent intersex or transgender people." }))),
+        el("p", { text: "Sex category of the condition (the main measure): female, male or both, fixed for each condition by anatomy, a female to male rate ratio or a cited source. See Sex mapping." }),
+        el("p", { text: "Records that mention sex (secondary): words found in a paper's title or abstract, an approval's indication text or a grant's title and abstract. Female terms: female, women, girls and their singulars. Male terms: male, men, boys and their singulars. A term shows mention, not analysis by sex, and it does not say which sex a condition relates to. These groups do not separately represent intersex or transgender people." }))),
       text("Counting rules", list([
         "A record can match several conditions and counts under each, so sums are condition-record pairs.",
         "Cancer types are listed one by one and are not added together.",
@@ -409,7 +475,7 @@
   }
 
   const burden = (f) => A.burdenView(f, (id) => { state.f.condition = id; go(); });
-  const VIEWS = { overview, burden, conditions: conditionsView, condition: conditionView, map: mapView, records: recordsView, coverage: coverageView, data: dataView };
+  const VIEWS = { overview, mapping: mappingView, burden, conditions: conditionsView, condition: conditionView, map: mapView, records: recordsView, coverage: coverageView, data: dataView };
 
   /* ---------- filters ---------- */
   function setupFilters() {
