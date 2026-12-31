@@ -1,0 +1,2002 @@
+[
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Depth of invasion as a predictor of nodal metastasis in early-stage oral tongue squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Sentinel node biopsy versus elective neck dissection in T1-T2 N0 OSCC: a multicentre randomised trial",
+  "match": true
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Betel quid chewing, tobacco and the risk of cancers of the buccal mucosa and gingiva in South Asia",
+  "match": true
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Prevention of oral mucositis in patients receiving high-dose chemotherapy before autologous stem cell transplantation",
+  "match": false
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Plasma Epstein-Barr virus DNA to screen for nasopharyngeal carcinoma in asymptomatic men",
+  "match": true
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Gemcitabine and cisplatin induction chemotherapy in locoregionally advanced NPC",
+  "match": true
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "In combination with cisplatin and gemcitabine, for the first-line treatment of adults with metastatic or recurrent, locally advanced nasopharyngeal carcinoma",
+  "match": true
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Nasopharyngeal swab sampling technique and viral load in hospitalised infants",
+  "match": false
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "De-escalated radiotherapy for HPV-positive oropharyngeal squamous cell carcinoma: a phase II trial",
+  "match": true
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Larynx preservation with induction TPF in resectable hypopharyngeal carcinoma",
+  "match": true
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Rising incidence of tonsillar and base of tongue cancers attributable to human papillomavirus",
+  "match": true
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Oropharyngeal candidiasis: treatment with fluconazole 200 mg on the first day, followed by 100 mg once daily",
+  "match": false
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Neoadjuvant chemoradiotherapy plus surgery for oesophageal or junctional cancer (CROSS)",
+  "match": true
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Treatment of patients with unresectable advanced or metastatic esophageal squamous cell carcinoma after prior fluoropyrimidine- and platinum-based chemotherapy",
+  "match": true
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Endoscopic submucosal dissection for early ESCC: long-term survival in a Japanese cohort",
+  "match": true
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Topical budesonide for eosinophilic oesophagitis in adults and adolescents",
+  "match": false
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Trastuzumab in combination with chemotherapy for HER2-positive advanced gastric or gastro-oesophageal junction adenocarcinoma",
+  "match": true
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Helicobacter pylori eradication and gastric cancer prevention in Linqu County",
+  "match": true
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Molecular determinants of peritoneal spread in diffuse-type gastric carcinoma with CDH1 loss",
+  "match": true
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Short-term treatment of active benign gastric ulcer in adults",
+  "match": false
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "FOLFOXIRI plus bevacizumab as initial therapy for mCRC",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Total neoadjuvant therapy and watch-and-wait for locally advanced rectal cancer",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Adjuvant treatment of patients with Stage III colon cancer who have undergone complete resection of the primary tumor",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Anti-TNF therapy and mucosal healing in ulcerative colitis: the colon as an immune organ",
+  "match": false
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Treatment of patients with unresectable hepatocellular carcinoma who have been previously treated with sorafenib",
+  "match": true
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Transarterial chemoembolisation versus radioembolisation in intermediate-stage HCC",
+  "match": true
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Primary liver cancer incidence among Asian American men: trends by nativity",
+  "match": true
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Hepatic steatosis and liver stiffness after bariatric surgery in adolescents",
+  "match": false
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "FOLFIRINOX versus gemcitabine for metastatic pancreatic cancer",
+  "match": true
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "Stromal reprogramming to overcome immune exclusion in PDAC",
+  "match": true
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "First-line treatment of patients with metastatic adenocarcinoma of the pancreas, in combination with gemcitabine",
+  "match": true
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "Exocrine pancreatic insufficiency due to cystic fibrosis or chronic pancreatitis",
+  "match": false
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Osimertinib in untreated EGFR-mutated advanced NSCLC",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "First-line treatment of adult patients with extensive-stage small cell lung cancer, in combination with carboplatin and etoposide",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Low-dose CT screening and mortality from bronchogenic carcinoma in never-smokers",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Lung function decline and airway remodelling in adults with cystic fibrosis",
+  "match": false
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Treatment of patients with unresectable or metastatic melanoma with BRAF V600E or V600K mutations",
+  "match": true
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Sentinel-node biopsy in intermediate-thickness cutaneous melanomas: ten-year follow-up",
+  "match": true
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Acral lentiginous melanoma in patients of African ancestry: delays in diagnosis",
+  "match": true
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Topical hydroquinone combinations for melasma in women with darker skin types",
+  "match": false
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Treatment of adults with metastatic basal cell carcinoma, or with locally advanced BCC that has recurred following surgery",
+  "match": true
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Cemiplimab in advanced cutaneous squamous-cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Nicotinamide for keratinocyte cancer chemoprevention in organ transplant recipients",
+  "match": true
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Basal cell hyperplasia of the oesophagus in biopsy specimens from patients with reflux",
+  "match": false
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Adjuvant endocrine therapy with ovarian suppression in premenopausal women with HR-positive, HER2-negative early breast cancer",
+  "match": true
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Pembrolizumab plus chemotherapy in advanced TNBC",
+  "match": true
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Radiotherapy after breast-conserving surgery for ductal carcinoma in situ and invasive mammary carcinoma",
+  "match": true
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Peer counselling to support exclusive breast feeding among low-income mothers",
+  "match": false
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Efficacy of HPV-based screening for prevention of invasive cervical cancer",
+  "match": true
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Treatment of persistent, recurrent, or metastatic carcinoma of the cervix, in combination with paclitaxel and cisplatin",
+  "match": true
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Radical hysterectomy, minimally invasive or open, for early-stage squamous cell carcinoma of the uterine cervix",
+  "match": true
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Cervical ripening with a balloon catheter versus oral misoprostol at term",
+  "match": false
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Dostarlimab for primary advanced or recurrent mismatch repair-deficient endometrial carcinoma",
+  "match": true
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Molecular classification of uterine serous carcinoma and carcinosarcoma",
+  "match": true
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Obesity, bariatric surgery and the risk of cancer of the corpus uteri",
+  "match": true
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Endometrial thickness on the day of embryo transfer and live birth after IVF",
+  "match": false
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Maintenance treatment of adult patients with recurrent epithelial ovarian, fallopian tube, or primary peritoneal cancer",
+  "match": true
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "STIC lesions and the origins of high-grade serous ovarian carcinoma",
+  "match": true
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Overcoming PARP inhibitor resistance in BRCA-mutated HGSOC",
+  "match": true
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Ovarian reserve testing and anti-Mullerian hormone in women seeking fertility treatment",
+  "match": false
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Treatment of patients with metastatic castration-resistant prostate cancer who have received prior docetaxel",
+  "match": true
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Abiraterone in high-risk mCSPC: final overall survival analysis",
+  "match": true
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Active surveillance for Gleason 6 prostatic adenocarcinoma in Black men",
+  "match": true
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Alpha-blockers for chronic prostatitis and chronic pelvic pain syndrome in men",
+  "match": false
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Single-dose carboplatin versus radiotherapy for stage I seminoma",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "BEP chemotherapy in metastatic nonseminomatous germ cell tumours: late cardiovascular toxicity",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "In combination therapy in patients with refractory testicular tumors who have already received appropriate surgical, chemotherapeutic, and radiotherapeutic therapy",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Emergency orchidopexy for testicular torsion: salvage rates by time to surgery",
+  "match": false
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "First-line treatment of patients with advanced renal cell carcinoma, in combination with axitinib",
+  "match": true
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "VHL loss and HIF-2alpha dependency in ccRCC",
+  "match": true
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Partial versus radical nephrectomy for small renal masses: oncological outcomes in T1a kidney cancer",
+  "match": true
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Renal tubular epithelial cell injury and repair after cisplatin",
+  "match": false
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Treatment of adult patients with BCG-unresponsive non-muscle invasive bladder cancer with carcinoma in situ",
+  "match": true
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Enfortumab vedotin and pembrolizumab in untreated advanced urothelial carcinoma",
+  "match": true
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Trimodality therapy versus radical cystectomy for MIBC",
+  "match": true
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Treatment of overactive bladder with symptoms of urge urinary incontinence, urgency, and frequency",
+  "match": false
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Radiotherapy plus concomitant and adjuvant temozolomide for newly diagnosed glioblastoma",
+  "match": true
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "CAR T cells targeting GD2 in H3K27M-mutated diffuse midline gliomas",
+  "match": true
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Long-term neurocognitive outcomes in survivors of childhood medulloblastoma",
+  "match": true
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Brain volume and cortical thinning in adolescents with prenatal cannabis exposure",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Durvalumab plus gemcitabine and cisplatin in advanced biliary tract cancer",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Treatment of adults with previously treated, unresectable locally advanced or metastatic cholangiocarcinoma with a FGFR2 fusion",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Incidental gallbladder carcinoma after laparoscopic cholecystectomy in northern India",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Biliary atresia: timing of the Kasai procedure and native liver survival",
+  "match": false
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Concurrent chemoradiation for organ preservation in advanced laryngeal cancer",
+  "match": true
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Transoral laser microsurgery for early glottic carcinoma: voice outcomes",
+  "match": true
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Salvage total laryngectomy for recurrent squamous cell carcinoma of the larynx",
+  "match": true
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Laryngeal mask airway versus endotracheal intubation in elective paediatric surgery",
+  "match": false
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Treatment of patients with locally recurrent or metastatic, progressive, radioactive iodine-refractory differentiated thyroid cancer",
+  "match": true
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Selective RET inhibition in medullary thyroid carcinoma",
+  "match": true
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Overdiagnosis of papillary thyroid microcarcinoma in South Korea",
+  "match": true
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Levothyroxine in subclinical hypothyroidism: thyroid function and quality of life in older adults",
+  "match": false
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "First-line nivolumab plus ipilimumab in unresectable malignant pleural mesothelioma",
+  "match": true
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "Asbestos exposure in shipyard workers and peritoneal mesothelioma mortality",
+  "match": true
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "BAP1 loss defines a therapeutic vulnerability in MPM",
+  "match": true
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "Mesothelial cell clearance and wound repair in peritoneal dialysis membranes",
+  "match": false
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Brentuximab vedotin with chemotherapy for stage III or IV Hodgkin's lymphoma",
+  "match": true
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "PET-adapted escalated BEACOPP in advanced classical Hodgkin lymphoma",
+  "match": true
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Adult patients with relapsed or refractory cHL after autologous HSCT",
+  "match": true
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Alan Hodgkin and the ionic basis of the action potential in the squid giant axon",
+  "match": false
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Treatment of adult patients with relapsed or refractory diffuse large B-cell lymphoma after two or more lines of systemic therapy",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "R-CHOP versus dose-adjusted EPOCH-R in DLBCL",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Burkitt lymphoma in equatorial Africa: malaria, EBV and endemicity",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Benign follicular hyperplasia of lymph nodes mimicking malignancy in children",
+  "match": false
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Daratumumab, bortezomib, lenalidomide and dexamethasone for newly diagnosed multiple myeloma",
+  "match": true
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Treatment of adult patients with relapsed or refractory multiple myeloma after four or more prior lines of therapy",
+  "match": true
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "BCMA-directed CAR T cells in heavily pretreated RRMM",
+  "match": true
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Myeloid-derived suppressor cells in the bone marrow niche during chronic infection",
+  "match": false
+ },
+ {
+  "condition": "leukemia",
+  "text": "Imatinib compared with interferon and low-dose cytarabine for newly diagnosed chronic-phase CML",
+  "match": true
+ },
+ {
+  "condition": "leukemia",
+  "text": "Venetoclax and azacitidine in previously untreated AML ineligible for intensive chemotherapy",
+  "match": true
+ },
+ {
+  "condition": "leukemia",
+  "text": "Survival of children with acute lymphoblastic leukaemia in the United Kingdom, 1990-2015",
+  "match": true
+ },
+ {
+  "condition": "leukemia",
+  "text": "Leukocyte adhesion deficiency type I: gene therapy with autologous CD34+ cells",
+  "match": false
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Inguinofemoral lymphadenectomy and sentinel node dissection in early-stage vulvar cancer",
+  "match": true
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Radiotherapy for node-positive squamous cell carcinoma of the vulva: AGO-CaRE-1",
+  "match": true
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Survival among older women with vulval carcinoma in England",
+  "match": true
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Treatment of moderate to severe symptoms of vulvar and vaginal atrophy due to menopause",
+  "match": false
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Neoadjuvant paclitaxel, ifosfamide and cisplatin in metastatic penile cancer",
+  "match": true
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "HPV status and prognosis in penile squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Organ-sparing surgery for carcinoma of the penis: a multi-institutional series",
+  "match": true
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Three-piece inflatable penile prosthesis implantation: infection rates in men with diabetes",
+  "match": false
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Treatment of moderate to severe opioid use disorder in patients who have initiated treatment with a transmucosal buprenorphine-containing product",
+  "match": true
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Emergency department-initiated MOUD and retention in care among rural adults",
+  "match": true
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Methadone maintenance therapy versus no opioid replacement therapy for heroin dependence",
+  "match": true
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Management of acute pain severe enough to require an opioid analgesic and for which alternative treatments are inadequate",
+  "match": false
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Intensive blood-pressure lowering in patients with acute intracerebral haemorrhage",
+  "match": true
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "To improve neurological outcome in adult patients with subarachnoid hemorrhage from ruptured intracranial berry aneurysms",
+  "match": true
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Minimally invasive surgery with thrombolysis in spontaneous ICH evacuation (MISTIE III)",
+  "match": true
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Haemorrhagic fever with renal syndrome in rural China",
+  "match": false
+ },
+ {
+  "condition": "dementia",
+  "text": "Treatment of mild to moderate dementia of the Alzheimer's type",
+  "match": true
+ },
+ {
+  "condition": "dementia",
+  "text": "Plasma p-tau217 for detection of preclinical AD in cognitively unimpaired adults",
+  "match": true
+ },
+ {
+  "condition": "dementia",
+  "text": "Caregiver burden in frontotemporal dementia and Lewy body dementia",
+  "match": true
+ },
+ {
+  "condition": "dementia",
+  "text": "Delirium after hip fracture surgery: a multicomponent intervention to prevent acute confusion in older inpatients",
+  "match": false
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Management of generalized anxiety disorder in adults",
+  "match": true
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Exposure-based CBT for social phobia and panic disorder: a meta-analysis",
+  "match": true
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Escitalopram for older adults with GAD: a randomised controlled trial",
+  "match": true
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Preoperative anxiety relief with oral midazolam premedication in children undergoing dental extraction",
+  "match": false
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Thrombectomy 6 to 24 hours after stroke with a mismatch between deficit and infarct",
+  "match": true
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Tenecteplase versus alteplase for acute ischaemic stroke within 4.5 hours",
+  "match": true
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Collateral status and infarct growth in AIS due to large vessel occlusion",
+  "match": true
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Exertional heat stroke in military recruits: cooling strategies and outcome",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Treatment of major depressive disorder in adults",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Psilocybin with psychological support for treatment-resistant depression",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Perinatal depression screening among Latina mothers: a cluster randomised trial",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Cortical spreading depression velocity in an optogenetic mouse model",
+  "match": false
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Cochlear implantation in adults with bilateral severe-to-profound sensorineural hearing loss",
+  "match": true
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "GJB2 variants in congenital non-syndromic deafness",
+  "match": true
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Hearing aids for age-related hearing impairment and loneliness: a community trial",
+  "match": true
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Hearing voices: phenomenology of auditory verbal hallucinations in the general population",
+  "match": false
+ },
+ {
+  "condition": "migraine",
+  "text": "Acute treatment of migraine with or without aura in adults",
+  "match": true
+ },
+ {
+  "condition": "migraine",
+  "text": "Erenumab for episodic migraine: a phase 3 trial",
+  "match": true
+ },
+ {
+  "condition": "migraine",
+  "text": "CGRP signalling in trigeminal neurons of female migraineurs",
+  "match": true
+ },
+ {
+  "condition": "migraine",
+  "text": "Botulinum toxin for chronic tension-type headache in adults",
+  "match": false
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Whole-body hypothermia for neonates with hypoxic-ischemic encephalopathy",
+  "match": true
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Neonatal resuscitation training and intrapartum-related deaths from perinatal asphyxia in Tanzania",
+  "match": true
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Therapeutic cooling plus erythropoietin in term infants with HIE",
+  "match": true
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Childhood trauma and birth order as predictors of adult personality",
+  "match": false
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Maintenance of abstinence from alcohol in patients with alcohol dependence who are abstinent at treatment initiation",
+  "match": true
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Semaglutide reduces drinking in adults with AUD: a randomised clinical trial",
+  "match": true
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Neural circuits of relapse in alcoholism",
+  "match": true
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Alcohol-based hand rub and healthcare-associated infection in surgical wards",
+  "match": false
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Treatment of schizophrenia in adults and adolescents 13 years and older",
+  "match": true
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Clozapine and suicidality in treatment-resistant schizophrenia",
+  "match": true
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Duration of untreated psychosis and functional recovery in first-episode schizophrenia spectrum disorders",
+  "match": true
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Schizotypal traits and creativity in healthy university students",
+  "match": false
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Contingency management for cocaine use disorder in outpatient clinics",
+  "match": true
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Topiramate for the treatment of cocaine dependence: a randomized controlled trial",
+  "match": true
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Epigenetic mechanisms of relapse to cocaine seeking after prolonged abstinence in crack users",
+  "match": true
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Topical cocaine hydrochloride for local anesthesia of the nasal mucosa prior to diagnostic procedures",
+  "match": false
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Adjunctive treatment to levodopa/carbidopa in patients with Parkinson's disease experiencing \"off\" episodes",
+  "match": true
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Subthalamic deep brain stimulation for PD with early motor complications",
+  "match": true
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "LRRK2 kinase activity in idiopathic parkinsonism and Lewy pathology",
+  "match": true
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Wolff-Parkinson-White syndrome: catheter ablation of accessory pathways in children",
+  "match": false
+ },
+ {
+  "condition": "meningitis",
+  "text": "Adjunctive dexamethasone in adults with acute bacterial meningitis",
+  "match": true
+ },
+ {
+  "condition": "meningitis",
+  "text": "Fluconazole consolidation for cryptococcal meningitis in sub-Saharan Africa",
+  "match": true
+ },
+ {
+  "condition": "meningitis",
+  "text": "Active immunization to prevent invasive meningococcal disease caused by Neisseria meningitidis serogroups A, C, Y, and W",
+  "match": true
+ },
+ {
+  "condition": "meningitis",
+  "text": "Meningioma recurrence after subtotal resection: role of adjuvant radiosurgery",
+  "match": false
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Treatment of irritability associated with autistic disorder in children and adolescents",
+  "match": true
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "De novo variants in SCN2A and SHANK3 in children with ASD",
+  "match": true
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Employment outcomes of adults with Asperger's syndrome and high-functioning autism",
+  "match": true
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Transcatheter device closure of ASD in children: follow-up of atrial septal defects",
+  "match": false
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Bupropion and naltrexone in methamphetamine use disorder",
+  "match": true
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Contingency management for stimulant use among men who have sex with men who inject crystal meth",
+  "match": true
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Dopamine transporter recovery following protracted abstinence in amphetamine dependence",
+  "match": true
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Mixed amphetamine salts for the treatment of attention deficit hyperactivity disorder",
+  "match": false
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Acute treatment of manic or mixed episodes associated with bipolar I disorder",
+  "match": true
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Lithium prophylaxis and suicide in manic-depressive illness",
+  "match": true
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Circadian rhythm disruption and mood instability in bipolar affective disorder",
+  "match": true
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Bipolar electrocautery versus ligation in thyroidectomy",
+  "match": false
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Adjunctive therapy in the treatment of partial-onset seizures in patients 4 years of age and older",
+  "match": true
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Cannabidiol for drug-resistant seizures in the Dravet syndrome",
+  "match": true
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Anterior temporal lobectomy for refractory mesial TLE",
+  "match": true
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Psychogenic non-epileptic attacks: diagnostic delay and psychotherapy",
+  "match": false
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Occipital nerve stimulation in medically intractable chronic cluster headache",
+  "match": true
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Relief of the symptom complex of tension (or muscle contraction) headache",
+  "match": true
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Withdrawal strategies for medication-overuse headache",
+  "match": true
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Preventive treatment of migraine in adults with fewer than 15 headache days per month",
+  "match": false
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Relapsing forms of multiple sclerosis, to include clinically isolated syndrome, relapsing-remitting disease, and active secondary progressive disease",
+  "match": true
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Ocrelizumab versus placebo in PPMS",
+  "match": true
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Epstein-Barr virus and remyelination failure in RRMS",
+  "match": true
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Tuberous sclerosis complex: multiple cortical tubers and developmental outcome",
+  "match": false
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Family-based treatment for adolescents with anorexia nervosa",
+  "match": true
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Treatment of moderate to severe binge eating disorder in adults",
+  "match": true
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Fluoxetine in the treatment of bulimia nervosa: a multicentre trial",
+  "match": true
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Treatment of anorexia associated with weight loss in patients with AIDS",
+  "match": false
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Severe maternal morbidity and mortality among Black women in the United States",
+  "match": true
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Low-dose azithromycin prophylaxis for puerperal sepsis after caesarean delivery",
+  "match": true
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Ectopic pregnancy and obstructed labour as causes of pregnancy-related death in Nigeria",
+  "match": true
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Maternal attachment style and toddler language development",
+  "match": false
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Treatment of symptomatic benign prostatic hyperplasia in men with an enlarged prostate",
+  "match": true
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Holmium laser enucleation versus TURP for large-gland BPH",
+  "match": true
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Tamsulosin and dutasteride in men with LUTS secondary to benign prostatic enlargement",
+  "match": true
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Benign breast disease with atypical hyperplasia: long-term follow-up",
+  "match": false
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Respiratory distress syndrome in premature infants: rescue surfactant treatment",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Early caffeine and bronchopulmonary dysplasia in extremely preterm infants",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Probiotics to prevent necrotising enterocolitis in very low birth weight infants",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Term birth weight and adult height in a Norwegian registry",
+  "match": false
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Spinal manipulation for chronic low back pain in veterans",
+  "match": true
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Exercise and education for non-specific neck pain in office workers",
+  "match": true
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Epidural steroid injection for lumbar radiculopathy and sciatica: a randomised trial",
+  "match": true
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Femoral neck fracture: arthroplasty versus internal fixation in older adults",
+  "match": false
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Management of osteoarthritis pain of the knee",
+  "match": true
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Total hip replacement for end-stage OA: patient-reported outcomes at 10 years",
+  "match": true
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Chondrocyte senescence in post-traumatic osteoarthrosis",
+  "match": true
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Osteomyelitis of the foot in people with diabetes: antibiotic duration",
+  "match": false
+ },
+ {
+  "condition": "edentulism",
+  "text": "Implant-supported overdentures in the edentulous mandible: a 10-year trial",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Tooth loss and cognitive decline in community-dwelling elders",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Complete denture wearing and nutrition among fully edentulous nursing home residents",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Primary tooth eruption timing and teething symptoms in infants",
+  "match": false
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Neurodevelopmental outcomes after the Fontan operation for hypoplastic left heart syndrome",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Exome sequencing in sporadic congenital heart disease",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Pulmonary valve replacement in adults with repaired tetralogy of Fallot",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Congenital hypothyroidism: newborn screening and heart rate at diagnosis",
+  "match": false
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Adjunct to scaling and root planing procedures for reduction of pocket depth in patients with adult periodontitis",
+  "match": true
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Porphyromonas gingivalis gingipains and alveolar bone loss in periodontal disease",
+  "match": true
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Non-surgical therapy for gingivitis and periodontitis in pregnancy",
+  "match": true
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Periodontal ligament stem cells for tendon engineering",
+  "match": false
+ },
+ {
+  "condition": "gout",
+  "text": "Prophylaxis of gout flares when initiating uric acid-lowering therapy",
+  "match": true
+ },
+ {
+  "condition": "gout",
+  "text": "Febuxostat or allopurinol: cardiovascular safety in patients with gout",
+  "match": true
+ },
+ {
+  "condition": "gout",
+  "text": "Dual-energy CT for detection of tophi and monosodium urate deposits in gouty arthritis",
+  "match": true
+ },
+ {
+  "condition": "gout",
+  "text": "Tumour lysis syndrome: rasburicase for plasma uric acid in children with leukaemia",
+  "match": false
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Adult patients with moderately to severely active rheumatoid arthritis who have had an inadequate response to one or more TNF blockers",
+  "match": true
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Methotrexate tapering in ACPA-positive RA in sustained remission",
+  "match": true
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Synovial fibroblast heterogeneity in seropositive rheumatoid disease",
+  "match": true
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Polyarticular juvenile idiopathic arthritis in patients 2 years of age and older",
+  "match": false
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Management of moderate to severe pain associated with endometriosis",
+  "match": true
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Laparoscopic excision of deep infiltrating endometriotic lesions of the rectovaginal septum",
+  "match": true
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Diagnostic delay in endometriosis among adolescents with dysmenorrhoea",
+  "match": true
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Postpartum endometritis after caesarean section: clindamycin plus gentamicin",
+  "match": false
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Management of heavy menstrual bleeding associated with uterine leiomyomas (fibroids) in premenopausal women",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Uterine-artery embolization or myomectomy for symptomatic fibroids",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "MED12 mutations in uterine leiomyomata from African American women",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Uterine leiomyosarcoma: response to gemcitabine and docetaxel",
+  "match": false
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Letrozole versus clomiphene for infertility in the polycystic ovary syndrome",
+  "match": true
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Insulin resistance and hyperandrogenism in lean women with PCOS",
+  "match": true
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Neuroendocrine origins of polycystic ovarian disease (Stein-Leventhal syndrome)",
+  "match": true
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Autosomal dominant polycystic kidney disease: tolvaptan and slowing of renal decline",
+  "match": false
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Aspirin versus placebo in pregnancies at high risk for preterm preeclampsia",
+  "match": true
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "sFlt-1:PlGF ratio in women with suspected pre-eclampsia",
+  "match": true
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Magnesium sulphate for women with severe pre-eclampsia and eclampsia: the Magpie Trial",
+  "match": true
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Gestational diabetes and offspring adiposity at age 10",
+  "match": false
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "To control postpartum bleeding or hemorrhage following expulsion of the placenta",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Heat-stable carbetocin versus oxytocin to prevent PPH after vaginal birth",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Early tranexamic acid administration for post-partum haemorrhage (WOMAN)",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Postpartum weight retention and lifestyle counselling in overweight mothers",
+  "match": false
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Treatment of erectile dysfunction in adult males",
+  "match": true
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Oral sildenafil in the treatment of male impotence after spinal cord injury",
+  "match": true
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Low-intensity shockwave therapy for vasculogenic ED: sham-controlled trial",
+  "match": true
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Crowding and boarding times in the ED: effects on older patients awaiting admission",
+  "match": false
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Treatment of adult patients with active, autoantibody-positive systemic lupus erythematosus who are receiving standard therapy",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Voclosporin for active lupus nephritis: a randomised trial",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Type I interferon signature in childhood-onset SLE",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Lupus vulgaris of the face: cutaneous tuberculosis in a 40-year-old man",
+  "match": false
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Treatment of symptoms of dry mouth in patients with Sjögren's Syndrome",
+  "match": true
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Lymphoma risk in primary Sjogren's disease: role of germinal centre-like structures",
+  "match": true
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Minor salivary gland B cells in pSS",
+  "match": true
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Sjögren-Larsson syndrome: ALDH3A2 mutations in children with ichthyosis",
+  "match": false
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Slowing the rate of decline in pulmonary function in patients with systemic sclerosis-associated interstitial lung disease",
+  "match": true
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Autologous stem cell transplantation versus cyclophosphamide in diffuse cutaneous scleroderma",
+  "match": true
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Nailfold capillaroscopy and digital ulcers in SSc",
+  "match": true
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Hippocampal sclerosis of ageing: neuropathological criteria",
+  "match": false
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Selenium supplementation in Hashimoto's thyroiditis: effect on TPO antibodies",
+  "match": true
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Chronic lymphocytic thyroiditis in adolescents with goitre",
+  "match": true
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Thyroid autoimmunity and miscarriage in euthyroid women with autoimmune thyroiditis",
+  "match": true
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Hashimoto and colleagues' method for high-throughput peptide synthesis",
+  "match": false
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Treatment of postmenopausal women with osteoporosis at high risk for fracture",
+  "match": true
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Romosozumab or alendronate for fracture prevention in PMO",
+  "match": true
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Bone mineral density testing after fragility fracture in osteoporotic men",
+  "match": true
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Osteopetrosis due to TCIRG1 mutations: haematopoietic stem cell transplantation in infancy",
+  "match": false
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Management of fibromyalgia",
+  "match": true
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Small fibre pathology in patients with fibromyalgia syndrome",
+  "match": true
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Tai chi versus aerobic exercise for FM: comparative effectiveness trial",
+  "match": true
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Fibromuscular dysplasia of the renal arteries in young women",
+  "match": false
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Treatment of primary biliary cholangitis in combination with ursodeoxycholic acid in adults with an inadequate response to UDCA",
+  "match": true
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Antimitochondrial antibodies in primary biliary cirrhosis",
+  "match": true
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Seladelpar for pruritus and alkaline phosphatase normalisation in PBC",
+  "match": true
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Primary sclerosing cholangitis: vancomycin and the gut microbiome",
+  "match": false
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Reducing signs and symptoms in patients with active ankylosing spondylitis",
+  "match": true
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "HLA-B27 misfolding and IL-23 in axial spondyloarthritis",
+  "match": true
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Secukinumab in radiographic axSpA: spinal progression at 4 years",
+  "match": true
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Cervical spondylosis with myelopathy: anterior versus posterior decompression",
+  "match": false
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Control and prevention of bleeding episodes in adults and children with hemophilia A (congenital Factor VIII deficiency)",
+  "match": true
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Emicizumab prophylaxis in haemophilia A with inhibitors",
+  "match": true
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "AAV5-F8 gene transfer in severe classic haemophilia: three-year follow-up",
+  "match": true
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Haemophilus influenzae type A invasive disease in Indigenous communities",
+  "match": false
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "To reduce the rate of myocardial infarction and stroke in patients with acute coronary syndrome",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Initial invasive or conservative strategy for stable coronary disease",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Door-to-balloon time and mortality in STEMI undergoing primary PCI",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Ischaemic bowel disease: outcomes after emergency resection in the elderly",
+  "match": false
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Treatment of community-acquired bacterial pneumonia caused by designated susceptible microorganisms",
+  "match": true
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Bronchiolitis due to RSV in infants: maternal immunisation and hospitalisation",
+  "match": true
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Procalcitonin-guided antibiotic therapy for hospitalised patients with CAP",
+  "match": true
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Idiopathic interstitial pneumonia: antifibrotic therapy and survival",
+  "match": false
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "As an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Teplizumab in relatives at risk for type 1 diabetes",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Beta-cell dedifferentiation in T2DM islets",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Nephrogenic diabetes insipidus during long-term lithium therapy",
+  "match": false
+ },
+ {
+  "condition": "copd",
+  "text": "Maintenance treatment of airflow obstruction in patients with chronic obstructive pulmonary disease, including chronic bronchitis and/or emphysema",
+  "match": true
+ },
+ {
+  "condition": "copd",
+  "text": "Dupilumab for COPD with type 2 inflammation",
+  "match": true
+ },
+ {
+  "condition": "copd",
+  "text": "Biomass smoke, small airway loss and emphysema in rural Mexican women",
+  "match": true
+ },
+ {
+  "condition": "copd",
+  "text": "Chronic thromboembolic pulmonary hypertension: balloon angioplasty versus riociguat",
+  "match": false
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Rotavirus vaccine effectiveness against severe gastroenteritis in Malawian infants",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Zinc and oral rehydration solution for acute diarrhoea in children under five",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Single-dose azithromycin in severe cholera: a trial in Bangladesh",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Treatment of irritable bowel syndrome with constipation in adults",
+  "match": false
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "To reduce the risk of sustained eGFR decline and end-stage kidney disease in adults with chronic kidney disease at risk of progression",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Dapagliflozin in CKD with and without albuminuria",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Secondary hyperparathyroidism in chronic renal failure patients on maintenance haemodialysis",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Acute kidney injury after cardiac surgery: a biomarker study",
+  "match": false
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Regression of left ventricular hypertrophy in hypertensive patients treated with losartan versus atenolol",
+  "match": true
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Myocardial fibrosis in hypertensive heart disease: a cardiac MRI study",
+  "match": true
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Hypertensive heart failure in Black Africans: the THESUS-HF registry",
+  "match": true
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Pulmonary arterial hypertension: ambrisentan and tadalafil as initial combination",
+  "match": false
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Treatment of pulmonary extensively drug resistant or treatment-intolerant multidrug-resistant tuberculosis",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Isoniazid preventive therapy and latent TB infection among household contacts",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Host-directed therapy against Mycobacterium tuberculosis in granulomas",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Nontuberculous mycobacterial lung disease caused by Mycobacterium avium complex",
+  "match": false
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Reduction in risk of overt hepatic encephalopathy recurrence in patients with liver cirrhosis",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Carvedilol to prevent decompensation in compensated cirrhosis with clinically significant portal hypertension",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Alcohol-associated cirrhotic patients awaiting transplantation: sarcopenia and survival",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Hepatic adenoma in women using oral contraceptives: liver imaging follow-up",
+  "match": false
+ },
+ {
+  "condition": "malaria",
+  "text": "Treatment of acute, uncomplicated malaria infections due to Plasmodium falciparum in patients of 5 kg bodyweight and above",
+  "match": true
+ },
+ {
+  "condition": "malaria",
+  "text": "Insecticide-treated bed nets and all-cause child mortality in western Kenya where falciparum transmission is intense",
+  "match": true
+ },
+ {
+  "condition": "malaria",
+  "text": "R21/Matrix-M vaccine against clinical malaria in African children",
+  "match": true
+ },
+ {
+  "condition": "malaria",
+  "text": "Malar rash as a presenting sign in adolescents: a case series",
+  "match": false
+ },
+ {
+  "condition": "covid-19",
+  "text": "Treatment of mild-to-moderate coronavirus disease 2019 in adults at high risk for progression to severe disease",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "Neutralising antibody escape by SARS-CoV-2 Omicron sublineages",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "Post-acute sequelae of COVID-19 in women: the RECOVER cohort",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "Human coronavirus OC43 and the common cold: seasonality before 2019",
+  "match": false
+ },
+ {
+  "condition": "asthma",
+  "text": "Add-on maintenance treatment of patients with severe asthma aged 6 years and older with an eosinophilic phenotype",
+  "match": true
+ },
+ {
+  "condition": "asthma",
+  "text": "As-needed budesonide-formoterol versus maintenance budesonide in mild asthma",
+  "match": true
+ },
+ {
+  "condition": "asthma",
+  "text": "Childhood wheeze and asthmatic exacerbations after thunderstorms in Melbourne",
+  "match": true
+ },
+ {
+  "condition": "asthma",
+  "text": "Cardiac failure presenting with nocturnal dyspnoea in older adults without airway disease",
+  "match": false
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Treatment of iron deficiency anemia in adult patients who have intolerance to oral iron",
+  "match": true
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Intravenous ferric carboxymaltose for iron-deficiency anaemia in late pregnancy in Malawi",
+  "match": true
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Alternate-day oral iron dosing in women with IDA",
+  "match": true
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Transfusional iron overload in sickle cell anaemia: deferasirox chelation",
+  "match": false
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "In combination with other antiretroviral agents for the treatment of HIV-1 infection in adults and pediatric patients",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Twice-yearly lenacapavir PrEP for cisgender women in South Africa and Uganda",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Opportunistic infections in people living with acquired immunodeficiency syndrome before ART",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Behind-the-ear hearing aids in older adults: usage and satisfaction",
+  "match": false
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Simplified antibiotic regimens for possible serious bacterial infection in young infants in Kenya",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Early-onset group B streptococcal sepsis in newborns after intrapartum prophylaxis",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Klebsiella pneumoniae in neonatal sepsis in sub-Saharan African hospitals",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Neonatal jaundice: transcutaneous bilirubin screening before discharge",
+  "match": false
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Treatment of adults with symptomatic NYHA class II-III obstructive hypertrophic cardiomyopathy",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Early surgery versus conventional treatment for infective endocarditis",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Titin truncating variants in peripartum and dilated cardiomyopathies",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Statin-associated myopathy: creatine kinase monitoring in primary care",
+  "match": false
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Ready-to-use therapeutic food for uncomplicated severe acute malnutrition in Niger",
+  "match": true
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Gut microbiota immaturity in Bangladeshi children with SAM and kwashiorkor",
+  "match": true
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Child wasting and stunting in the Sahel: determinants of undernutrition",
+  "match": true
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Dietary protein intake and energy expenditure in elite endurance athletes",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Early versus delayed laparoscopic cholecystectomy for acute cholecystitis",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Patients with radiolucent, noncalcified gallbladder stones less than 20 mm in greatest diameter in whom elective cholecystectomy would be undertaken",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Endoscopic sphincterotomy for choledocholithiasis and acute cholangitis",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Gallbladder cancer: adjuvant capecitabine after radical resection",
+  "match": false
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Secondary antibiotic prophylaxis for latent rheumatic heart disease",
+  "match": true
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Echocardiographic screening for RHD in Ugandan schoolchildren",
+  "match": true
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Percutaneous balloon valvuloplasty for rheumatic mitral stenosis in pregnancy",
+  "match": true
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Cardiovascular risk in rheumatic diseases: heart failure in patients with polymyalgia rheumatica",
+  "match": false
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Treatment of pharyngitis and tonsillitis caused by Streptococcus pyogenes",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Amoxicillin for acute sinusitis in primary care: a randomised trial",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Zinc lozenges for the common cold in school children with recurrent URTI",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Upper gastrointestinal bleeding: restrictive versus liberal transfusion",
+  "match": false
+ },
+ {
+  "condition": "pertussis",
+  "text": "Maternal Tdap immunisation and protection of infants against pertussis",
+  "match": true
+ },
+ {
+  "condition": "pertussis",
+  "text": "Resurgence of whooping cough in California: waning of acellular vaccine immunity",
+  "match": true
+ },
+ {
+  "condition": "pertussis",
+  "text": "Macrolide-resistant Bordetella pertussis in China",
+  "match": true
+ },
+ {
+  "condition": "pertussis",
+  "text": "Gabapentin for refractory chronic cough in adults",
+  "match": false
+ },
+ {
+  "condition": "measles",
+  "text": "Active immunization for the prevention of measles, mumps, and rubella in individuals 12 months of age or older",
+  "match": true
+ },
+ {
+  "condition": "measles",
+  "text": "Measles outbreak in an undervaccinated community in Texas",
+  "match": true
+ },
+ {
+  "condition": "measles",
+  "text": "Vitamin A supplementation for children hospitalised with rubeola",
+  "match": true
+ },
+ {
+  "condition": "measles",
+  "text": "German measles and congenital rubella syndrome: elimination in the Americas",
+  "match": false
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Hepatitis E outbreak among pregnant women in a displaced persons camp",
+  "match": true
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Acute hepatitis B in adults: lamivudine for severe disease",
+  "match": true
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Vaccination of persons 12 months of age and older against disease caused by hepatitis A virus",
+  "match": true
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Autoimmune hepatitis: budesonide versus prednisone for induction of remission",
+  "match": false
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Endovascular versus open repair of abdominal aortic aneurysm: 15-year follow-up of EVAR 1",
+  "match": true
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Metformin and growth of small AAA: a randomised placebo-controlled trial",
+  "match": true
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Mortality after ruptured infrarenal aortic aneurysm in women",
+  "match": true
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Unruptured intracranial aneurysms: coiling or clipping in patients under 60",
+  "match": false
+ }
+]

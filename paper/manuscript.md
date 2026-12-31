@@ -47,7 +47,7 @@ Comparisons of publications, trials, approvals or funding with disease burden, i
 ### 3.1 Sources
 
 - **Papers:** OpenAlex, an open index of scholarly works, queried through its application programming interface (API). Counts are works whose title or abstract matches the condition's name or synonyms.
-- **United States (US) approvals:** openFDA, the public API of the US Food and Drug Administration (FDA), using the Drugs@FDA file of applications and the indication text of drug labels. Counts are New Drug Applications (NDA) and Biologics License Applications (BLA); generic applications are excluded.
+- **United States (US) approvals:** openFDA, the public API of the US Food and Drug Administration (FDA), using the Drugs@FDA file of applications and the indication text of drug labels. Counts are New Drug Applications (NDA) and Biologics License Applications (BLA); generic applications are excluded, as are applications whose listed products are all discontinued or only tentatively approved, so that US and EU counts both describe products still on the market or authorised.
 - **European Union (EU) approvals:** the table of centrally authorised human medicines published by the European Medicines Agency (EMA). National authorisations are not included.
 - **Grants:** the US National Institutes of Health (NIH) Research Portfolio Online Reporting Tools (RePORTER); UK Research and Innovation (UKRI) Gateway to Research; the EU Community Research and Development Information Service (CORDIS); Wellcome; and other publishers in the 360Giving registry of open grant data.
 

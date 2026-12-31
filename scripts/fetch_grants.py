@@ -33,8 +33,9 @@ import zipfile
 from pathlib import Path
 
 from atlas_common import (USER_AGENT, BudgetExhausted, Client, FetchError, add_snapshot_args,
-                          build_url, condition_terms, finish_args, load_conditions,
-                          month_window, sha256_bytes, term_regex, utcnow,
+                          build_url, condition_matcher, condition_terms,
+                          finish_args, lists_for, load_conditions, month_window,
+                          normalise, sha256_bytes, utcnow,
                           write_outputs,
                           record_sex_terms, urllib_transport)
 
@@ -323,25 +324,42 @@ def record(source_record_id, *, fx: Fx, basis: str, amount, currency: str, outla
     return row
 
 
+GENERIC_WORDS = {"a", "and", "cancer", "carcinoma", "disease", "disorder", "neoplasm",
+                 "of", "or", "other", "syndrome", "the"}
+
+
+def needle(term: str) -> str:
+    """One word every match of the term must contain, preferring a telling one."""
+    words = [w for w in re.split(r"[\s\-]+", normalise(term).lower()) if w]
+    word = next((w for w in words if w not in GENERIC_WORDS), words[0])
+    if word.endswith("anomalies"):
+        return word[:-3]
+    return word[:-1] if word.endswith("s") else word
+
+
 class Matchers:
     def __init__(self, conditions: list[dict]):
         self.items = []
-        # Name and synonyms only, for sources that need one request per term.
+        self.needles = {}
+        # Name and synonyms only, without the added cancer wordings.
         self.base = {c["id"]: condition_terms(c, expand=False) for c in conditions}
         for condition in conditions:
             terms = condition_terms(condition)
-            if terms:
-                self.items.append((condition["id"], terms, term_regex(terms)))
-        # The first word of each term: a cheap test before the slower pattern.
-        self.needles = {cid: {re.split(r"[\s\-]+", term)[0].lower() for term in terms}
-                        for cid, terms, _ in self.items}
+            if not terms:
+                continue
+            # The matcher applies the term lists: accents, possessives, "non-" and
+            # look-alike phrases such as "diabetes insipidus".
+            self.items.append((condition["id"], terms, condition_matcher(condition)))
+            # A cheap test before the slower pattern.
+            always = lists_for(condition).get("always", [])
+            self.needles[condition["id"]] = {needle(t) for t in [*terms, *always]}
 
     def match(self, text: str):
-        lowered = text.lower()
-        for condition_id, _, pattern in self.items:
+        lowered = normalise(text).lower()
+        for condition_id, _, matcher in self.items:
             if not any(word in lowered for word in self.needles[condition_id]):
                 continue
-            found = pattern.search(text)
+            found = matcher.search(text)
             if found:
                 yield condition_id, found.group(0).lower()
 
@@ -357,6 +375,20 @@ NIH_FIELDS = ["ApplId", "SubprojectId", "FiscalYear", "ProjectNum", "CoreProject
               "AgencyIcAdmin", "AwardNoticeDate", "ProjectStartDate",
               "ProjectEndDate", "ProjectDetailUrl"]
 NIH_PAGE, NIH_MAX = 500, 15_000
+# Longest search text sent in one request; a condition with many terms is split.
+NIH_TEXT_MAX = 1_500
+
+
+def nih_queries(terms: list[str]) -> list[str]:
+    """'"a" OR "b"' strings no longer than NIH_TEXT_MAX."""
+    queries: list[str] = []
+    for term in terms:
+        quoted = f'"{term}"'
+        if queries and len(queries[-1]) + 4 + len(quoted) <= NIH_TEXT_MAX:
+            queries[-1] += f" OR {quoted}"
+        else:
+            queries.append(quoted)
+    return queries
 
 
 def nih_search(client: GrantClient, url: str, criteria: dict, window: tuple, gaps: list):
@@ -404,42 +436,46 @@ def collect_nih(client, config, matchers, fx, args, gaps):
     else:
         periods = [({"fiscal_years": [fy]}, (dt.date(fy - 1, 10, 1), dt.date(fy, 9, 30)))
                    for fy in args.fiscal_years]
-    for condition_id, terms, pattern in matchers.items:
-        text = " OR ".join(f'"{t}"' for t in terms)
+    for condition_id, terms, matcher in matchers.items:
         for period, window in periods:
-            criteria = {**period, "advanced_text_search": {
-                "operator": "advanced", "search_field": "projecttitle,abstracttext",
-                "search_text": text}}
-            for project in nih_search(client, config["nih_url"], criteria, window, gaps):
-                found = pattern.search(f"{project.get('project_title') or ''}\n"
-                                       f"{project.get('abstract_text') or ''}")
-                if not found:
-                    dropped += 1
-                    continue
-                org = project.get("organization") or {}
-                ic = project.get("agency_ic_admin") or {}
-                sub = bool(project.get("subproject_id"))
-                appl_id = project.get("appl_id")
-                row = record(
-                    appl_id, fx=fx, basis=ANNUAL, currency="USD",
-                    record_sex_terms=record_sex_terms(project.get("project_title"),
-                                                      project.get("abstract_text")),
-                    # A subproject's money is already inside its parent award.
-                    amount=None if sub else project.get("award_amount"),
-                    grant_id=project.get("core_project_num") or project.get("project_num") or "",
-                    title=project.get("project_title") or "",
-                    funder_name="NIH: " + (ic.get("abbreviation") or ic.get("name") or "unknown"),
-                    funder_type="government", funder_country="US",
-                    recipient_name=org.get("org_name") or "",
-                    recipient_country=org.get("org_country") or "",
-                    award_date=iso_date(project.get("award_notice_date")),
-                    start_date=iso_date(project.get("project_start_date")),
-                    end_date=iso_date(project.get("project_end_date")),
-                    fiscal_year=project.get("fiscal_year") or "",
-                    is_subproject=int(sub),
-                    source_url=project.get("project_detail_url")
-                    or f"https://reporter.nih.gov/project-details/{appl_id}")
-                out.append(tagged(row, condition_id, found.group(0).lower()))
+            seen = set()  # a project can answer more than one of the split queries
+            for text in nih_queries(terms):
+                criteria = {**period, "advanced_text_search": {
+                    "operator": "advanced", "search_field": "projecttitle,abstracttext",
+                    "search_text": text}}
+                for project in nih_search(client, config["nih_url"], criteria, window, gaps):
+                    if project.get("appl_id") in seen:
+                        continue
+                    seen.add(project.get("appl_id"))
+                    found = matcher.search(f"{project.get('project_title') or ''}\n"
+                                           f"{project.get('abstract_text') or ''}")
+                    if not found:
+                        dropped += 1
+                        continue
+                    org = project.get("organization") or {}
+                    ic = project.get("agency_ic_admin") or {}
+                    sub = bool(project.get("subproject_id"))
+                    appl_id = project.get("appl_id")
+                    row = record(
+                        appl_id, fx=fx, basis=ANNUAL, currency="USD",
+                        record_sex_terms=record_sex_terms(project.get("project_title"),
+                                                          project.get("abstract_text")),
+                        # A subproject's money is already inside its parent award.
+                        amount=None if sub else project.get("award_amount"),
+                        grant_id=project.get("core_project_num") or project.get("project_num") or "",
+                        title=project.get("project_title") or "",
+                        funder_name="NIH: " + (ic.get("abbreviation") or ic.get("name") or "unknown"),
+                        funder_type="government", funder_country="US",
+                        recipient_name=org.get("org_name") or "",
+                        recipient_country=org.get("org_country") or "",
+                        award_date=iso_date(project.get("award_notice_date")),
+                        start_date=iso_date(project.get("project_start_date")),
+                        end_date=iso_date(project.get("project_end_date")),
+                        fiscal_year=project.get("fiscal_year") or "",
+                        is_subproject=int(sub),
+                        source_url=project.get("project_detail_url")
+                        or f"https://reporter.nih.gov/project-details/{appl_id}")
+                    out.append(tagged(row, condition_id, found.group(0).lower()))
     if dropped:
         gaps.append(f"NIH: {dropped} API hits dropped because no term is in title or abstract")
     return out

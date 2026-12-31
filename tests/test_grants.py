@@ -288,3 +288,31 @@ def test_nih_splits_windows_over_the_paging_limit(monkeypatch):
 def test_gates_is_off_unless_named_with_a_file(tmp_path):
     assert "gates" not in fg.parse_args(["--month", "2026-11"]).sources
     assert fg.DEFAULT_CONFIG["gates_url"] == ""
+
+
+def test_grant_matching_follows_the_term_lists():
+    conditions = fg.load_conditions(HERE.parents[1] / "config" / "conditions_top100.json")
+    matchers = fg.Matchers(conditions)
+
+    def found(text):
+        return {cid for cid, _ in matchers.match(text)}
+
+    assert "parkinson-disease" in found("Markers of Parkinson\u2019s disease")
+    assert "hiv-aids" in found("HIV-1 reservoirs")
+    assert "melanoma-skin" in found("Metastatic melanoma cells")
+    assert "diabetes-mellitus" not in found("Water balance in diabetes insipidus")
+    assert "depressive-disorders" not in found("Opioid respiratory depression")
+    assert "hodgkin-lymphoma" not in found("A trial in non-Hodgkin lymphoma")
+    # The quick word test never hides a match the matcher would make.
+    cases = json.loads((HERE.parent / "data" / "matching_cases.json").read_text())
+    by_id = {c["id"]: fg.condition_matcher(c) for c in conditions}
+    missed = [c for c in cases if c["condition"] in by_id
+              and bool(by_id[c["condition"]].search(c["text"])) != (c["condition"] in found(c["text"]))]
+    assert not missed
+
+
+def test_long_nih_queries_are_split():
+    terms = [f"a long condition wording number {i}" for i in range(80)]
+    queries = fg.nih_queries(terms)
+    assert len(queries) > 1 and all(len(q) <= fg.NIH_TEXT_MAX for q in queries)
+    assert sum(q.count('"') for q in queries) == 2 * len(terms)
