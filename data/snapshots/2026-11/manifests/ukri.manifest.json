@@ -1,13 +1,13 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T06:44:47Z",
+  "generated_at": "2026-12-31T07:50:57Z",
   "status": "ok",
   "source": "ukri",
   "mode": "full",
   "license": "Open Government Licence v3.0",
   "license_note": "gtr.ukri.org/terms-of-use-for-gtr (checked 2026-12-30). Acknowledge Gateway to Research as the source.",
   "redistribution": "rows",
-  "matched_condition_records": 28096,
+  "matched_condition_records": 28040,
   "conditions": 100,
   "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
   "match_scope": "title and abstract or description",
@@ -20,19 +20,19 @@
   "datasets": [],
   "gaps": [
     "UKRI: read from the Gateway to Research bulk file, 193874 awards, data refreshed 2026-12-02",
-    "UKRI: 5816 matched awards publish no grant value",
+    "UKRI: 5799 matched awards publish no grant value",
     "UKRI: recipient_country is not published; award_date is the start date; spend to date is not published",
-    "7365 rows have no amount"
+    "7347 rows have no amount"
   ],
   "output": {
     "file": "ukri.csv",
-    "rows": 28096,
-    "sha256": "246ee80707e9420f683dd068ae7e3ffc5a3dd49eeea44370c26bba33098ad767"
+    "rows": 28040,
+    "sha256": "5bbd73fdc09d2bfab3294c766607a8bbbf7218faa74c900fec6f24a728eb02c0"
   },
   "requests": [
     {
       "url": "https://gtr.ukri.org/downloads/gtr-bulk.zip",
-      "retrieved_at": "2026-12-31T06:25:31Z",
+      "retrieved_at": "2026-12-31T07:27:48Z",
       "sha256": "6c8908a25d3690b118ea5fbfe0e444a04a51f3ab3dbf2e66dd3b1b0795f83cc9",
       "bytes": 943802736
     }

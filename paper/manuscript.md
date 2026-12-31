@@ -104,14 +104,14 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 | Source | Status | Records collected | Retrieved (Coordinated Universal Time, UTC) | Link |
 |---|---:|---:|---:|---:|
 | OpenAlex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
-| openFDA | collected | 11,715 | 2026-12-31T06:27:35Z | <https://api.fda.gov/drug/label.json> |
-| EMA | collected | 1,960 | 2026-12-31T06:26:11Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
-| NIH RePORTER | collected | 240,265 | 2026-12-31T06:31:18Z | <https://api.reporter.nih.gov/v2/projects/search> |
-| UK Research and Innovation | collected | 28,096 | 2026-12-31T06:44:47Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
-| CORDIS (EU) | collected | 7,168 | 2026-12-31T06:32:21Z | <https://cordis.europa.eu/data/> |
-| Wellcome | collected | 7,425 | 2026-12-31T06:27:41Z | <https://registry.threesixtygiving.org/data.json> |
+| openFDA | collected | 11,715 | 2026-12-31T07:29:44Z | <https://api.fda.gov/drug/label.json> |
+| EMA | collected | 1,960 | 2026-12-31T07:27:58Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
+| NIH RePORTER | collected | 240,265 | 2026-12-31T07:34:18Z | <https://api.reporter.nih.gov/v2/projects/search> |
+| UK Research and Innovation | collected | 28,040 | 2026-12-31T07:50:57Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
+| CORDIS (EU) | collected | 7,167 | 2026-12-31T07:33:25Z | <https://cordis.europa.eu/data/> |
+| Wellcome | collected | 7,418 | 2026-12-31T07:29:02Z | <https://registry.threesixtygiving.org/data.json> |
 | Gates Foundation | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
-| 360Giving | partial | 52,128 | 2026-12-31T06:44:04Z | <https://registry.threesixtygiving.org/data.json> |
+| 360Giving | partial | 52,128 | 2026-12-31T07:46:24Z | <https://registry.threesixtygiving.org/data.json> |
 
 ### Years covered
 
@@ -134,8 +134,8 @@ The snapshot label 2026-11 names the data month; sources were read on the dates 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Female, by anatomy | 8 | 119,623 | 12,222 | 17 | 0 | 8 | 0.5 | 5,789 | 326 | 3,327 | 194 |
 | Female-predominant | 17 | 1,063,824 | 22,213 | 74 | 2 | 44 | 0 | 32,012 | 623 | 14,469 | 332 |
-| Shared by both sexes | 37 | 2,548,975 | 31,031 | 142 | 2 | 84 | 0 | 105,732 | 1,253 | 62,147 | 577 |
-| Male-predominant | 31 | 901,072 | 12,965 | 136 | 2 | 52 | 0 | 40,099 | 522 | 19,803 | 341 |
+| Shared by both sexes | 37 | 2,548,975 | 31,031 | 142 | 2 | 84 | 0 | 103,232 | 1,253 | 61,049 | 577 |
+| Male-predominant | 31 | 901,072 | 12,965 | 136 | 2 | 52 | 0 | 40,085 | 522 | 19,793 | 341 |
 | Male, by anatomy | 5 | 84,505 | 7,003 | 20 | 0 | 21 | 0 | 3,290 | 80 | 2,260 | 25 |
 
 Sums count condition-record pairs, so a large condition can dominate a group; the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
@@ -166,15 +166,17 @@ Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summ
 | Source | Type of funder | Grant-years | NIH annual awards, US dollars | Multi-year commitments, US dollars |
 |---|---:|---:|---:|---:|
 | NIH RePORTER | government | 167,588 | 112,789,824,561 | not applicable |
-| UK Research and Innovation | government | 7,884 | not applicable | 4,899,596,489 |
+| UK Research and Innovation | government | 7,872 | not applicable | 4,894,350,049 |
 | CORDIS (EU) | government | 2,458 | not applicable | 6,331,915,725 |
-| Wellcome | philanthropic | 982 | not applicable | 2,350,385,552 |
-| 360Giving | government | 3,810 | not applicable | 232,777,278 |
-| 360Giving | philanthropic | 4,200 | not applicable | 252,082,665 |
+| Wellcome | philanthropic | 980 | not applicable | 2,350,385,552 |
+| 360Giving | government | 2,955 | not applicable | 178,148,474 |
+| 360Giving | philanthropic | 2,555 | not applicable | 172,612,103 |
 
 The two amount columns are different measures and are not added: NIH reports the money awarded for each fiscal year, and the other sources report a whole commitment, placed in its start or award year. A grant that matches several conditions is counted, with its full amount, under each, so amounts are not unique spending. Grants without a published amount are in the count and not in the amounts. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
 Source file: [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
+
+Shown apart and not in any grant figure in this paper: 34,133 COVID-19 grants from 360Giving publishers other than Wellcome (all years, 1.29 billion US dollars of commitments). Most of those checked paid for relief and running services rather than work on the disease (section 3.5).
 
 ### Records that mention sex
 
@@ -183,7 +185,7 @@ Source file: [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv
 | Papers (sex terms in title or abstract) | 2000 to 2026 | 1,490,423 | 975,953 | 905,254 | 12,872,269 |
 | US applications (indication text) | 1942 to 2026 | 37 | 3 | 29 | 1,846 |
 | EU medicines (indication text) | 1995 to 2026 | 11 | 0 | 29 | 970 |
-| Grants (title and abstract where read) | 1998 to 2027 | 3,777 | 656 | 5,100 | 165,667 |
+| Grants (title and abstract where read) | 1998 to 2027 | 3,363 | 605 | 5,053 | 131,982 |
 
 Condition-record pairs for 85 conditions. The 15 conditions tied to female or male anatomy or pregnancy are left out, because sex words add little there. A word shows that sex was mentioned, not that results were analysed by sex.
 
@@ -261,32 +263,32 @@ A record counts once for each country it lists, so percentages of the 17,112,036
 
 | Country | Condition-grant pairs | Percent of pairs |
 |---|---:|---:|
-| United States | 86,008 | 47.4% |
-| United Kingdom | 21,271 | 11.7% |
-| Germany | 862 | 0.5% |
-| Spain | 859 | 0.5% |
-| Netherlands | 733 | 0.4% |
-| France | 675 | 0.4% |
-| Italy | 596 | 0.3% |
-| Ireland | 414 | 0.2% |
-| South Africa | 402 | 0.2% |
+| United States | 86,005 | 58.4% |
+| United Kingdom | 8,133 | 5.5% |
+| Germany | 861 | 0.6% |
+| Spain | 859 | 0.6% |
+| Netherlands | 733 | 0.5% |
+| France | 675 | 0.5% |
+| Italy | 596 | 0.4% |
+| Ireland | 413 | 0.3% |
+| South Africa | 402 | 0.3% |
 | Sweden | 347 | 0.2% |
 | Belgium | 326 | 0.2% |
-| Israel | 303 | 0.2% |
-| Switzerland | 295 | 0.2% |
-| Denmark | 265 | 0.1% |
-| Kenya | 183 | 0.1% |
-| No country recorded | 65,665 | 36.2% |
+| Israel | 301 | 0.2% |
+| Switzerland | 294 | 0.2% |
+| Denmark | 265 | 0.2% |
+| Kenya | 179 | 0.1% |
+| No country recorded | 44,631 | 30.3% |
 
-A record counts once for each country it lists, so percentages of the 181,403 pairs can add to more than 100. Years differ by funder; see Years covered. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
+A record counts once for each country it lists, so percentages of the 147,206 pairs can add to more than 100. Years differ by funder; see Years covered. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
 ![Grant recipient country, grants, 1998 to 2027, snapshot 2026-11](figures/grants_by_country.svg)
 
 ![Grant recipient country, grants, 1998 to 2027, world map, snapshot 2026-11](figures/grants_by_country_map.svg)
 
-On the grant map, white means none in the funders collected. Of the condition-grant pairs, 47.4% have a recipient in the US, 36.2% have no recipient country recorded and 11.7% have a recipient in the United Kingdom.
+On the grant map, white means none in the funders collected. Of the condition-grant pairs, 58.4% have a recipient in the US, 30.3% have no recipient country recorded and 5.5% have a recipient in the United Kingdom.
 
-The United Kingdom figure is low for a reason in the records: UK Research and Innovation, its main public research funder, publishes no recipient country for any of its 28,096 matched rows. Those awards are in the share with no recipient country, so the United Kingdom figure counts only awards from other funders.
+The United Kingdom figure is low for a reason in the records: UK Research and Innovation, its main public research funder, publishes no recipient country for any of its 28,040 matched rows. Those awards are in the share with no recipient country, so the United Kingdom figure counts only awards from other funders.
 
 | Approval jurisdiction | Years | Condition-product pairs |
 |---|---:|---:|
@@ -317,15 +319,15 @@ Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.cs
 | award rows with a sex term in the title or abstract | NIH RePORTER | 2022 to 2027 | 27,762 | 240,265 | 11.6 |
 | grant rows with a recipient country | NIH RePORTER | 2022 to 2027 | 240,265 | 240,265 | 100.0 |
 | grant rows with an amount | NIH RePORTER | 2022 to 2027 | 207,081 | 240,265 | 86.2 |
-| award rows with a sex term in the title or abstract | UK Research and Innovation | 2006 to 2027 | 1,496 | 28,096 | 5.3 |
-| grant rows with a recipient country | UK Research and Innovation | 2006 to 2027 | 0 | 28,096 | 0.0 |
-| grant rows with an amount | UK Research and Innovation | 2006 to 2027 | 20,731 | 28,096 | 73.8 |
-| award rows with a sex term in the title or abstract | CORDIS (EU) | 2014 to 2026 | 218 | 7,168 | 3.0 |
-| grant rows with a recipient country | CORDIS (EU) | 2014 to 2026 | 7,168 | 7,168 | 100.0 |
-| grant rows with an amount | CORDIS (EU) | 2014 to 2026 | 7,168 | 7,168 | 100.0 |
-| award rows with a sex term in the title or abstract | Wellcome | 2000 to 2026 | 256 | 7,425 | 3.4 |
-| grant rows with a recipient country | Wellcome | 2000 to 2026 | 7,425 | 7,425 | 100.0 |
-| grant rows with an amount | Wellcome | 2000 to 2026 | 7,425 | 7,425 | 100.0 |
+| award rows with a sex term in the title or abstract | UK Research and Innovation | 2006 to 2027 | 1,496 | 28,040 | 5.3 |
+| grant rows with a recipient country | UK Research and Innovation | 2006 to 2027 | 0 | 28,040 | 0.0 |
+| grant rows with an amount | UK Research and Innovation | 2006 to 2027 | 20,693 | 28,040 | 73.8 |
+| award rows with a sex term in the title or abstract | CORDIS (EU) | 2014 to 2026 | 218 | 7,167 | 3.0 |
+| grant rows with a recipient country | CORDIS (EU) | 2014 to 2026 | 7,167 | 7,167 | 100.0 |
+| grant rows with an amount | CORDIS (EU) | 2014 to 2026 | 7,167 | 7,167 | 100.0 |
+| award rows with a sex term in the title or abstract | Wellcome | 2000 to 2026 | 256 | 7,418 | 3.5 |
+| grant rows with a recipient country | Wellcome | 2000 to 2026 | 7,418 | 7,418 | 100.0 |
+| grant rows with an amount | Wellcome | 2000 to 2026 | 7,418 | 7,418 | 100.0 |
 | award rows with a sex term in the title or abstract | 360Giving | 1998 to 2026 | 934 | 52,128 | 1.8 |
 | grant rows with a recipient country | 360Giving | 1998 to 2026 | 14,452 | 52,128 | 27.7 |
 | grant rows with an amount | 360Giving | 1998 to 2026 | 52,128 | 52,128 | 100.0 |
@@ -495,7 +497,7 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Brain and nervous system cancer | Shared by both sexes | 38,220 | 9 | 3 | 3,754 | 2,844 | 3,423 |
 | Chronic kidney disease | Shared by both sexes | 69,751 | 5 | 4 | 3,395 | 2,101 | 3,295 |
 | Congenital heart anomalies | Shared by both sexes | 5,022 | 0 | 0 | 999 | 455 | 965 |
-| COVID-19 | Shared by both sexes | 928,631 | 5 | 8 | 14,451 | 6,932 | 10,014 |
+| COVID-19 | Shared by both sexes | 928,631 | 5 | 8 | 11,951 | 5,834 | 10,014 |
 | Cutaneous melanoma | Shared by both sexes | 5,183 | 6 | 1 | 2,584 | 1,403 | 2,469 |
 | Diabetes mellitus | Shared by both sexes | 442,415 | 20 | 22 | 16,013 | 7,759 | 15,060 |
 | Diarrhoeal diseases | Shared by both sexes | 53,094 | 2 | 0 | 1,476 | 577 | 1,341 |
@@ -554,7 +556,7 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Parkinson disease | Male-predominant | 61,836 | 2 | 0 | 2,226 | 1,099 | 1,888 |
 | Stomach cancer | Male-predominant | 36,086 | 7 | 5 | 469 | 256 | 441 |
 | Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 12 | 4,027 | 2,723 | 3,840 |
-| Tuberculosis | Male-predominant | 73,645 | 0 | 1 | 2,895 | 1,932 | 2,654 |
+| Tuberculosis | Male-predominant | 73,645 | 0 | 1 | 2,881 | 1,922 | 2,654 |
 | Benign prostatic hyperplasia | Male, by anatomy | 7,003 | 0 | 0 | 130 | 49 | 126 |
 | Erectile dysfunction | Male, by anatomy | 9,828 | 1 | 0 | 56 | 25 | 52 |
 | Penile cancer | Male, by anatomy | 1,341 | 0 | 0 | 25 | 6 | 24 |

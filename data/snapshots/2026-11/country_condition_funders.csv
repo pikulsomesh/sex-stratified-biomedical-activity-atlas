@@ -374,13 +374,12 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,CAN,cirrhosis,domestic_government,Canada: CIHR,government,CA,cihr,65,12890617.17,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,cirrhosis,international,NIH: NIAAA,government,US,nih,2,2968471.0,,2022-2024,https://reporter.nih.gov/project-details/10404499
 2026-11,CAN,cocaine-use-disorders,domestic_government,Canada: CIHR,government,CA,cihr,6,1595619.38,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
-2026-11,CAN,colorectal-cancer,domestic_government,Canada: CIHR,government,CA,cihr,212,31370403.52,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
+2026-11,CAN,colorectal-cancer,domestic_government,Canada: CIHR,government,CA,cihr,207,30934337.45,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,colorectal-cancer,international,NIH: NIDDK,government,US,nih,1,1555539.0,,2022-2026,https://reporter.nih.gov/project-details/10543360
 2026-11,CAN,congenital-heart-anomalies,domestic_government,Canada: CIHR,government,CA,cihr,83,14756367.69,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,congenital-heart-anomalies,international,NIH: NHLBI,government,US,nih,1,475200.0,,2022-2023,https://reporter.nih.gov/project-details/10322675
 2026-11,CAN,copd,domestic_government,Canada: CIHR,government,CA,cihr,127,22685440.25,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,covid-19,domestic_government,Canada: CIHR,government,CA,cihr,1664,378321867.54,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
-2026-11,CAN,covid-19,international,Comic Relief,philanthropic,GB,360giving,1,,260965.39,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4917717
 2026-11,CAN,covid-19,international,NIH: FDA,government,US,nih,1,295347.0,,2022-2024,https://reporter.nih.gov/project-details/10468714
 2026-11,CAN,covid-19,international,NIH: NHLBI,government,US,nih,1,1983552.0,,2022-2026,https://reporter.nih.gov/project-details/10430882
 2026-11,CAN,covid-19,international,NIH: NIAAA,government,US,nih,2,216343.0,,2022-2023,https://reporter.nih.gov/project-details/10665343
@@ -538,7 +537,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,CHE,colorectal-cancer,international,European Commission: HORIZON,government,EU,cordis,1,,2761983.05,2026,https://cordis.europa.eu/project/id/101231981
 2026-11,CHE,copd,international,European Commission: H2020,government,EU,cordis,1,,5408871.0,2021,https://cordis.europa.eu/project/id/945169
 2026-11,CHE,copd,international,European Commission: HORIZON,government,EU,cordis,1,,318234.31,2026,https://cordis.europa.eu/project/id/101281512
-2026-11,CHE,covid-19,international,Comic Relief,philanthropic,GB,360giving,1,,16436643.81,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4934318
 2026-11,CHE,covid-19,international,European Commission: H2020,government,EU,cordis,6,,14202860.97,2020-2021,https://cordis.europa.eu/project/id/101017915
 2026-11,CHE,covid-19,international,European Commission: HORIZON,government,EU,cordis,2,,19650265.21,2021,https://cordis.europa.eu/project/id/101046041
 2026-11,CHE,covid-19,international,NIH: NIAID,government,US,nih,2,13552944.0,,2022-2025,https://reporter.nih.gov/project-details/10404615
@@ -732,7 +730,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,DEU,chronic-kidney-disease,international,European Commission: HORIZON,government,EU,cordis,11,,29081851.99,2022-2025,https://cordis.europa.eu/project/id/101040726
 2026-11,DEU,cirrhosis,international,European Commission: H2020,government,EU,cordis,1,,2722531.52,2017,https://cordis.europa.eu/project/id/741707
 2026-11,DEU,cirrhosis,international,European Commission: HORIZON,government,EU,cordis,1,,2722725.44,2024,https://cordis.europa.eu/project/id/101142121
-2026-11,DEU,colorectal-cancer,international,European Commission: H2020,government,EU,cordis,9,,13298462.49,2015-2021,https://cordis.europa.eu/project/id/101021078
+2026-11,DEU,colorectal-cancer,international,European Commission: H2020,government,EU,cordis,8,,13124745.89,2015-2021,https://cordis.europa.eu/project/id/101021078
 2026-11,DEU,colorectal-cancer,international,European Commission: HORIZON,government,EU,cordis,14,,37906410.35,2022-2026,https://cordis.europa.eu/project/id/101058224
 2026-11,DEU,congenital-heart-anomalies,international,European Commission: HORIZON,government,EU,cordis,1,,8699222.86,2026,https://cordis.europa.eu/project/id/101288899
 2026-11,DEU,copd,international,European Commission: H2020,government,EU,cordis,3,,6368550.15,2016-2020,https://cordis.europa.eu/project/id/695045
@@ -1643,22 +1641,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,GBR,copd,domestic_government,UKRI: UKRI Funder Unavailable,government,GB,ukri,2,,,2017,https://gtr.ukri.org/find-research-and-innovation/project/81910110-587b-4589-914f-eaa62ae9ddfc
 2026-11,GBR,copd,domestic_government,UKRI: UKRI Inn.Scholar,government,GB,ukri,1,,130648.61,2021,https://gtr.ukri.org/find-research-and-innovation/project/4e220288-baa9-4837-a05b-7b1b03b4561d
 2026-11,GBR,copd,international,European Commission: H2020,government,EU,cordis,8,,40307561.43,2014-2019,https://cordis.europa.eu/project/id/633212
-2026-11,GBR,covid-19,domestic_government,Mayor's Office for Policing and Crime,government,GB,360giving,1,,0.0,2022,https://grantnav.threesixtygiving.org/grant/360G-GLA-GROUP-MOPAC_0015-2022-05-27
-2026-11,GBR,covid-19,domestic_government,People's Postcode Trust,government,GB,360giving,2,,36630.4,2022,https://grantnav.threesixtygiving.org/grant/360G-postcodelottery-FA000038583
-2026-11,GBR,covid-19,domestic_government,Birmingham City Council,government,GB,360giving,30,,221081.13,2020-2023,https://grantnav.threesixtygiving.org/grant/360G-BirminghamCC-100513
-2026-11,GBR,covid-19,domestic_government,Greater London Authority,government,GB,360giving,95,,1439477.71,2020-2024,https://grantnav.threesixtygiving.org/grant/360G-GLA-G0aN8xlMkAF18HD
-2026-11,GBR,covid-19,domestic_government,Hackney Council,government,GB,360giving,17,,272125.56,2020-2022,https://grantnav.threesixtygiving.org/grant/360G-Hackney%20Council-3462_2020-08-26
-2026-11,GBR,covid-19,domestic_government,London Borough of Hounslow,government,GB,360giving,16,,250329.29,2020-2023,https://grantnav.threesixtygiving.org/grant/360G-HounslowCouncil-2019-20_619
-2026-11,GBR,covid-19,domestic_government,London Borough of Southwark,government,GB,360giving,227,,946785.4,2020-2023,https://grantnav.threesixtygiving.org/grant/360G-SouthwarkCouncil-2020-21_338
-2026-11,GBR,covid-19,domestic_government,Old Oak and Park Royal Development Corporation (OPDC),government,GB,360giving,6,,257546.75,2020-2021,https://grantnav.threesixtygiving.org/grant/360G-GLA-GROUP-OPDC-013
-2026-11,GBR,covid-19,domestic_government,Postcode Community Trust,government,GB,360giving,3,,130482.69,2022-2025,https://grantnav.threesixtygiving.org/grant/360G-postcodelottery-FA000041370
-2026-11,GBR,covid-19,domestic_government,Postcode Local Trust,government,GB,360giving,1,,32620.67,2022,https://grantnav.threesixtygiving.org/grant/360G-postcodelottery-FA000060486
-2026-11,GBR,covid-19,domestic_government,Postcode Neighbourhood Trust,government,GB,360giving,3,,61526.51,2022-2023,https://grantnav.threesixtygiving.org/grant/360G-postcodelottery-FA000042218
-2026-11,GBR,covid-19,domestic_government,Postcode Places Trust,government,GB,360giving,11,,279360.82,2022,https://grantnav.threesixtygiving.org/grant/360G-postcodelottery-FA000038601
-2026-11,GBR,covid-19,domestic_government,Postcode Society Trust,government,GB,360giving,6,,167607.63,2022-2024,https://grantnav.threesixtygiving.org/grant/360G-postcodelottery-FA000040935
-2026-11,GBR,covid-19,domestic_government,The National Lottery Community Fund,government,GB,360giving,6476,,201389653.55,2019-2026,https://grantnav.threesixtygiving.org/grant/360G-tnlcomfund-0020078309
-2026-11,GBR,covid-19,domestic_government,The National Lottery Heritage Fund,government,GB,360giving,987,,93006330.65,2018-2026,https://grantnav.threesixtygiving.org/grant/360G-NLHF-HA-23-00050
-2026-11,GBR,covid-19,domestic_government,Trafford Metropolitan Borough Council,government,GB,360giving,6,,14679.29,2020-2022,https://grantnav.threesixtygiving.org/grant/360G-traffordmbc-2022VSG45
 2026-11,GBR,covid-19,domestic_government,UKRI: AHRC,government,GB,ukri,212,,57668704.1,2019-2026,https://gtr.ukri.org/find-research-and-innovation/project/00fc2d34-6272-4464-8430-411530ca137a
 2026-11,GBR,covid-19,domestic_government,UKRI: ATI,government,GB,ukri,4,,30098758.43,2020-2023,https://gtr.ukri.org/find-research-and-innovation/project/24c5b8cd-a082-4af5-a78c-6f24c9eaee94
 2026-11,GBR,covid-19,domestic_government,UKRI: BBSRC,government,GB,ukri,186,,93853891.4,2017-2026,https://gtr.ukri.org/find-research-and-innovation/project/02afa805-0d5d-4a4a-aa7e-98b6f7285309
@@ -1686,7 +1668,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,GBR,covid-19,domestic_government,UKRI: UKRI Funder Unavailable,government,GB,ukri,6,,23384040.82,2020-2026,https://gtr.ukri.org/find-research-and-innovation/project/001c5951-e1e9-4ed2-b179-cba56dd51e97
 2026-11,GBR,covid-19,domestic_government,UKRI: UKRI Inn.Scholar,government,GB,ukri,9,,1747880.12,2021,https://gtr.ukri.org/find-research-and-innovation/project/135086a7-acb1-4074-900a-5a0e125a0469
 2026-11,GBR,covid-19,domestic_government,UKRI: UKRI T&S,government,GB,ukri,4,,1178392.31,2026,https://gtr.ukri.org/find-research-and-innovation/project/0e6683cf-ac9b-45ff-a65f-6c8c8346817e
-2026-11,GBR,covid-19,domestic_government,Wales Council for Voluntary Action,government,GB,360giving,190,,10149585.62,2019-2025,https://grantnav.threesixtygiving.org/grant/360G-WCVA-24329
 2026-11,GBR,covid-19,international,European Commission: H2020,government,EU,cordis,16,,26334739.64,2017-2021,https://cordis.europa.eu/project/id/101005142
 2026-11,GBR,covid-19,international,European Commission: HORIZON,government,EU,cordis,9,,20504654.21,2022-2026,https://cordis.europa.eu/project/id/101046314
 2026-11,GBR,covid-19,international,NIH: CGH,government,US,nih,1,1871931.0,,2022-2024,https://reporter.nih.gov/project-details/10551743
@@ -2638,19 +2619,19 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,GBR,tuberculosis,domestic_government,The National Lottery Community Fund,government,GB,360giving,9,,1534516.92,2005-2012,https://grantnav.threesixtygiving.org/grant/360G-tnlcomfund-0030002502
 2026-11,GBR,tuberculosis,domestic_government,The National Lottery Heritage Fund,government,GB,360giving,1,,6524.13,2008,https://grantnav.threesixtygiving.org/grant/360G-NLHF-AAW/3/010285604
 2026-11,GBR,tuberculosis,domestic_government,UKRI: AHRC,government,GB,ukri,3,,255050.53,2017-2023,https://gtr.ukri.org/find-research-and-innovation/project/663cb1aa-6284-4091-baf7-3363fb525d63
-2026-11,GBR,tuberculosis,domestic_government,UKRI: BBSRC,government,GB,ukri,189,,75866265.92,2006-2026,https://gtr.ukri.org/find-research-and-innovation/project/00bf80ea-6f67-49de-822e-025651c24fcd
-2026-11,GBR,tuberculosis,domestic_government,UKRI: Covid,government,GB,ukri,9,,415724.61,2017-2021,https://gtr.ukri.org/find-research-and-innovation/project/587d30b8-7abc-41d9-bbf0-3b91bfe46bf3
-2026-11,GBR,tuberculosis,domestic_government,UKRI: EPSRC,government,GB,ukri,49,,13938214.55,2006-2026,https://gtr.ukri.org/find-research-and-innovation/project/00006d07-a16a-4675-b147-481140cc054c
-2026-11,GBR,tuberculosis,domestic_government,UKRI: ESRC,government,GB,ukri,11,,1615415.24,2006-2024,https://gtr.ukri.org/find-research-and-innovation/project/199d078c-ab8a-4c45-b1e0-b453dffb6560
+2026-11,GBR,tuberculosis,domestic_government,UKRI: BBSRC,government,GB,ukri,156,,59375834.16,2006-2026,https://gtr.ukri.org/find-research-and-innovation/project/00bf80ea-6f67-49de-822e-025651c24fcd
+2026-11,GBR,tuberculosis,domestic_government,UKRI: Covid,government,GB,ukri,8,,415724.61,2018-2021,https://gtr.ukri.org/find-research-and-innovation/project/587d30b8-7abc-41d9-bbf0-3b91bfe46bf3
+2026-11,GBR,tuberculosis,domestic_government,UKRI: EPSRC,government,GB,ukri,47,,13938214.55,2006-2026,https://gtr.ukri.org/find-research-and-innovation/project/00006d07-a16a-4675-b147-481140cc054c
+2026-11,GBR,tuberculosis,domestic_government,UKRI: ESRC,government,GB,ukri,7,,838529.85,2010-2024,https://gtr.ukri.org/find-research-and-innovation/project/199d078c-ab8a-4c45-b1e0-b453dffb6560
 2026-11,GBR,tuberculosis,domestic_government,UKRI: FIC,government,GB,ukri,1,,10495.55,2020,https://gtr.ukri.org/find-research-and-innovation/project/6292016c-7192-49e8-a8b7-c0e87af510ff
 2026-11,GBR,tuberculosis,domestic_government,UKRI: GCRF,government,GB,ukri,47,,58864557.33,2015-2021,https://gtr.ukri.org/find-research-and-innovation/project/16e19b71-579d-4b7e-8423-ec388dad62c3
 2026-11,GBR,tuberculosis,domestic_government,UKRI: HEG,government,GB,ukri,10,,6821216.97,2023-2024,https://gtr.ukri.org/find-research-and-innovation/project/3ea55ecf-82e9-4f5b-86bf-208cdaa9a2de
 2026-11,GBR,tuberculosis,domestic_government,UKRI: ISCF,government,GB,ukri,2,,922507.58,2021-2023,https://gtr.ukri.org/find-research-and-innovation/project/2f7fa8d0-3319-4c13-8944-f1745bed6063
 2026-11,GBR,tuberculosis,domestic_government,UKRI: ISPF,government,GB,ukri,6,,7409723.24,2023-2025,https://gtr.ukri.org/find-research-and-innovation/project/185e5564-0ac3-40be-b2b8-b6fd7862276a
-2026-11,GBR,tuberculosis,domestic_government,UKRI: Innovate UK,government,GB,ukri,39,,16463672.89,2010-2026,https://gtr.ukri.org/find-research-and-innovation/project/00a87226-f3d5-427d-8638-f0d895341f0a
+2026-11,GBR,tuberculosis,domestic_government,UKRI: Innovate UK,government,GB,ukri,35,,14829641.79,2010-2023,https://gtr.ukri.org/find-research-and-innovation/project/00a87226-f3d5-427d-8638-f0d895341f0a
 2026-11,GBR,tuberculosis,domestic_government,UKRI: MRC,government,GB,ukri,307,,310987636.95,2006-2026,https://gtr.ukri.org/find-research-and-innovation/project/002a180f-7e4a-41f4-910a-b4d457190145
 2026-11,GBR,tuberculosis,domestic_government,UKRI: NC3Rs,government,GB,ukri,11,,1816071.4,2012-2022,https://gtr.ukri.org/find-research-and-innovation/project/06950166-4e25-4234-a0cb-dc8c7c2a40d0
-2026-11,GBR,tuberculosis,domestic_government,UKRI: NERC,government,GB,ukri,23,,8585886.36,2007-2025,https://gtr.ukri.org/find-research-and-innovation/project/10816bac-0d5b-4d35-9390-a509f2850d32
+2026-11,GBR,tuberculosis,domestic_government,UKRI: NERC,government,GB,ukri,11,,4031634.47,2007-2024,https://gtr.ukri.org/find-research-and-innovation/project/10816bac-0d5b-4d35-9390-a509f2850d32
 2026-11,GBR,tuberculosis,domestic_government,UKRI: Newton Fund,government,GB,ukri,16,,7319643.3,2015-2020,https://gtr.ukri.org/find-research-and-innovation/project/09827c3e-7119-4150-a09f-77428a623ffd
 2026-11,GBR,tuberculosis,domestic_government,UKRI: STFC,government,GB,ukri,1,,115486.39,2019,https://gtr.ukri.org/find-research-and-innovation/project/b4bded24-eae6-4222-8b7d-984a4b6d2b27
 2026-11,GBR,tuberculosis,domestic_government,UKRI: UKRI CRCRM,government,GB,ukri,1,,1293310.95,2025,https://gtr.ukri.org/find-research-and-innovation/project/f18ab939-be06-4131-aa32-c255197ca069
@@ -2938,7 +2919,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,IRL,stomach-cancer,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,0.0,2023,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-228136_Z_23_Z
 2026-11,IRL,testicular-cancer,international,European Commission: HORIZON,government,EU,cordis,1,,6540681.07,2025,https://cordis.europa.eu/project/id/101214413
 2026-11,IRL,tuberculosis,international,European Commission: HORIZON,government,EU,cordis,2,,5662981.07,2023-2025,https://cordis.europa.eu/project/id/101103989
-2026-11,IRL,tuberculosis,international,The Wellcome Trust,philanthropic,GB,wellcome,9,,1150255.3,2008-2021,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-087553_Z_08_Z
+2026-11,IRL,tuberculosis,international,The Wellcome Trust,philanthropic,GB,wellcome,8,,948251.51,2008-2021,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-087553_Z_08_Z
 2026-11,IRL,upper-respiratory-infections,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,0.0,2017,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-207167_Z_17_Z
 2026-11,IRL,viral-hepatitis-acute,international,European Commission: HORIZON,government,EU,cordis,2,,12061468.04,2025,https://cordis.europa.eu/project/id/101167089
 2026-11,ISR,abdominal-aortic-aneurysm,international,European Commission: HORIZON,government,EU,cordis,1,,2723498.91,2022,https://cordis.europa.eu/project/id/190131747
@@ -2969,7 +2950,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,ISR,copd,international,European Commission: H2020,government,EU,cordis,8,,6908834.14,2017-2021,https://cordis.europa.eu/project/id/727218
 2026-11,ISR,covid-19,international,European Commission: H2020,government,EU,cordis,6,,16287489.61,2019-2021,https://cordis.europa.eu/project/id/101016046
 2026-11,ISR,covid-19,international,European Commission: HORIZON,government,EU,cordis,8,,7377399.63,2022-2026,https://cordis.europa.eu/project/id/101044195
-2026-11,ISR,covid-19,international,Joseph Levy Foundation,philanthropic,GB,360giving,2,,20322.68,2020,https://grantnav.threesixtygiving.org/grant/360G-JLF-CFFI-01
 2026-11,ISR,dementia,international,European Commission: H2020,government,EU,cordis,10,,11640153.29,2017-2020,https://cordis.europa.eu/project/id/724866
 2026-11,ISR,dementia,international,European Commission: HORIZON,government,EU,cordis,5,,10959307.35,2023-2025,https://cordis.europa.eu/project/id/101088881
 2026-11,ISR,dementia,international,NIH: NIA,government,US,nih,1,3765061.0,,2022-2023,https://reporter.nih.gov/project-details/10474971
@@ -3067,7 +3047,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,IND,covid-19,domestic_government,India: DSIR,government,IN,dst_india,2,,32500.16,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,covid-19,domestic_government,India: DST,government,IN,dst_india,8,,240587.87,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,covid-19,domestic_government,India: ICMR,government,IN,dst_india,38,,1119424.74,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
-2026-11,IND,covid-19,international,GMSP Foundation,philanthropic,GB,360giving,4,,55251.6,2020,https://grantnav.threesixtygiving.org/grant/360G-GMSP_Fdn-2020-19
 2026-11,IND,covid-19,international,NIH: NCIRD,government,US,nih,1,2650000.0,,2022-2026,https://reporter.nih.gov/project-details/10619668
 2026-11,IND,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,3,,1835276.02,2021-2022,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-223547_Z_21_Z
 2026-11,IND,dementia,domestic_government,India: AYUSH,government,IN,dst_india,1,,75833.71,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
@@ -3319,11 +3298,9 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,KEN,cervical-cancer,international,NIH: FIC,government,US,nih,1,493173.0,,2022-2023,https://reporter.nih.gov/project-details/10361429
 2026-11,KEN,cervical-cancer,international,NIH: NCI,government,US,nih,1,850324.0,,2023-2026,https://reporter.nih.gov/project-details/10763054
 2026-11,KEN,colorectal-cancer,international,NIH: NCI,government,US,nih,1,749998.0,,2023-2025,https://reporter.nih.gov/project-details/10712793
-2026-11,KEN,covid-19,international,Comic Relief,philanthropic,GB,360giving,3,,1957240.38,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4905948
 2026-11,KEN,covid-19,international,NIH: FIC,government,US,nih,3,1769053.0,,2023-2026,https://reporter.nih.gov/project-details/10635646
 2026-11,KEN,covid-19,international,NIH: NIAID,government,US,nih,1,697910.0,,2022-2026,https://reporter.nih.gov/project-details/10451028
 2026-11,KEN,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,5,,7567913.69,2020-2023,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-221377_B_20_Z
-2026-11,KEN,covid-19,international,True Colours Trust,philanthropic,GB,360giving,1,,391448.08,2020,https://grantnav.threesixtygiving.org/grant/360G-truecolours-TCT1658%20
 2026-11,KEN,dementia,international,NIH: NIA,government,US,nih,1,886762.0,,2025-2026,https://reporter.nih.gov/project-details/11285506
 2026-11,KEN,depressive-disorders,international,Comic Relief,philanthropic,GB,360giving,1,,587172.12,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4577019
 2026-11,KEN,depressive-disorders,international,NIH: FIC,government,US,nih,6,7025491.0,,2022-2026,https://reporter.nih.gov/project-details/10399988
@@ -3364,11 +3341,9 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,LBN,anxiety-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,272877.15,2006,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-082589_Z_07_Z
 2026-11,LBN,depressive-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,272877.15,2006,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-082589_Z_07_Z
 2026-11,LBN,diabetes-mellitus,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,169365.23,2016,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-204020_Z_16_Z
-2026-11,LKA,covid-19,international,Comic Relief,philanthropic,GB,360giving,1,,652413.46,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4907517
 2026-11,LKA,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,507481.65,2021,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-223547_B_21_Z
 2026-11,LKA,malaria,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,1304.83,2002,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-071370_Z_03_Z
 2026-11,LBR,hiv-aids,international,NIH: FIC,government,US,nih,1,59844.0,,2025-2026,https://reporter.nih.gov/project-details/11179015
-2026-11,LSO,covid-19,international,True Colours Trust,philanthropic,GB,360giving,1,,3444.74,2021,https://grantnav.threesixtygiving.org/grant/360G-truecolours-TCT1800%20
 2026-11,LTU,brain-cns-cancer,international,European Commission: H2020,government,EU,cordis,1,,979291.62,2020,https://cordis.europa.eu/project/id/952438
 2026-11,LTU,chronic-kidney-disease,international,European Commission: HORIZON,government,EU,cordis,1,,2723498.91,2025,https://cordis.europa.eu/project/id/101218588
 2026-11,LTU,covid-19,international,European Commission: HORIZON,government,EU,cordis,3,,1673025.7,2023-2025,https://cordis.europa.eu/project/id/101078247
@@ -4158,10 +4133,8 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,UGA,cervical-cancer,international,NIH: NCI,government,US,nih,1,987503.0,,2022-2026,https://reporter.nih.gov/project-details/10544355
 2026-11,UGA,chronic-kidney-disease,international,NIH: FIC,government,US,nih,1,492498.0,,2022-2023,https://reporter.nih.gov/project-details/10428616
 2026-11,UGA,copd,international,NIH: FIC,government,US,nih,3,1556500.0,,2022-2026,https://reporter.nih.gov/project-details/10430235
-2026-11,UGA,covid-19,international,Indigo Trust,philanthropic,GB,360giving,1,,32620.67,2020,https://grantnav.threesixtygiving.org/grant/360G-indigotrust-IND509%20
 2026-11,UGA,covid-19,international,NIH: FIC,government,US,nih,3,1522886.0,,2022-2026,https://reporter.nih.gov/project-details/10656689
 2026-11,UGA,covid-19,international,NIH: NHGRI,government,US,nih,1,320069.0,,2022,https://reporter.nih.gov/project-details/10625216
-2026-11,UGA,covid-19,international,The Tudor Trust,philanthropic,GB,360giving,1,,13048.27,2020,https://grantnav.threesixtygiving.org/grant/360G-tudortrust-93318
 2026-11,UGA,dementia,international,NIH: FIC,government,US,nih,1,284805.0,,2024-2025,https://reporter.nih.gov/project-details/10868780
 2026-11,UGA,dementia,international,NIH: NIMH,government,US,nih,1,322118.0,,2024-2025,https://reporter.nih.gov/project-details/10872362
 2026-11,UGA,depressive-disorders,international,Comic Relief,philanthropic,GB,360giving,2,,441229.84,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4903183
@@ -4714,8 +4687,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,USA,covid-19,domestic_government,NIH: NLM,government,US,nih,54,1172925964.0,,2022-2027,https://reporter.nih.gov/project-details/10321007
 2026-11,USA,covid-19,domestic_government,NIH: OD,government,US,nih,99,424077115.0,,2022-2026,https://reporter.nih.gov/project-details/10327799
 2026-11,USA,covid-19,domestic_government,NIH: VA,government,US,nih,151,,,2022-2027,https://reporter.nih.gov/project-details/100339
-2026-11,USA,covid-19,international,Comic Relief,philanthropic,GB,360giving,2,,913378.85,2020-2021,https://grantnav.threesixtygiving.org/grant/360G-CR-3914095
-2026-11,USA,covid-19,international,Indigo Trust,philanthropic,GB,360giving,1,,16066.03,2020,https://grantnav.threesixtygiving.org/grant/360G-indigotrust-IND502%20
 2026-11,USA,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,18,,14065929.54,2020-2024,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-221553_Z_20_Z
 2026-11,USA,dementia,domestic_government,NIH: AHRQ,government,US,nih,6,2236154.0,,2022-2026,https://reporter.nih.gov/project-details/10380621
 2026-11,USA,dementia,domestic_government,NIH: ATSDR,government,US,nih,1,499585.0,,2022,https://reporter.nih.gov/project-details/10438144
@@ -6245,7 +6216,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,ZAF,tuberculosis,international,The Wellcome Trust,philanthropic,GB,wellcome,49,,75440357.1,2003-2025,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-072065_Z_03_Z
 2026-11,ZAF,upper-respiratory-infections,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,3666858.86,2012,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-099313_B_12_Z
 2026-11,ZAF,viral-hepatitis-acute,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,181190.88,2006,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-079127_Z_06_Z
-2026-11,ZMB,covid-19,international,Comic Relief,philanthropic,GB,360giving,2,,522129.11,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4917082
 2026-11,ZMB,covid-19,international,NIH: FIC,government,US,nih,1,30467.0,,2022,https://reporter.nih.gov/project-details/10482380
 2026-11,ZMB,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,91966.33,2022,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-226291_Z_22_Z
 2026-11,ZMB,dementia,international,NIH: FIC,government,US,nih,1,247514.0,,2025,https://reporter.nih.gov/project-details/11135047
@@ -6265,7 +6235,6 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,ZMB,viral-hepatitis-acute,international,NIH: FIC,government,US,nih,1,243103.0,,2026,https://reporter.nih.gov/project-details/11386224
 2026-11,ZWE,alcohol-use-disorders,international,Comic Relief,philanthropic,GB,360giving,1,,456689.42,2017,https://grantnav.threesixtygiving.org/grant/360G-CR-2863172
 2026-11,ZWE,anxiety-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,3327634.87,2025,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-330489_Z_25_Z
-2026-11,ZWE,covid-19,international,True Colours Trust,philanthropic,GB,360giving,2,,106212.91,2020-2021,https://grantnav.threesixtygiving.org/grant/360G-truecolours-TCT1659%20
 2026-11,ZWE,depressive-disorders,international,NIH: NICHD,government,US,nih,1,1028670.0,,2023-2025,https://reporter.nih.gov/project-details/10728439
 2026-11,ZWE,depressive-disorders,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,10446134.43,2025,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-322077_Z_24_Z
 2026-11,ZWE,diarrheal-diseases,international,NIH: FIC,government,US,nih,1,75000.0,,2022,https://reporter.nih.gov/project-details/10672678
