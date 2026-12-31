@@ -48,18 +48,19 @@ def _legend(items, x, y, extra=34, per_char=7.0):
     return body
 
 
-def _page(width, height, title, note, body):
+def _page(width, height, title, note, body, size=11):
     """Frame, title and note. The page grows by one line for each extra line of note."""
-    lines = textwrap.wrap(note, int((width - 24) / 5.9)) or [""]
+    lines = textwrap.wrap(note, int((width - 24) / (size * 0.54))) or [""]
     base = height - 10
-    height += 14 * (len(lines) - 1)
+    step = size + 3
+    height += step * (len(lines) - 1)
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" font-family="{FONT}">',
         f'<rect width="{width}" height="{height}" fill="{WHITE}"/>',
         f'<rect x="12" y="8" width="4" height="16" fill="{RED}"/>',
         _text(24, 21, title, size=14, extra='font-weight="600"'), *body,
-        *(_text(12, base + 14 * i, line, GRAY_DARK, 11) for i, line in enumerate(lines)),
+        *(_text(12, base + step * i, line, GRAY_DARK, size) for i, line in enumerate(lines)),
         "</svg>"]) + "\n"
 
 
@@ -91,7 +92,8 @@ def world_map(title: str, counts: dict[str, float], note: str,
     """Counts by country (ISO alpha-2). Uses the outlines the website ships in docs/world.js."""
     source = WORLD_FILE.read_text(encoding="utf-8")
     world = json.loads(source[source.index("window.ATLAS_WORLD=") + 19:].rstrip().rstrip(";"))
-    width, height = world["width"], world["height"] + 110
+    # The map is 960 wide, so its lettering is larger than the charts' to stay readable in print.
+    width, height, size = world["width"], world["height"] + 160, 16
     body = ['<g transform="translate(0 32)">',
             f'<path d="{world["sphere"]}" fill="#FBFBFB" stroke="{GRAY_LIGHT}"/>']
     for country in world["countries"]:
@@ -106,12 +108,14 @@ def world_map(title: str, counts: dict[str, float], note: str,
             body.append(f'<circle cx="{country["x"]}" cy="{country["y"]}" r="2.4" '
                         f'fill="{fill}" stroke="{GRAY}" stroke-width="0.4"/>')
     body.append("</g>")
-    x, y = 12, height - 62
+    x, y = 12, height - 110
     for label, fill in zip(CLASSES, [WHITE, *RAMP]):
-        body.append(f'<rect x="{x}" y="{y}" width="14" height="11" fill="{fill}" '
+        if x + 24 + 8.6 * len(label) > width:
+            x, y = 12, y + 24
+        body.append(f'<rect x="{x:.0f}" y="{y}" width="18" height="15" fill="{fill}" '
                     f'stroke="{GRAY}"/>')
-        body.append(_text(x + 19, y + 10, label, size=11))
-        x += 32 + 5.9 * len(label)
-    body.append(_text(12, height - 28, f"White = {white}. Not adjusted for population. "
-                      "Map: Natural Earth.", GRAY_DARK, 11))
-    return _page(width, height, title, note, body)
+        body.append(_text(x + 24, y + 13, label, size=size))
+        x += 44 + 8.6 * len(label)
+    body.append(_text(12, height - 36, f"White = {white}. Gray = no country code. "
+                      "Not adjusted for population. Map: Natural Earth.", GRAY_DARK, size))
+    return _page(width, height, title, note, body, size=size)

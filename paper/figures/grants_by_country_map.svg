@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="578" viewBox="0 0 960 578" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
-<rect width="960" height="578" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+<rect width="960" height="628" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Grant recipient country, grants, 1998 to 2027</text>
 <g transform="translate(0 32)">
@@ -254,24 +254,24 @@
 <path d="M639.8,104.9L640.5,104.9L641.1,105L641.8,105.4L642.3,105.3L642.9,105.4L643.2,105.9L643.8,106.2L644.3,106L644.8,105.5L645.3,105.2L645.9,105.2L646.3,105.6L646.8,105.4L646.6,104.8L646.7,104.3L647.4,104.1L647.9,104.3L648.4,103.9L648.1,103.2L648.4,102.7L648.6,101.8L649.1,101.4L649.6,101.6L650.2,101.9L650.5,102.4L650.5,102.9L651.1,103.1L651.5,104.1L651.6,104.7L651.7,105.2L651.8,105.7L652.3,106.5L652.7,107L653.3,106.8L653.7,106.4L654.8,106L654.9,105.5L655.8,104.8L656.3,104.6L656.8,104.7L656.9,105.2L657.7,105.2L658.2,104.9L658.7,104.8L659.2,104.8L659.8,105.1L659.2,105.3L658.8,105.6L659.2,105.9L658.6,106.4L658,106.5L657.5,106.4L656.8,106.4L656.1,106.5L655.3,106.6L654.7,106.7L654.1,106.9L653.5,107.5L653.1,107.9L652.7,108.3L652.4,108.7L652.4,109.2L652.9,109.6L653.3,110.2L653.6,110.7L653.8,111.3L654,111.8L654,112.3L653.7,112.8L653.3,113.5L653.1,114L653.6,114.5L653.7,115L653.8,115.5L653.3,115.8L652.3,115.9L651.2,115.5L651,116L651.6,116.6L652.3,117.5L652.5,118L651.8,118.6L651.3,118.6L650.9,119.5L650.9,120L650.8,120.5L650.9,121.4L651.2,122.4L650.9,123.1L650.3,123.4L649.9,123L649.3,123L648.7,122.9L648.3,123.3L647.7,123.7L647.6,124.2L647.3,124.8L646.4,124.7L645.9,124.5L645.5,124.9L645.4,125.4L644.9,125.8L644.9,126.8L645.1,127.8L645.1,128.5L645.4,129.1L644.7,129.6L644,129.8L642.9,130.3L642.3,130.3L641.7,130.3L640.9,130.4L640.4,130.8L638.9,130.5L636.3,130.8L635,130.4L633.7,130L632.9,129.7L631.9,129.3L632.3,128.4L632.7,127.6L633.1,126.9L633.5,126.1L633.4,125.3L633.1,124.6L632,124.1L631.4,124L630.7,123.9L630.5,123.4L630.3,122.6L630.2,121.7L629.6,120.3L629.3,119.6L628.9,119L628.8,118.5L629,117.9L629.4,117.3L628.7,117.1L628.2,116.6L627.9,115.4L628.1,114.7L628.7,114.7L628.4,114.3L628.4,113.8L628.6,113.3L628.7,112.7L628.7,112.2L628.5,111.6L628.6,111.1L628.6,110.5L629.4,111L630.1,111.1L630.8,111.2L631.3,111.7L631.8,111.6L632.3,111.6L632.7,111.3L633,110.6L633.1,110.1L633.8,109.5L634.5,109.2L635,109.2L635.6,108.5L635.9,107.9L635.8,106.9L635.8,106.2L635.9,105.6L636.4,105.3L636.9,105.3L637.5,105.3L637.5,104.6L638.1,104.4L638.7,104.7L639.3,104.9Z" fill="#FFFFFF" stroke="#8A8B8C" stroke-width="0.4"/>
 <path d="" fill="#FFFFFF" stroke="#8A8B8C" stroke-width="0.4"/>
 </g>
-<rect x="12" y="516" width="14" height="11" fill="#FFFFFF" stroke="#8A8B8C"/>
-<text x="31.0" y="526.0" fill="#222222" font-size="11" >0</text>
-<rect x="49.9" y="516" width="14" height="11" fill="#CBDDF0" stroke="#8A8B8C"/>
-<text x="68.9" y="526.0" fill="#222222" font-size="11" >1 to 9</text>
-<rect x="117.30000000000001" y="516" width="14" height="11" fill="#A9C5E4" stroke="#8A8B8C"/>
-<text x="136.3" y="526.0" fill="#222222" font-size="11" >10 to 99</text>
-<rect x="196.5" y="516" width="14" height="11" fill="#86ABD6" stroke="#8A8B8C"/>
-<text x="215.5" y="526.0" fill="#222222" font-size="11" >100 to 999</text>
-<rect x="287.5" y="516" width="14" height="11" fill="#6390C5" stroke="#8A8B8C"/>
-<text x="306.5" y="526.0" fill="#222222" font-size="11" >1,000 to 9,999</text>
-<rect x="402.1" y="516" width="14" height="11" fill="#4176B0" stroke="#8A8B8C"/>
-<text x="421.1" y="526.0" fill="#222222" font-size="11" >10,000 to 99,999</text>
-<rect x="528.5" y="516" width="14" height="11" fill="#1F5A96" stroke="#8A8B8C"/>
-<text x="547.5" y="526.0" fill="#222222" font-size="11" >100,000 to 299,999</text>
-<rect x="666.7" y="516" width="14" height="11" fill="#143F6D" stroke="#8A8B8C"/>
-<text x="685.7" y="526.0" fill="#222222" font-size="11" >300,000 to 999,999</text>
-<rect x="804.9000000000001" y="516" width="14" height="11" fill="#092241" stroke="#8A8B8C"/>
-<text x="823.9" y="526.0" fill="#222222" font-size="11" >1,000,000 or more</text>
-<text x="12.0" y="550.0" fill="#4B4B4B" font-size="11" >White = none in the funders collected. Not adjusted for population. Map: Natural Earth.</text>
-<text x="12.0" y="568.0" fill="#4B4B4B" font-size="11" >Condition-grant pairs; a record counts once for each country. Snapshot 2026-11.</text>
+<rect x="12" y="518" width="18" height="15" fill="#FFFFFF" stroke="#8A8B8C"/>
+<text x="36.0" y="531.0" fill="#222222" font-size="16" >0</text>
+<rect x="65" y="518" width="18" height="15" fill="#CBDDF0" stroke="#8A8B8C"/>
+<text x="88.6" y="531.0" fill="#222222" font-size="16" >1 to 9</text>
+<rect x="160" y="518" width="18" height="15" fill="#A9C5E4" stroke="#8A8B8C"/>
+<text x="184.2" y="531.0" fill="#222222" font-size="16" >10 to 99</text>
+<rect x="273" y="518" width="18" height="15" fill="#86ABD6" stroke="#8A8B8C"/>
+<text x="297.0" y="531.0" fill="#222222" font-size="16" >100 to 999</text>
+<rect x="403" y="518" width="18" height="15" fill="#6390C5" stroke="#8A8B8C"/>
+<text x="427.0" y="531.0" fill="#222222" font-size="16" >1,000 to 9,999</text>
+<rect x="567" y="518" width="18" height="15" fill="#4176B0" stroke="#8A8B8C"/>
+<text x="591.4" y="531.0" fill="#222222" font-size="16" >10,000 to 99,999</text>
+<rect x="749" y="518" width="18" height="15" fill="#1F5A96" stroke="#8A8B8C"/>
+<text x="773.0" y="531.0" fill="#222222" font-size="16" >100,000 to 299,999</text>
+<rect x="12" y="542" width="18" height="15" fill="#143F6D" stroke="#8A8B8C"/>
+<text x="36.0" y="555.0" fill="#222222" font-size="16" >300,000 to 999,999</text>
+<rect x="211" y="542" width="18" height="15" fill="#092241" stroke="#8A8B8C"/>
+<text x="234.8" y="555.0" fill="#222222" font-size="16" >1,000,000 or more</text>
+<text x="12.0" y="592.0" fill="#4B4B4B" font-size="16" >White = none in the funders collected. Gray = no country code. Not adjusted for population. Map: Natural Earth.</text>
+<text x="12.0" y="618.0" fill="#4B4B4B" font-size="16" >Condition-grant pairs; a record counts once for each country. Snapshot 2026-11.</text>
 </svg>
