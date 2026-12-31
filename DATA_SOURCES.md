@@ -19,11 +19,23 @@ the sources say, not legal advice. Each snapshot manifest repeats the note for i
 | European Central Bank reference rates | Free reuse if the source is quoted and statistics are not modified ([policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)) | "Source: ECB statistics." | Rate used for conversion; file not committed | Third-party series excluded. |
 | PubMed and MeSH lookup (term checks) | NCBI places no restrictions on molecular data; some site content is third-party copyright ([policies](https://ncbi.nlm.nih.gov/home/about/policies)) | "Courtesy of the U.S. National Library of Medicine." | Nothing (counts stay in workflow artifacts) | Abstracts may be copyrighted and are not stored. |
 
+## Shown on the website, not in this repository
+
+World Health Organization (WHO) Global Health Estimates 2023 and Global Health Observatory rates
+are downloaded from WHO when the website is built and shown beside grant records with WHO credit.
+They are not under CC BY 4.0 and are not in the repository or its archived snapshots.
+[WHO's terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions)
+allow copying and display for public health purposes, bar sale and commercial promotion, and need
+written permission for other additions or deletions. Rates per 100,000 are calculated by this
+project from WHO figures. Each monthly run uses the newest release WHO links, and records its
+year and checksum, and a checksum of the terms page, in `data/snapshots/YYYY-MM/who_release.json`;
+the pull request says if either changed. Credit: WHO, Global Health Estimates 2023, date of access, data from WHO Member
+States. WHO has not endorsed this project.
+
 ## Linked only, not redistributed
 
 | Source | Why | Get it here |
 |---|---|---|
-| World Health Organization (WHO) Global Health Estimates 2023 and Global Health Observatory rates | The [terms for data on who.int](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) allow copying for public health purposes, bar sale and commercial promotion, and need written permission for other additions or deletions. A rounded extract with added rates does not clearly fit. ([data.who.int](https://data.who.int/about/data/terms-and-conditions) datasets are CC BY 4.0, but the files used here came from who.int.) | [WHO download page](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys), or run `scripts/fetch_burden.py` for your own use |
 | Gates Foundation committed grants | The [terms of use](https://www.gatesfoundation.org/terms-of-use) limit use to noncommercial and internal purposes and bar copying, distribution, derived works and automated collection. Their wording also bars linking. | Committed grants database on gatesfoundation.org |
 | Institute for Health Metrics and Evaluation (IHME) burden results | The [free user agreement](https://www.healthdata.org/Data-tools-practices/data-practices/ihme-free-charge-non-commercial-user-agreement) excludes for-profit organisations and their employees and bars redistribution. Not used at all. | IHME |
 | India: Central Drugs Standard Control Organization (CDSCO) records | [Copyright policy](https://cdsco.gov.in/opencms/opencms/en/Copyright-Policy/): no reproduction without permission. Not collected. | cdsco.gov.in |

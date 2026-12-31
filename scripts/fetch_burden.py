@@ -13,8 +13,11 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
+import html
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,7 +27,8 @@ from atlas_common import (Client, FetchError, add_snapshot_args, finish_args,
 COLUMNS = ["condition_id", "snapshot_id", "iso3", "measure", "sex", "value", "lower",
            "upper", "unit", "year", "source", "source_url"]
 
-# The workbook WHO publishes for 2023. WHO renames it on each revision.
+# The newest country workbook is looked up on GHE_PAGE; this one is used if the page
+# cannot be read. WHO renames the file on each revision.
 GHE_URL = ("https://cdn.who.int/media/docs/default-source/gho-documents/"
            "global-health-estimates/daly_bycountry_age_sex_2023_2026-10-01.xlsx"
            "?sfvrsn=ef0e85e4_2")
@@ -33,6 +37,9 @@ GHE_YEAR = 2023
 GHE_PAGE = ("https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/"
             "global-health-estimates-leading-causes-of-dalys")
 GHO_API = "https://ghoapi.azureedge.net/api"
+TERMS_URL = "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions"
+WORKBOOK = re.compile(r"""https://cdn\.who\.int/[^"'\s<>]*daly_bycountry_age_sex_"""
+                      r"""(\d{4})_(\d{4}-\d{2}-\d{2})\.xlsx[^"'\s<>]*""")
 # condition id -> (indicator code, measure, unit). Optional extras: a failure is a gap.
 GHO_RATES = {
     "malaria": ("MALARIA_EST_INCIDENCE", "incidence", "new cases per 1,000 at risk per year"),
@@ -44,6 +51,37 @@ SEXES = {"persons": "both", "males": "male", "females": "female"}
 
 class LayoutError(FetchError):
     pass
+
+
+def newest_workbook(page: str):
+    """(url, estimate year, release date) of the latest country workbook the page links."""
+    found = [(int(m.group(1)), m.group(2), m.group(0)) for m in WORKBOOK.finditer(page)]
+    if not found:
+        return None
+    year, released, url = max(found)
+    return html.unescape(url), year, released
+
+
+def text_digest(page: str) -> str:
+    """Short checksum of the words on a page, ignoring scripts, menus and markup."""
+    page = re.sub(r"(?is)<(script|style|noscript|nav|header|footer)\b.*?</\1>", " ", page)
+    body = re.search(r"(?is)<div[^>]*class=\"[^\"]*sf-detail-body-wrapper[^\"]*\"[^>]*>.*", page)
+    page = body.group(0) if body else page
+    words = " ".join(html.unescape(re.sub(r"(?s)<[^>]+>", " ", page)).split())
+    return hashlib.sha256(words.encode()).hexdigest()[:16]
+
+
+def find_release(client: Client, gaps: list):
+    try:
+        page, _ = client.get(GHE_PAGE)
+        newest = newest_workbook(page.decode("utf-8", "replace"))
+    except FetchError as err:
+        newest = None
+        gaps.append(f"WHO download page not read: {str(err)[:150]}")
+    if newest:
+        return newest
+    gaps.append("No workbook link found on the WHO page; used the last known file")
+    return GHE_URL, GHE_YEAR, WORKBOOK.match(GHE_URL).group(2)
 
 
 def parse_ghe(data: bytes, conditions: list[dict], sheet: str = "All ages"):
@@ -117,10 +155,15 @@ def gho_latest(payload: dict):
     return latest
 
 
-def collect(client: Client, conditions: list[dict], month: str, ghe_url: str, gaps: list):
+def collect(client: Client, conditions: list[dict], month: str, ghe_url: str | None,
+            gaps: list, release: dict):
+    if ghe_url:
+        named = WORKBOOK.match(ghe_url)
+        year, released = (int(named.group(1)), named.group(2)) if named else (GHE_YEAR, "")
+    else:
+        ghe_url, year, released = find_release(client, gaps)
     body, record = client.get(ghe_url)
-    if record["sha256"] != GHE_SHA256 and ghe_url == GHE_URL:
-        gaps.append("GHE workbook differs from the file read on 2026-12-30 (WHO revision)")
+    release.update(year=year, released=released, url=ghe_url, sha256=record["sha256"])
     rows = []
 
     def add(condition_id, iso, measure, sex, value, **extra):
@@ -133,8 +176,8 @@ def collect(client: Client, conditions: list[dict], month: str, ghe_url: str, ga
             gaps.append(f"GHE cause code not found in workbook for: {', '.join(iso)}")
             continue
         unit = "thousands of people" if measure == "population_thousands" else "thousands of DALYs"
-        add(condition_id, iso, measure, sex, value, unit=unit, year=GHE_YEAR,
-            source="WHO Global Health Estimates 2023", source_url=GHE_PAGE)
+        add(condition_id, iso, measure, sex, value, unit=unit, year=year,
+            source=f"WHO Global Health Estimates {year}", source_url=GHE_PAGE)
     no_code = [c["id"] for c in conditions if not c.get("ghe_codes")]
     if no_code:
         gaps.append(f"No GHE cause, so no burden estimate, for {len(no_code)} conditions: "
@@ -165,14 +208,15 @@ def main(argv=None, transport=None, sleep=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     add_snapshot_args(parser)
-    parser.add_argument("--ghe-url", default=GHE_URL)
+    parser.add_argument("--ghe-url", help="use this workbook instead of the newest one")
     args = finish_args(parser.parse_args(argv))
     extra = {k: v for k, v in (("transport", transport), ("sleep", sleep)) if v}
     client = Client(args.raw / args.month / "burden", min_interval=1.0, **extra)
     gaps: list[str] = []
+    release: dict = {}
     try:
         conditions = load_conditions(args.conditions)
-        rows = collect(client, conditions, args.month, args.ghe_url, gaps)
+        rows = collect(client, conditions, args.month, args.ghe_url, gaps, release)
     except Exception as err:  # failed manifest, never a partial table
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "burden_country.csv").unlink(missing_ok=True)
@@ -189,7 +233,7 @@ def main(argv=None, transport=None, sleep=None) -> int:
         "license_note": "https://www.who.int/about/policies/publishing/data-policy/"
                         "terms-and-conditions. Confirm before publishing values. "
                         "WHO has not endorsed this project.",
-        "gaps": gaps}, client.requests)
+        "release": release, "gaps": gaps}, client.requests)
     print(f"burden: {len(rows)} rows, {len(gaps)} gap notes")
     for gap in gaps:
         print(f"  gap: {gap[:200]}")

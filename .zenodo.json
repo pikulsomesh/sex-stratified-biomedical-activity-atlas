@@ -10,7 +10,7 @@
   ],
   "access_right": "open",
   "license": "cc-by-4.0",
-  "notes": "CC BY 4.0 covers this project's own tables, text and figures. Source code is under the MIT License. Third-party data keeps its own terms and is not relicensed: see LICENSE-DATA, DATA_SOURCES.md and licenses/360giving_publishers.md in the files. World Health Organization burden estimates and Gates Foundation grant records are linked, not included.",
+  "notes": "CC BY 4.0 covers this project's own tables, text and figures. Source code is under the MIT License. Third-party data keeps its own terms and is not relicensed: see LICENSE-DATA, DATA_SOURCES.md and licenses/360giving_publishers.md in the files. World Health Organization burden estimates (shown on the website only) and Gates Foundation grant records are not included.",
   "keywords": [
     "sex-disaggregated data",
     "bibliometrics",

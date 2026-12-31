@@ -146,6 +146,8 @@ jobs:
           python scripts/build_metrics.py --month "$MONTH"
           python scripts/build_country_table.py --month "$MONTH"
           python scripts/render_paper.py --month "$MONTH"
+          # Release year, checksum and terms page only; the figures are fetched by pages.yml.
+          python scripts/who_release.py --month "$MONTH" --flag /tmp/who_flag.md
       - name: Validate schemas, drift and repository checks
         run: |
           python scripts/check_drift.py --month "$MONTH"
@@ -164,9 +166,13 @@ jobs:
           git add data/snapshots paper
           git commit -m "Monthly snapshot ${MONTH}"
           git push -u origin "$branch"
-          url=$(gh pr create --base main --head "$branch" \
-            --title "Monthly snapshot ${MONTH}" \
-            --body "Automated refresh. Merges only if the required check passes.")
+          title="Monthly snapshot ${MONTH}"
+          echo "Automated refresh. Merges only if the required check passes." > /tmp/body.md
+          if [ -s /tmp/who_flag.md ]; then
+            title="$title (WHO changed, please check)"
+            { echo; cat /tmp/who_flag.md; } >> /tmp/body.md
+          fi
+          url=$(gh pr create --base main --head "$branch" --title "$title" --body-file /tmp/body.md)
           # Pull requests opened with the workflow token do not start CI by themselves.
           gh workflow run ci.yml --ref "$branch"
           sleep 30

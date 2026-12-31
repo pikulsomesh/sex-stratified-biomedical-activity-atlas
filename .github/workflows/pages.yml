@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "data/snapshots/**", "config/**", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "data/snapshots/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,20 @@ jobs:
           # Country tables are not part of latest/; take them from the newest month.
           month=$(ls data/snapshots | grep -E '^[0-9]{4}-[0-9]{2}$' | sort | tail -1 || true)
           if [ -n "$month" ] && [ -d _site/data ]; then cp data/snapshots/"$month"/country_condition*.csv _site/data/ 2>/dev/null || true; fi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # WHO figures are fetched here and go into the built site only, never into the
+      # repository. If WHO cannot be read, the site deploys with grant records alone.
+      - name: Add WHO burden figures to the site
+        run: |
+          if pip install -r requirements.txt \
+             && python scripts/fetch_burden.py --out /tmp/who --raw /tmp/who-raw \
+             && python scripts/add_burden_to_site.py /tmp/who _site/data; then
+            echo "WHO figures added"
+          else
+            echo "::warning::WHO burden figures not added to the site"
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

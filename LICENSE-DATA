@@ -24,7 +24,8 @@ particular:
   National Library of Medicine.
 - Natural Earth country outlines in docs/world.js are public domain.
 
-WHO burden estimates and Gates Foundation grant values are not included; the
-project links to them instead. Monthly snapshots made before this change, kept
+WHO burden estimates appear on the website under WHO's terms and are not in the
+repository or covered by these licences. Gates Foundation grant values are not
+included; the project links to them instead. Monthly snapshots made before this change, kept
 in the repository history, may still hold them and are not covered by these
 licences.

@@ -35,8 +35,8 @@ Somesh Mohapatra, Independent Researcher. To cite the atlas, use
 Zenodo deposit. Code is under the MIT License and this project's tables and
 text under CC BY 4.0. Data from other organizations keeps its own terms: see
 [`LICENSE-DATA`](LICENSE-DATA) and [`DATA_SOURCES.md`](DATA_SOURCES.md). World
-Health Organization (WHO) burden estimates and Gates Foundation grants are
-linked, not included.
+Health Organization (WHO) burden estimates show on the website under WHO's terms
+and are not in this repository. Gates Foundation grants are linked, not included.
 
 ## Neutrality statement
 
