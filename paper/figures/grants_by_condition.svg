@@ -4,63 +4,63 @@
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Conditions with the most grants</text>
 <text x="262.0" y="46.0" fill="#4B4B4B" font-size="12" text-anchor="end">COVID-19</text>
 <rect x="270" y="36" width="400.0" height="14" rx="3" fill="#4B4B4B"/>
-<text x="676.0" y="47.0" fill="#222222" font-size="12" >31,338</text>
+<text x="676.0" y="47.0" fill="#222222" font-size="12" >44,660</text>
 <text x="262.0" y="70.0" fill="#4B4B4B" font-size="12" text-anchor="end">Alzheimer disease and other dementias</text>
-<rect x="270" y="60" width="146.2" height="14" rx="3" fill="#4B4B4B"/>
-<text x="422.2" y="71.0" fill="#222222" font-size="12" >11,457</text>
+<rect x="270" y="60" width="135.1" height="14" rx="3" fill="#4B4B4B"/>
+<text x="411.1" y="71.0" fill="#222222" font-size="12" >15,082</text>
 <text x="262.0" y="94.0" fill="#4B4B4B" font-size="12" text-anchor="end">Diabetes mellitus</text>
-<rect x="270" y="84" width="142.9" height="14" rx="3" fill="#4B4B4B"/>
-<text x="418.9" y="95.0" fill="#222222" font-size="12" >11,196</text>
-<text x="262.0" y="118.0" fill="#4B4B4B" font-size="12" text-anchor="end">Depressive disorders</text>
-<rect x="270" y="108" width="109.7" height="14" rx="3" fill="#4B4B4B"/>
-<text x="385.7" y="119.0" fill="#222222" font-size="12" >8,598</text>
-<text x="262.0" y="142.0" fill="#4B4B4B" font-size="12" text-anchor="end">Anxiety disorders</text>
-<rect x="270" y="132" width="97.8" height="14" rx="3" fill="#4B4B4B"/>
-<text x="373.8" y="143.0" fill="#222222" font-size="12" >7,665</text>
-<text x="262.0" y="166.0" fill="#4B4B4B" font-size="12" text-anchor="end">Breast cancer</text>
-<rect x="270" y="156" width="55.1" height="14" rx="3" fill="#4B4B4B"/>
-<text x="331.1" y="167.0" fill="#222222" font-size="12" >4,316</text>
-<text x="262.0" y="190.0" fill="#4B4B4B" font-size="12" text-anchor="end">Malaria</text>
-<rect x="270" y="180" width="35.4" height="14" rx="3" fill="#4B4B4B"/>
-<text x="311.4" y="191.0" fill="#222222" font-size="12" >2,770</text>
-<text x="262.0" y="214.0" fill="#4B4B4B" font-size="12" text-anchor="end">Epilepsy</text>
-<rect x="270" y="204" width="33.4" height="14" rx="3" fill="#4B4B4B"/>
-<text x="309.4" y="215.0" fill="#222222" font-size="12" >2,619</text>
-<text x="262.0" y="238.0" fill="#4B4B4B" font-size="12" text-anchor="end">Tuberculosis</text>
-<rect x="270" y="228" width="33.1" height="14" rx="3" fill="#4B4B4B"/>
-<text x="309.1" y="239.0" fill="#222222" font-size="12" >2,595</text>
-<text x="262.0" y="262.0" fill="#4B4B4B" font-size="12" text-anchor="end">Leukaemia</text>
-<rect x="270" y="252" width="33.0" height="14" rx="3" fill="#4B4B4B"/>
-<text x="309.0" y="263.0" fill="#222222" font-size="12" >2,583</text>
-<text x="262.0" y="286.0" fill="#4B4B4B" font-size="12" text-anchor="end">Schizophrenia</text>
-<rect x="270" y="276" width="31.6" height="14" rx="3" fill="#4B4B4B"/>
-<text x="307.6" y="287.0" fill="#222222" font-size="12" >2,477</text>
-<text x="262.0" y="310.0" fill="#4B4B4B" font-size="12" text-anchor="end">Asthma</text>
-<rect x="270" y="300" width="30.4" height="14" rx="3" fill="#4B4B4B"/>
-<text x="306.4" y="311.0" fill="#222222" font-size="12" >2,382</text>
-<text x="262.0" y="334.0" fill="#4B4B4B" font-size="12" text-anchor="end">Trachea, bronchus and lung cancer</text>
-<rect x="270" y="324" width="29.4" height="14" rx="3" fill="#4B4B4B"/>
-<text x="305.4" y="335.0" fill="#222222" font-size="12" >2,307</text>
-<text x="262.0" y="358.0" fill="#4B4B4B" font-size="12" text-anchor="end">Ischaemic heart disease</text>
-<rect x="270" y="348" width="28.8" height="14" rx="3" fill="#4B4B4B"/>
-<text x="304.8" y="359.0" fill="#222222" font-size="12" >2,254</text>
-<text x="262.0" y="382.0" fill="#4B4B4B" font-size="12" text-anchor="end">Colorectal cancer</text>
-<rect x="270" y="372" width="26.7" height="14" rx="3" fill="#4B4B4B"/>
-<text x="302.7" y="383.0" fill="#222222" font-size="12" >2,088</text>
-<text x="262.0" y="406.0" fill="#4B4B4B" font-size="12" text-anchor="end">Prostate cancer</text>
-<rect x="270" y="396" width="24.6" height="14" rx="3" fill="#4B4B4B"/>
-<text x="300.6" y="407.0" fill="#222222" font-size="12" >1,927</text>
-<text x="262.0" y="430.0" fill="#4B4B4B" font-size="12" text-anchor="end">Multiple sclerosis</text>
-<rect x="270" y="420" width="22.7" height="14" rx="3" fill="#4B4B4B"/>
-<text x="298.7" y="431.0" fill="#222222" font-size="12" >1,780</text>
-<text x="262.0" y="454.0" fill="#4B4B4B" font-size="12" text-anchor="end">Hearing loss</text>
-<rect x="270" y="444" width="22.3" height="14" rx="3" fill="#4B4B4B"/>
-<text x="298.3" y="455.0" fill="#222222" font-size="12" >1,744</text>
-<text x="262.0" y="478.0" fill="#4B4B4B" font-size="12" text-anchor="end">Lower respiratory infections</text>
-<rect x="270" y="468" width="19.9" height="14" rx="3" fill="#4B4B4B"/>
-<text x="295.9" y="479.0" fill="#222222" font-size="12" >1,556</text>
-<text x="262.0" y="502.0" fill="#4B4B4B" font-size="12" text-anchor="end">Autism and Asperger syndrome</text>
-<rect x="270" y="492" width="18.2" height="14" rx="3" fill="#4B4B4B"/>
-<text x="294.2" y="503.0" fill="#222222" font-size="12" >1,425</text>
+<rect x="270" y="84" width="104.9" height="14" rx="3" fill="#4B4B4B"/>
+<text x="380.9" y="95.0" fill="#222222" font-size="12" >11,708</text>
+<text x="262.0" y="118.0" fill="#4B4B4B" font-size="12" text-anchor="end">HIV/AIDS</text>
+<rect x="270" y="108" width="85.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="361.4" y="119.0" fill="#222222" font-size="12" >9,537</text>
+<text x="262.0" y="142.0" fill="#4B4B4B" font-size="12" text-anchor="end">Depressive disorders</text>
+<rect x="270" y="132" width="73.1" height="14" rx="3" fill="#4B4B4B"/>
+<text x="349.1" y="143.0" fill="#222222" font-size="12" >8,162</text>
+<text x="262.0" y="166.0" fill="#4B4B4B" font-size="12" text-anchor="end">Autism and Asperger syndrome</text>
+<rect x="270" y="156" width="69.2" height="14" rx="3" fill="#4B4B4B"/>
+<text x="345.2" y="167.0" fill="#222222" font-size="12" >7,726</text>
+<text x="262.0" y="190.0" fill="#4B4B4B" font-size="12" text-anchor="end">Anxiety disorders</text>
+<rect x="270" y="180" width="68.5" height="14" rx="3" fill="#4B4B4B"/>
+<text x="344.5" y="191.0" fill="#222222" font-size="12" >7,647</text>
+<text x="262.0" y="214.0" fill="#4B4B4B" font-size="12" text-anchor="end">Breast cancer</text>
+<rect x="270" y="204" width="39.7" height="14" rx="3" fill="#4B4B4B"/>
+<text x="315.7" y="215.0" fill="#222222" font-size="12" >4,429</text>
+<text x="262.0" y="238.0" fill="#4B4B4B" font-size="12" text-anchor="end">Ischaemic heart disease</text>
+<rect x="270" y="228" width="26.9" height="14" rx="3" fill="#4B4B4B"/>
+<text x="302.9" y="239.0" fill="#222222" font-size="12" >2,998</text>
+<text x="262.0" y="262.0" fill="#4B4B4B" font-size="12" text-anchor="end">Hearing loss</text>
+<rect x="270" y="252" width="26.0" height="14" rx="3" fill="#4B4B4B"/>
+<text x="302.0" y="263.0" fill="#222222" font-size="12" >2,907</text>
+<text x="262.0" y="286.0" fill="#4B4B4B" font-size="12" text-anchor="end">Malaria</text>
+<rect x="270" y="276" width="25.3" height="14" rx="3" fill="#4B4B4B"/>
+<text x="301.3" y="287.0" fill="#222222" font-size="12" >2,824</text>
+<text x="262.0" y="310.0" fill="#4B4B4B" font-size="12" text-anchor="end">Epilepsy</text>
+<rect x="270" y="300" width="24.8" height="14" rx="3" fill="#4B4B4B"/>
+<text x="300.8" y="311.0" fill="#222222" font-size="12" >2,768</text>
+<text x="262.0" y="334.0" fill="#4B4B4B" font-size="12" text-anchor="end">Tuberculosis</text>
+<rect x="270" y="324" width="23.9" height="14" rx="3" fill="#4B4B4B"/>
+<text x="299.9" y="335.0" fill="#222222" font-size="12" >2,664</text>
+<text x="262.0" y="358.0" fill="#4B4B4B" font-size="12" text-anchor="end">Leukaemia</text>
+<rect x="270" y="348" width="22.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="298.4" y="359.0" fill="#222222" font-size="12" >2,499</text>
+<text x="262.0" y="382.0" fill="#4B4B4B" font-size="12" text-anchor="end">Brain and nervous system cancer</text>
+<rect x="270" y="372" width="22.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="298.4" y="383.0" fill="#222222" font-size="12" >2,496</text>
+<text x="262.0" y="406.0" fill="#4B4B4B" font-size="12" text-anchor="end">Schizophrenia</text>
+<rect x="270" y="396" width="22.2" height="14" rx="3" fill="#4B4B4B"/>
+<text x="298.2" y="407.0" fill="#222222" font-size="12" >2,480</text>
+<text x="262.0" y="430.0" fill="#4B4B4B" font-size="12" text-anchor="end">Trachea, bronchus and lung cancer</text>
+<rect x="270" y="420" width="22.1" height="14" rx="3" fill="#4B4B4B"/>
+<text x="298.1" y="431.0" fill="#222222" font-size="12" >2,466</text>
+<text x="262.0" y="454.0" fill="#4B4B4B" font-size="12" text-anchor="end">Asthma</text>
+<rect x="270" y="444" width="21.4" height="14" rx="3" fill="#4B4B4B"/>
+<text x="297.4" y="455.0" fill="#222222" font-size="12" >2,389</text>
+<text x="262.0" y="478.0" fill="#4B4B4B" font-size="12" text-anchor="end">Parkinson disease</text>
+<rect x="270" y="468" width="20.6" height="14" rx="3" fill="#4B4B4B"/>
+<text x="296.6" y="479.0" fill="#222222" font-size="12" >2,295</text>
+<text x="262.0" y="502.0" fill="#4B4B4B" font-size="12" text-anchor="end">Colorectal cancer</text>
+<rect x="270" y="492" width="18.9" height="14" rx="3" fill="#4B4B4B"/>
+<text x="294.9" y="503.0" fill="#222222" font-size="12" >2,112</text>
 <text x="12.0" y="532.0" fill="#4B4B4B" font-size="11" >Snapshot 2026-11. Sources and query links: data/snapshots/2026-11/.</text>
 </svg>

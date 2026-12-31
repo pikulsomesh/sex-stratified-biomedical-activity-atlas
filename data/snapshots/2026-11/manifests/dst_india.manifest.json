@@ -1,15 +1,15 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T03:56:11Z",
+  "generated_at": "2026-12-31T04:24:40Z",
   "status": "ok",
   "source": "dst_india",
   "mode": "full",
   "license": "DST website copyright policy: free reproduction, source acknowledged",
   "license_note": "https://dst.gov.in/policies/copyright-policy, read 2026-12-31. Only condition-level counts and sums are written.",
   "redistribution": "aggregates_only",
-  "matched_condition_records": 446,
+  "matched_condition_records": 619,
   "conditions": 100,
-  "conditions_sha256": "0a66459342b656947b335a1e21584c477d77ab31c9f6afffa8e3843d033d165c",
+  "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
   "match_scope": "title",
   "edition": "2022-23",
   "pdf": {
@@ -74,13 +74,13 @@
   ],
   "output": {
     "file": "dst_india.csv",
-    "rows": 93,
-    "sha256": "05b84cb979ed4f24d75b8c96608ea470d0c5b5e2f6a86b3424c90a72d4716336"
+    "rows": 119,
+    "sha256": "75c8c31655380d7418878ebea14623cbcb3996a09d43c524cc299448efc487b0"
   },
   "requests": [
     {
       "url": "https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf",
-      "retrieved_at": "2026-12-31T03:55:54Z",
+      "retrieved_at": "2026-12-31T04:24:23Z",
       "sha256": "5a563eb6507b9344fe9a491b7690ae9bfd07ff332532a4dddc4533e8b24cb9cb",
       "bytes": 4417204
     },
