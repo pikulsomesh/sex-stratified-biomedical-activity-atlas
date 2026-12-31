@@ -6,7 +6,7 @@ snapshot_id,dimension,source,metric,numerator,denominator,percent,source_url
 2026-11,approvals,ema,human medicines mapped to a listed condition,1196,2376,50.3,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
 2026-11,sex,fda,mapped indications that name a sex,96,1771,5.4,https://api.fda.gov/drug/label.json
 2026-11,sex,ema,mapped indications that name a sex,90,1069,8.4,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
-2026-11,sex,nih,award rows with a sex term in the title or abstract,13869,177054,7.8,https://api.reporter.nih.gov/v2/projects/search
+2026-11,sex,nih,award rows with a sex term in the title or abstract,18879,177054,10.7,https://api.reporter.nih.gov/v2/projects/search
 2026-11,countries,nih,grant rows with a recipient country,177054,177054,100.0,https://api.reporter.nih.gov/v2/projects/search
 2026-11,grants,nih,grant rows with an amount,152042,177054,85.9,https://api.reporter.nih.gov/v2/projects/search
 2026-11,sex,ukri,award rows with a sex term in the title or abstract,1114,21834,5.1,https://gtr.ukri.org/find-research-and-innovation/bulk-download

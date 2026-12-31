@@ -1,0 +1,94 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T03:56:11Z",
+  "status": "ok",
+  "source": "dst_india",
+  "mode": "full",
+  "license": "DST website copyright policy: free reproduction, source acknowledged",
+  "license_note": "https://dst.gov.in/policies/copyright-policy, read 2026-12-31. Only condition-level counts and sums are written.",
+  "redistribution": "aggregates_only",
+  "matched_condition_records": 446,
+  "conditions": 100,
+  "conditions_sha256": "0a66459342b656947b335a1e21584c477d77ab31c9f6afffa8e3843d033d165c",
+  "match_scope": "title",
+  "edition": "2022-23",
+  "pdf": {
+    "file": "https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf",
+    "sha256": "5a563eb6507b9344fe9a491b7690ae9bfd07ff332532a4dddc4533e8b24cb9cb"
+  },
+  "parsed": {
+    "pages": 425,
+    "pages_with_projects": 344,
+    "projects": 4254,
+    "last_serial": 4255,
+    "missing_serials": 1,
+    "titles_read": 4253,
+    "costs_read": 4254,
+    "durations_read": 4251,
+    "total_cost_crore": 2498.05,
+    "largest_cost_lakh": 8664.89,
+    "by_agency": {
+      "DST": 2421,
+      "ICMR": 1266,
+      "DBT": 259,
+      "ISRO": 100,
+      "DRDO": 91,
+      "CSIR": 31,
+      "DSIR": 29,
+      "MoES": 17,
+      "MoP": 17,
+      "MoC": 8,
+      "AYUSH": 6,
+      "MeitY": 3,
+      "MNRE": 3,
+      "ICAR": 2,
+      "other": 1
+    },
+    "project_lines_rejected": 1
+  },
+  "published": {
+    "projects": 4255,
+    "cost_crore": 2498.78,
+    "by_agency": {
+      "DST": 2421,
+      "ICMR": 1266,
+      "DBT": 259
+    }
+  },
+  "parsed_share_of_published": {
+    "projects": 0.9998,
+    "cost": 0.9997
+  },
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "snapshot_date": "2026-11-30"
+  },
+  "gaps": [
+    "India: directory year 2022-23 (April 2022 to March 2023), stored as year 2022; the directory prints no award dates",
+    "India: matching uses the project title only, so counts are a lower bound",
+    "India: amounts are the approved cost over the whole project, converted at one recent exchange rate",
+    "India: outside projects only; budgets of in-house institutes are not included",
+    "India: 1 projects have no readable title",
+    "India: 3 projects have no readable duration",
+    "India: 4254 of 4255 published projects were read"
+  ],
+  "output": {
+    "file": "dst_india.csv",
+    "rows": 93,
+    "sha256": "05b84cb979ed4f24d75b8c96608ea470d0c5b5e2f6a86b3424c90a72d4716336"
+  },
+  "requests": [
+    {
+      "url": "https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf",
+      "retrieved_at": "2026-12-31T03:55:54Z",
+      "sha256": "5a563eb6507b9344fe9a491b7690ae9bfd07ff332532a4dddc4533e8b24cb9cb",
+      "bytes": 4417204
+    },
+    {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "retrieved_at": "2026-12-31T03:56:11Z",
+      "sha256": "1ce6e25144b6303dcad684282a9d6c919fda06424896fecb08f6ae73b325e0b7",
+      "bytes": 646030
+    }
+  ]
+}
