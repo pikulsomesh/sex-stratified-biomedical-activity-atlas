@@ -15,11 +15,6 @@ jobs:
         with:
           python-version: "3.12"
       - env:
-          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: |
           python scripts/probe_fdaq.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: matching-audit
-          path: audit/
