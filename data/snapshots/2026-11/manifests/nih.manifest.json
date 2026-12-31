@@ -1,13 +1,13 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T05:51:59Z",
+  "generated_at": "2026-12-31T06:31:18Z",
   "status": "ok",
   "source": "nih",
   "mode": "full",
   "license": "US government work (public domain)",
   "license_note": "nih.gov states most of its information is public domain (checked 2026-12-30). Abstract text is written by applicants and is not stored.",
   "redistribution": "rows",
-  "matched_condition_records": 240035,
+  "matched_condition_records": 240265,
   "conditions": 100,
   "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
   "match_scope": "title and abstract or description",
@@ -5304,7 +5304,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
+            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"transitional cell carcinoma of the urothelial tract\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
           }
         },
         "include_fields": [
@@ -5326,7 +5326,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "9a71308336a0587e5b77477939426b83b612683ecdb80cb84f6ddfd29f4dfe1e"
+      "sha256": "24bbe5ed3f41a84eda566a8302b726ce30fca17337dd8348b3f944164df297d1"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -5338,7 +5338,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
+            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"transitional cell carcinoma of the urothelial tract\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
           }
         },
         "include_fields": [
@@ -5360,7 +5360,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "caad4ff5e64cef8f88af6516f11eafa59a1171cb9e689c43e38f7cab2865a9fa"
+      "sha256": "e1127029b01bfe091f8d50b0381aacb2a3f1281bbf49a55f0fd5eeaf366bc130"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -5372,7 +5372,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
+            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"transitional cell carcinoma of the urothelial tract\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
           }
         },
         "include_fields": [
@@ -5394,7 +5394,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "23c7ee8a255e2613c422830db684eaaf14665cd08336cac333ccb277ae343ac3"
+      "sha256": "d00f209f46b2ff38fdb3443f8cb77db4d631861d695a2874191e9dd8b6d1ec77"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -5406,7 +5406,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
+            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"transitional cell carcinoma of the urothelial tract\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
           }
         },
         "include_fields": [
@@ -5428,7 +5428,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "ea188713ef3f5d00f346474d04b97e9a7ce1541d2901859d21656b6cd24ec953"
+      "sha256": "f87c3b83b05ebe34a3270cf9b3b8e7bd978f449c13f253eac92b89e7fe6cf2c3"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -5440,7 +5440,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
+            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"transitional cell carcinoma of the urothelial tract\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
           }
         },
         "include_fields": [
@@ -5462,7 +5462,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "a8f967a9f6305f5355bedefc344679f4831c056d1954e5955eb406278eab266d"
+      "sha256": "c3256361e779d4e081fcc243b1777b5ab1415b721b8eeb0523642b0c5c47da5d"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -5474,7 +5474,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
+            "search_text": "\"Bladder cancer\" OR \"urothelial bladder cancer\" OR \"NMIBC\" OR \"MIBC\" OR \"urothelial carcinoma\" OR \"urothelial cancer\" OR \"carcinoma of the bladder\" OR \"transitional cell carcinoma of the bladder\" OR \"carcinoma in situ of the urinary bladder\" OR \"carcinoma in situ of the bladder\" OR \"bladder urothelial carcinoma\" OR \"bladder tumor\" OR \"bladder tumour\" OR \"transitional cell carcinoma of the urothelial tract\" OR \"Bladder carcinoma\" OR \"Bladder neoplasm\" OR \"cancer of the Bladder\" OR \"urothelial bladder carcinoma\" OR \"urothelial bladder neoplasm\" OR \"cancer of the urothelial bladder\" OR \"urothelial neoplasm\""
           }
         },
         "include_fields": [
@@ -5496,7 +5496,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "eb2d8963e016c23ffacbb5d0748b4541425959c11306e5c6e62fe603981f4f3e"
+      "sha256": "0160b4b33fe5a640ed0f073057c50a11082e74a35297a779c06c699d8999082d"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -7004,7 +7004,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\""
+            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\" OR \"lymphoblastic lymphoma\""
           }
         },
         "include_fields": [
@@ -7026,7 +7026,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "b8054d19a6ca2bdafda6c14c9b376d08114ae0f6d7cb631fd2fd0d77a6209eec"
+      "sha256": "d25be242790ce3c1c27cda89be21287ce06e68b13c25674a6d941b0be707ac92"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -7038,7 +7038,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\""
+            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\" OR \"lymphoblastic lymphoma\""
           }
         },
         "include_fields": [
@@ -7060,7 +7060,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "c23a833864c66e1b5ba616de39c35747fa8e10fecee1a50139b51b95751cb469"
+      "sha256": "05c70df088c79db9a2f67fc69e6a4634ae6eceb1a94f1c42abd732eefcf093ec"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -7072,7 +7072,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\""
+            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\" OR \"lymphoblastic lymphoma\""
           }
         },
         "include_fields": [
@@ -7094,7 +7094,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "d97f58694b506bab88a6a447565e20ba6c10ecf66adee4828e26292a7bb5ffdf"
+      "sha256": "772783dcfada3f1cf7aa74d821bc01d6122f1aa14fa155ec5ac7a3bb63d47055"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -7106,7 +7106,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\""
+            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\" OR \"lymphoblastic lymphoma\""
           }
         },
         "include_fields": [
@@ -7128,7 +7128,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "790fc16b80ef08311ee1b86752e0df9a73cf2b754503285b301b11c32006cfc5"
+      "sha256": "96125aa43275d38035a7ac15f4d3a35cf7d2c3570f4a1001538176fd6e5d25d7"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -7140,7 +7140,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\""
+            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\" OR \"lymphoblastic lymphoma\""
           }
         },
         "include_fields": [
@@ -7162,7 +7162,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "15aee95f67b399c63a19b15c58364fc84bf79a64ad3d6b334aa42e5360bcb3c5"
+      "sha256": "399fcdbf4500f2538eddc694983f8b97cef8f33c5bfb1de56b0ccf4e70c1617f"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -7174,7 +7174,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\""
+            "search_text": "\"Non-Hodgkin lymphoma\" OR \"DLBCL\" OR \"non-Hodgkin's lymphoma\" OR \"non-Hodgkins lymphoma\" OR \"nonhodgkin lymphoma\" OR \"large B-cell lymphoma\" OR \"high-grade B-cell lymphoma\" OR \"follicular lymphoma\" OR \"mantle cell lymphoma\" OR \"marginal zone lymphoma\" OR \"Burkitt lymphoma\" OR \"Burkitt's lymphoma\" OR \"T-cell lymphoma\" OR \"small lymphocytic lymphoma\" OR \"mycosis fungoides\" OR \"anaplastic large cell lymphoma\" OR \"lymphoblastic lymphoma\""
           }
         },
         "include_fields": [
@@ -7196,7 +7196,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "f2e216c33ce9e3b86fc91425b6b30e0a9a8301ed0ce018f99e66967b8de74c76"
+      "sha256": "50bc2dcfe4a9e70819539c6939af6cdcb399f3f1f7d2fd59df91e5f8d04b4bcb"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18360,7 +18360,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18382,7 +18382,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "958e094cc866c2250d24f692a383d4c995571496b3badd2bfc27cfaa213d059c"
+      "sha256": "43fb5c8a2ccd9523357e6648551ffea4168d42b46c60f0d66217f5543f3f737b"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18394,7 +18394,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18416,7 +18416,7 @@
         "offset": 500,
         "limit": 500
       },
-      "sha256": "85ae19ca8039b571df680e1063d8db70854958c57ac779608701a9dfae0bd9dd"
+      "sha256": "d3c98efa4a94991a5ecf5479320c319a86992e4dc1e505d0ddfd8361868545ff"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18428,7 +18428,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18450,7 +18450,7 @@
         "offset": 1000,
         "limit": 500
       },
-      "sha256": "8e02c873832d5e707c6a0b4a12a1c8e280eeb7b1e7bbb2ece7d85c2de2923643"
+      "sha256": "cf42a59b4b48ce35bcaa772dc676a94f6a9559067158834775916bf82d631bfb"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18462,7 +18462,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18484,7 +18484,7 @@
         "offset": 1500,
         "limit": 500
       },
-      "sha256": "8805833bc6705a75e2c04bf49be4d3bbda4aaf871372195c38812a261c0f8956"
+      "sha256": "5e7ee670975976d4cf16e5da1e4b197ebb15911d9262f9e8c0b636c3ef6bc799"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18496,7 +18496,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18518,7 +18518,7 @@
         "offset": 2000,
         "limit": 500
       },
-      "sha256": "b204f6a2f40b48bad62ac4482f79aac83cee748742a6f333acb55b54e5189c25"
+      "sha256": "eb55ebb1715fc4d610a65ac4cdefd99f27353c9237f249cc10314b5a93c3d4c9"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18530,7 +18530,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18552,7 +18552,7 @@
         "offset": 2500,
         "limit": 500
       },
-      "sha256": "068ac2e53be39e863dfac7685a10e56cdd8bdf538a450e083e05ceb9dd3cf0e7"
+      "sha256": "7b457f80e1895b844be17e7f4b736daaca7024c357470d70054485e9301ba35b"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18564,7 +18564,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18586,7 +18586,7 @@
         "offset": 3000,
         "limit": 500
       },
-      "sha256": "964cd8d89c75091d88f2732000afb7997aa8c58cbfdc9510e2b71f2a450f0b6f"
+      "sha256": "d69fa9ea3865e9d7923dc34b10579531f89203f73120a248e2c0c559b31af40c"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18598,7 +18598,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18620,7 +18620,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "a28ae9c75f899a4d7ad712f5d7be517c3c47a82ca2bb3cac72c982400891ca80"
+      "sha256": "ea77c61476ec870febc53cdef193ee2fe305d08f79bd7d17a326c934c68b8cfe"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18632,7 +18632,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18654,7 +18654,7 @@
         "offset": 500,
         "limit": 500
       },
-      "sha256": "070c3b8a272bacf8cadb5d9faeaf4e334e493c4cb93dda0f3fbd20e8368f8672"
+      "sha256": "df654991372b68cb4ef5cf7f2d3b9b5b4bb539c6ff056005b96606fe76b22a7b"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18666,7 +18666,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18688,7 +18688,7 @@
         "offset": 1000,
         "limit": 500
       },
-      "sha256": "88cdb917b3146741fa0ed2a3ba64012219cce21c76148baad437cf58a7152774"
+      "sha256": "a94d04ba2d9cb81b78fa72398b9b09502577ce3236a232fe82d4dd6b71343301"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18700,7 +18700,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18722,7 +18722,7 @@
         "offset": 1500,
         "limit": 500
       },
-      "sha256": "7637b8db46ff0a78fc775937d85b88f5352d290c6ade8267ff408e6c0dcda287"
+      "sha256": "416cf7c64abe8de02365e8125e48c7a3b7bf321a53117513c237d21c6a56f1b2"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18734,7 +18734,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18756,7 +18756,7 @@
         "offset": 2000,
         "limit": 500
       },
-      "sha256": "604e2cfee92c249b673928903e54ff7a549cfec5953f7bb8b759a808299d0303"
+      "sha256": "30b08fdc59b5383389d0189da5382360961258f5772a8807f834dbd31a61dc60"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18768,7 +18768,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18790,7 +18790,7 @@
         "offset": 2500,
         "limit": 500
       },
-      "sha256": "d67825d2d2682e279da87855c5b2d0012f71a39c3c8abaa3e5b24768af5a3fdb"
+      "sha256": "c93b91baa6519742b46c20c6e49e21893b8b258caf4cdd4ed5edba9a23a4bf14"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18802,7 +18802,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18824,7 +18824,7 @@
         "offset": 3000,
         "limit": 500
       },
-      "sha256": "0833bb57b91cdbca94ede9ca3416805ea9ef91e8ebd4e54d252b92b620b7687a"
+      "sha256": "e35d8e9bbf92df775da905834dd1d1a7b45a01155cb4d59387322d45c628bcaa"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18836,7 +18836,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18858,7 +18858,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "396c5c90ca4f28442882eb2dddf456ecba9cd3e71844537047520d22f59706fd"
+      "sha256": "c2012fe0b500b8fb837263d816b919360ce2dd771fd5daf2a3402e04af6aefdc"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18870,7 +18870,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18892,7 +18892,7 @@
         "offset": 500,
         "limit": 500
       },
-      "sha256": "6a824dc2997afc2f1c963f67bc66f13bc082dee03fdaad10a3a452a784c3540f"
+      "sha256": "7196820ccdcc4409c57e59db7d9793faef16084e429977426598cf67accd00dc"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18904,7 +18904,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18926,7 +18926,7 @@
         "offset": 1000,
         "limit": 500
       },
-      "sha256": "78b3ce9037e1c761391894b16b21b66848bbb777e6f8ea3d356c6f2f6d05fe9c"
+      "sha256": "c1897420ee0a755be00acaece04e2a4add44d7ec4ffb1383fc232e5dc2889405"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18938,7 +18938,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18960,7 +18960,7 @@
         "offset": 1500,
         "limit": 500
       },
-      "sha256": "abfdf7e8520f277de5d2427a4fa6399b6a870256334d9257e2d359336892970e"
+      "sha256": "aee9156d9ddec114ce692f7e2b3f79d53cf033c3b3042afd2f84f78da5ee9146"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -18972,7 +18972,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -18994,7 +18994,7 @@
         "offset": 2000,
         "limit": 500
       },
-      "sha256": "9cab0892c38aeb458d49fcf91c114ea728762b5804e080db5639c7542efad9f4"
+      "sha256": "ee26f239d3791fff5af81b673c8fcfc80fae255cbd84d576f42b02dcc2ec3971"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19006,7 +19006,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19028,7 +19028,7 @@
         "offset": 2500,
         "limit": 500
       },
-      "sha256": "292ac875d309010952e15691d0fbfb4267f7fb286bbe6e302f185f819ac23ba5"
+      "sha256": "846d70b1e0063d8236a32f385c6ad8842830423ea4065e227eb67715fe01969d"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19040,7 +19040,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19062,7 +19062,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "0164beb18bf2de3a3a5e3e6a815de3cd044ee3557baca706bde2bb4957f3bae5"
+      "sha256": "aed69b0662cc4e6915e2fa76427655da130e06b7f6bf6bc9b9d7f0ed0d74478e"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19074,7 +19074,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19096,7 +19096,7 @@
         "offset": 500,
         "limit": 500
       },
-      "sha256": "423a0e2db9508d11407faae78f5c4e6a7c2b61e55e074b27baa8fa77f20a5a6a"
+      "sha256": "45d1057a0deb8d02d8ef01c32fe4e566375c51352502404da205654e63e499e7"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19108,7 +19108,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19130,7 +19130,7 @@
         "offset": 1000,
         "limit": 500
       },
-      "sha256": "9ab1980a04884aaa99201c4ad6ab51b47ddaee2a6710f179f1d034664192d3ad"
+      "sha256": "a48ee7b7a4daf94c1733d0b758de6d1554734132aa4e029700c1c1136a175e09"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19142,7 +19142,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19164,7 +19164,7 @@
         "offset": 1500,
         "limit": 500
       },
-      "sha256": "35a2e262ec8fd75d6727f7ecf282fd2471484621c38d872897c5e80435cc64a3"
+      "sha256": "f1086e4c076be86d42139b7636b5fd3980e7115b5867af7393ac261698e451d8"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19176,7 +19176,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19198,7 +19198,7 @@
         "offset": 2000,
         "limit": 500
       },
-      "sha256": "b52575d5b58aa57283b40d3bacb22d8cde4b6ba52e24c9c27ade64575e62918d"
+      "sha256": "4da3421a6d1cd57da9a53c305eb22f7b90781d1ea816e911b14ee5465998e4f0"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19210,7 +19210,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19232,7 +19232,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "71af420483cd31e9624cc81de77662d3a180ad01ea265aacaee0aff616a340d6"
+      "sha256": "9a49cb4c3888b82efc58bbbbb40407bb98b3d44b4bf4ba64ef1859ff0c7237be"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19244,7 +19244,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19266,7 +19266,7 @@
         "offset": 500,
         "limit": 500
       },
-      "sha256": "cf6aa8cc22c7f3b95317f226f547b0dc9827ca0cc01cc2e5221058f9f533197b"
+      "sha256": "aafd55d3560f9fd60f58463f055deb89a2beea022c0ddb3e12030dfefdfb1e9c"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19278,7 +19278,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19300,7 +19300,7 @@
         "offset": 1000,
         "limit": 500
       },
-      "sha256": "d06c1e42a5a28d59be077a4fa4bae57b136552b64d8ef669154931cca4df5ac9"
+      "sha256": "395b15008d96d360cd42b46eac26383edfc21d049a9e8c4785f99ea24c93a939"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19312,7 +19312,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19334,7 +19334,7 @@
         "offset": 1500,
         "limit": 500
       },
-      "sha256": "53245040c7127289fddccaeaee3f19f2afe3db69ab2ae6755b9d653fa9b37a50"
+      "sha256": "1442c2dabf488d141ab79b6c863588ca9af5d41920ea5920bec789e9e177102b"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -19346,7 +19346,7 @@
           "advanced_text_search": {
             "operator": "advanced",
             "search_field": "projecttitle,abstracttext",
-            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\""
+            "search_text": "\"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COVID\" OR \"COVID19\" OR \"coronavirus disease 2019\" OR \"2019-nCoV\" OR \"2019 novel coronavirus\" OR \"novel coronavirus pneumonia\" OR \"SARS-CoV2\""
           }
         },
         "include_fields": [
@@ -19368,7 +19368,7 @@
         "offset": 0,
         "limit": 500
       },
-      "sha256": "dbb3aff5aad988c20fe519fd3d20c481436be1d307a32c484dc091e7fb18780e"
+      "sha256": "a0e8d17d96a85296377ead69c6901eed079d5f34211eab864afa238b50c732d6"
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
@@ -31270,9 +31270,9 @@
     "NIH: 1 of 634 results not retrieved for \"Malaria\" OR \"Plasmodium falciparum\" OR \"Plasmodium vivax\" O",
     "NIH: 1 of 599 results not retrieved for \"Malaria\" OR \"Plasmodium falciparum\" OR \"Plasmodium vivax\" O",
     "NIH: 1 of 753 results not retrieved for \"Alcohol use disorders\" OR \"alcoholism\" OR \"alcohol use diso",
-    "NIH: 1 of 3005 results not retrieved for \"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COV",
-    "NIH: 7 of 3112 results not retrieved for \"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COV",
-    "NIH: 3 of 2255 results not retrieved for \"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COV",
+    "NIH: 2 of 3047 results not retrieved for \"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COV",
+    "NIH: 7 of 3154 results not retrieved for \"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COV",
+    "NIH: 2 of 2292 results not retrieved for \"COVID-19\" OR \"SARS-CoV-2 infection\" OR \"SARS-CoV-2\" OR \"COV",
     "NIH: 4 of 899 results not retrieved for \"Schizophrenia\" OR \"schizophrenic disorder\" OR \"schizophreni",
     "NIH: 2 of 569 results not retrieved for \"Cardiomyopathy, myocarditis and endocarditis\" OR \"myocardit",
     "NIH: 1 of 543 results not retrieved for \"Cardiomyopathy, myocarditis and endocarditis\" OR \"myocardit",
@@ -31282,12 +31282,12 @@
     "NIH: 1 of 1081 results not retrieved for \"Autism and Asperger syndrome\" OR \"autism spectrum disorder\"",
     "NIH: 1 of 869 results not retrieved for \"Epilepsy\" OR \"seizure disorder\" OR \"epilepsies\" OR \"epilept",
     "NIH: 3110 API hits dropped because no term is in title or abstract",
-    "33159 rows have no amount"
+    "33184 rows have no amount"
   ],
   "output": {
     "file": "nih.csv",
-    "rows": 240035,
-    "sha256": "5ac9bfc82b00e9161b4dd60d318fbccb682a276b8867f85c2dd0846d6a6ea0f7"
+    "rows": 240265,
+    "sha256": "62e194ae2c7641c309ce62a1763f3a4d7ef9fbe18cab92120bc1985ebd00ad29"
   },
   "requests": [
     {
@@ -32222,38 +32222,38 @@
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:27:23Z",
-      "sha256": "9a71308336a0587e5b77477939426b83b612683ecdb80cb84f6ddfd29f4dfe1e",
+      "retrieved_at": "2026-12-31T06:26:33Z",
+      "sha256": "24bbe5ed3f41a84eda566a8302b726ce30fca17337dd8348b3f944164df297d1",
       "bytes": 773632
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:27:24Z",
-      "sha256": "caad4ff5e64cef8f88af6516f11eafa59a1171cb9e689c43e38f7cab2865a9fa",
+      "retrieved_at": "2026-12-31T06:26:34Z",
+      "sha256": "e1127029b01bfe091f8d50b0381aacb2a3f1281bbf49a55f0fd5eeaf366bc130",
       "bytes": 772681
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:27:25Z",
-      "sha256": "23c7ee8a255e2613c422830db684eaaf14665cd08336cac333ccb277ae343ac3",
+      "retrieved_at": "2026-12-31T06:26:35Z",
+      "sha256": "d00f209f46b2ff38fdb3443f8cb77db4d631861d695a2874191e9dd8b6d1ec77",
       "bytes": 717397
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:27:26Z",
-      "sha256": "ea188713ef3f5d00f346474d04b97e9a7ce1541d2901859d21656b6cd24ec953",
+      "retrieved_at": "2026-12-31T06:26:36Z",
+      "sha256": "f87c3b83b05ebe34a3270cf9b3b8e7bd978f449c13f253eac92b89e7fe6cf2c3",
       "bytes": 677861
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:27:27Z",
-      "sha256": "a8f967a9f6305f5355bedefc344679f4831c056d1954e5955eb406278eab266d",
+      "retrieved_at": "2026-12-31T06:26:37Z",
+      "sha256": "c3256361e779d4e081fcc243b1777b5ab1415b721b8eeb0523642b0c5c47da5d",
       "bytes": 587009
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:27:28Z",
-      "sha256": "eb2d8963e016c23ffacbb5d0748b4541425959c11306e5c6e62fe603981f4f3e",
+      "retrieved_at": "2026-12-31T06:26:38Z",
+      "sha256": "0160b4b33fe5a640ed0f073057c50a11082e74a35297a779c06c699d8999082d",
       "bytes": 30179
     },
     {
@@ -32522,38 +32522,38 @@
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:28:08Z",
-      "sha256": "b8054d19a6ca2bdafda6c14c9b376d08114ae0f6d7cb631fd2fd0d77a6209eec",
-      "bytes": 1186633
+      "retrieved_at": "2026-12-31T06:26:46Z",
+      "sha256": "d25be242790ce3c1c27cda89be21287ce06e68b13c25674a6d941b0be707ac92",
+      "bytes": 1206084
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:28:09Z",
-      "sha256": "c23a833864c66e1b5ba616de39c35747fa8e10fecee1a50139b51b95751cb469",
-      "bytes": 1143191
+      "retrieved_at": "2026-12-31T06:26:46Z",
+      "sha256": "05c70df088c79db9a2f67fc69e6a4634ae6eceb1a94f1c42abd732eefcf093ec",
+      "bytes": 1155900
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:28:10Z",
-      "sha256": "d97f58694b506bab88a6a447565e20ba6c10ecf66adee4828e26292a7bb5ffdf",
-      "bytes": 1120099
+      "retrieved_at": "2026-12-31T06:26:47Z",
+      "sha256": "772783dcfada3f1cf7aa74d821bc01d6122f1aa14fa155ec5ac7a3bb63d47055",
+      "bytes": 1143894
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:28:11Z",
-      "sha256": "790fc16b80ef08311ee1b86752e0df9a73cf2b754503285b301b11c32006cfc5",
-      "bytes": 1010995
+      "retrieved_at": "2026-12-31T06:26:48Z",
+      "sha256": "96125aa43275d38035a7ac15f4d3a35cf7d2c3570f4a1001538176fd6e5d25d7",
+      "bytes": 1036142
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:28:12Z",
-      "sha256": "15aee95f67b399c63a19b15c58364fc84bf79a64ad3d6b334aa42e5360bcb3c5",
-      "bytes": 784562
+      "retrieved_at": "2026-12-31T06:26:49Z",
+      "sha256": "399fcdbf4500f2538eddc694983f8b97cef8f33c5bfb1de56b0ccf4e70c1617f",
+      "bytes": 805306
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:28:13Z",
-      "sha256": "f2e216c33ce9e3b86fc91425b6b30e0a9a8301ed0ce018f99e66967b8de74c76",
+      "retrieved_at": "2026-12-31T06:26:50Z",
+      "sha256": "50bc2dcfe4a9e70819539c6939af6cdcb399f3f1f7d2fd59df91e5f8d04b4bcb",
       "bytes": 44139
     },
     {
@@ -34526,183 +34526,183 @@
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:43Z",
-      "sha256": "958e094cc866c2250d24f692a383d4c995571496b3badd2bfc27cfaa213d059c",
-      "bytes": 1926859
+      "retrieved_at": "2026-12-31T06:29:25Z",
+      "sha256": "43fb5c8a2ccd9523357e6648551ffea4168d42b46c60f0d66217f5543f3f737b",
+      "bytes": 1918807
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:45Z",
-      "sha256": "85ae19ca8039b571df680e1063d8db70854958c57ac779608701a9dfae0bd9dd",
-      "bytes": 1857620
+      "retrieved_at": "2026-12-31T06:29:26Z",
+      "sha256": "d3c98efa4a94991a5ecf5479320c319a86992e4dc1e505d0ddfd8361868545ff",
+      "bytes": 1856760
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:46Z",
-      "sha256": "8e02c873832d5e707c6a0b4a12a1c8e280eeb7b1e7bbb2ece7d85c2de2923643",
-      "bytes": 1972372
+      "retrieved_at": "2026-12-31T06:29:27Z",
+      "sha256": "cf42a59b4b48ce35bcaa772dc676a94f6a9559067158834775916bf82d631bfb",
+      "bytes": 1983534
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:47Z",
-      "sha256": "8805833bc6705a75e2c04bf49be4d3bbda4aaf871372195c38812a261c0f8956",
-      "bytes": 1832377
+      "retrieved_at": "2026-12-31T06:29:28Z",
+      "sha256": "5e7ee670975976d4cf16e5da1e4b197ebb15911d9262f9e8c0b636c3ef6bc799",
+      "bytes": 1846036
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:48Z",
-      "sha256": "b204f6a2f40b48bad62ac4482f79aac83cee748742a6f333acb55b54e5189c25",
-      "bytes": 2068171
+      "retrieved_at": "2026-12-31T06:29:29Z",
+      "sha256": "eb55ebb1715fc4d610a65ac4cdefd99f27353c9237f249cc10314b5a93c3d4c9",
+      "bytes": 2004159
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:49Z",
-      "sha256": "068ac2e53be39e863dfac7685a10e56cdd8bdf538a450e083e05ceb9dd3cf0e7",
-      "bytes": 2304173
+      "retrieved_at": "2026-12-31T06:29:30Z",
+      "sha256": "7b457f80e1895b844be17e7f4b736daaca7024c357470d70054485e9301ba35b",
+      "bytes": 2302387
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:50Z",
-      "sha256": "964cd8d89c75091d88f2732000afb7997aa8c58cbfdc9510e2b71f2a450f0b6f",
-      "bytes": 42882
+      "retrieved_at": "2026-12-31T06:29:31Z",
+      "sha256": "d69fa9ea3865e9d7923dc34b10579531f89203f73120a248e2c0c559b31af40c",
+      "bytes": 255841
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:51Z",
-      "sha256": "a28ae9c75f899a4d7ad712f5d7be517c3c47a82ca2bb3cac72c982400891ca80",
-      "bytes": 1951862
+      "retrieved_at": "2026-12-31T06:29:32Z",
+      "sha256": "ea77c61476ec870febc53cdef193ee2fe305d08f79bd7d17a326c934c68b8cfe",
+      "bytes": 1937848
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:53Z",
-      "sha256": "070c3b8a272bacf8cadb5d9faeaf4e334e493c4cb93dda0f3fbd20e8368f8672",
-      "bytes": 1911436
+      "retrieved_at": "2026-12-31T06:29:34Z",
+      "sha256": "df654991372b68cb4ef5cf7f2d3b9b5b4bb539c6ff056005b96606fe76b22a7b",
+      "bytes": 1915189
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:54Z",
-      "sha256": "88cdb917b3146741fa0ed2a3ba64012219cce21c76148baad437cf58a7152774",
-      "bytes": 2040140
+      "retrieved_at": "2026-12-31T06:29:34Z",
+      "sha256": "a94d04ba2d9cb81b78fa72398b9b09502577ce3236a232fe82d4dd6b71343301",
+      "bytes": 2052314
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:55Z",
-      "sha256": "7637b8db46ff0a78fc775937d85b88f5352d290c6ade8267ff408e6c0dcda287",
-      "bytes": 1857985
+      "retrieved_at": "2026-12-31T06:29:35Z",
+      "sha256": "416cf7c64abe8de02365e8125e48c7a3b7bf321a53117513c237d21c6a56f1b2",
+      "bytes": 1865659
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:56Z",
-      "sha256": "604e2cfee92c249b673928903e54ff7a549cfec5953f7bb8b759a808299d0303",
-      "bytes": 2071327
+      "retrieved_at": "2026-12-31T06:29:37Z",
+      "sha256": "30b08fdc59b5383389d0189da5382360961258f5772a8807f834dbd31a61dc60",
+      "bytes": 2048593
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:57Z",
-      "sha256": "d67825d2d2682e279da87855c5b2d0012f71a39c3c8abaa3e5b24768af5a3fdb",
-      "bytes": 2246506
+      "retrieved_at": "2026-12-31T06:29:38Z",
+      "sha256": "c93b91baa6519742b46c20c6e49e21893b8b258caf4cdd4ed5edba9a23a4bf14",
+      "bytes": 2247862
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:58Z",
-      "sha256": "0833bb57b91cdbca94ede9ca3416805ea9ef91e8ebd4e54d252b92b620b7687a",
-      "bytes": 503647
+      "retrieved_at": "2026-12-31T06:29:39Z",
+      "sha256": "e35d8e9bbf92df775da905834dd1d1a7b45a01155cb4d59387322d45c628bcaa",
+      "bytes": 680726
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:34:59Z",
-      "sha256": "396c5c90ca4f28442882eb2dddf456ecba9cd3e71844537047520d22f59706fd",
-      "bytes": 1947574
+      "retrieved_at": "2026-12-31T06:29:40Z",
+      "sha256": "c2012fe0b500b8fb837263d816b919360ce2dd771fd5daf2a3402e04af6aefdc",
+      "bytes": 1936453
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:00Z",
-      "sha256": "6a824dc2997afc2f1c963f67bc66f13bc082dee03fdaad10a3a452a784c3540f",
-      "bytes": 1990164
+      "retrieved_at": "2026-12-31T06:29:41Z",
+      "sha256": "7196820ccdcc4409c57e59db7d9793faef16084e429977426598cf67accd00dc",
+      "bytes": 2004583
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:01Z",
-      "sha256": "78b3ce9037e1c761391894b16b21b66848bbb777e6f8ea3d356c6f2f6d05fe9c",
-      "bytes": 1935249
+      "retrieved_at": "2026-12-31T06:29:42Z",
+      "sha256": "c1897420ee0a755be00acaece04e2a4add44d7ec4ffb1383fc232e5dc2889405",
+      "bytes": 1957968
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:03Z",
-      "sha256": "abfdf7e8520f277de5d2427a4fa6399b6a870256334d9257e2d359336892970e",
-      "bytes": 1951086
+      "retrieved_at": "2026-12-31T06:29:43Z",
+      "sha256": "aee9156d9ddec114ce692f7e2b3f79d53cf033c3b3042afd2f84f78da5ee9146",
+      "bytes": 1908828
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:04Z",
-      "sha256": "9cab0892c38aeb458d49fcf91c114ea728762b5804e080db5639c7542efad9f4",
-      "bytes": 2084265
+      "retrieved_at": "2026-12-31T06:29:44Z",
+      "sha256": "ee26f239d3791fff5af81b673c8fcfc80fae255cbd84d576f42b02dcc2ec3971",
+      "bytes": 2082139
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:05Z",
-      "sha256": "292ac875d309010952e15691d0fbfb4267f7fb286bbe6e302f185f819ac23ba5",
-      "bytes": 1684080
+      "retrieved_at": "2026-12-31T06:29:45Z",
+      "sha256": "846d70b1e0063d8236a32f385c6ad8842830423ea4065e227eb67715fe01969d",
+      "bytes": 1897358
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:06Z",
-      "sha256": "0164beb18bf2de3a3a5e3e6a815de3cd044ee3557baca706bde2bb4957f3bae5",
-      "bytes": 1925802
+      "retrieved_at": "2026-12-31T06:29:46Z",
+      "sha256": "aed69b0662cc4e6915e2fa76427655da130e06b7f6bf6bc9b9d7f0ed0d74478e",
+      "bytes": 1921129
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:07Z",
-      "sha256": "423a0e2db9508d11407faae78f5c4e6a7c2b61e55e074b27baa8fa77f20a5a6a",
-      "bytes": 1999086
+      "retrieved_at": "2026-12-31T06:29:47Z",
+      "sha256": "45d1057a0deb8d02d8ef01c32fe4e566375c51352502404da205654e63e499e7",
+      "bytes": 2018842
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:09Z",
-      "sha256": "9ab1980a04884aaa99201c4ad6ab51b47ddaee2a6710f179f1d034664192d3ad",
-      "bytes": 1926160
+      "retrieved_at": "2026-12-31T06:29:48Z",
+      "sha256": "a48ee7b7a4daf94c1733d0b758de6d1554734132aa4e029700c1c1136a175e09",
+      "bytes": 1898792
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:10Z",
-      "sha256": "35a2e262ec8fd75d6727f7ecf282fd2471484621c38d872897c5e80435cc64a3",
-      "bytes": 2089641
+      "retrieved_at": "2026-12-31T06:29:49Z",
+      "sha256": "f1086e4c076be86d42139b7636b5fd3980e7115b5867af7393ac261698e451d8",
+      "bytes": 2083971
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:11Z",
-      "sha256": "b52575d5b58aa57283b40d3bacb22d8cde4b6ba52e24c9c27ade64575e62918d",
-      "bytes": 1203308
+      "retrieved_at": "2026-12-31T06:29:50Z",
+      "sha256": "4da3421a6d1cd57da9a53c305eb22f7b90781d1ea816e911b14ee5465998e4f0",
+      "bytes": 1371619
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:12Z",
-      "sha256": "71af420483cd31e9624cc81de77662d3a180ad01ea265aacaee0aff616a340d6",
-      "bytes": 1945313
+      "retrieved_at": "2026-12-31T06:29:51Z",
+      "sha256": "9a49cb4c3888b82efc58bbbbb40407bb98b3d44b4bf4ba64ef1859ff0c7237be",
+      "bytes": 1944126
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:13Z",
-      "sha256": "cf6aa8cc22c7f3b95317f226f547b0dc9827ca0cc01cc2e5221058f9f533197b",
-      "bytes": 1951352
+      "retrieved_at": "2026-12-31T06:29:52Z",
+      "sha256": "aafd55d3560f9fd60f58463f055deb89a2beea022c0ddb3e12030dfefdfb1e9c",
+      "bytes": 1944379
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:14Z",
-      "sha256": "d06c1e42a5a28d59be077a4fa4bae57b136552b64d8ef669154931cca4df5ac9",
-      "bytes": 2050355
+      "retrieved_at": "2026-12-31T06:29:53Z",
+      "sha256": "395b15008d96d360cd42b46eac26383edfc21d049a9e8c4785f99ea24c93a939",
+      "bytes": 2041842
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:15Z",
-      "sha256": "53245040c7127289fddccaeaee3f19f2afe3db69ab2ae6755b9d653fa9b37a50",
-      "bytes": 1513147
+      "retrieved_at": "2026-12-31T06:29:54Z",
+      "sha256": "1442c2dabf488d141ab79b6c863588ca9af5d41920ea5920bec789e9e177102b",
+      "bytes": 1664215
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",
-      "retrieved_at": "2026-12-31T04:35:16Z",
-      "sha256": "dbb3aff5aad988c20fe519fd3d20c481436be1d307a32c484dc091e7fb18780e",
-      "bytes": 284927
+      "retrieved_at": "2026-12-31T06:29:55Z",
+      "sha256": "a0e8d17d96a85296377ead69c6901eed079d5f34211eab864afa238b50c732d6",
+      "bytes": 293240
     },
     {
       "url": "https://api.reporter.nih.gov/v2/projects/search",

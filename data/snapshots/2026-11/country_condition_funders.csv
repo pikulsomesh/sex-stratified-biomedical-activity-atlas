@@ -45,7 +45,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,AUT,colorectal-cancer,international,European Commission: HORIZON,government,EU,cordis,2,,7384475.94,2025-2026,https://cordis.europa.eu/project/id/101201517
 2026-11,AUT,congenital-heart-anomalies,domestic_government,Austria: FWF,government,AT,fwf,1,,310979.03,2022,https://www.fwf.ac.at/en/discover/open-api
 2026-11,AUT,copd,domestic_government,Austria: FWF,government,AT,fwf,2,,2684193.36,2021-2026,https://www.fwf.ac.at/en/discover/open-api
-2026-11,AUT,covid-19,domestic_government,Austria: FWF,government,AT,fwf,90,,35115354.65,2021-2025,https://www.fwf.ac.at/en/discover/open-api
+2026-11,AUT,covid-19,domestic_government,Austria: FWF,government,AT,fwf,91,,35282242.01,2021-2025,https://www.fwf.ac.at/en/discover/open-api
 2026-11,AUT,covid-19,international,European Commission: H2020,government,EU,cordis,7,,16210893.54,2020-2021,https://cordis.europa.eu/project/id/101003595
 2026-11,AUT,covid-19,international,European Commission: HORIZON,government,EU,cordis,8,,19979118.61,2022-2024,https://cordis.europa.eu/project/id/101040297
 2026-11,AUT,dementia,domestic_government,Austria: FWF,government,AT,fwf,30,,13329522.56,2021-2026,https://www.fwf.ac.at/en/discover/open-api
@@ -379,13 +379,13 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,CAN,congenital-heart-anomalies,domestic_government,Canada: CIHR,government,CA,cihr,83,14756367.69,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,congenital-heart-anomalies,international,NIH: NHLBI,government,US,nih,1,475200.0,,2022-2023,https://reporter.nih.gov/project-details/10322675
 2026-11,CAN,copd,domestic_government,Canada: CIHR,government,CA,cihr,127,22685440.25,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
-2026-11,CAN,covid-19,domestic_government,Canada: CIHR,government,CA,cihr,1663,378267003.22,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
+2026-11,CAN,covid-19,domestic_government,Canada: CIHR,government,CA,cihr,1664,378321867.54,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,covid-19,international,Comic Relief,philanthropic,GB,360giving,1,,260965.39,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4917717
 2026-11,CAN,covid-19,international,NIH: FDA,government,US,nih,1,295347.0,,2022-2024,https://reporter.nih.gov/project-details/10468714
 2026-11,CAN,covid-19,international,NIH: NHLBI,government,US,nih,1,1983552.0,,2022-2026,https://reporter.nih.gov/project-details/10430882
 2026-11,CAN,covid-19,international,NIH: NIAAA,government,US,nih,2,216343.0,,2022-2023,https://reporter.nih.gov/project-details/10665343
 2026-11,CAN,covid-19,international,NIH: NIDA,government,US,nih,2,3307757.0,,2022-2025,https://reporter.nih.gov/project-details/10472012
-2026-11,CAN,covid-19,international,NIH: NIMH,government,US,nih,1,1408653.0,,2022-2024,https://reporter.nih.gov/project-details/10328271
+2026-11,CAN,covid-19,international,NIH: NIMH,government,US,nih,1,939750.0,,2023-2024,https://reporter.nih.gov/project-details/10534677
 2026-11,CAN,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,354523.79,2022,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-226107_Z_22_Z
 2026-11,CAN,dementia,domestic_government,Canada: CIHR,government,CA,cihr,1019,190617012.12,,2021-2025,https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3
 2026-11,CAN,dementia,international,NIH: NIA,government,US,nih,6,4487480.0,,2022-2027,https://reporter.nih.gov/project-details/10380128
@@ -542,7 +542,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,CHE,covid-19,international,European Commission: H2020,government,EU,cordis,6,,14202860.97,2020-2021,https://cordis.europa.eu/project/id/101017915
 2026-11,CHE,covid-19,international,European Commission: HORIZON,government,EU,cordis,2,,19650265.21,2021,https://cordis.europa.eu/project/id/101046041
 2026-11,CHE,covid-19,international,NIH: NIAID,government,US,nih,2,13552944.0,,2022-2025,https://reporter.nih.gov/project-details/10404615
-2026-11,CHE,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,8,,30390758.3,2020-2024,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-222037_A_20_Z
+2026-11,CHE,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,9,,30662012.39,2020-2024,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-222037_A_20_Z
 2026-11,CHE,dementia,international,European Commission: H2020,government,EU,cordis,13,,24321007.78,2015-2021,https://cordis.europa.eu/project/id/675619
 2026-11,CHE,dementia,international,European Commission: HORIZON,government,EU,cordis,2,,2386169.34,2026,https://cordis.europa.eu/project/id/101280735
 2026-11,CHE,depressive-disorders,international,European Commission: H2020,government,EU,cordis,9,,5274106.29,2016-2021,https://cordis.europa.eu/project/id/101032219
@@ -738,7 +738,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,DEU,copd,international,European Commission: H2020,government,EU,cordis,3,,6368550.15,2016-2020,https://cordis.europa.eu/project/id/695045
 2026-11,DEU,copd,international,European Commission: HORIZON,government,EU,cordis,9,,24952685.98,2023-2025,https://cordis.europa.eu/project/id/101096706
 2026-11,DEU,covid-19,international,European Commission: H2020,government,EU,cordis,17,,89160165.29,2016-2021,https://cordis.europa.eu/project/id/101003480
-2026-11,DEU,covid-19,international,European Commission: HORIZON,government,EU,cordis,47,,313382190.31,2021-2026,https://cordis.europa.eu/project/id/101040188
+2026-11,DEU,covid-19,international,European Commission: HORIZON,government,EU,cordis,48,,313545600.31,2021-2026,https://cordis.europa.eu/project/id/101040188
 2026-11,DEU,covid-19,international,NIH: NIAID,government,US,nih,1,2623000.0,,2024,https://reporter.nih.gov/project-details/11080845
 2026-11,DEU,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,445800.81,2020,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-222149_Z_20_Z
 2026-11,DEU,dementia,international,European Commission: H2020,government,EU,cordis,36,,73869435.81,2014-2021,https://cordis.europa.eu/project/id/101024862
@@ -856,7 +856,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,DNK,congenital-heart-anomalies,international,European Commission: HORIZON,government,EU,cordis,1,,2718792.7,2025,https://cordis.europa.eu/project/id/101213661
 2026-11,DNK,copd,international,European Commission: H2020,government,EU,cordis,2,,2706590.33,2018-2020,https://cordis.europa.eu/project/id/827376
 2026-11,DNK,covid-19,international,European Commission: H2020,government,EU,cordis,9,,13850443.24,2020-2021,https://cordis.europa.eu/project/id/101003562
-2026-11,DNK,covid-19,international,European Commission: HORIZON,government,EU,cordis,15,,58801708.65,2022-2025,https://cordis.europa.eu/project/id/101054237
+2026-11,DNK,covid-19,international,European Commission: HORIZON,government,EU,cordis,16,,60980508.65,2022-2025,https://cordis.europa.eu/project/id/101045517
 2026-11,DNK,dementia,international,European Commission: H2020,government,EU,cordis,5,,4640304.21,2016-2021,https://cordis.europa.eu/project/id/101024542
 2026-11,DNK,dementia,international,European Commission: HORIZON,government,EU,cordis,7,,4769163.38,2022-2025,https://cordis.europa.eu/project/id/101047177
 2026-11,DNK,depressive-disorders,international,European Commission: H2020,government,EU,cordis,4,,5919018.56,2016-2020,https://cordis.europa.eu/project/id/727521
@@ -979,7 +979,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,ESP,copd,international,European Commission: H2020,government,EU,cordis,6,,11339566.26,2016-2020,https://cordis.europa.eu/project/id/704268
 2026-11,ESP,copd,international,European Commission: HORIZON,government,EU,cordis,5,,10108765.55,2022,https://cordis.europa.eu/project/id/101044387
 2026-11,ESP,covid-19,international,European Commission: H2020,government,EU,cordis,23,,82990139.22,2020-2021,https://cordis.europa.eu/project/id/101003544
-2026-11,ESP,covid-19,international,European Commission: HORIZON,government,EU,cordis,28,,85351540.11,2021-2026,https://cordis.europa.eu/project/id/101042125
+2026-11,ESP,covid-19,international,European Commission: HORIZON,government,EU,cordis,29,,85576655.03,2021-2026,https://cordis.europa.eu/project/id/101042125
 2026-11,ESP,dementia,international,European Commission: H2020,government,EU,cordis,32,,69791723.41,2014-2021,https://cordis.europa.eu/project/id/101001916
 2026-11,ESP,dementia,international,European Commission: HORIZON,government,EU,cordis,21,,26498448.41,2022-2026,https://cordis.europa.eu/project/id/101058240
 2026-11,ESP,depressive-disorders,international,European Commission: H2020,government,EU,cordis,20,,57977886.27,2015-2021,https://cordis.europa.eu/project/id/660259
@@ -1174,7 +1174,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,FRA,congenital-heart-anomalies,international,European Commission: H2020,government,EU,cordis,1,,188548.99,2015,https://cordis.europa.eu/project/id/661183
 2026-11,FRA,copd,international,European Commission: H2020,government,EU,cordis,1,,11997586.32,2019,https://cordis.europa.eu/project/id/874753
 2026-11,FRA,covid-19,international,European Commission: H2020,government,EU,cordis,22,,122383662.01,2018-2021,https://cordis.europa.eu/project/id/101003673
-2026-11,FRA,covid-19,international,European Commission: HORIZON,government,EU,cordis,43,,134914456.78,2021-2026,https://cordis.europa.eu/project/id/101046084
+2026-11,FRA,covid-19,international,European Commission: HORIZON,government,EU,cordis,44,,137524767.03,2021-2026,https://cordis.europa.eu/project/id/101046084
 2026-11,FRA,covid-19,international,NIH: NCI,government,US,nih,1,442901.0,,2022,https://reporter.nih.gov/project-details/10519120
 2026-11,FRA,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,1,,111153.14,2021,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-223080_Z_21_Z
 2026-11,FRA,dementia,international,European Commission: H2020,government,EU,cordis,24,,58805054.68,2015-2021,https://cordis.europa.eu/project/id/638712
@@ -1661,9 +1661,9 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,GBR,covid-19,domestic_government,Trafford Metropolitan Borough Council,government,GB,360giving,6,,14679.29,2020-2022,https://grantnav.threesixtygiving.org/grant/360G-traffordmbc-2022VSG45
 2026-11,GBR,covid-19,domestic_government,UKRI: AHRC,government,GB,ukri,212,,57668704.1,2019-2026,https://gtr.ukri.org/find-research-and-innovation/project/00fc2d34-6272-4464-8430-411530ca137a
 2026-11,GBR,covid-19,domestic_government,UKRI: ATI,government,GB,ukri,4,,30098758.43,2020-2023,https://gtr.ukri.org/find-research-and-innovation/project/24c5b8cd-a082-4af5-a78c-6f24c9eaee94
-2026-11,GBR,covid-19,domestic_government,UKRI: BBSRC,government,GB,ukri,180,,90796889.43,2017-2026,https://gtr.ukri.org/find-research-and-innovation/project/0301395d-ef7e-4f62-aba1-2e082084ea7b
-2026-11,GBR,covid-19,domestic_government,UKRI: Covid,government,GB,ukri,704,,609577805.06,2017-2024,https://gtr.ukri.org/find-research-and-innovation/project/0009c400-a423-46cd-8414-9f58a285c35e
-2026-11,GBR,covid-19,domestic_government,UKRI: EPSRC,government,GB,ukri,312,,229983555.29,2017-2026,https://gtr.ukri.org/find-research-and-innovation/project/004b1c9c-9b5e-4759-a90e-5d5da2e78fd2
+2026-11,GBR,covid-19,domestic_government,UKRI: BBSRC,government,GB,ukri,186,,93853891.4,2017-2026,https://gtr.ukri.org/find-research-and-innovation/project/02afa805-0d5d-4a4a-aa7e-98b6f7285309
+2026-11,GBR,covid-19,domestic_government,UKRI: Covid,government,GB,ukri,705,,610120645.23,2017-2024,https://gtr.ukri.org/find-research-and-innovation/project/0009c400-a423-46cd-8414-9f58a285c35e
+2026-11,GBR,covid-19,domestic_government,UKRI: EPSRC,government,GB,ukri,316,,229983555.29,2017-2026,https://gtr.ukri.org/find-research-and-innovation/project/004b1c9c-9b5e-4759-a90e-5d5da2e78fd2
 2026-11,GBR,covid-19,domestic_government,UKRI: ESRC,government,GB,ukri,482,,251187702.87,2014-2026,https://gtr.ukri.org/find-research-and-innovation/project/0212fa0d-459b-4b7a-bc38-85202f4bc743
 2026-11,GBR,covid-19,domestic_government,UKRI: FIC,government,GB,ukri,28,,5976521.78,2020-2023,https://gtr.ukri.org/find-research-and-innovation/project/1412aa65-1a9e-4b86-b352-a3eece83fd3a
 2026-11,GBR,covid-19,domestic_government,UKRI: GCRF,government,GB,ukri,82,,37911184.05,2020-2022,https://gtr.ukri.org/find-research-and-innovation/project/007128a7-fb21-49ac-9594-917d06f8cd22
@@ -1674,7 +1674,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,GBR,covid-19,domestic_government,UKRI: Innovate UK,government,GB,ukri,2006,,411843858.23,2019-2026,https://gtr.ukri.org/find-research-and-innovation/project/002f782e-c709-4cc3-82e5-4db4329602d8
 2026-11,GBR,covid-19,domestic_government,UKRI: MRC,government,GB,ukri,323,,421823190.59,2017-2026,https://gtr.ukri.org/find-research-and-innovation/project/00579521-ac8d-4642-8f66-62aebd929f02
 2026-11,GBR,covid-19,domestic_government,UKRI: NC3Rs,government,GB,ukri,3,,718250.7,2022-2023,https://gtr.ukri.org/find-research-and-innovation/project/9affb3e3-bd65-45e0-9057-2ea4558c7daf
-2026-11,GBR,covid-19,domestic_government,UKRI: NERC,government,GB,ukri,82,,28846132.85,2020-2026,https://gtr.ukri.org/find-research-and-innovation/project/00f9737a-4481-439e-a8d7-20b5d15edb5c
+2026-11,GBR,covid-19,domestic_government,UKRI: NERC,government,GB,ukri,83,,49488494.81,2020-2026,https://gtr.ukri.org/find-research-and-innovation/project/00f9737a-4481-439e-a8d7-20b5d15edb5c
 2026-11,GBR,covid-19,domestic_government,UKRI: Newton Fund,government,GB,ukri,4,,1543942.81,2021,https://gtr.ukri.org/find-research-and-innovation/project/926af36e-d406-4126-be3e-39a3b67b46af
 2026-11,GBR,covid-19,domestic_government,UKRI: OLS,government,GB,ukri,1,,6194140.47,2026,https://gtr.ukri.org/find-research-and-innovation/project/182d99d9-a1cb-4134-b787-9910413ce2ec
 2026-11,GBR,covid-19,domestic_government,UKRI: Other NPIF,government,GB,ukri,16,,,2019-2023,https://gtr.ukri.org/find-research-and-innovation/project/1663c683-8aea-4ed5-871a-bce5ac868f7b
@@ -3062,10 +3062,11 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,IND,congenital-heart-anomalies,domestic_government,India: ICMR,government,IN,dst_india,2,,33616.0,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,copd,domestic_government,India: DST,government,IN,dst_india,2,,54968.61,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,covid-19,domestic_government,India: AYUSH,government,IN,dst_india,1,,13433.4,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
-2026-11,IND,covid-19,domestic_government,India: DBT,government,IN,dst_india,3,,79430.39,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
-2026-11,IND,covid-19,domestic_government,India: DSIR,government,IN,dst_india,1,,21666.77,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: CSIR,government,IN,dst_india,1,,3250.02,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: DBT,government,IN,dst_india,5,,121767.27,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: DSIR,government,IN,dst_india,2,,32500.16,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,covid-19,domestic_government,India: DST,government,IN,dst_india,8,,240587.87,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
-2026-11,IND,covid-19,domestic_government,India: ICMR,government,IN,dst_india,37,,1029020.12,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
+2026-11,IND,covid-19,domestic_government,India: ICMR,government,IN,dst_india,38,,1119424.74,2022,https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf
 2026-11,IND,covid-19,international,GMSP Foundation,philanthropic,GB,360giving,4,,55251.6,2020,https://grantnav.threesixtygiving.org/grant/360G-GMSP_Fdn-2020-19
 2026-11,IND,covid-19,international,NIH: NCIRD,government,US,nih,1,2650000.0,,2022-2026,https://reporter.nih.gov/project-details/10619668
 2026-11,IND,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,3,,1835276.02,2021-2022,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-223547_Z_21_Z
@@ -3319,7 +3320,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,KEN,cervical-cancer,international,NIH: NCI,government,US,nih,1,850324.0,,2023-2026,https://reporter.nih.gov/project-details/10763054
 2026-11,KEN,colorectal-cancer,international,NIH: NCI,government,US,nih,1,749998.0,,2023-2025,https://reporter.nih.gov/project-details/10712793
 2026-11,KEN,covid-19,international,Comic Relief,philanthropic,GB,360giving,3,,1957240.38,2020,https://grantnav.threesixtygiving.org/grant/360G-CR-4905948
-2026-11,KEN,covid-19,international,NIH: FIC,government,US,nih,2,1493097.0,,2023-2026,https://reporter.nih.gov/project-details/10635646
+2026-11,KEN,covid-19,international,NIH: FIC,government,US,nih,3,1769053.0,,2023-2026,https://reporter.nih.gov/project-details/10635646
 2026-11,KEN,covid-19,international,NIH: NIAID,government,US,nih,1,697910.0,,2022-2026,https://reporter.nih.gov/project-details/10451028
 2026-11,KEN,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,5,,7567913.69,2020-2023,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-221377_B_20_Z
 2026-11,KEN,covid-19,international,True Colours Trust,philanthropic,GB,360giving,1,,391448.08,2020,https://grantnav.threesixtygiving.org/grant/360G-truecolours-TCT1658%20
@@ -3682,7 +3683,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,NOR,copd,international,European Commission: H2020,government,EU,cordis,1,,4347568.8,2020,https://cordis.europa.eu/project/id/101016848
 2026-11,NOR,covid-19,domestic_government,Norway: Research Council,government,NO,rcn,22,,17410806.16,2021-2025,https://data.norge.no/en/datasets/d23bbbfa-fdad-4dab-b31b-4daadbfa3299
 2026-11,NOR,covid-19,international,European Commission: H2020,government,EU,cordis,3,,109483070.26,2020-2021,https://cordis.europa.eu/project/id/101018100
-2026-11,NOR,covid-19,international,European Commission: HORIZON,government,EU,cordis,10,,24831025.5,2022-2026,https://cordis.europa.eu/project/id/101042650
+2026-11,NOR,covid-19,international,European Commission: HORIZON,government,EU,cordis,11,,101089025.5,2022-2026,https://cordis.europa.eu/project/id/101042650
 2026-11,NOR,covid-19,international,The Wellcome Trust,philanthropic,GB,wellcome,2,,166399452.13,2022,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-225168_Z_22_Z
 2026-11,NOR,dementia,domestic_government,Norway: Research Council,government,NO,rcn,22,,17325057.26,2021-2026,https://data.norge.no/en/datasets/d23bbbfa-fdad-4dab-b31b-4daadbfa3299
 2026-11,NOR,dementia,international,European Commission: H2020,government,EU,cordis,5,,24012386.93,2017-2021,https://cordis.europa.eu/project/id/101016848
@@ -4675,43 +4676,43 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,USA,copd,domestic_government,NIH: OD,government,US,nih,6,25287550.0,,2022-2026,https://reporter.nih.gov/project-details/10473236
 2026-11,USA,copd,domestic_government,NIH: VA,government,US,nih,73,,,2022-2027,https://reporter.nih.gov/project-details/10115323
 2026-11,USA,copd,international,The Wellcome Trust,philanthropic,GB,wellcome,3,,4325281.75,2000-2025,https://grantnav.threesixtygiving.org/grant/360G-Wellcome-064898_Z_01_Z
-2026-11,USA,covid-19,domestic_government,NIH: AHRQ,government,US,nih,80,103693811.0,,2022-2026,https://reporter.nih.gov/project-details/10310504
+2026-11,USA,covid-19,domestic_government,NIH: AHRQ,government,US,nih,80,103293811.0,,2022-2026,https://reporter.nih.gov/project-details/10310504
 2026-11,USA,covid-19,domestic_government,NIH: CGH,government,US,nih,10,40377537.0,,2022-2026,https://reporter.nih.gov/project-details/10470459
 2026-11,USA,covid-19,domestic_government,NIH: CLC,government,US,nih,41,0.0,,2022-2026,https://reporter.nih.gov/project-details/10672072
 2026-11,USA,covid-19,domestic_government,NIH: FDA,government,US,nih,54,37557381.0,,2022-2026,https://reporter.nih.gov/project-details/10417081
-2026-11,USA,covid-19,domestic_government,NIH: FIC,government,US,nih,42,37559424.0,,2022-2026,https://reporter.nih.gov/project-details/10376263
+2026-11,USA,covid-19,domestic_government,NIH: FIC,government,US,nih,43,38370318.0,,2022-2026,https://reporter.nih.gov/project-details/10376263
 2026-11,USA,covid-19,domestic_government,NIH: GHC,government,US,nih,1,303250.0,,2024,https://reporter.nih.gov/project-details/11069126
 2026-11,USA,covid-19,domestic_government,NIH: NCATS,government,US,nih,73,458746049.0,,2022-2026,https://reporter.nih.gov/project-details/10320073
 2026-11,USA,covid-19,domestic_government,NIH: NCBDDD,government,US,nih,5,13218162.0,,2022-2025,https://reporter.nih.gov/project-details/10407927
 2026-11,USA,covid-19,domestic_government,NIH: NCCDPHP,government,US,nih,10,15142539.0,,2022-2026,https://reporter.nih.gov/project-details/10379054
-2026-11,USA,covid-19,domestic_government,NIH: NCCIH,government,US,nih,30,27654316.0,,2022-2026,https://reporter.nih.gov/project-details/10388470
+2026-11,USA,covid-19,domestic_government,NIH: NCCIH,government,US,nih,31,27684316.0,,2022-2026,https://reporter.nih.gov/project-details/10388470
 2026-11,USA,covid-19,domestic_government,NIH: NCEZID,government,US,nih,10,13674713.0,,2022-2026,https://reporter.nih.gov/project-details/10406852
 2026-11,USA,covid-19,domestic_government,NIH: NCHHSTP,government,US,nih,2,559065.0,,2022-2024,https://reporter.nih.gov/project-details/10544416
-2026-11,USA,covid-19,domestic_government,NIH: NCI,government,US,nih,274,566842342.0,,2022-2026,https://reporter.nih.gov/project-details/10332401
+2026-11,USA,covid-19,domestic_government,NIH: NCI,government,US,nih,282,570128595.0,,2022-2026,https://reporter.nih.gov/project-details/10332401
 2026-11,USA,covid-19,domestic_government,NIH: NCIPC,government,US,nih,7,8527664.0,,2022-2026,https://reporter.nih.gov/project-details/10481819
 2026-11,USA,covid-19,domestic_government,NIH: NCIRD,government,US,nih,26,179285566.0,,2022-2026,https://reporter.nih.gov/project-details/10438198
-2026-11,USA,covid-19,domestic_government,NIH: NEI,government,US,nih,25,30884973.0,,2022-2026,https://reporter.nih.gov/project-details/10476569
+2026-11,USA,covid-19,domestic_government,NIH: NEI,government,US,nih,25,28757382.0,,2022-2026,https://reporter.nih.gov/project-details/10476569
 2026-11,USA,covid-19,domestic_government,NIH: NHGRI,government,US,nih,34,101147595.0,,2022-2026,https://reporter.nih.gov/project-details/10331836
-2026-11,USA,covid-19,domestic_government,NIH: NHLBI,government,US,nih,391,1814966264.0,,2022-2027,https://reporter.nih.gov/project-details/10276657
-2026-11,USA,covid-19,domestic_government,NIH: NIA,government,US,nih,318,831203137.0,,2022-2027,https://reporter.nih.gov/project-details/10261549
-2026-11,USA,covid-19,domestic_government,NIH: NIAAA,government,US,nih,114,112210881.0,,2022-2026,https://reporter.nih.gov/project-details/10154630
-2026-11,USA,covid-19,domestic_government,NIH: NIAID,government,US,nih,1304,4049568616.0,,2022-2027,https://reporter.nih.gov/project-details/10216930
-2026-11,USA,covid-19,domestic_government,NIH: NIAMS,government,US,nih,59,145134925.0,,2022-2026,https://reporter.nih.gov/project-details/10362978
-2026-11,USA,covid-19,domestic_government,NIH: NIBIB,government,US,nih,72,135204849.0,,2022-2026,https://reporter.nih.gov/project-details/10354549
-2026-11,USA,covid-19,domestic_government,NIH: NICHD,government,US,nih,242,332673181.0,,2022-2027,https://reporter.nih.gov/project-details/10320488
-2026-11,USA,covid-19,domestic_government,NIH: NIDA,government,US,nih,218,398929791.0,,2022-2026,https://reporter.nih.gov/project-details/10269983
+2026-11,USA,covid-19,domestic_government,NIH: NHLBI,government,US,nih,396,1835520020.0,,2022-2027,https://reporter.nih.gov/project-details/10276657
+2026-11,USA,covid-19,domestic_government,NIH: NIA,government,US,nih,320,835569362.0,,2022-2027,https://reporter.nih.gov/project-details/10261549
+2026-11,USA,covid-19,domestic_government,NIH: NIAAA,government,US,nih,114,112739711.0,,2022-2026,https://reporter.nih.gov/project-details/10154630
+2026-11,USA,covid-19,domestic_government,NIH: NIAID,government,US,nih,1328,4106851672.0,,2022-2027,https://reporter.nih.gov/project-details/10216930
+2026-11,USA,covid-19,domestic_government,NIH: NIAMS,government,US,nih,61,153545149.0,,2022-2026,https://reporter.nih.gov/project-details/10362978
+2026-11,USA,covid-19,domestic_government,NIH: NIBIB,government,US,nih,73,139643573.0,,2022-2026,https://reporter.nih.gov/project-details/10354549
+2026-11,USA,covid-19,domestic_government,NIH: NICHD,government,US,nih,244,333581906.0,,2022-2027,https://reporter.nih.gov/project-details/10320488
+2026-11,USA,covid-19,domestic_government,NIH: NIDA,government,US,nih,219,399468440.0,,2022-2026,https://reporter.nih.gov/project-details/10269983
 2026-11,USA,covid-19,domestic_government,NIH: NIDCD,government,US,nih,37,50797077.0,,2022-2027,https://reporter.nih.gov/project-details/10256594
-2026-11,USA,covid-19,domestic_government,NIH: NIDCR,government,US,nih,35,52451883.0,,2022-2026,https://reporter.nih.gov/project-details/10320987
-2026-11,USA,covid-19,domestic_government,NIH: NIDDK,government,US,nih,154,273478357.0,,2022-2027,https://reporter.nih.gov/project-details/10319870
-2026-11,USA,covid-19,domestic_government,NIH: NIEHS,government,US,nih,102,192414193.0,,2022-2027,https://reporter.nih.gov/project-details/10306992
-2026-11,USA,covid-19,domestic_government,NIH: NIGMS,government,US,nih,273,352550079.0,,2022-2026,https://reporter.nih.gov/project-details/10169984
-2026-11,USA,covid-19,domestic_government,NIH: NIMH,government,US,nih,219,408576096.0,,2022-2027,https://reporter.nih.gov/project-details/10246656
+2026-11,USA,covid-19,domestic_government,NIH: NIDCR,government,US,nih,37,54141217.0,,2022-2026,https://reporter.nih.gov/project-details/10320987
+2026-11,USA,covid-19,domestic_government,NIH: NIDDK,government,US,nih,157,275915789.0,,2022-2027,https://reporter.nih.gov/project-details/10319870
+2026-11,USA,covid-19,domestic_government,NIH: NIEHS,government,US,nih,102,192885132.0,,2022-2027,https://reporter.nih.gov/project-details/10306992
+2026-11,USA,covid-19,domestic_government,NIH: NIGMS,government,US,nih,282,364453687.0,,2022-2026,https://reporter.nih.gov/project-details/10169984
+2026-11,USA,covid-19,domestic_government,NIH: NIMH,government,US,nih,219,416452506.0,,2022-2027,https://reporter.nih.gov/project-details/10246656
 2026-11,USA,covid-19,domestic_government,NIH: NIMHD,government,US,nih,166,317473153.0,,2022-2027,https://reporter.nih.gov/project-details/10321000
-2026-11,USA,covid-19,domestic_government,NIH: NINDS,government,US,nih,110,219310764.0,,2022-2027,https://reporter.nih.gov/project-details/10344799
-2026-11,USA,covid-19,domestic_government,NIH: NINR,government,US,nih,58,73696218.0,,2022-2026,https://reporter.nih.gov/project-details/10320756
-2026-11,USA,covid-19,domestic_government,NIH: NIOSH,government,US,nih,47,68271723.0,,2022-2026,https://reporter.nih.gov/project-details/10385625
+2026-11,USA,covid-19,domestic_government,NIH: NINDS,government,US,nih,111,221926793.0,,2022-2027,https://reporter.nih.gov/project-details/10344799
+2026-11,USA,covid-19,domestic_government,NIH: NINR,government,US,nih,58,72852287.0,,2022-2026,https://reporter.nih.gov/project-details/10320756
+2026-11,USA,covid-19,domestic_government,NIH: NIOSH,government,US,nih,47,69658453.0,,2022-2026,https://reporter.nih.gov/project-details/10385625
 2026-11,USA,covid-19,domestic_government,NIH: NLM,government,US,nih,54,1172925964.0,,2022-2027,https://reporter.nih.gov/project-details/10321007
-2026-11,USA,covid-19,domestic_government,NIH: OD,government,US,nih,95,409765027.0,,2022-2026,https://reporter.nih.gov/project-details/10327799
+2026-11,USA,covid-19,domestic_government,NIH: OD,government,US,nih,99,424077115.0,,2022-2026,https://reporter.nih.gov/project-details/10327799
 2026-11,USA,covid-19,domestic_government,NIH: VA,government,US,nih,151,,,2022-2027,https://reporter.nih.gov/project-details/100339
 2026-11,USA,covid-19,international,Comic Relief,philanthropic,GB,360giving,2,,913378.85,2020-2021,https://grantnav.threesixtygiving.org/grant/360G-CR-3914095
 2026-11,USA,covid-19,international,Indigo Trust,philanthropic,GB,360giving,1,,16066.03,2020,https://grantnav.threesixtygiving.org/grant/360G-indigotrust-IND502%20
@@ -5559,7 +5560,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: FDA,government,US,nih,5,8710486.0,,2022-2025,https://reporter.nih.gov/project-details/10242618
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: FIC,government,US,nih,3,1042036.0,,2022-2023,https://reporter.nih.gov/project-details/10394887
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NCATS,government,US,nih,2,3461842.0,,2022-2026,https://reporter.nih.gov/project-details/10420404
-2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NCI,government,US,nih,347,622454897.0,,2022-2027,https://reporter.nih.gov/project-details/10131138
+2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NCI,government,US,nih,354,635059297.0,,2022-2027,https://reporter.nih.gov/project-details/10131138
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NHLBI,government,US,nih,8,19002237.0,,2022-2026,https://reporter.nih.gov/project-details/10434901
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NIA,government,US,nih,2,862750.0,,2023-2025,https://reporter.nih.gov/project-details/10582765
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NIAAA,government,US,nih,1,,,2022-2024,https://reporter.nih.gov/project-details/10380649
@@ -5570,6 +5571,7 @@ snapshot_id,iso3,condition_id,relation,funder_name,funder_type,funder_country,so
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NIDDK,government,US,nih,1,1533769.0,,2023-2024,https://reporter.nih.gov/project-details/10919525
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NIEHS,government,US,nih,4,9249154.0,,2022-2027,https://reporter.nih.gov/project-details/10366491
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NIGMS,government,US,nih,9,5500601.0,,2022-2026,https://reporter.nih.gov/project-details/10359145
+2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NIMHD,government,US,nih,1,,,2022,https://reporter.nih.gov/project-details/10357585
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: NINDS,government,US,nih,1,2544630.0,,2022-2025,https://reporter.nih.gov/project-details/10708611
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: OD,government,US,nih,3,3470120.0,,2023-2026,https://reporter.nih.gov/project-details/10631252
 2026-11,USA,non-hodgkin-lymphoma,domestic_government,NIH: VA,government,US,nih,8,,,2022-2027,https://reporter.nih.gov/project-details/10251482

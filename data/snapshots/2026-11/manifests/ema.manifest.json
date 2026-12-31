@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T05:49:37Z",
+  "generated_at": "2026-12-31T06:26:11Z",
   "source": "ema",
   "license_note": "Source: European Medicines Agency. Reuse is permitted for commercial and non-commercial purposes provided EMA is acknowledged (ema.europa.eu/en/about-us/legal-notice). EMA logo and third-party content are excluded.",
   "source_meta": {
@@ -52,7 +52,7 @@
   "coverage": {
     "records_total": 2778,
     "human_medicines": 2376,
-    "human_mapped_to_a_condition": 1427,
+    "human_mapped_to_a_condition": 1429,
     "rows_per_condition": {
       "lip-oral-cavity-cancer": 1,
       "nasopharyngeal-cancer": 2,
@@ -72,14 +72,14 @@
       "prostate-cancer": 53,
       "testicular-cancer": 0,
       "kidney-cancer": 31,
-      "bladder-cancer": 10,
+      "bladder-cancer": 11,
       "brain-cns-cancer": 18,
       "gallbladder-biliary-cancer": 8,
       "laryngeal-cancer": 0,
       "thyroid-cancer": 9,
       "mesothelioma": 17,
       "hodgkin-lymphoma": 7,
-      "non-hodgkin-lymphoma": 57,
+      "non-hodgkin-lymphoma": 59,
       "multiple-myeloma": 54,
       "leukemia": 118,
       "maternal-conditions": 0,
@@ -107,7 +107,7 @@
       "malaria": 3,
       "osteoarthritis": 5,
       "alcohol-use-disorders": 1,
-      "covid-19": 29,
+      "covid-19": 30,
       "asthma": 30,
       "iron-deficiency-anemia": 3,
       "hiv-aids": 99,
@@ -169,8 +169,8 @@
   ],
   "output": {
     "file": "ema.csv",
-    "rows": 1956,
-    "sha256": "53b14dc5b4d6a66ab6e6e0568dcdfc890c9f96c4875eddc14d2b1c8de66b9e9d"
+    "rows": 1960,
+    "sha256": "959641cd2a3afd155561375f8d4abd70d129614e225e315771bf439e655a5992"
   },
   "requests": [
     {
