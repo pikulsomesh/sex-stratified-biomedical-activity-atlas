@@ -121,6 +121,33 @@ def check_config() -> list[str]:
     return problems
 
 
+def check_country_tables(manifest_path: Path, manifest: dict) -> list[str]:
+    """The country tables are derived, not source rows: each value needs its own link."""
+    problems: list[str] = []
+    tables = (("country_condition.csv", "sha256", "dalys_thousands", "burden_source_url"),
+              ("country_condition_funders.csv", "funder_sha256", "grant_count", "source_url"))
+    for name, key, value_column, url_column in tables:
+        path = manifest_path.with_name(name)
+        rel = path.relative_to(ROOT)
+        if not path.is_file():
+            problems.append(f"{rel}: listed in the country manifest but missing")
+            continue
+        if manifest.get(key) != hashlib.sha256(path.read_bytes()).hexdigest():
+            problems.append(f"{rel}: sha256 does not match its manifest")
+        with path.open(newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            missing = [c for c in ("snapshot_id", value_column, url_column)
+                       if c not in (reader.fieldnames or [])]
+            if missing:
+                problems.append(f"{rel}: missing columns {missing}")
+                continue
+            for number, row in enumerate(reader, 2):
+                if not row["snapshot_id"] or (row[value_column] and not row[url_column]):
+                    problems.append(f"{rel}:{number}: value without snapshot_id or source link")
+                    break
+    return problems
+
+
 def check_snapshots() -> list[str]:
     problems: list[str] = []
     schema = json.loads((ROOT / "schemas" / "manifest.schema.json").read_text())
@@ -129,6 +156,9 @@ def check_snapshots() -> list[str]:
         rel = manifest_path.relative_to(ROOT)
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         problems += [f"{rel}: {e.message}" for e in validator.iter_errors(manifest)]
+        if manifest_path.name == "country_condition.manifest.json":
+            problems += check_country_tables(manifest_path, manifest)
+            continue
         csv_path = manifest_path.with_name(manifest_path.name.replace(".manifest.json", ".csv"))
         if not csv_path.exists():
             continue

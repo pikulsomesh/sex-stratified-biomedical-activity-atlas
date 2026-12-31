@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -200,6 +201,10 @@ def build(month: str, burden: list[dict], records: list[dict], source_status: di
                                 "records_without_recipient_country": dict(no_recipient)}
 
 
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def main(argv=None, root: Path = pc.ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -225,6 +230,8 @@ def main(argv=None, root: Path = pc.ROOT) -> int:
         "snapshot_id": args.month, "status": "ok", "grant_sources": status,
         "government_registry_checked_on": registry.get("checked_on", ""),
         "rows": len(table), "funder_rows": len(funders), **notes,
+        "sha256": digest(out / "country_condition.csv"),
+        "funder_sha256": digest(out / "country_condition_funders.csv"),
         "caveats": [
             "A record found means a term appears in the grant text, not that the grant is "
             "mainly about the condition.",

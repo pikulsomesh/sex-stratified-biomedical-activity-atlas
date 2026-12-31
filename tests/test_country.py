@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[1] / "scripts"))
 
 import build_country_table as table  # noqa: E402
+import ci_checks  # noqa: E402
 import fetch_burden as burden  # noqa: E402
 
 openpyxl = pytest.importorskip("openpyxl")
@@ -98,7 +99,7 @@ def grant(**fields):
     return {**base, **fields}
 
 
-def test_table_keeps_no_record_apart_from_not_funded(tmp_path):
+def test_table_keeps_no_record_apart_from_not_funded(tmp_path, monkeypatch):
     _, rows = collect(tmp_path)
     real = HERE.parents[1] / "config"
     countries = real / "countries.json"
@@ -126,6 +127,12 @@ def test_table_keeps_no_record_apart_from_not_funded(tmp_path):
 
     assert table.main(["--month", "2026-11"], root=tmp_path) == 0
     out = tmp_path / "data" / "snapshots" / "2026-11"
+    # The repository check accepts what the builder writes, and catches an edited file.
+    monkeypatch.setattr(ci_checks, "ROOT", tmp_path)
+    manifest = json.loads((out / "country_condition.manifest.json").read_text())
+    path = out / "country_condition.manifest.json"
+    assert ci_checks.check_country_tables(path, manifest) == []
+    assert ci_checks.check_country_tables(path, {**manifest, "sha256": "0"})
     by = {(r["iso3"], r["condition_id"]): r for r in read(out / "country_condition.csv")}
     malaria = by[("IND", "malaria")]
     assert malaria["gov_record_status"] == "no_match_in_collected_source"
