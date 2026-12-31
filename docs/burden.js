@@ -12,8 +12,8 @@
     published_not_collected: { label: "published, not collected", meaning: "Records or a portal exist; this pipeline does not read them.", cls: "g-published" },
     no_open_record_found: { label: "no open record found", meaning: "One search found no project-level public list.", cls: "g-noopen" },
     not_searched: { label: "not searched", meaning: "Nobody has looked.", cls: "g-unsearched" },
-    collection_failed: { label: "collection failed", meaning: "A pipeline problem this month.", cls: "knc" },
-    not_collected_this_run: { label: "not collected this run", meaning: "A pipeline problem this month.", cls: "knc" },
+    collection_failed: { label: "collection failed", meaning: "A pipeline problem this month.", cls: "g-missed" },
+    not_collected_this_run: { label: "not collected this run", meaning: "This source was not read for this snapshot.", cls: "g-missed" },
     collected: { label: "read by this pipeline", meaning: "Government grant records are read by this pipeline; no snapshot yet.", cls: "g-reads" },
   };
   const MEASURES = {
@@ -118,7 +118,9 @@
       tipFor: (code, name) => `${name}\n${statusOf(govStatus(code)).label}`,
       onPick: describe,
     });
-    const used = ["records_found", "no_match_in_collected_source", "published_not_collected", "no_open_record_found", "not_searched", "collection_failed"];
+    // Only the statuses that some country on the map has.
+    const present = new Set(window.ATLAS_WORLD.countries.map((c) => govStatus(c.c)));
+    const used = ["records_found", "collected", "no_match_in_collected_source", "published_not_collected", "no_open_record_found", "not_searched", "collection_failed", "not_collected_this_run"].filter((s) => present.has(s));
 
     const toggle = el("div", { class: "seg", role: "group", "aria-label": "Burden measure" }, Object.entries(MEASURES).map(([id, m]) =>
       el("button", { type: "button", "aria-pressed": String(id === state.measure), text: m.short, title: m.label,
@@ -136,14 +138,14 @@
       el("div", { class: "grid2 maps" },
         C.panel({
           title: "Disease burden", note: `${condition.name} · ${measure.label} · darker means more`, sources: [],
-          foot: "Source: World Health Organization, Global Health Estimates 2023. WHO has not endorsed this project. Hatched: no estimate.",
+          foot: "Source: World Health Organization, Global Health Estimates 2023. WHO has not endorsed this project. Gray with a dashed edge: no estimate.",
           body: el("div", null, el("div", { class: "map-bar" }, toggle, burdenMap.regions), burdenMap.node,
             el("ul", { class: "map-legend" }, measure.classes.map((label, k) => el("li", null, el("i", { class: "k" + (k + 1) }), label)), el("li", null, el("i", { class: "knc" }), "No estimate"))),
         }),
         C.panel({
           title: "Government grant records", note: `${condition.name} · what was found, not what exists`, sources,
           foot: `No record found does not mean not funded: institute budgets, in-house research and health programmes are not grant records.${data.checked ? ` Sources searched on ${data.checked}.` : ""}`,
-          body: el("div", null, el("div", { class: "map-bar" }, govMap.regions), govMap.node, statusLegend(hasData ? used : ["collected", "published_not_collected", "no_open_record_found", "not_searched"])),
+          body: el("div", null, el("div", { class: "map-bar" }, govMap.regions), govMap.node, statusLegend(used)),
         })),
       el("figure", { class: "panel" }, readout),
       C.panel({

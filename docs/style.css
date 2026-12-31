@@ -7,6 +7,8 @@
   --accent: var(--red); --accent-text: var(--red-dark); --link: var(--blue); --focus: var(--blue);
   /* Sex terms named on a record. Solid fills; the legend order and the printed values name them too. */
   --s-female: #A31F34; --s-male: #1F5A96; --s-both: #8A8B8C; --s-none: #D6D5D4;
+  /* Grant record status on the burden map */
+  --g1: #4B4B4B; --g2: #8A8B8C; --g3: #C2C0BF;
   /* Amounts with no sex meaning */
   --amount: #4B4B4B; --amount-soft: #DADADA;
   /* Map: record counts, one hue, light to dark */
@@ -20,7 +22,7 @@
   color-scheme: dark;
   --bg: #161616; --fg: #EDEDED; --muted: #B4B4B4; --line: #4A4A4A; --hair: #2C2C2C; --panel: #1F1F1F; --control: #7D7E7F;
   --accent: #D1475C; --accent-text: #D88A96; --link: #8FB3D9; --focus: #8FB3D9;
-  --s-female: #D24A5E; --s-male: #5B8FD0; --s-both: #C2C0BF; --s-none: #454545;
+  --s-female: #D24A5E; --s-male: #5B8FD0; --s-both: #C2C0BF; --s-none: #454545; --g1: #C2C0BF; --g2: #8A8B8C; --g3: #5A5A5A;
   --amount: #B4B4B4; --amount-soft: #3A3A3A;
   --m1: #37557A; --m2: #46709F; --m3: #5B8FD0; --m4: #80AADD; --m5: #AECAEA; --m6: #E4EFFA;
   --zero: #161616; --nc-bg: #222222; --nc-line: #5A5A5A; --sea: #131313;
@@ -174,12 +176,14 @@ td.nc span { background: var(--nc-bg); padding: 0 4px; border-radius: 3px; font-
 .map-legend .k6 { background: var(--m6); }
 .map-legend .knc { border-style: dashed; background: var(--nc-line); }
 .map .c.g-found { fill: var(--m4); } .map .c.g-reads { fill: var(--m2); }
-.map .c.g-nomatch { fill: var(--m1); } .map .c.g-published { fill: var(--s-both); }
-.map .c.g-noopen { fill: var(--nc-line); } .map .c.g-unsearched { fill: var(--nc-bg); }
+.map .c.g-nomatch { fill: var(--m1); } .map .c.g-published { fill: var(--g1); }
+.map .c.g-noopen { fill: var(--g2); } .map .c.g-unsearched { fill: var(--nc-bg); }
+.map .c.g-missed { fill: var(--g3); stroke-dasharray: 3 2; }
 .map-legend .g-found { background: var(--m4); } .map-legend .g-reads { background: var(--m2); }
 .map-legend .g-nomatch { background: var(--m1); }
-.map-legend .g-published { background: var(--s-both); }
-.map-legend .g-noopen { background: var(--nc-line); }
+.map-legend .g-published { background: var(--g1); }
+.map-legend .g-noopen { background: var(--g2); }
+.map-legend .g-missed { border-style: dashed; background: var(--g3); }
 .map-legend .g-unsearched { background: var(--nc-bg); }
 .pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 600; min-width: 0; }
 .pick select { font-weight: 400; min-height: 36px; min-width: 0; flex: 0 1 360px; width: 100%; }
