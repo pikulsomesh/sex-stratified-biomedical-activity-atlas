@@ -284,8 +284,10 @@
     const unverified = (c) => ((entry(c).case_check || "").startsWith("page-reader") ? " (unverified)" : "");
     const share = (c) => (entry(c).female_case_share ? `${Math.round(100 * entry(c).female_case_share)}%${unverified(c)}` : "no figure");
     const near = (c) => (entry(c).sex_near_cutoff === "true" ? " Close to the cut-off." : "");
-    const headers = ["Condition", "Group", "Decided by", "Female to male rate ratio", ...(audit.size ? ["Female share of cases"] : []), "Evidence", "Cancer type"];
-    const cells = (c) => [A.GROUPS[A.groupOf(c)].label, A.basisOf(c), ratioText(c) || noRatio(c), ...(audit.size ? [share(c)] : [])];
+    /* Comparison only: the same cut-off on all-age totals. */
+    const allAges = (c) => ({ female: "Female-predominant", male: "Male-predominant", both: "Shared" }[c.sex_all_ages] || "not used");
+    const headers = ["Condition", "Group", "Decided by", "Female to male rate ratio", "Without age adjustment", ...(audit.size ? ["Female share of cases"] : []), "Evidence", "Cancer type"];
+    const cells = (c) => [A.GROUPS[A.groupOf(c)].label, A.basisOf(c), ratioText(c) || noRatio(c), allAges(c), ...(audit.size ? [share(c)] : [])];
     const shownCells = (c) => {
       const out = cells(c), e = entry(c);
       if (audit.size && e.female_case_share && e.case_source_url) {
@@ -302,6 +304,7 @@
           "Anatomy first. A condition tied to female or male anatomy or pregnancy is female anatomy or male anatomy.",
           "Otherwise, for conditions the World Health Organization (WHO) estimates: female-predominant if the female rate of disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) is at least 1.5 times the male rate, male-predominant if the reverse, shared otherwise. Rates use each sex's own population and the same age mix for both.",
           "The rest follow a cited public source. Rows without a figure in the source are marked.",
+          "For comparison only, the table also gives the label from all-age DALY totals, without age adjustment. It does not change a condition's group.",
         ].map((t) => el("li", { text: t }))),
         foot: "A rate of DALYs is not a share of the people affected. The oldest age band is 70 and over, so age differences inside it remain.",
       }),

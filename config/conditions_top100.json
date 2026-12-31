@@ -2539,7 +2539,12 @@
    "sex_evidence": {
     "url": "https://archive.cdc.gov/www_cdc_gov/arthritis/types/fibromyalgia.htm",
     "note": "Source (an archived page) states women are twice as likely to have it as men.",
-    "retrieved": "2026-12-30"
+    "retrieved": "2026-12-30",
+    "near_cutoff": {
+     "note": "Near the 1.5 cut-off: about 1.5 females per male in unselected population samples, higher under other criteria and in clinics.",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6136749/",
+     "retrieved": "2026-12-31"
+    }
    }
   },
   {
@@ -2595,7 +2600,12 @@
    "sex_evidence": {
     "url": "https://medlineplus.gov/ency/article/000420.htm",
     "note": "Source states it affects more males than females.",
-    "retrieved": "2026-12-30"
+    "retrieved": "2026-12-30",
+    "near_cutoff": {
+     "note": "Close to or below the 1.5 cut-off in some sources: reviews give about 3 males per female, while a 2021 study of US Army personnel found similar incidence in both.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34459565",
+     "retrieved": "2026-12-31"
+    }
    }
   },
   {

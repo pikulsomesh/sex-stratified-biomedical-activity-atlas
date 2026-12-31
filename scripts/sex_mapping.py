@@ -10,6 +10,10 @@
 3. The rest follow a cited public source.
 A value in the `your_category` column of config/sex_mapping.csv overrides the rule.
 
+A row whose sources come close to the cut-off carries `near_cutoff` in config/conditions_top100.json,
+and its evidence says so. The `all_ages_category` column repeats rule 2 on all-age DALY totals,
+without age adjustment, as a comparison. It never changes a condition's category.
+
 The committed table holds labels only. WHO ratios are computed for the built website
 (--site) and are never written to the repository.
 """
@@ -26,7 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 THRESHOLD = 1.5
 COLUMNS = ["condition_id", "condition_name", "rule_category", "basis", "evidence",
-           "evidence_url", "your_category", "your_reason"]
+           "evidence_url", "your_category", "your_reason", "all_ages_category"]
 BUCKET = {"female": "female_predominant_or_specific", "male": "male_predominant_or_specific",
           "both": "shared_or_sex_neutral"}
 CATEGORY = {v: k for k, v in BUCKET.items()}
@@ -69,7 +73,8 @@ def apply(conditions: list[dict], mapping: dict) -> list[dict]:
         out.append({**condition, "sex_bucket": BUCKET[category], "sex_basis": basis,
                     "sex_rule_basis": "user_correction" if yours else row["basis"],
                     "sex_reason": (row.get("your_reason") or "") if yours else row["evidence"],
-                    "sex_url": "" if yours else row["evidence_url"]})
+                    "sex_url": "" if yours else row["evidence_url"],
+                    "sex_all_ages": row.get("all_ages_category") or ""})
     return out
 
 
@@ -131,6 +136,20 @@ def ratios(conditions, data: bytes):
     return year, {k: v for k, v in found.items() if v is not None}
 
 
+def all_age_ratios(conditions, data: bytes):
+    """Female over male all-age DALY totals: no age or population adjustment."""
+    _, causes, _, _ = read_workbook(data)
+    found = {}
+    for condition in conditions:
+        codes = condition.get("ghe_codes") or []
+        if not codes or any(c not in causes for c in codes):
+            continue
+        male, female = (sum(sum(causes[c][sex]) for c in codes) for sex in (0, 1))
+        if male or female:
+            found[condition["id"]] = female / male if male else float("inf")
+    return found
+
+
 def category_of(ratio: float) -> str:
     if ratio >= THRESHOLD:
         return "female"
@@ -154,9 +173,11 @@ def rule_row(condition: dict, ratio, ghe_page: str) -> dict:
     source = condition.get("sex_evidence")
     if source:
         numbered = re.search(r"per 100,000|\btimes\b|\btwice\b|\d%|registry participants", source["note"])
+        near = source.get("near_cutoff")
         return {**base, "rule_category": stored,
                 "basis": "cited_ratio" if numbered else "cited_statement",
-                "evidence": source["note"], "evidence_url": source["url"]}
+                "evidence": f"{source['note']} {near['note']}" if near else source["note"],
+                "evidence_url": source["url"]}
     return {**base, "rule_category": "both", "basis": "no_evidence",
             "evidence": "No burden rate or cited source", "evidence_url": ""}
 
@@ -188,12 +209,16 @@ def write_table(root: Path, data: bytes, ghe_page: str) -> int:
     catalogue = json.loads(path.read_text(encoding="utf-8"))
     conditions = catalogue["conditions"]
     _, found = ratios(conditions, data)
+    all_ages = all_age_ratios(conditions, data)
     old = read_mapping(root)
     rows = []
     for condition in conditions:
         row = rule_row(condition, found.get(condition["id"]), ghe_page)
         kept = old.get(condition["id"], {})
-        rows.append({**row, "your_category": kept.get("your_category", ""),
+        compared = row["basis"] == "burden_rate" and condition["id"] in all_ages
+        rows.append({**row,
+                     "all_ages_category": category_of(all_ages[condition["id"]]) if compared else "",
+                     "your_category": kept.get("your_category", ""),
                      "your_reason": kept.get("your_reason", "")})
         condition["sex_bucket"] = BUCKET[row["rule_category"]]
         if row["basis"] != "anatomical":
@@ -211,6 +236,7 @@ def check(root: Path, data: bytes, ghe_page: str) -> list[str]:
     """Rows whose burden-rate label WHO's current file would change."""
     conditions = stored_conditions(root)
     _, found = ratios(conditions, data)
+    all_ages = all_age_ratios(conditions, data)
     changed = []
     for cid, row in read_mapping(root).items():
         if row["basis"] != "burden_rate":
@@ -219,6 +245,10 @@ def check(root: Path, data: bytes, ghe_page: str) -> list[str]:
         if now != row["rule_category"]:
             changed.append(f"Sex mapping for {cid}: the rule now gives {now}, "
                            f"the table says {row['rule_category']}")
+        then = category_of(all_ages[cid]) if cid in all_ages else "not in file"
+        if row.get("all_ages_category") and then != row["all_ages_category"]:
+            changed.append(f"All-age comparison for {cid}: now {then}, "
+                           f"the table says {row['all_ages_category']}")
     return changed
 
 

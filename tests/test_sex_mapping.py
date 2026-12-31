@@ -92,3 +92,26 @@ def test_site_gets_ratios_and_repository_does_not(tmp_path):
     assert "3.0" not in sm.mapping_path(tmp_path).read_text()
     with pytest.raises(SystemExit):
         sm.build_site(tmp_path, tmp_path / "data" / "x", fetch=lambda: (workbook(), ""))
+
+
+def test_all_ages_comparison_does_not_change_the_category(tmp_path):
+    setup(tmp_path)
+    sm.write_table(tmp_path, workbook(), "https://w")
+    rows = sm.read_mapping(tmp_path)
+    assert (rows["even"]["rule_category"], rows["even"]["all_ages_category"]) == ("both", "female")
+    assert rows["womb"]["all_ages_category"] == rows["cited"]["all_ages_category"] == ""
+    effective = {c["id"]: c for c in sm.apply(sm.stored_conditions(tmp_path), rows)}
+    assert effective["even"]["sex_bucket"] == "shared_or_sex_neutral"
+    assert effective["even"]["sex_all_ages"] == "female"
+    path = sm.mapping_path(tmp_path)
+    path.write_text(path.read_text().replace(",,female\n", ",,both\n", 1))
+    assert any("All-age comparison" in line for line in sm.check(tmp_path, workbook(), "https://w"))
+
+
+def test_near_cutoff_note_is_added_without_changing_how_the_row_was_decided():
+    evidence = {"url": "https://example.org", "note": "More common in women.",
+                "near_cutoff": {"note": "Near the cut-off: ratios of about 1.5 times."}}
+    row = sm.rule_row(condition("near", [], "female_predominant_or_specific", "prevalence_skew",
+                                evidence), None, "https://w")
+    assert row["basis"] == "cited_statement" and row["rule_category"] == "female"
+    assert row["evidence"] == "More common in women. Near the cut-off: ratios of about 1.5 times."

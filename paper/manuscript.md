@@ -61,6 +61,10 @@ The first list holds 100 conditions: all site-specific cancers reported in the W
 
 The main sex measure is the **sex category of the condition**: female, male or shared, fixed for each condition by one rule. Conditions tied to female or male anatomy or pregnancy are labelled by anatomy. Other conditions that WHO GHE 2023 estimates are labelled from age-standardised DALY rates: female if the female rate is at least 1.5 times the male rate, male if the male rate is at least 1.5 times the female rate, shared otherwise. Rates use each sex's own population, with the age structure of both sexes together as the standard. The oldest age band is 70 years and over, so age differences within it are not adjusted. A rate of DALYs is not a rate of cases. The 1.5 cut-off is a choice, so results are also shown at 1.25 and 1.85, and an audit table ([`config/sex_mapping_audit.csv`](../config/sex_mapping_audit.csv)) sets each label beside case figures from United States federal sources where one was found; figures not read from the source page itself are marked. The remaining conditions follow a cited public source, and rows whose source gives no figure are marked. The mapping, with the rule that decided each row, is in [`config/sex_mapping.csv`](../config/sex_mapping.csv).
 
+Two checks show where the categories are close. First, applying the same 1.5 cut-off to all-age DALY totals, with no age or population adjustment, changes six conditions: Alzheimer disease and other dementias and osteoarthritis move from shared to female, and colorectal cancer, chronic obstructive pulmonary disease, haemorrhagic stroke and Parkinson disease move from male to shared. Among conditions not tied to anatomy or pregnancy, the female, male and shared counts are then 19, 27 and 39, compared with 17, 31 and 37 in the main mapping. The comparison is in the `all_ages_category` column of the mapping file, and it is not used in the tables. Second, sources for ankylosing spondylitis and fibromyalgia include ratios near or below the cut-off; both rows say so, and their sources are listed in [`config/conditions_top100.json`](../config/conditions_top100.json).
+
+A separate review by an AI assistant proposed no label changes. Its two blind reviewers, given only condition names and the all-age version of the rule, agreed with 91 of the 100 labels: six of the nine differences come from age adjustment and three from reviewer estimates that WHO's counts contradict. The review did not recompute the age-standardised ratios.
+
 A secondary measure, **records that mention sex**, reads sex words from each record alone: a paper's title or abstract, an approval's indication text, or a grant's title and, where the source publishes one, its abstract. A word shows that sex was mentioned, not that results were analysed by sex, and it does not say which sex a condition relates to.
 
 ### 3.4 Linking and counting
@@ -120,12 +124,12 @@ Sums count condition-record pairs, so a large condition can dominate a group; th
 |---|---:|---:|---:|---:|
 | 1.25: Female-predominant | 22 | 21,536 | 2 | 444 |
 | 1.25: Shared by both sexes | 21 | 16,102 | 0 | 500 |
-| 1.25: Male-predominant | 42 | 22,352 | 3 | 514 |
-| 1.5: Female-predominant | 17 | 22,213 | 2 | 467 |
+| 1.25: Male-predominant | 42 | 22,352 | 3 | 510 |
+| 1.5: Female-predominant | 17 | 22,213 | 2 | 466 |
 | 1.5: Shared by both sexes | 37 | 31,031 | 1 | 738 |
 | 1.5: Male-predominant | 31 | 12,965 | 2 | 344 |
 | 1.85: Female-predominant | 11 | 19,555 | 1 | 422 |
-| 1.85: Shared by both sexes | 52 | 29,856 | 1 | 698 |
+| 1.85: Shared by both sexes | 52 | 29,856 | 1 | 694 |
 | 1.85: Male-predominant | 22 | 12,015 | 2 | 218 |
 
 Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv), [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
