@@ -1,0 +1,27 @@
+# Temporary: runs the matching audit from this branch and prints its summary.
+name: probe-audit
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+        run: |
+          python scripts/audit_matching.py --out audit
+          ls -la audit
+          for f in audit/*.md audit/*.csv; do [ -f "$f" ] || continue; echo "@@FILE $f"; gzip -c "$f" | base64 -w 200; echo "@@END"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matching-audit
+          path: audit/
