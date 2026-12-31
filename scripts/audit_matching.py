@@ -66,7 +66,8 @@ def fda_search(condition: dict) -> str:
     bare = {k: v for k, v in condition.items() if k not in ("id", "parts")}
     terms = dict.fromkeys([*common.condition_terms(condition),
                            *common.condition_terms(bare)])
-    any_term = " ".join(f'indications_and_usage:"{t}"' for t in list(terms)[:fetch_fda.MAX_TERMS])
+    any_term = " ".join(f'indications_and_usage:"{t}"'
+                        for t in fetch_fda.ascii_terms(list(terms)[:fetch_fda.MAX_TERMS]))
     return f"({any_term}) AND _exists_:openfda.application_number"
 
 

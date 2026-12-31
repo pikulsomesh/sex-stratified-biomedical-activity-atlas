@@ -13,6 +13,7 @@ import io
 import json
 import re
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -91,8 +92,19 @@ def load_applications(client: common.Client) -> tuple[dict, str]:
     return apps, dataset.get("export_date", "")
 
 
+def ascii_terms(terms) -> list[str]:
+    """openFDA answers HTTP 400 to non-ASCII search text: fold accents and curly
+    apostrophes, and drop the duplicates that folding leaves."""
+    out = {}
+    for term in terms:
+        folded = unicodedata.normalize("NFKD", term.replace("\u2019", "'"))
+        folded = folded.encode("ascii", "ignore").decode()
+        out.setdefault(folded.lower(), folded)
+    return list(out.values())
+
+
 def label_search(condition: dict) -> str:
-    terms = common.condition_terms(condition, MAX_TERMS)
+    terms = ascii_terms(common.condition_terms(condition, MAX_TERMS))
     any_term = " ".join(f'indications_and_usage:"{t}"' for t in terms)
     return f"({any_term}) AND _exists_:openfda.application_number"
 

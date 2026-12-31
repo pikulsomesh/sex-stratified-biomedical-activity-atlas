@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import atlas_common as common  # noqa: E402
 import audit_matching  # noqa: E402
+import fetch_fda  # noqa: E402
 
 CONDITIONS = {c["id"]: c for c in common.load_conditions(ROOT / "config/conditions_top100.json")}
 CASES = json.loads((ROOT / "tests/data/matching_cases.json").read_text(encoding="utf-8"))
@@ -94,3 +95,10 @@ def test_audit_compares_old_and_new(tmp_path):
     with (tmp_path / "out" / "matching_counts.csv").open() as handle:
         counts = {r["condition_id"]: (r["before"], r["after"]) for r in csv.DictReader(handle)}
     assert counts == {"parkinson-disease": ("0", "1"), "depressive-disorders": ("1", "0")}
+
+
+def test_drug_label_search_is_ascii_only():
+    """openFDA refuses accented search text."""
+    search = fetch_fda.label_search({"id": "x", "name": "Sj\u00f6gren\u2019s syndrome",
+                                     "synonyms": ["Sjogren's syndrome"]})
+    assert search.isascii() and search.count("Sjogren's syndrome") == 1
