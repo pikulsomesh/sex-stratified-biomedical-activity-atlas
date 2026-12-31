@@ -686,6 +686,7 @@
   function render() {
     readHash();
     syncFilters();
+    for (const a of document.querySelectorAll('header.top nav a[href="#/claims"]')) a.hidden = !A.data.claims;
     for (const a of document.querySelectorAll("header.top nav a")) {
       const view = a.getAttribute("href").slice(2).split("?")[0];
       if (view === (state.view === "condition" ? "conditions" : state.view)) a.setAttribute("aria-current", "page");

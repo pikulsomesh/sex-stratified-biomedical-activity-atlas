@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
-<rect width="760" height="256" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+<rect width="760" height="270" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Sex terms named on records</text>
-<rect x="140" y="34" width="12" height="12" fill="#A31F34"/>
-<text x="157.0" y="44.0" fill="#222222" font-size="12" >Female terms only</text>
-<rect x="293" y="34" width="12" height="12" fill="#1F5A96"/>
-<text x="310.0" y="44.0" fill="#222222" font-size="12" >Male terms only</text>
-<rect x="432" y="34" width="12" height="12" fill="#8A8B8C"/>
-<text x="449.0" y="44.0" fill="#222222" font-size="12" >Both</text>
-<rect x="494" y="34" width="12" height="12" fill="#D6D5D4"/>
-<text x="511.0" y="44.0" fill="#222222" font-size="12" >No sex term</text>
-<text x="132.0" y="72.0" fill="#4B4B4B" font-size="12" text-anchor="end">Papers</text>
-<rect x="140.0" y="58" width="59.1" height="20" fill="#A31F34"/>
-<rect x="201.1" y="58" width="36.4" height="20" fill="#1F5A96"/>
-<rect x="239.5" y="58" width="30.5" height="20" fill="#8A8B8C"/>
-<rect x="272.0" y="58" width="466.0" height="20" fill="#D6D5D4"/>
-<text x="140.0" y="92.0" fill="#4B4B4B" font-size="11" >female terms only 10.2% · male terms only 6.4% · both 5.4% · no sex term 78.0% · n = 17,235,760</text>
-<text x="132.0" y="116.0" fill="#4B4B4B" font-size="12" text-anchor="end">US applications</text>
-<rect x="140.0" y="102" width="11.6" height="20" fill="#A31F34"/>
-<rect x="153.6" y="102" width="3.2" height="20" fill="#1F5A96"/>
-<rect x="158.8" y="102" width="9.3" height="20" fill="#8A8B8C"/>
-<rect x="170.1" y="102" width="567.9" height="20" fill="#D6D5D4"/>
-<text x="140.0" y="136.0" fill="#4B4B4B" font-size="11" >female terms only 2.3% · male terms only 0.9% · both 1.9% · no sex term 95.0% · n = 2,074</text>
-<text x="132.0" y="160.0" fill="#4B4B4B" font-size="12" text-anchor="end">EU medicines</text>
-<rect x="140.0" y="146" width="8.6" height="20" fill="#A31F34"/>
-<rect x="150.6" y="146" width="9.9" height="20" fill="#1F5A96"/>
-<rect x="162.5" y="146" width="16.1" height="20" fill="#8A8B8C"/>
-<rect x="180.6" y="146" width="557.4" height="20" fill="#D6D5D4"/>
-<text x="140.0" y="180.0" fill="#4B4B4B" font-size="11" >female terms only 1.8% · male terms only 2.0% · both 3.0% · no sex term 93.2% · n = 1,360</text>
-<text x="132.0" y="204.0" fill="#4B4B4B" font-size="12" text-anchor="end">Grants</text>
-<rect x="140.0" y="190" width="14.5" height="20" fill="#A31F34"/>
-<rect x="156.5" y="190" width="2.9" height="20" fill="#1F5A96"/>
-<rect x="159.5" y="190" width="15.9" height="20" fill="#8A8B8C"/>
-<rect x="177.4" y="190" width="560.6" height="20" fill="#D6D5D4"/>
-<text x="140.0" y="224.0" fill="#4B4B4B" font-size="11" >female terms only 2.8% · male terms only 0.5% · both 3.0% · no sex term 93.8% · n = 181,985</text>
-<text x="12.0" y="246.0" fill="#4B4B4B" font-size="11" >Snapshot 2026-11. Sources and query links: data/snapshots/2026-11/.</text>
+<rect x="205" y="34" width="12" height="12" fill="#A31F34"/>
+<text x="222.0" y="44.0" fill="#222222" font-size="12" >Female terms only</text>
+<rect x="358" y="34" width="12" height="12" fill="#1F5A96"/>
+<text x="375.0" y="44.0" fill="#222222" font-size="12" >Male terms only</text>
+<rect x="497" y="34" width="12" height="12" fill="#8A8B8C"/>
+<text x="514.0" y="44.0" fill="#222222" font-size="12" >Both</text>
+<rect x="559" y="34" width="12" height="12" fill="#D6D5D4"/>
+<text x="576.0" y="44.0" fill="#222222" font-size="12" >No sex term</text>
+<text x="197.0" y="72.0" fill="#4B4B4B" font-size="12" text-anchor="end">Papers, 2000 to 2026</text>
+<rect x="205.0" y="58" width="47.1" height="20" fill="#A31F34"/>
+<rect x="254.1" y="58" width="30.1" height="20" fill="#1F5A96"/>
+<rect x="286.2" y="58" width="27.8" height="20" fill="#8A8B8C"/>
+<rect x="316.0" y="58" width="422.0" height="20" fill="#D6D5D4"/>
+<text x="205.0" y="92.0" fill="#4B4B4B" font-size="11" >female terms only 9.2% · male terms only 6.0% · both 5.6% · no sex term 79.2% · n = 16,243,899</text>
+<text x="197.0" y="116.0" fill="#4B4B4B" font-size="12" text-anchor="end">US applications, 1942 to 2026</text>
+<rect x="205.0" y="102" width="8.3" height="20" fill="#A31F34"/>
+<rect x="215.3" y="102" width="0.8" height="20" fill="#1F5A96"/>
+<rect x="216.2" y="102" width="6.1" height="20" fill="#8A8B8C"/>
+<rect x="224.3" y="102" width="513.7" height="20" fill="#D6D5D4"/>
+<text x="205.0" y="136.0" fill="#4B4B4B" font-size="11" >female terms only 1.9% · male terms only 0.2% · both 1.5% · no sex term 96.4% · n = 1,913</text>
+<text x="197.0" y="160.0" fill="#4B4B4B" font-size="12" text-anchor="end">EU medicines, 1995 to 2026</text>
+<rect x="205.0" y="146" width="4.4" height="20" fill="#A31F34"/>
+<rect x="211.4" y="146" width="10.4" height="20" fill="#8A8B8C"/>
+<rect x="223.8" y="146" width="514.2" height="20" fill="#D6D5D4"/>
+<text x="205.0" y="180.0" fill="#4B4B4B" font-size="11" >female terms only 1.2% · male terms only 0.0% · both 2.3% · no sex term 96.5% · n = 1,252</text>
+<text x="197.0" y="204.0" fill="#4B4B4B" font-size="12" text-anchor="end">Grants, 1998 to 2027</text>
+<rect x="205.0" y="190" width="9.5" height="20" fill="#A31F34"/>
+<rect x="216.5" y="190" width="2.0" height="20" fill="#1F5A96"/>
+<rect x="218.5" y="190" width="13.6" height="20" fill="#8A8B8C"/>
+<rect x="234.1" y="190" width="503.9" height="20" fill="#D6D5D4"/>
+<text x="205.0" y="224.0" fill="#4B4B4B" font-size="11" >female terms only 2.2% · male terms only 0.4% · both 2.9% · no sex term 94.6% · n = 175,101</text>
+<text x="12.0" y="246.0" fill="#4B4B4B" font-size="11" >Conditions tied to female or male anatomy or pregnancy are left out. Snapshot 2026-11. Sources and query links:</text>
+<text x="12.0" y="260.0" fill="#4B4B4B" font-size="11" >data/snapshots/2026-11/.</text>
 </svg>

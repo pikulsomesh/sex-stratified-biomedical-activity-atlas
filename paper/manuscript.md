@@ -77,11 +77,11 @@ Grants are de-duplicated within each source by grant identifier, so a grant paid
 
 <!-- BEGIN:results -->
 
-Snapshot identifier: **2026-11**. Every table below is computed from files in [`data/snapshots/2026-11/`](../data/snapshots/2026-11/), where each row carries its source link. "n/c" means not collected. A record that matches several conditions is counted under each, so sums over conditions count condition-record pairs, not unique records.
+Snapshot identifier: **2026-11**. Every table below is computed from files in [`data/snapshots/2026-11/`](../data/snapshots/2026-11/), where each row links to its source or to the query records. "n/c" means not collected. A record that matches several conditions is counted under each, so sums over conditions count condition-record pairs, not unique records.
 
 ### Sources in this snapshot
 
-| Source | Status | Records collected | Retrieved (UTC) | Link |
+| Source | Status | Records collected | Retrieved (Coordinated Universal Time, UTC) | Link |
 |---|---:|---:|---:|---:|
 | OpenAlex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
 | openFDA | collected | 11,704 | 2026-12-31T04:31:01Z | <https://api.fda.gov/drug/label.json> |
@@ -106,13 +106,13 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 | UK Research and Innovation grants (start or award year) | 2006 to 2027 |
 | Wellcome grants (start or award year) | 2000 to 2026 |
 
-The snapshot label 2026-11 names the data month; sources were read on the dates above. The next two tables use 2022 to 2025 only, the complete years every dated source covers. Grant-years count a grant once in each year it is recorded.
+The snapshot label 2026-11 names the data month; sources were read on the dates above. Tables and figures marked 2022 to 2025 use only those complete years, which every dated source covers; the others state their own range, whose last year can be incomplete. Grant-years count a grant once in each year it is recorded.
 
 ### Activity by the sex category of the condition, 2022 to 2025
 
 | Category of condition | Conditions | Papers | Median per condition | US applications | Median per condition | EU medicines | Median per condition | Grant-years | Median per condition |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Female, by anatomy | 8 | 119,623 | 12,222 | 17 | 0 | 9 | 0 | 5,789 | 326 |
+| Female, by anatomy | 8 | 119,623 | 12,222 | 17 | 0 | 9 | 0.5 | 5,789 | 326 |
 | Female-predominant | 17 | 1,063,824 | 22,213 | 74 | 2 | 54 | 0 | 32,011 | 623 |
 | Shared by both sexes | 37 | 2,548,975 | 31,031 | 142 | 2 | 109 | 0 | 105,566 | 1,253 |
 | Male-predominant | 31 | 901,072 | 12,965 | 136 | 2 | 56 | 0 | 40,083 | 522 |
@@ -120,7 +120,9 @@ The snapshot label 2026-11 names the data month; sources were read on the dates 
 
 Sums count condition-record pairs, so a large condition can dominate a group; the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
-**Other cut-offs.** The groups decided by a rate change when the cut-off moves from 1.5. Medians per condition, 2022 to 2025:
+![Median records per condition, by sex group, 2022 to 2025, snapshot 2026-11](figures/sex_groups.svg)
+
+**Other cut-offs.** The groups decided by a rate change when the cut-off moves from 1.5, or when it is applied to rates for the US instead of worldwide rates (no US rate is available for malaria, which keeps its worldwide group). Medians per condition, 2022 to 2025:
 
 | Cut-off and group | Conditions | Papers, median | US applications, median | Grant-years, median |
 |---|---:|---:|---:|---:|
@@ -132,18 +134,38 @@ Sums count condition-record pairs, so a large condition can dominate a group; th
 | 1.5: Male-predominant | 31 | 12,965 | 2 | 522 |
 | 1.85: Female-predominant | 11 | 19,555 | 1 | 422 |
 | 1.85: Shared by both sexes | 52 | 29,856 | 2 | 1,253 |
-| 1.85: Male-predominant | 22 | 12,015 | 2 | 480 |
+| 1.85: Male-predominant | 22 | 12,015 | 2.5 | 480 |
+| 1.5, US rates: Female-predominant | 15 | 20,859 | 2 | 623 |
+| 1.5, US rates: Shared by both sexes | 39 | 31,084 | 2 | 999 |
+| 1.5, US rates: Male-predominant | 31 | 12,759 | 2 | 633 |
 
 Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv), [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
 
-### Sex recorded on the record itself
+### Grants by source and type of funder, 2022 to 2025
 
-| Record type | Female only | Male only | Both | No sex term |
+| Source | Type of funder | Grant-years | NIH annual awards, US dollars | Multi-year commitments, US dollars |
 |---|---:|---:|---:|---:|
-| Papers (sex terms in title or abstract) | 1,754,171 | 1,102,959 | 933,349 | 13,445,281 |
-| US applications (indication text) | 47 | 18 | 39 | 1,970 |
-| EU medicines (indication text) | 24 | 27 | 41 | 1,268 |
-| Grants (title and abstract where read) | 5,018 | 888 | 5,443 | 170,636 |
+| NIH RePORTER | government | 167,420 | 112,664,990,770 | not applicable |
+| UK Research and Innovation | government | 7,878 | not applicable | 4,876,215,354 |
+| CORDIS (EU) | government | 2,453 | not applicable | 6,250,480,090 |
+| Wellcome | philanthropic | 980 | not applicable | 2,347,685,926 |
+| 360Giving | government | 3,810 | not applicable | 232,777,278 |
+| 360Giving | philanthropic | 4,198 | not applicable | 252,063,093 |
+
+The two amount columns are different measures and are not added: NIH reports the money awarded for each fiscal year, and the other sources report a whole commitment, placed in its start or award year. A grant that matches several conditions is counted, with its full amount, under each, so amounts are not unique spending. Grants without a published amount are in the count and not in the amounts. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
+
+Source file: [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
+
+### Records that mention sex
+
+| Record type | Years | Female only | Male only | Both | No sex term |
+|---|---:|---:|---:|---:|---:|
+| Papers (sex terms in title or abstract) | 2000 to 2026 | 1,490,423 | 975,953 | 905,254 | 12,872,269 |
+| US applications (indication text) | 1942 to 2026 | 37 | 3 | 29 | 1,844 |
+| EU medicines (indication text) | 1995 to 2026 | 15 | 0 | 29 | 1,208 |
+| Grants (title and abstract where read) | 1998 to 2027 | 3,775 | 656 | 5,099 | 165,571 |
+
+Condition-record pairs for 85 conditions. The 15 conditions tied to female or male anatomy or pregnancy are left out, because sex words add little there. A word shows that sex was mentioned, not that results were analysed by sex.
 
 ![Sex terms named on records, snapshot 2026-11](figures/sex_terms.svg)
 
@@ -188,59 +210,113 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 
 ### Countries
 
-![Author affiliation country (condition-paper pairs), snapshot 2026-11](figures/papers_by_country.svg)
+**Author affiliation country, papers, 2000 to 2026.** The 15 countries with the most records:
 
-![Author affiliation country (condition-paper pairs), world map, snapshot 2026-11](figures/papers_by_country_map.svg)
+| Country | Condition-paper pairs | Percent of pairs |
+|---|---:|---:|
+| United States | 3,763,478 | 22.0% |
+| China | 1,788,158 | 10.4% |
+| United Kingdom | 1,041,635 | 6.1% |
+| India | 770,956 | 4.5% |
+| Germany | 664,529 | 3.9% |
+| Japan | 664,079 | 3.9% |
+| Italy | 622,067 | 3.6% |
+| Canada | 546,078 | 3.2% |
+| France | 465,356 | 2.7% |
+| Australia | 434,895 | 2.5% |
+| Spain | 430,232 | 2.5% |
+| Brazil | 425,973 | 2.5% |
+| Indonesia | 381,708 | 2.2% |
+| South Korea | 376,319 | 2.2% |
+| Netherlands | 337,057 | 2.0% |
+| No country recorded | 3,221,214 | 18.8% |
 
-![Grant recipient country (condition-grant pairs), snapshot 2026-11](figures/grants_by_country.svg)
+A record counts once for each country it lists, so percentages of the 17,112,036 pairs can add to more than 100. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
-![Grant recipient country (condition-grant pairs), world map, snapshot 2026-11](figures/grants_by_country_map.svg)
+![Author affiliation country, papers, 2000 to 2026, snapshot 2026-11](figures/papers_by_country.svg)
 
-| Approval jurisdiction | Condition-product pairs |
-|---|---:|
-| EU and European Economic Area (EEA) | 1,360 |
-| United States | 2,074 |
+![Author affiliation country, papers, 2000 to 2026, world map, snapshot 2026-11](figures/papers_by_country_map.svg)
+
+**Grant recipient country, grants, 1998 to 2027.** The 15 countries with the most records:
+
+| Country | Condition-grant pairs | Percent of pairs |
+|---|---:|---:|
+| United States | 85,934 | 47.4% |
+| United Kingdom | 21,267 | 11.7% |
+| Germany | 861 | 0.5% |
+| Spain | 858 | 0.5% |
+| Netherlands | 733 | 0.4% |
+| France | 674 | 0.4% |
+| Italy | 596 | 0.3% |
+| Ireland | 414 | 0.2% |
+| South Africa | 402 | 0.2% |
+| Sweden | 347 | 0.2% |
+| Belgium | 326 | 0.2% |
+| Israel | 303 | 0.2% |
+| Switzerland | 294 | 0.2% |
+| Denmark | 264 | 0.1% |
+| Kenya | 182 | 0.1% |
+| No country recorded | 65,650 | 36.2% |
+
+A record counts once for each country it lists, so percentages of the 181,304 pairs can add to more than 100. Years differ by funder; see Years covered. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
+
+![Grant recipient country, grants, 1998 to 2027, snapshot 2026-11](figures/grants_by_country.svg)
+
+![Grant recipient country, grants, 1998 to 2027, world map, snapshot 2026-11](figures/grants_by_country_map.svg)
+
+On the grant map, white means none in the funders collected. Of the condition-grant pairs, 47.4% have a recipient in the US, 36.2% have no recipient country recorded and 11.7% have a recipient in the United Kingdom.
+
+| Approval jurisdiction | Years | Condition-product pairs |
+|---|---:|---:|
+| EU and European Economic Area (EEA) | 1995 to 2026 | 1,360 |
+| United States | 1942 to 2026 | 2,066 |
+
+Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
 Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.csv) and [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv).
 
-![Conditions with the most papers, snapshot 2026-11](figures/papers_by_condition.svg)
+![Conditions with the most papers, 2000 to 2026, snapshot 2026-11](figures/papers_by_condition.svg)
 
-![Conditions with the most grants, snapshot 2026-11](figures/grants_by_condition.svg)
+![Conditions with the most grants, 1998 to 2027, snapshot 2026-11](figures/grants_by_condition.svg)
 
-![Conditions with the most US applications, snapshot 2026-11](figures/approvals_by_condition.svg)
+![Conditions with the most US applications, 1942 to 2026, snapshot 2026-11](figures/approvals_by_condition.svg)
 
 ### Completeness
 
-| Measure | Source | Count | Out of | Percent |
-|---|---:|---:|---:|---:|
-| condition-paper pairs with a sex term in title or abstract | OpenAlex | 3,790,479 | 17,235,760 | 22.0 |
-| condition-paper pairs with a sex-analysis phrase | OpenAlex | 102,250 | 17,235,760 | 0.6 |
-| condition-paper pairs with no affiliation country | OpenAlex | 3,242,871 | 17,235,760 | 18.8 |
-| NDA and BLA approvals mapped to a listed condition | openFDA | 1,377 | 5,880 | 23.4 |
-| human medicines mapped to a listed condition | EMA | 1,427 | 2,376 | 60.1 |
-| mapped indications that name a sex | openFDA | 104 | 2,074 | 5.0 |
-| mapped indications that name a sex | EMA | 92 | 1,360 | 6.8 |
-| award rows with a sex term in the title or abstract | NIH RePORTER | 27,753 | 240,035 | 11.6 |
-| grant rows with a recipient country | NIH RePORTER | 240,035 | 240,035 | 100.0 |
-| grant rows with an amount | NIH RePORTER | 206,876 | 240,035 | 86.2 |
-| award rows with a sex term in the title or abstract | UK Research and Innovation | 1,496 | 28,084 | 5.3 |
-| grant rows with a recipient country | UK Research and Innovation | 0 | 28,084 | 0.0 |
-| grant rows with an amount | UK Research and Innovation | 20,725 | 28,084 | 73.8 |
-| award rows with a sex term in the title or abstract | CORDIS (EU) | 218 | 7,163 | 3.0 |
-| grant rows with a recipient country | CORDIS (EU) | 7,163 | 7,163 | 100.0 |
-| grant rows with an amount | CORDIS (EU) | 7,163 | 7,163 | 100.0 |
-| award rows with a sex term in the title or abstract | Wellcome | 256 | 7,421 | 3.4 |
-| grant rows with a recipient country | Wellcome | 7,421 | 7,421 | 100.0 |
-| grant rows with an amount | Wellcome | 7,421 | 7,421 | 100.0 |
-| award rows with a sex term in the title or abstract | 360Giving | 934 | 52,124 | 1.8 |
-| grant rows with a recipient country | 360Giving | 14,451 | 52,124 | 27.7 |
-| grant rows with an amount | 360Giving | 52,124 | 52,124 | 100.0 |
+| Measure | Source | Years of matched records | Count | Out of | Percent |
+|---|---:|---:|---:|---:|---:|
+| condition-paper pairs with a sex term in title or abstract | OpenAlex | 2000 to 2026 | 3,790,479 | 17,235,760 | 22.0 |
+| condition-paper pairs with a sex-analysis phrase | OpenAlex | 2000 to 2026 | 102,250 | 17,235,760 | 0.6 |
+| condition-paper pairs with no affiliation country | OpenAlex | 2000 to 2026 | 3,242,871 | 17,235,760 | 18.8 |
+| NDA and BLA approvals mapped to a listed condition | openFDA | 1942 to 2026 | 1,377 | 5,880 | 23.4 |
+| human medicines mapped to a listed condition | EMA | 1995 to 2026 | 1,427 | 2,376 | 60.1 |
+| mapped indications that name a sex | openFDA | 1942 to 2026 | 104 | 2,074 | 5.0 |
+| mapped indications that name a sex | EMA | 1995 to 2026 | 92 | 1,360 | 6.8 |
+| award rows with a sex term in the title or abstract | NIH RePORTER | 2022 to 2027 | 27,753 | 240,035 | 11.6 |
+| grant rows with a recipient country | NIH RePORTER | 2022 to 2027 | 240,035 | 240,035 | 100.0 |
+| grant rows with an amount | NIH RePORTER | 2022 to 2027 | 206,876 | 240,035 | 86.2 |
+| award rows with a sex term in the title or abstract | UK Research and Innovation | 2006 to 2027 | 1,496 | 28,084 | 5.3 |
+| grant rows with a recipient country | UK Research and Innovation | 2006 to 2027 | 0 | 28,084 | 0.0 |
+| grant rows with an amount | UK Research and Innovation | 2006 to 2027 | 20,725 | 28,084 | 73.8 |
+| award rows with a sex term in the title or abstract | CORDIS (EU) | 2014 to 2026 | 218 | 7,163 | 3.0 |
+| grant rows with a recipient country | CORDIS (EU) | 2014 to 2026 | 7,163 | 7,163 | 100.0 |
+| grant rows with an amount | CORDIS (EU) | 2014 to 2026 | 7,163 | 7,163 | 100.0 |
+| award rows with a sex term in the title or abstract | Wellcome | 2000 to 2026 | 256 | 7,421 | 3.4 |
+| grant rows with a recipient country | Wellcome | 2000 to 2026 | 7,421 | 7,421 | 100.0 |
+| grant rows with an amount | Wellcome | 2000 to 2026 | 7,421 | 7,421 | 100.0 |
+| award rows with a sex term in the title or abstract | 360Giving | 1998 to 2026 | 934 | 52,124 | 1.8 |
+| grant rows with a recipient country | 360Giving | 1998 to 2026 | 14,451 | 52,124 | 27.7 |
+| grant rows with an amount | 360Giving | 1998 to 2026 | 52,124 | 52,124 | 100.0 |
 
-Source file: [`coverage.csv`](../data/snapshots/2026-11/coverage.csv). The share of grants carrying a disease code is not measured: each collector retrieves only records that match a condition, so the total number of grants is not known.
+Source file: [`coverage.csv`](../data/snapshots/2026-11/coverage.csv). The share of grants carrying a disease code is not measured: each collector retrieves only records that match a condition, so the total number of grants is not known. Counts of pairs or rows in this table include pre-eclampsia and postpartum haemorrhage as well as maternal conditions, because the file does not separate them.
+
+In 42 queries, NIH RePORTER returned fewer distinct projects than the total it stated: 92 of 73,606 results were not retrieved.
 
 <!-- END:results -->
 
 ## 5. Missing data and ascertainment
+
+In this snapshot, publication counts were collected before the condition term lists were widened; approvals and grants use the widened lists. Publication counts for some conditions are therefore low until the next collection.
 
 - **Reporting lags:** recent months are undercounted while sources catch up; NIH disease category tables are published about a year behind.
 - **Language and region:** coverage of non-English and non-Western records is uneven. Approval data cover the US and the EU central procedure only, and the grant tables here cover no Japanese, Chinese, Indian, Canadian or Australian funder yet.
@@ -263,3 +339,116 @@ Each snapshot folder, `data/snapshots/YYYY-MM/`, holds the aggregate tables, a `
 ## References
 
 References are in [`references.bib`](references.bib) and [`references_search.bib`](references_search.bib).
+
+## Appendix: all conditions
+
+<!-- BEGIN:appendix -->
+
+All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. Grant-years count a grant once in each year it is recorded, for all funders collected; NIH grant-years are the part from NIH RePORTER. A zero means that no record matched the condition's terms, not that none exists. Conditions marked * are also contained in maternal conditions.
+
+| Condition | Category | Papers | US applications | EU medicines | Grant-years | NIH grant-years |
+|---|---:|---:|---:|---:|---:|---:|
+| Cervical cancer | Female, by anatomy | 36,682 | 4 | 2 | 975 | 934 |
+| Endometriosis | Female, by anatomy | 16,526 | 0 | 1 | 356 | 302 |
+| Maternal conditions | Female, by anatomy | 8,061 | 0 | 0 | 2,249 | 2,144 |
+| Ovarian cancer | Female, by anatomy | 33,442 | 12 | 5 | 1,504 | 1,405 |
+| Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome) | Female, by anatomy | 16,384 | 0 | 0 | 226 | 206 |
+| Postpartum haemorrhage \* | Female, by anatomy | 7,231 | 0 | 0 | 85 | 83 |
+| Pre-eclampsia \* | Female, by anatomy | 25,783 | 0 | 0 | 807 | 767 |
+| Uterine corpus (endometrial) cancer | Female, by anatomy | 1,783 | 1 | 0 | 296 | 284 |
+| Uterine fibroids | Female, by anatomy | 5,473 | 0 | 1 | 178 | 169 |
+| Vulvar cancer | Female, by anatomy | 1,272 | 0 | 0 | 5 | 5 |
+| Anxiety disorders | Female-predominant | 295,866 | 2 | 0 | 7,464 | 5,992 |
+| Back and neck pain | Female-predominant | 28,681 | 0 | 0 | 718 | 659 |
+| Breast cancer | Female-predominant | 189,802 | 25 | 12 | 6,676 | 6,250 |
+| Depressive disorders | Female-predominant | 293,150 | 9 | 0 | 9,603 | 8,550 |
+| Eating disorders | Female-predominant | 20,859 | 1 | 0 | 623 | 521 |
+| Fibromyalgia | Female-predominant | 6,705 | 1 | 0 | 252 | 211 |
+| Hashimoto (autoimmune) thyroiditis | Female-predominant | 1,686 | 0 | 0 | 12 | 9 |
+| Iron-deficiency anaemia | Female-predominant | 8,761 | 0 | 0 | 107 | 101 |
+| Migraine | Female-predominant | 19,555 | 5 | 4 | 422 | 393 |
+| Multiple sclerosis | Female-predominant | 36,728 | 4 | 8 | 1,873 | 1,666 |
+| Osteoporosis | Female-predominant | 35,927 | 9 | 19 | 1,344 | 1,253 |
+| Primary biliary cholangitis | Female-predominant | 2,996 | 2 | 2 | 37 | 32 |
+| Rheumatoid arthritis | Female-predominant | 42,235 | 12 | 5 | 1,130 | 1,024 |
+| Sjogren syndrome | Female-predominant | 7,717 | 0 | 0 | 157 | 152 |
+| Systemic lupus erythematosus | Female-predominant | 39,851 | 1 | 2 | 984 | 965 |
+| Systemic sclerosis | Female-predominant | 11,092 | 0 | 2 | 333 | 323 |
+| Thyroid cancer | Female-predominant | 22,213 | 3 | 0 | 276 | 270 |
+| Acute viral hepatitis | Shared by both sexes | 31,031 | 1 | 0 | 633 | 610 |
+| Alzheimer disease and other dementias | Shared by both sexes | 165,315 | 5 | 3 | 16,323 | 13,977 |
+| Asthma | Shared by both sexes | 63,561 | 3 | 3 | 3,006 | 2,825 |
+| Bipolar disorder | Shared by both sexes | 17,197 | 4 | 0 | 778 | 696 |
+| Birth asphyxia and birth trauma | Shared by both sexes | 616 | 0 | 0 | 255 | 218 |
+| Brain and nervous system cancer | Shared by both sexes | 38,220 | 9 | 3 | 3,754 | 3,423 |
+| Chronic kidney disease | Shared by both sexes | 69,751 | 5 | 5 | 3,395 | 3,295 |
+| Congenital heart anomalies | Shared by both sexes | 5,022 | 0 | 1 | 999 | 965 |
+| COVID-19 | Shared by both sexes | 928,631 | 5 | 7 | 14,286 | 9,862 |
+| Cutaneous melanoma | Shared by both sexes | 5,183 | 6 | 1 | 2,584 | 2,469 |
+| Diabetes mellitus | Shared by both sexes | 442,415 | 20 | 29 | 16,013 | 15,060 |
+| Diarrhoeal diseases | Shared by both sexes | 53,094 | 2 | 0 | 1,476 | 1,341 |
+| Edentulism (tooth loss) | Shared by both sexes | 4,987 | 0 | 0 | 225 | 217 |
+| Epilepsy | Shared by both sexes | 52,785 | 5 | 2 | 3,357 | 3,064 |
+| Gallbladder and biliary diseases | Shared by both sexes | 9,473 | 2 | 0 | 205 | 194 |
+| Gallbladder and biliary tract cancer | Shared by both sexes | 11,538 | 4 | 3 | 190 | 171 |
+| Hearing loss | Shared by both sexes | 44,990 | 0 | 0 | 2,447 | 2,067 |
+| HIV/AIDS | Shared by both sexes | 19,136 | 7 | 7 | 13,667 | 13,262 |
+| Hypertensive heart disease | Shared by both sexes | 934 | 1 | 0 | 45 | 45 |
+| Ischaemic stroke | Shared by both sexes | 56,685 | 0 | 0 | 1,253 | 1,200 |
+| Leukaemia | Shared by both sexes | 84,366 | 22 | 16 | 3,709 | 3,475 |
+| Lower respiratory infections | Shared by both sexes | 92,278 | 5 | 9 | 2,164 | 2,066 |
+| Malaria | Shared by both sexes | 36,170 | 1 | 0 | 2,330 | 1,998 |
+| Measles | Shared by both sexes | 7,366 | 0 | 0 | 174 | 154 |
+| Meningitis | Shared by both sexes | 16,102 | 2 | 0 | 504 | 449 |
+| Multiple myeloma | Shared by both sexes | 26,946 | 19 | 15 | 813 | 782 |
+| Neonatal sepsis and infections | Shared by both sexes | 0 | 0 | 0 | 171 | 153 |
+| Non-migraine headache | Shared by both sexes | 1,404 | 0 | 0 | 45 | 43 |
+| Osteoarthritis | Shared by both sexes | 54,594 | 2 | 0 | 1,598 | 1,460 |
+| Pancreatic cancer | Shared by both sexes | 31,405 | 4 | 2 | 2,632 | 2,477 |
+| Periodontal disease | Shared by both sexes | 31,084 | 0 | 0 | 746 | 727 |
+| Preterm birth complications | Shared by both sexes | 88,920 | 0 | 1 | 2,064 | 1,950 |
+| Protein-energy malnutrition | Shared by both sexes | 6,763 | 0 | 0 | 195 | 162 |
+| Rheumatic heart disease | Shared by both sexes | 2,328 | 0 | 0 | 53 | 44 |
+| Schizophrenia | Shared by both sexes | 42,110 | 7 | 2 | 3,121 | 2,935 |
+| Upper respiratory infections | Shared by both sexes | 5,808 | 1 | 0 | 174 | 163 |
+| Whooping cough (pertussis) | Shared by both sexes | 767 | 0 | 0 | 182 | 171 |
+| Abdominal aortic aneurysm | Male-predominant | 6,854 | 0 | 0 | 159 | 150 |
+| Alcohol use disorders | Male-predominant | 15,266 | 0 | 0 | 2,996 | 2,882 |
+| Amphetamine use disorders | Male-predominant | 468 | 0 | 0 | 204 | 204 |
+| Ankylosing spondylitis | Male-predominant | 8,663 | 7 | 1 | 48 | 40 |
+| Autism and Asperger syndrome | Male-predominant | 38,896 | 1 | 0 | 6,148 | 4,265 |
+| Bladder cancer | Male-predominant | 20,282 | 6 | 2 | 647 | 607 |
+| Cardiomyopathy, myocarditis and endocarditis | Male-predominant | 25,634 | 11 | 2 | 2,091 | 2,021 |
+| Chronic obstructive pulmonary disease | Male-predominant | 39,377 | 3 | 1 | 1,698 | 1,579 |
+| Cirrhosis of the liver | Male-predominant | 12,759 | 1 | 2 | 1,513 | 1,477 |
+| Cocaine use disorders | Male-predominant | 818 | 0 | 0 | 492 | 492 |
+| Colorectal cancer | Male-predominant | 102,116 | 7 | 3 | 2,973 | 2,766 |
+| Esophageal cancer | Male-predominant | 12,965 | 4 | 3 | 327 | 303 |
+| Gout | Male-predominant | 11,066 | 0 | 0 | 111 | 107 |
+| Haemophilia A | Male-predominant | 4,418 | 3 | 5 | 147 | 145 |
+| Haemorrhagic stroke | Male-predominant | 22,092 | 0 | 0 | 461 | 437 |
+| Hodgkin lymphoma | Male-predominant | 18,250 | 2 | 0 | 166 | 165 |
+| Ischaemic heart disease | Male-predominant | 132,899 | 11 | 0 | 3,878 | 3,645 |
+| Kidney cancer | Male-predominant | 22,612 | 5 | 5 | 733 | 712 |
+| Laryngeal cancer | Male-predominant | 2,315 | 0 | 0 | 15 | 14 |
+| Lip and oral cavity cancer | Male-predominant | 11,271 | 0 | 0 | 522 | 512 |
+| Liver cancer | Male-predominant | 68,912 | 4 | 2 | 2,122 | 2,032 |
+| Mesothelioma | Male-predominant | 5,392 | 5 | 0 | 170 | 151 |
+| Nasopharyngeal cancer | Male-predominant | 1,248 | 2 | 2 | 96 | 96 |
+| Non-Hodgkin lymphoma | Male-predominant | 12,272 | 19 | 8 | 1,020 | 993 |
+| Non-melanoma skin cancer | Male-predominant | 2,539 | 2 | 0 | 257 | 247 |
+| Opioid use disorders | Male-predominant | 10,285 | 0 | 0 | 1,253 | 1,245 |
+| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 3,393 | 0 | 0 | 219 | 214 |
+| Parkinson disease | Male-predominant | 61,836 | 2 | 0 | 2,226 | 1,888 |
+| Stomach cancer | Male-predominant | 36,086 | 7 | 5 | 469 | 441 |
+| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 14 | 4,027 | 3,840 |
+| Tuberculosis | Male-predominant | 73,645 | 0 | 1 | 2,895 | 2,654 |
+| Benign prostatic hyperplasia | Male, by anatomy | 7,003 | 0 | 0 | 130 | 126 |
+| Erectile dysfunction | Male, by anatomy | 9,828 | 1 | 0 | 56 | 52 |
+| Penile cancer | Male, by anatomy | 1,341 | 0 | 0 | 25 | 24 |
+| Prostate cancer | Male, by anatomy | 64,073 | 19 | 23 | 2,999 | 2,831 |
+| Testicular cancer | Male, by anatomy | 2,260 | 0 | 0 | 80 | 73 |
+
+Source files: [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
+
+<!-- END:appendix -->

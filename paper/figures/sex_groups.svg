@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+<rect width="760" height="640" fill="#FFFFFF"/>
+<rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
+<text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Median records per condition, by sex group, 2022 to 2025</text>
+<text x="12.0" y="48.0" fill="#222222" font-size="12" font-weight="600">Papers</text>
+<text x="167.0" y="69.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
+<rect x="175" y="58" width="130.0" height="14" rx="3" fill="#A31F34"/>
+<text x="311.0" y="69.0" fill="#222222" font-size="12" >12,222 (total 119,623)</text>
+<text x="167.0" y="91.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>
+<rect x="175" y="80" width="236.2" height="14" rx="3" fill="#A31F34"/>
+<text x="417.2" y="91.0" fill="#222222" font-size="12" >22,213 (total 1,063,824)</text>
+<text x="167.0" y="113.0" fill="#4B4B4B" font-size="12" text-anchor="end">Shared by both sexes (37)</text>
+<rect x="175" y="102" width="330.0" height="14" rx="3" fill="#8A8B8C"/>
+<text x="511.0" y="113.0" fill="#222222" font-size="12" >31,031 (total 2,548,975)</text>
+<text x="167.0" y="135.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male-predominant (31)</text>
+<rect x="175" y="124" width="137.9" height="14" rx="3" fill="#1F5A96"/>
+<text x="318.9" y="135.0" fill="#222222" font-size="12" >12,965 (total 901,072)</text>
+<text x="167.0" y="157.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
+<rect x="175" y="146" width="74.5" height="14" rx="3" fill="#1F5A96"/>
+<text x="255.5" y="157.0" fill="#222222" font-size="12" >7,003 (total 84,505)</text>
+<text x="12.0" y="190.0" fill="#222222" font-size="12" font-weight="600">US applications</text>
+<text x="167.0" y="211.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
+<text x="181.0" y="211.0" fill="#222222" font-size="12" >0 (total 17)</text>
+<text x="167.0" y="233.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>
+<rect x="175" y="222" width="330.0" height="14" rx="3" fill="#A31F34"/>
+<text x="511.0" y="233.0" fill="#222222" font-size="12" >2 (total 74)</text>
+<text x="167.0" y="255.0" fill="#4B4B4B" font-size="12" text-anchor="end">Shared by both sexes (37)</text>
+<rect x="175" y="244" width="330.0" height="14" rx="3" fill="#8A8B8C"/>
+<text x="511.0" y="255.0" fill="#222222" font-size="12" >2 (total 142)</text>
+<text x="167.0" y="277.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male-predominant (31)</text>
+<rect x="175" y="266" width="330.0" height="14" rx="3" fill="#1F5A96"/>
+<text x="511.0" y="277.0" fill="#222222" font-size="12" >2 (total 136)</text>
+<text x="167.0" y="299.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
+<text x="181.0" y="299.0" fill="#222222" font-size="12" >0 (total 20)</text>
+<text x="12.0" y="332.0" fill="#222222" font-size="12" font-weight="600">EU medicines</text>
+<text x="167.0" y="353.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
+<rect x="175" y="342" width="165.0" height="14" rx="3" fill="#A31F34"/>
+<text x="346.0" y="353.0" fill="#222222" font-size="12" >0.5 (total 9)</text>
+<text x="167.0" y="375.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>
+<text x="181.0" y="375.0" fill="#222222" font-size="12" >0 (total 54)</text>
+<text x="167.0" y="397.0" fill="#4B4B4B" font-size="12" text-anchor="end">Shared by both sexes (37)</text>
+<text x="181.0" y="397.0" fill="#222222" font-size="12" >0 (total 109)</text>
+<text x="167.0" y="419.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male-predominant (31)</text>
+<text x="181.0" y="419.0" fill="#222222" font-size="12" >0 (total 56)</text>
+<text x="167.0" y="441.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
+<text x="181.0" y="441.0" fill="#222222" font-size="12" >0 (total 23)</text>
+<text x="12.0" y="474.0" fill="#222222" font-size="12" font-weight="600">Grant-years</text>
+<text x="167.0" y="495.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
+<rect x="175" y="484" width="85.9" height="14" rx="3" fill="#A31F34"/>
+<text x="266.9" y="495.0" fill="#222222" font-size="12" >326 (total 5,789)</text>
+<text x="167.0" y="517.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>
+<rect x="175" y="506" width="164.1" height="14" rx="3" fill="#A31F34"/>
+<text x="345.1" y="517.0" fill="#222222" font-size="12" >623 (total 32,011)</text>
+<text x="167.0" y="539.0" fill="#4B4B4B" font-size="12" text-anchor="end">Shared by both sexes (37)</text>
+<rect x="175" y="528" width="330.0" height="14" rx="3" fill="#8A8B8C"/>
+<text x="511.0" y="539.0" fill="#222222" font-size="12" >1,253 (total 105,566)</text>
+<text x="167.0" y="561.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male-predominant (31)</text>
+<rect x="175" y="550" width="137.5" height="14" rx="3" fill="#1F5A96"/>
+<text x="318.5" y="561.0" fill="#222222" font-size="12" >522 (total 40,083)</text>
+<text x="167.0" y="583.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
+<rect x="175" y="572" width="21.1" height="14" rx="3" fill="#1F5A96"/>
+<text x="202.1" y="583.0" fill="#222222" font-size="12" >80 (total 3,290)</text>
+<text x="12.0" y="616.0" fill="#4B4B4B" font-size="11" >Number of conditions in brackets after each group; group total after each median. Each panel has its own scale. Snapshot</text>
+<text x="12.0" y="630.0" fill="#4B4B4B" font-size="11" >2026-11. Sources and query links: data/snapshots/2026-11/.</text>
+</svg>
