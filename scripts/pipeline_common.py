@@ -18,6 +18,8 @@ GRANT_SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
 ALL_SOURCES = ["openalex", "fda", "ema", *GRANT_SOURCES]
 # Without these a month is not published. Every other source may fail and be left out.
 REQUIRED_SOURCES = ["openalex", "fda", "ema", "nih"]
+# Optional sources that feed the country table only, so they have no row in source_rows.csv.
+COUNTRY_SOURCES = ["dst_india"]
 
 
 def rows_dir(month: str, raw: Path = ROOT / "data" / "raw") -> Path:

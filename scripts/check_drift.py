@@ -121,6 +121,25 @@ def gate(month: str, rows: Path, snapshots: Path, published: Path | None,
             warnings.append(f"{source}: {problem}; publishing without it")
             if count is not None:
                 set_aside(rows, source, month, problem)
+    # Country-table sources have no published row count: the manifest says if they were read.
+    read_before = pc.read_json(published / "country_condition.manifest.json") \
+        .get("grant_sources", {}) if published else {}
+    for source in pc.COUNTRY_SOURCES:
+        count = collected_rows(rows, source)
+        if count:
+            continue
+        problem = "not collected" if count is None else "the table is empty"
+        public = read_before.get(source) == "ok"
+        if not public and not (rows / f"{source}.manifest.json").is_file():
+            continue
+        if source in accept:
+            warnings.append(f"{source}: {problem} (accepted for this run)")
+        elif public:
+            errors.append(f"{source}: {problem}; this rerun would remove it from published {month}")
+        else:
+            warnings.append(f"{source}: {problem}; publishing without it")
+            if count is not None:
+                set_aside(rows, source, month, problem)
     return errors, warnings
 
 
@@ -208,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--accept", default="", help="sources, comma separated")
     args = parser.parse_args(argv)
     accept = {s.strip() for s in args.accept.split(",") if s.strip()}
-    unknown = accept - set(pc.ALL_SOURCES)
+    unknown = accept - set(pc.ALL_SOURCES) - set(pc.COUNTRY_SOURCES)
     if unknown:
         print(f"unknown source in --accept: {', '.join(sorted(unknown))}")
         return 1

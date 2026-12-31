@@ -18,6 +18,7 @@ the sources say, not legal advice. Each snapshot manifest repeats the note for i
 | Other 360Giving publishers | CC0 1.0, CC BY 4.0 or Open Government Licence v3.0; CC BY-SA datasets are skipped. [One by one](licenses/360giving_publishers.md) | Name the publisher and its licence; the list does this | Counts and sums | Attribution. |
 | European Central Bank reference rates | Free reuse if the source is quoted and statistics are not modified ([policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)) | "Source: ECB statistics." | Rate used for conversion; file not committed | Third-party series excluded. |
 | PubMed and MeSH lookup (term checks) | NCBI places no restrictions on molecular data; some site content is third-party copyright ([policies](https://ncbi.nlm.nih.gov/home/about/policies)) | "Courtesy of the U.S. National Library of Medicine." | Nothing (counts stay in workflow artifacts) | Abstracts may be copyrighted and are not stored. |
+| India Department of Science and Technology (DST), Directory of Extramural R&D Projects 2022-23 | Free reproduction if accurate, not misleading and the source is acknowledged ([copyright policy](https://dst.gov.in/policies/copyright-policy)) | "Source: Department of Science and Technology, Government of India." | Counts and sums per condition and agency only | The PDF is not copied. |
 
 ## Shown on the website, not in this repository
 

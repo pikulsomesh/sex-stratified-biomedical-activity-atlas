@@ -84,6 +84,16 @@ def test_optional_source_never_collected_is_silent(tmp_path):
     assert errors == [] and warnings == []
 
 
+def test_country_only_source_is_optional_but_kept_on_a_rerun(tmp_path):
+    errors, warnings, _ = gate(tmp_path, {**GOOD, "dst_india": None})
+    assert errors == [] and any(w.startswith("dst_india:") for w in warnings)
+    public = snapshot(tmp_path / "public", GOOD)
+    (public / "country_condition.manifest.json").write_text(
+        json.dumps({"grant_sources": {"dst_india": "ok"}}))
+    errors, _ = check_drift.gate(MONTH, tmp_path / "rows", tmp_path / "snap", public, set())
+    assert len(errors) == 1 and errors[0].startswith("dst_india:")
+
+
 def test_vanished_condition_and_empty_table_are_errors(tmp_path):
     before, after = tmp_path / "a", tmp_path / "b"
     for folder, value in ((before, "40"), (after, "0")):
@@ -145,20 +155,19 @@ FAKE_GH = """#!/bin/sh
 echo "$@" >> "$LOG"
 case "$1 $2" in
   "pr create") echo https://example.invalid/pr/1 ;;
-  "pr view") echo MERGED ;;
-  api*) echo "$RESULT" ;;
+  "pr view") echo "$STATE" ;;
 esac
 """
 
 
-def run_merge_step(tmp_path, result: str):
+def run_merge_step(tmp_path, state: str):
     bin_dir, repo, origin = tmp_path / "bin", tmp_path / "work", tmp_path / "origin.git"
     bin_dir.mkdir()
     for name, body in (("gh", FAKE_GH), ("sleep", "#!/bin/sh\n")):
         (bin_dir / name).write_text(body)
         (bin_dir / name).chmod(0o755)
     env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
-           "LOG": str(tmp_path / "gh.log"), "RESULT": result, "MONTH": MONTH,
+           "LOG": str(tmp_path / "gh.log"), "STATE": state, "MONTH": MONTH,
            "GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_REPOSITORY": "o/r"}
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com"]
     subprocess.run([*git, "init", "-q", "--bare", str(origin)], check=True)
@@ -171,24 +180,16 @@ def run_merge_step(tmp_path, result: str):
     return done, (tmp_path / "gh.log").read_text()
 
 
-def test_merges_only_after_the_checks_status_succeeds(tmp_path):
-    done, log = run_merge_step(tmp_path, "success")
+def test_deploys_only_when_the_pull_request_merged(tmp_path):
+    done, log = run_merge_step(tmp_path, "MERGED")
     assert done.returncode == 0, done.stdout + done.stderr
-    assert log.index("workflow run ci.yml") < log.index("pr merge") < log.index("pages.yml")
+    assert log.index("workflow run ci.yml") < log.index("pr merge --auto") < log.index("pages.yml")
 
 
-@pytest.mark.parametrize("result", ["failure", ""])
-def test_leaves_the_pull_request_open_without_a_pass(tmp_path, result):
-    done, log = run_merge_step(tmp_path, result)
+def test_no_plain_merge_when_the_pull_request_stays_open(tmp_path):
+    done, log = run_merge_step(tmp_path, "OPEN")
     assert done.returncode == 1
-    assert "pr merge" not in log and "pages.yml" not in log
-
-
-def test_dispatched_checks_report_under_the_required_name():
-    jobs = workflow("ci.yml")["jobs"]
-    assert jobs["report"]["needs"] == "checks"
-    assert jobs["report"]["permissions"] == {"statuses": "write"}
-    assert "context=checks" in jobs["report"]["steps"][0]["run"]
+    assert log.count("pr merge") == 1 and "pages.yml" not in log
 
 
 def test_required_sources_stop_the_job_and_optional_ones_do_not():
