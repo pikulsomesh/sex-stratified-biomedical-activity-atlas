@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "name", "mondo_id", "mesh_id", "icd10", "icd11", "synonyms", "category", "is_cancer", "sex_bucket", "sex_basis", "burden_source"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "synonyms": {"type": "array", "items": {"type": "string"}},
+    "category": {"type": "string"},
+    "is_cancer": {"type": "boolean"},
+    "sex_bucket": {"enum": ["female_predominant_or_specific", "male_predominant_or_specific", "shared_or_sex_neutral", "unassigned_or_missing"]},
+    "sex_basis": {"enum": ["anatomical", "prevalence_skew", "none"]}
+  }
+}

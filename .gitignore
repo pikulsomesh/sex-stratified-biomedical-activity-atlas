@@ -1,0 +1,15 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local caches and raw downloads (only manifests and checksums are committed)
+data/raw/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+_site/
+.DS_Store

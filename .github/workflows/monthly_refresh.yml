@@ -1,0 +1,87 @@
+name: monthly-refresh
+on:
+  schedule:
+    - cron: "0 6 2 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Snapshot month as YYYY-MM (blank means the prior month)"
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: monthly-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Choose snapshot month
+        env:
+          INPUT_MONTH: ${{ inputs.month }}
+        run: |
+          month="${INPUT_MONTH:-$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)}"
+          [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "Bad month"; exit 1; }
+          echo "MONTH=$month" >> "$GITHUB_ENV"
+      - name: Run collectors
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          for name in openalex fda ema grants; do
+            status=0
+            python "scripts/fetch_${name}.py" --month "$MONTH" \
+              --conditions config/conditions_top100.json \
+              --out "data/snapshots/$MONTH" || status=$?
+            if [ "$status" = 3 ]; then
+              echo "::warning::${name} skipped: required key is not set"
+              echo "- ${name}: skipped (required key not set)" >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$status" != 0 ]; then
+              exit "$status"
+            fi
+          done
+      - name: Join, measure and render
+        run: |
+          python scripts/normalize_and_join.py --month "$MONTH"
+          python scripts/build_metrics.py --month "$MONTH"
+          python scripts/render_paper.py --month "$MONTH"
+      - name: Validate schemas, drift and repository checks
+        run: |
+          python scripts/check_drift.py --month "$MONTH"
+          python scripts/ci_checks.py
+      - name: Open a pull request and merge it when checks pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes"; exit 0
+          fi
+          branch="refresh/${MONTH}-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data docs paper
+          git commit -m "Monthly snapshot ${MONTH}"
+          git push -u origin "$branch"
+          url=$(gh pr create --base main --head "$branch" \
+            --title "Monthly snapshot ${MONTH}" \
+            --body "Automated refresh. Merges only if the required check passes.")
+          # Pull requests opened with the workflow token do not start CI by themselves.
+          gh workflow run ci.yml --ref "$branch"
+          sleep 30
+          gh pr merge --auto --squash "$url" || { sleep 120; gh pr merge --squash "$url"; }
+          for _ in $(seq 1 60); do
+            state=$(gh pr view "$url" --json state --jq .state)
+            [ "$state" = "MERGED" ] && break
+            sleep 20
+          done
+          [ "$state" = "MERGED" ] || { echo "::error::Pull request did not merge: $url"; exit 1; }
+          gh workflow run pages.yml --ref main

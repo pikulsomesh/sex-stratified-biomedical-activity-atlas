@@ -1,0 +1,10 @@
+Documentation, the manuscript and figures, and the derived aggregate tables
+produced by this project are licensed under the Creative Commons Attribution
+4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+This licence covers only this project's own contribution. Records obtained
+from upstream sources remain subject to the terms of those sources, listed in
+DATA_SOURCES.md and in each snapshot manifest.
+
+Source code is licensed separately under the MIT License (see LICENSE).
