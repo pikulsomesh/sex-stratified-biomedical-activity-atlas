@@ -209,6 +209,19 @@ def sensitivity(summary, measures, nested) -> list[str]:
             table(["Cut-off and group", "Conditions"] + [f"{n}, median" for n in shown], body)]
 
 
+def no_recipient_note(coverage: list[dict]) -> list[str]:
+    """Why the United Kingdom figure is low: its main funder names no recipient country."""
+    for r in coverage:
+        if (r["source"], r["metric"]) == ("ukri", "grant rows with a recipient country") \
+                and int(pc.number(r["numerator"])) == 0 and int(pc.number(r["denominator"])):
+            return [f"The United Kingdom figure is low for a reason in the records: UK Research and "
+                    f"Innovation, its main public research funder, publishes no recipient country for "
+                    f"any of its {int(pc.number(r['denominator'])):,} matched rows. Those awards are in "
+                    f"the share with no recipient country, so the United Kingdom figure counts only "
+                    f"awards from other funders."]
+    return []
+
+
 def results(month: str, folder: Path, figures: Path) -> str:
     summary = pc.read_csv(folder / "condition_summary.csv")
     coverage = pc.read_csv(folder / "coverage.csv")
@@ -373,6 +386,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
                 f"pairs, {percent(counter.get('US', 0), whole)} have a recipient in the US, "
                 f"{percent(unknown, whole)} have no recipient country recorded and "
                 f"{percent(counter.get('GB', 0), whole)} have a recipient in the United Kingdom.")
+            out.extend(no_recipient_note(coverage))
     by_jurisdiction: collections.Counter = collections.Counter()
     for r in approvals:
         if r["condition_id"] not in nested:

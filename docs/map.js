@@ -159,7 +159,7 @@
         world.node, legend, readout, side);
 
       return A.charts.panel({
-        title: info.label, level, file: `countries-${layer}`, sources: info.sources, tables: ["country_counts"],
+        title: info.label, level, file: `countries-${layer}`, sources: info.sources.filter((id) => A.data.state !== "ok" || A.usable(id)), tables: ["country_counts"],
         note: `${conditions.length === 1 ? conditions[0].name : conditions.length + " conditions"} · ${info.unit} · all years, all records`,
         foot: `${info.note} Counts are not adjusted for population. Boundaries imply no position on status. Map: Natural Earth.`,
         body,

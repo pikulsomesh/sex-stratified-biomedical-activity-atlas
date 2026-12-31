@@ -47,7 +47,7 @@ Comparisons of publications, trials, approvals or funding with disease burden, i
 - **Papers:** OpenAlex, queried through its application programming interface (API). Counts are works published from 2000 onward whose title or abstract matches the condition's name, synonyms or added wordings. No filter on work type is applied, so some records counted as papers are not research articles.
 - **US approvals:** openFDA, the FDA's public API, using the Drugs@FDA file of applications and the indication text of drug labels. Counts are New Drug Applications (NDA) and Biologics License Applications (BLA); generic applications are excluded, as are applications whose listed products are all discontinued or only tentatively approved. An application with no listed marketing status is kept.
 - **EU approvals:** the EMA's table of centrally authorised human medicines. Only medicines whose status is currently authorised are counted, and national authorisations are not included. US and EU counts therefore both describe products still marketed or authorised, not every approval ever granted. Generics are not counted in either (US abbreviated applications; medicines the EMA file marks as generic; the file has no separate field for hybrid medicines, so any hybrids are counted); biosimilars are counted in both. Beside the product counts, the atlas counts the **distinct active ingredients** in each condition's products: the ingredient names of all counted products, with salt forms and biosimilar name suffixes removed. A combination product contributes each of its ingredients.
-- **Grants:** NIH RePORTER, for the six most recent US fiscal years; the Gateway to Research of UK Research and Innovation (UKRI), the main public research funder in the United Kingdom (UK); the EU Community Research and Development Information Service (CORDIS); Wellcome; and other publishers in the 360Giving registry of open grant data. A directory of projects funded by Indian government agencies in 2022-23 feeds only the repository's country table, not the tables in this paper.
+- **Grants:** NIH RePORTER, for the six most recent US fiscal years; the Gateway to Research of UK Research and Innovation (UKRI), the main public research funder in the United Kingdom (UK); the EU Community Research and Development Information Service (CORDIS); Wellcome; and other publishers in the 360Giving registry of open grant data. Four further sources feed only the repository's country table, not the tables in this paper: a directory of projects funded by Indian government agencies in 2022-23; the Canadian Institutes of Health Research; the Research Council of Norway, matched on project titles only; and the Austrian Science Fund.
 
 Terms of reuse for each source are listed in [`DATA_SOURCES.md`](../DATA_SOURCES.md).
 
@@ -266,6 +266,8 @@ A record counts once for each country it lists, so percentages of the 181,304 pa
 
 On the grant map, white means none in the funders collected. Of the condition-grant pairs, 47.4% have a recipient in the US, 36.2% have no recipient country recorded and 11.7% have a recipient in the United Kingdom.
 
+The United Kingdom figure is low for a reason in the records: UK Research and Innovation, its main public research funder, publishes no recipient country for any of its 28,084 matched rows. Those awards are in the share with no recipient country, so the United Kingdom figure counts only awards from other funders.
+
 | Approval jurisdiction | Years | Condition-product pairs |
 |---|---:|---:|
 | EU and European Economic Area (EEA) | 1995 to 2026 | 1,096 |
@@ -318,7 +320,7 @@ In 42 queries, NIH RePORTER returned fewer distinct projects than the total it s
 
 ### Comparing conditions that affect women with conditions that affect men
 
-Snapshot 2026-11, repository commit `8130b4a`.
+Snapshot 2026-11, repository commit `a294bf7`.
 
 A common remark is that diseases of women receive less funding and less research, and so have fewer drugs. We compare what the records show for less funding and fewer drugs. We report multiples with their uncertainty and make no statement about why.
 
@@ -409,7 +411,7 @@ Across 80 conditions, those with more NIH money also have more FDA applications 
 In this snapshot, publication counts were collected before the condition term lists were widened; approvals and grants use the widened lists. Publication counts for some conditions are therefore low until the next collection.
 
 - **Reporting lags:** recent months are undercounted while sources catch up; NIH disease category tables are published about a year behind.
-- **Language and region:** coverage of non-English and non-Western records is uneven. Approval data cover the US and the EU central procedure only, and the grant tables here cover no Japanese, Chinese, Indian, Canadian or Australian funder yet.
+- **Language and region:** coverage of non-English and non-Western records is uneven. Approval data cover the US and the EU central procedure only, and the grant tables here cover no Japanese, Chinese, Indian, Canadian or Australian funder. Indian, Canadian, Norwegian and Austrian records are in the country table only.
 - **Funding disclosure:** government funders disclose more than philanthropic funders, and no open, machine-readable source of company grants is collected, so private funding is absent from this version.
 - **Sex fields:** most records carry no structured sex field. They are reported as having no sex term rather than assigned one.
 - **Text matching:** matching can miss records that use other wording and can include records that mention a condition in passing.

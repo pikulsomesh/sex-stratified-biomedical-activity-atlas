@@ -168,13 +168,14 @@
     const conditions = A.filtered(f);
     const pooled = A.pooledCancer(f);
     const total = (m) => (pooled ? "not pooled" : A.sum(conditions, m, f));
-    const collectedSources = Object.keys(A.SOURCES).filter(A.usable).length;
+    const counted = Object.keys(A.SOURCES).filter((id) => !A.SOURCES[id].countryOnly);
+    const collectedSources = counted.filter(A.usable).length;
     const countries = A.data.state === "ok" && A.collected("papers")
       ? A.countryTotals("paper_affiliation", new Set(conditions.map((c) => c.id))).totals.size : null;
     const view = [
       ...head("What public records show, by condition, sex group and country",
         "Research papers, drug approvals and research grants for 100 conditions, with 30 cancer types kept separate. Each condition sits in one of five groups, from anatomy or a documented imbalance. Counts, coverage and missing data only."),
-      el("p", { class: "muted small", text: A.data.snapshot ? `Data snapshot ${A.data.snapshot}. ${collectedSources} of ${Object.keys(A.SOURCES).length} sources collected.` : `No data snapshot yet. 0 of ${Object.keys(A.SOURCES).length} sources collected.` }),
+      el("p", { class: "muted small", text: A.data.snapshot ? `Data snapshot ${A.data.snapshot}. ${collectedSources} of ${counted.length} sources collected.` : `No data snapshot yet. 0 of ${counted.length} sources collected.` }),
       el("div", { class: "cards" },
         card("Conditions", conditions.length, `${conditions.filter((c) => c.is_cancer).length} cancer types, listed one by one`, hashFor("conditions")),
         card("Papers", total("papers"), "condition-paper pairs", hashFor("conditions")),
@@ -543,7 +544,7 @@
       const items = [...data.totals].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([code, value]) => ({ label: A.countryName(code), value }));
       const info = A.MAP_LAYERS[state.layer];
       top.replaceChildren(C.panel({
-        title: `Top 15 countries: ${info.label.toLowerCase()}`, note: info.unit + (state.layer === "grant_recipient" ? ". UK Research and Innovation publishes no recipient country, so the United Kingdom figure leaves out its awards." : ""), file: "top-countries", sources: info.sources, tables: ["country_counts"],
+        title: `Top 15 countries: ${info.label.toLowerCase()}`, note: info.unit + (state.layer === "grant_recipient" ? ". UK Research and Innovation publishes no recipient country, so the United Kingdom figure leaves out its awards." : ""), file: "top-countries", sources: sourcesFor(info.sources), tables: ["country_counts"],
         body: items.length ? el("div", { class: "table-wrap" }, C.ranked(items)) : C.empty(data.collected ? "No records for this selection." : "Not collected yet."),
         table: { headers: ["Country", "Count"], rows: items.map((i) => [i.label, i.value]) },
       }));
@@ -556,6 +557,16 @@
   }
 
   /* ---------- coverage ---------- */
+  /* National grant sources that feed the country table only; each has its own run record. */
+  function countrySources() {
+    const p = el("p", { class: "small" }, "Also read, for the ", el("a", { href: "#/burden", text: "Funding by country" }), " page only: ");
+    Object.entries(A.SOURCES).filter(([, s]) => s.countryOnly).forEach(([id, s], i) => {
+      if (i) p.append(", ");
+      p.append(A.link(`${A.REPO}/blob/main/data/snapshots/${A.data.snapshot}/manifests/${id}.manifest.json`, s.name));
+    });
+    p.append(". Each link is the record of that source's run.");
+    return p;
+  }
   function coverageView() {
     const percent = A.data.coverage.map((r) => [r.dimension, (A.SOURCES[r.source] || {}).name || r.source, r.metric, r.numerator === "" ? "not collected" : A.fmt(r.numerator),
       r.denominator === "" ? "not collected" : A.fmt(r.denominator),
@@ -567,7 +578,7 @@
     const mark = (v) => el("span", { class: "avail " + (v === null ? "nc" : v > 0 ? "has" : ""), role: "img", "aria-label": word(v), "data-tip": word(v) });
     return [
       ...head("Coverage and missing data", "What was collected, what was not, and how complete the collected records are. Not collected is different from zero."),
-      C.panel({ title: "Sources", note: "Collected, partial, failed or not collected.", body: sourceTable(Object.keys(A.SOURCES).filter((id) => !A.SOURCES[id].countryOnly)), sources: [], tables: ["source_rows"] }),
+      C.panel({ title: "Sources", note: "Collected, partial, failed or not collected.", body: el("div", null, sourceTable(Object.keys(A.SOURCES).filter((id) => !A.SOURCES[id].countryOnly)), countrySources()), sources: [], tables: ["source_rows"] }),
       C.panel({
         title: "Completeness of collected records", file: "coverage", tables: ["coverage"],
         body: percent.length ? el("div", { class: "table-wrap" }, C.table(["Dimension", "Source", "Measure", "Count", "Out of", "Percent", "Link"], percent, "stackable words")) : C.empty(),
