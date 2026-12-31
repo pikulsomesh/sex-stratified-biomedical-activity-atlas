@@ -401,7 +401,73 @@
         ].map((t) => el("li", { text: t }))),
       }),
       el("p", { class: "small" }, A.link(paper, "Definitions, methods and the full text are in the paper")),
+      ...trialsSection(),
     ];
+  }
+
+  /* ---------- registered trials, ClinicalTrials.gov ---------- */
+  const TRIALS_TERMS = "https://clinicaltrials.gov/about-site/terms-conditions";
+  const count = (v) => Number(v).toLocaleString("en-US");
+
+  function trialsCredit(t) {
+    return el("p", { class: "small" }, "Source: ", A.link("https://clinicaltrials.gov/", "ClinicalTrials.gov"), `, data processed by the registry on ${t.processed}. This project matched each record to its own condition list and counted the matches, and claims no rights over the registry's data. `,
+      A.link(TRIALS_TERMS, "Terms"), " · ", A.link(`${A.REPO}/tree/main/data/trials`, "counts and method"));
+  }
+
+  function trialCard(c) {
+    const t = A.data.trials;
+    const row = t && t.byId.get(c.id);
+    if (!row) return null;
+    return card("Registered trials", count(row.interventional),
+      `ClinicalTrials.gov, processed ${t.processed}; all years. ${count(row.female_only)} open to women only, ${count(row.male_only)} to men only`,
+      "#/claims");
+  }
+
+  function trialsSection() {
+    const t = A.data.trials;
+    if (!t) return [];
+    const groups = [["female anatomy", "Female anatomy"], ["breast", "Breast cancer"], ["female-skewed", "Other female-predominant"], ["shared", "Shared by both sexes"],
+      ["male-skewed", "Male-predominant"], ["male anatomy", "Male anatomy"], ["female-linked", "All female-linked"], ["male-linked", "All male-linked"]];
+    const headers = ["Group", "Trials", "Open to women only", "Open to men only", "Open to all"];
+    const rows = groups.filter(([id]) => t.totals.has(id)).map(([id, label]) => {
+      const r = t.totals.get(id);
+      return [label, count(r.trials), count(r.sex_FEMALE), count(r.sex_MALE), count(r.sex_ALL)];
+    });
+    const panel = (heading, file, note, head_, body) => C.panel({
+      title: heading, file, sources: [], note,
+      body: el("div", { class: "table-wrap" }, C.table(head_, body, "stackable words")),
+      table: { headers: head_, rows: body },
+    });
+    const out = [
+      el("h2", { text: "Registered clinical trials" }),
+      el("p", { text: "A second measure of research: interventional studies (trials) registered on ClinicalTrials.gov, for all years. These counts are kept up to date separately from the monthly snapshot." }),
+      panel("Trials by group of conditions", "trials-totals", "Each trial is counted once in a group, however many of its conditions it matched. A trial can appear in more than one group. Open to all does not say who took part.", headers, rows),
+    ];
+    const cmp = t.comparisons;
+    if (cmp) {
+      const columns = [["trials", "median", "Median, per global burden"], ["trials", "pooled", "Pooled, per global burden"],
+        ["trials_us", "median", "Median, US-site trials per US burden"], ["trials_us", "pooled", "Pooled, US-site trials per US burden"]];
+      const head_ = ["Comparison", ...columns.map((x) => x[2])];
+      const body = Object.entries(cmp.definitions).map(([id, name]) => [`${id}. ${name}`, ...columns.map(([measure, estimator]) => {
+        const r = cmp.comparisons.find((x) => x.measure === measure && x.estimator === estimator && x.definition === id);
+        return r ? `${r.female_over_male.toFixed(2)} (${r.low95.toFixed(2)} to ${r.high95.toFixed(2)}); ${r.n_female} and ${r.n_male} conditions` : "not available";
+      })]);
+      const beyond = cmp.comparisons.filter((r) => r.p_shuffle < 0.05).length;
+      out.push(panel("Trials: female figure as a multiple of the male figure, per burden", "trials-multiples",
+        `Computed from the counts processed on ${t.day(cmp.data_processed_by_registry)}. Below 1 means fewer trials per DALY on the female side. 95% bootstrap intervals. ${beyond ? `${beyond} of ${cmp.comparisons.length} differ` : "None of these differs"} from random labelling at the 5% level.`, head_, body));
+    }
+    out.push(C.panel({
+      title: "Limits of the trial counts", sources: [],
+      body: el("ul", null, [
+        "One registry, fuller for US and industry trials. Other national registries are not read.",
+        "A trial count is not the number of people enrolled, the money spent or the quality of the research.",
+        "Matching is by words in the sponsor's list of conditions. A check by an AI model, not a person, of one record per condition could judge 92, and found 89 about the condition. It says nothing about trials that were missed.",
+        "The result for female against male anatomy depends on the burden used: below 1 on global burden, about level or above on US burden. Maternal conditions and cervical cancer account for much of the low global figure.",
+        "Endometriosis, fibroids, polycystic ovary syndrome and other conditions without a burden figure are outside every per-burden number.",
+        "These counts are left out of archived copies of the project, because the registry asks that its data be kept current.",
+      ].map((x) => el("li", { text: x }))),
+    }), trialsCredit(t));
+    return out;
   }
 
   /* ---------- yearly helpers ---------- */
@@ -525,7 +591,8 @@
         card("Papers", A.value(c, "papers", f), "matched in title or abstract"),
         card("US approvals", A.value(c, "fda", f), "applications" + ingredientNote(c, "fda_ingredients", narrowed)),
         card("EU medicines", A.value(c, "ema", f), "authorised, not generic" + ingredientNote(c, "ema_ingredients", narrowed)),
-        card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected" + strictNote([c.id], f, narrowed))),
+        card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected" + strictNote([c.id], f, narrowed)),
+        trialCard(c)),
       sexPanel([c], f),
       C.panel({
         title: "Papers by publication year and sex words mentioned", file: `papers-${c.id}`, sources: ["openalex"],
@@ -660,6 +727,7 @@
           "Contains information licensed under the Open Government Licence - Canada (Canadian Institutes of Health Research). Contains data under NLOD distributed by the Research Council of Norway. Source: Austrian Science Fund (FWF). Each filtered, matched, converted and totalled by this project.",
           "Source: NIH RePORTER. Source: US Food and Drug Administration, openFDA. Source: European Medicines Agency. Source: ECB statistics.",
           "Data from OpenAlex (openalex.org), CC0.",
+          A.data.trials ? `Registered trial counts: ClinicalTrials.gov (U.S. National Library of Medicine), processed ${A.data.trials.processed}. Modified by matching records to this project's conditions and counting them.` : "Registered trial counts: ClinicalTrials.gov.",
           "Mondo Disease Ontology, CC BY 4.0. Courtesy of the U.S. National Library of Medicine (MeSH, MedlinePlus). MeSH as read on 2026-12-30; it may not reflect the most current data.",
           "ICD-11, World Health Organization, CC BY-ND 3.0 IGO. ICD-10, World Health Organization. Codes are unchanged.",
           "ISO 3166; Debian iso-codes via pycountry. Made with Natural Earth.",

@@ -97,6 +97,22 @@
     return response.json();
   }
 
+  /* Registered trial counts from ClinicalTrials.gov. Refreshed on their own, not part of a snapshot. */
+  async function loadTrials() {
+    const csv = (name) => fetch(`data/trials/${name}`).then((r) => (r.ok ? r.text() : Promise.reject(new Error(name)))).then(parseCSV);
+    const [manifest, comparisons, rows, totals] = await Promise.all([
+      getJSON("data/trials/manifest.json"), getJSON("data/trials/comparisons.json").catch(() => null),
+      csv("trials_by_condition.csv"), csv("distinct_totals.csv")]);
+    if (!manifest) return null;
+    const day = (stamp) => new Date(`${String(stamp).slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return {
+      manifest, comparisons, day,
+      processed: day(manifest.data_processed_by_registry),
+      byId: new Map(rows.filter((r) => r.method === "conditions").map((r) => [r.condition_id, r])),
+      totals: new Map(totals.filter((r) => r.method === "conditions").map((r) => [r.group, r])),
+    };
+  }
+
   A.parseCSV = parseCSV;
   function parseCSV(text) {
     const rows = [];
@@ -131,6 +147,7 @@
     A.data.terms = await getJSON("search_terms.json").catch(() => null);
     /* Group-level comparisons of three common statements, computed for one snapshot. */
     A.data.claims = await getJSON("data/claims.json").catch(() => null);
+    A.data.trials = await loadTrials().catch(() => null);
     const summary = await getJSON("data/condition_summary.json");
     if (!summary) { A.data.state = "none"; return; }
     const rest = await Promise.all(A.TABLES.slice(1).map((t) => getJSON(`data/${t}.json`)));

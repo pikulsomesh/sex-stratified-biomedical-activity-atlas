@@ -1,0 +1,71 @@
+name: trials-refresh
+# Registered trial counts from ClinicalTrials.gov. The registry asks that its data be
+# kept current, so this runs monthly, apart from the snapshot. Counts only are kept.
+on:
+  schedule:
+    - cron: "0 9 2 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trials-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Count the registry's records
+        run: |
+          python scripts/fetch_trials.py --out /tmp/trials --previous data/trials
+          mkdir -p data/trials
+          cp /tmp/trials/*.csv /tmp/trials/manifest.json data/trials/
+          python scripts/ci_checks.py
+      - name: Open a pull request and merge it when checks pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data/trials)" ]; then
+            echo "No changes"; exit 0
+          fi
+          branch="refresh/trials-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data/trials
+          git commit -m "Refresh registered trial counts"
+          git push -u origin "$branch"
+          sha=$(git rev-parse HEAD)
+          url=$(gh pr create --base main --head "$branch" --title "Refresh registered trial counts" \
+            --body "Automated refresh from ClinicalTrials.gov. Merges only if the required check passes.")
+          # Pull requests opened with the workflow token do not start CI by themselves.
+          gh workflow run ci.yml --ref "$branch"
+          result=""
+          for _ in $(seq 1 90); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/status" \
+              --jq '[.statuses[] | select(.context == "checks")][0].state // ""') || result=""
+            case "$result" in success|failure|error) break ;; esac
+            sleep 20
+          done
+          [ "$result" = success ] || { echo "::error::Checks did not pass (${result:-no result}); left open: $url"; exit 1; }
+          gh pr merge --auto --squash --match-head-commit "$sha" "$url"
+          state=""
+          for _ in $(seq 1 30); do
+            state=$(gh pr view "$url" --json state --jq .state)
+            [ "$state" = "MERGED" ] && break
+            sleep 10
+          done
+          [ "$state" = "MERGED" ] || { echo "::error::Pull request did not merge: $url"; exit 1; }
+          gh workflow run pages.yml --ref main

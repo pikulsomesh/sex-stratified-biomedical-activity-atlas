@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "data/snapshots/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", "scripts/sex_mapping.py", "scripts/atlas_common.py", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "data/snapshots/**", "data/trials/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", "scripts/sex_mapping.py", "scripts/atlas_common.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +31,7 @@ jobs:
           if [ -f config/government_funders.json ]; then cp config/government_funders.json _site/; fi
           if [ -d data/snapshots/latest ]; then cp -r data/snapshots/latest _site/data; fi
           if [ -f config/claims.json ]; then mkdir -p _site/data && cp config/claims.json _site/data/; fi
+          if [ -d data/trials ]; then mkdir -p _site/data && cp -r data/trials _site/data/trials; fi
           # Country tables are not part of latest/; take them from the newest month.
           month=$(ls data/snapshots | grep -E '^[0-9]{4}-[0-9]{2}$' | sort | tail -1 || true)
           if [ -n "$month" ] && [ -d _site/data ]; then cp data/snapshots/"$month"/country_condition*.csv _site/data/ 2>/dev/null || true; fi

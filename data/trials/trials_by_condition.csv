@@ -1,0 +1,301 @@
+condition_id,condition_name,method,studies,observational,interventional,female_only,male_only,all_sexes,sex_missing,gender_based,early_phase1,phase1,phase2,phase3,phase4,phase_na,phase_missing,industry,nih,other_sponsor,us_site,recent,us_recent
+lip-oral-cavity-cancer,Lip and oral cavity cancer,conditions,605,147,458,2,3,453,0,3,16,88,180,46,5,161,0,22,56,380,212,269,108
+lip-oral-cavity-cancer,Lip and oral cavity cancer,broad,878,206,672,3,3,666,0,3,23,144,255,76,9,220,0,48,65,559,342,328,132
+lip-oral-cavity-cancer,Lip and oral cavity cancer,mesh,782,183,599,3,3,593,0,2,13,136,248,52,11,187,0,55,74,470,328,272,123
+nasopharyngeal-cancer,Nasopharyngeal cancer,conditions,819,132,686,0,2,684,0,5,9,120,362,163,5,88,0,71,39,576,118,459,53
+nasopharyngeal-cancer,Nasopharyngeal cancer,broad,1103,187,915,1,2,912,0,5,11,180,478,198,9,123,0,85,57,773,242,513,56
+nasopharyngeal-cancer,Nasopharyngeal cancer,mesh,656,113,542,0,1,541,0,5,7,77,285,142,4,73,0,55,9,478,57,406,43
+other-pharyngeal-cancer,"Oropharyngeal, hypopharyngeal and other pharyngeal cancer",conditions,559,102,457,1,2,454,0,0,7,99,234,46,3,108,0,27,70,360,296,264,163
+other-pharyngeal-cancer,"Oropharyngeal, hypopharyngeal and other pharyngeal cancer",broad,898,161,737,2,3,732,0,1,14,167,372,102,5,149,0,48,90,599,501,304,187
+other-pharyngeal-cancer,"Oropharyngeal, hypopharyngeal and other pharyngeal cancer",mesh,1221,223,997,1,2,994,0,5,14,170,509,199,10,188,0,98,43,856,302,666,179
+esophageal-cancer,Esophageal cancer,conditions,2375,500,1872,5,3,1863,1,9,17,435,930,215,31,449,0,334,45,1493,635,1168,303
+esophageal-cancer,Esophageal cancer,broad,2677,552,2122,6,3,2112,1,10,18,524,1051,233,36,491,0,427,49,1646,748,1322,367
+esophageal-cancer,Esophageal cancer,mesh,2333,509,1822,5,0,1816,1,11,14,467,883,194,30,432,0,362,41,1419,632,1105,289
+stomach-cancer,Stomach cancer,conditions,3666,820,2838,4,3,2830,1,20,44,695,1405,372,74,602,0,704,55,2079,737,1788,443
+stomach-cancer,Stomach cancer,broad,4071,886,3177,4,6,3166,1,22,49,843,1547,411,79,656,0,849,60,2268,893,1989,526
+stomach-cancer,Stomach cancer,mesh,3212,770,2435,5,2,2427,1,13,39,660,1094,301,67,581,0,656,50,1729,700,1472,387
+colorectal-cancer,Colorectal cancer,conditions,9338,2172,7152,45,52,7054,1,43,87,1514,2795,807,150,2531,0,1460,190,5502,2533,4074,1281
+colorectal-cancer,Colorectal cancer,broad,10180,2375,7791,49,53,7688,1,46,91,1734,2967,858,167,2774,0,1687,203,5901,2789,4465,1424
+colorectal-cancer,Colorectal cancer,mesh,9466,2277,7173,55,68,7049,1,51,90,1617,2650,812,154,2576,0,1561,212,5400,2697,4046,1369
+liver-cancer,Liver cancer,conditions,3913,964,2937,1,3,2932,1,9,59,747,1283,336,109,777,0,621,111,2205,887,1843,455
+liver-cancer,Liver cancer,broad,4520,1125,3380,1,3,3375,1,10,67,876,1451,402,131,877,0,786,121,2473,1051,2073,528
+liver-cancer,Liver cancer,mesh,4194,1084,3098,1,4,3091,2,10,60,776,1287,360,128,863,0,703,102,2293,989,1854,487
+pancreatic-cancer,Pancreatic cancer,conditions,4377,836,3520,3,4,3513,0,7,104,1265,1577,258,54,789,0,955,114,2451,1785,2069,936
+pancreatic-cancer,Pancreatic cancer,broad,4775,922,3831,3,5,3823,0,9,108,1407,1680,279,59,871,0,1093,122,2616,1963,2262,1035
+pancreatic-cancer,Pancreatic cancer,mesh,3920,798,3104,2,6,3096,0,7,90,1094,1335,232,48,730,0,818,130,2156,1668,1706,784
+lung-cancer,"Trachea, bronchus and lung cancer",conditions,11697,2389,9263,24,22,9213,4,42,119,2549,4462,1155,169,1927,1,3145,240,5878,3980,5496,2105
+lung-cancer,"Trachea, bronchus and lung cancer",broad,13370,2677,10645,29,27,10585,4,50,130,3064,5092,1325,210,2134,1,3878,281,6486,4711,6303,2527
+lung-cancer,"Trachea, bronchus and lung cancer",mesh,11906,2462,9398,27,23,9344,4,44,117,2735,4417,1125,159,1982,1,3300,286,5812,4416,5319,2298
+melanoma-skin,Cutaneous melanoma,conditions,3216,496,2698,12,3,2681,2,11,57,1149,1355,188,28,352,0,931,212,1555,1717,1355,771
+melanoma-skin,Cutaneous melanoma,broad,3495,533,2939,13,3,2921,2,11,61,1302,1454,201,31,376,0,1079,218,1642,1900,1493,875
+melanoma-skin,Cutaneous melanoma,mesh,17,5,12,0,0,12,0,0,0,5,4,2,0,4,0,5,0,7,7,9,6
+non-melanoma-skin-cancer,Non-melanoma skin cancer,conditions,547,122,420,0,0,420,0,2,17,108,185,35,7,110,0,123,21,276,259,275,171
+non-melanoma-skin-cancer,Non-melanoma skin cancer,broad,733,160,568,2,0,566,0,3,19,142,240,52,15,154,0,159,27,382,345,324,191
+non-melanoma-skin-cancer,Non-melanoma skin cancer,mesh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+breast-cancer,Breast cancer,conditions,15394,3381,11984,7445,24,4514,1,1042,215,2195,4279,1453,303,4461,1,2449,273,9262,5306,6727,2572
+breast-cancer,Breast cancer,broad,16715,3636,13048,8045,29,4971,3,1161,231,2464,4560,1552,342,4911,2,2793,284,9971,5779,7337,2801
+breast-cancer,Breast cancer,mesh,14552,3147,11381,6919,23,4437,2,943,203,2210,4010,1357,287,4207,2,2458,263,8660,5209,6137,2421
+cervical-cancer,Cervical cancer,conditions,2243,516,1726,1295,2,429,0,226,23,343,589,175,39,698,1,318,67,1341,663,1067,351
+cervical-cancer,Cervical cancer,broad,2557,586,1970,1456,2,512,0,247,28,409,637,215,48,797,1,423,72,1475,760,1212,409
+cervical-cancer,Cervical cancer,mesh,2263,521,1741,1276,2,463,0,216,25,376,570,199,39,680,1,375,64,1302,684,1046,359
+endometrial-cancer,Uterine corpus (endometrial) cancer,conditions,1558,368,1185,808,1,376,0,135,26,311,504,101,19,349,0,302,60,823,694,705,400
+endometrial-cancer,Uterine corpus (endometrial) cancer,broad,1776,399,1372,902,1,469,0,154,30,392,574,114,23,392,0,383,75,914,827,807,470
+endometrial-cancer,Uterine corpus (endometrial) cancer,mesh,1441,336,1101,695,0,406,0,129,25,332,446,95,14,318,0,341,47,713,622,679,374
+ovarian-cancer,Ovarian cancer,conditions,3540,672,2855,1897,2,956,0,287,61,1043,1325,303,32,475,0,967,141,1747,1621,1538,802
+ovarian-cancer,Ovarian cancer,broad,3909,727,3169,2022,2,1145,0,300,62,1219,1446,316,35,537,0,1130,159,1880,1811,1717,911
+ovarian-cancer,Ovarian cancer,mesh,3724,685,3030,1890,2,1138,0,268,57,1152,1334,307,35,540,0,1036,186,1808,1787,1544,828
+prostate-cancer,Prostate cancer,conditions,7224,1373,5817,12,4930,872,3,716,135,1288,2274,661,135,1884,1,1384,178,4255,3212,3060,1550
+prostate-cancer,Prostate cancer,broad,7580,1440,6106,12,5088,1003,3,742,137,1391,2353,688,145,1988,1,1507,185,4414,3366,3206,1621
+prostate-cancer,Prostate cancer,mesh,6578,1301,5248,11,4379,856,2,622,110,1093,1963,601,124,1834,1,1161,178,3909,2961,2608,1335
+testicular-cancer,Testicular cancer,conditions,261,70,190,0,80,110,0,7,0,40,84,21,1,58,0,12,12,166,103,74,31
+testicular-cancer,Testicular cancer,broad,343,84,258,0,92,166,0,10,0,62,103,34,2,72,0,20,20,218,147,82,32
+testicular-cancer,Testicular cancer,mesh,305,78,227,5,72,150,0,9,0,59,87,31,1,64,0,14,19,194,137,60,22
+kidney-cancer,Kidney cancer,conditions,2295,450,1838,0,11,1826,1,7,38,622,917,138,37,310,0,493,162,1183,1122,944,519
+kidney-cancer,Kidney cancer,broad,2643,517,2117,0,12,2104,1,7,42,758,1046,166,39,336,0,652,173,1292,1318,1055,597
+kidney-cancer,Kidney cancer,mesh,2608,521,2078,0,10,2067,1,6,38,761,988,156,40,361,0,647,176,1255,1319,1018,587
+bladder-cancer,Bladder cancer,conditions,2429,525,1893,6,36,1850,1,13,38,545,851,235,42,422,0,588,76,1229,987,1260,651
+bladder-cancer,Bladder cancer,broad,2678,562,2105,7,39,2058,1,15,41,655,938,248,47,447,0,706,81,1318,1112,1388,723
+bladder-cancer,Bladder cancer,mesh,1888,426,1455,5,34,1415,1,15,25,392,577,194,36,392,0,409,57,989,753,867,424
+brain-cns-cancer,Brain and nervous system cancer,conditions,4524,797,3699,2,5,3692,0,7,194,1386,1507,243,45,786,1,662,241,2796,2262,1832,979
+brain-cns-cancer,Brain and nervous system cancer,broad,4818,854,3934,2,5,3927,0,7,198,1489,1586,258,50,850,1,754,252,2928,2409,1963,1048
+brain-cns-cancer,Brain and nervous system cancer,mesh,3456,666,2781,42,4,2734,1,8,89,869,1119,208,63,710,2,358,193,2230,1720,1305,667
+gallbladder-biliary-cancer,Gallbladder and biliary tract cancer,conditions,1552,296,1249,0,0,1249,0,3,11,289,723,109,26,244,0,272,49,928,451,827,283
+gallbladder-biliary-cancer,Gallbladder and biliary tract cancer,broad,1720,327,1386,0,1,1385,0,3,13,356,778,117,27,270,0,334,56,996,537,895,326
+gallbladder-biliary-cancer,Gallbladder and biliary tract cancer,mesh,864,155,708,0,0,708,0,2,1,192,410,74,17,115,0,188,38,482,290,412,157
+laryngeal-cancer,Laryngeal cancer,conditions,294,59,235,0,1,234,0,0,5,61,110,24,1,55,0,6,53,176,152,106,61
+laryngeal-cancer,Laryngeal cancer,broad,578,104,474,1,1,472,0,0,9,120,229,73,4,86,0,23,71,380,326,120,69
+laryngeal-cancer,Laryngeal cancer,mesh,261,62,199,0,1,198,0,0,3,40,80,23,3,68,0,13,17,169,113,93,45
+thyroid-cancer,Thyroid cancer,conditions,891,314,568,11,2,555,0,2,10,100,228,53,26,211,0,111,24,433,210,351,112
+thyroid-cancer,Thyroid cancer,broad,1046,348,689,13,2,674,0,3,11,134,292,57,26,239,0,135,40,514,290,408,147
+thyroid-cancer,Thyroid cancer,mesh,952,325,621,12,2,607,0,3,7,102,211,40,26,282,0,94,38,489,260,365,136
+mesothelioma,Mesothelioma,conditions,559,79,478,1,1,476,0,3,8,211,257,27,5,47,0,138,50,290,271,279,151
+mesothelioma,Mesothelioma,broad,613,86,525,1,1,523,0,3,8,250,275,28,5,48,0,172,52,301,307,305,172
+mesothelioma,Mesothelioma,mesh,567,79,486,1,1,484,0,3,8,232,253,26,5,45,0,164,49,273,288,282,162
+hodgkin-lymphoma,Hodgkin lymphoma,conditions,1004,144,857,6,1,850,0,0,11,321,482,63,8,96,0,159,74,624,603,381,228
+hodgkin-lymphoma,Hodgkin lymphoma,broad,1497,194,1299,7,2,1290,0,0,15,493,682,115,10,153,1,202,109,988,960,412,248
+hodgkin-lymphoma,Hodgkin lymphoma,mesh,1303,161,1137,7,1,1129,0,0,12,437,591,96,8,139,1,175,85,877,863,320,207
+non-hodgkin-lymphoma,Non-Hodgkin lymphoma,conditions,4434,473,3944,4,2,3938,0,8,95,1552,2275,361,63,222,0,1263,241,2440,2145,2312,1130
+non-hodgkin-lymphoma,Non-Hodgkin lymphoma,broad,6057,623,5412,7,6,5399,0,10,107,2070,3086,546,77,324,1,1675,322,3415,3122,2657,1285
+non-hodgkin-lymphoma,Non-Hodgkin lymphoma,mesh,6432,682,5725,25,10,5690,0,24,133,2230,2963,576,112,541,1,1796,318,3611,3218,2878,1357
+multiple-myeloma,Multiple myeloma,conditions,3665,474,3159,7,4,3148,0,6,93,1175,1594,389,55,331,1,1003,137,2019,1929,1512,830
+multiple-myeloma,Multiple myeloma,broad,3912,526,3354,7,5,3342,0,6,99,1253,1675,410,58,361,1,1062,146,2146,2048,1580,866
+multiple-myeloma,Multiple myeloma,mesh,3707,487,3189,7,6,3176,0,5,88,1201,1599,388,54,341,1,1004,143,2042,1965,1481,820
+leukemia,Leukaemia,conditions,8528,1255,7226,14,14,7198,0,9,160,2925,3628,783,162,731,2,1772,420,5034,4277,3402,1704
+leukemia,Leukaemia,broad,9203,1382,7769,17,14,7738,0,12,167,3176,3856,829,181,806,2,1957,456,5356,4572,3653,1805
+leukemia,Leukaemia,mesh,8845,1323,7475,13,18,7444,0,16,129,3044,3670,805,174,817,2,1900,458,5117,4571,3399,1742
+maternal-conditions,Maternal conditions,conditions,2464,902,1561,1477,1,83,0,358,33,61,132,162,181,1054,0,52,6,1503,437,1028,308
+maternal-conditions,Maternal conditions,broad,2941,1061,1879,1754,1,122,2,437,36,81,153,198,212,1268,0,59,32,1788,524,1225,344
+maternal-conditions,Maternal conditions,mesh,7638,2587,5047,3390,20,1635,2,811,62,211,468,507,457,3535,0,207,50,4790,1488,3257,864
+benign-prostatic-hyperplasia,Benign prostatic hyperplasia,conditions,740,159,581,0,568,13,0,107,6,59,68,81,93,290,0,250,5,326,144,271,56
+benign-prostatic-hyperplasia,Benign prostatic hyperplasia,broad,833,181,652,0,635,17,0,128,7,61,76,90,104,331,0,276,5,371,161,309,63
+benign-prostatic-hyperplasia,Benign prostatic hyperplasia,mesh,828,184,644,0,626,18,0,128,8,62,79,88,96,329,0,267,5,372,154,310,61
+ischemic-heart-disease,Ischaemic heart disease,conditions,9842,3661,6177,81,101,5991,4,38,44,293,752,795,1302,3223,0,1191,74,4912,1264,2846,437
+ischemic-heart-disease,Ischaemic heart disease,broad,10955,4094,6855,96,117,6638,4,46,47,333,833,904,1433,3564,0,1329,81,5445,1442,3154,497
+ischemic-heart-disease,Ischaemic heart disease,mesh,10539,3953,6581,98,108,6372,3,43,47,300,782,877,1379,3445,0,1283,80,5218,1399,3066,499
+lower-respiratory-infections,Lower respiratory infections,conditions,2914,977,1934,20,8,1906,0,12,27,145,359,371,236,913,2,407,42,1485,466,1162,248
+lower-respiratory-infections,Lower respiratory infections,broad,3563,1193,2363,22,9,2332,0,13,33,190,489,475,274,1056,2,522,58,1783,583,1461,321
+lower-respiratory-infections,Lower respiratory infections,mesh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+opioid-use-disorders,Opioid use disorders,conditions,1182,152,1030,51,23,956,0,30,30,117,205,109,95,531,0,131,25,874,873,684,597
+opioid-use-disorders,Opioid use disorders,broad,1387,178,1209,62,29,1118,0,32,37,138,250,129,111,613,0,143,54,1012,1025,773,674
+opioid-use-disorders,Opioid use disorders,mesh,1567,205,1362,65,35,1262,0,36,33,162,286,136,118,692,0,153,81,1128,1151,852,730
+preterm-birth-complications,Preterm birth complications,conditions,2113,660,1452,401,2,1049,0,86,17,76,181,166,113,970,0,81,12,1359,436,931,251
+preterm-birth-complications,Preterm birth complications,broad,3451,1036,2413,531,3,1879,0,120,25,136,272,277,180,1636,1,142,22,2249,686,1469,352
+preterm-birth-complications,Preterm birth complications,mesh,2569,826,1741,439,11,1291,0,101,15,85,164,180,118,1254,0,82,9,1650,528,1041,260
+back-neck-pain,Back and neck pain,conditions,4663,801,3858,211,40,3607,0,134,17,92,196,205,165,3245,1,375,14,3469,912,2593,508
+back-neck-pain,Back and neck pain,broad,5338,921,4413,270,45,4098,0,164,21,109,226,247,183,3702,1,466,17,3930,1038,2971,564
+back-neck-pain,Back and neck pain,mesh,3007,536,2469,176,31,2262,0,109,18,78,142,173,138,1969,0,316,12,2141,697,1605,356
+diabetes-mellitus,Diabetes mellitus,conditions,21630,4509,17110,829,617,15659,5,343,192,2074,2380,2356,2030,8765,3,5435,184,11491,6306,8846,2962
+diabetes-mellitus,Diabetes mellitus,broad,24343,5202,19128,930,677,17514,7,380,212,2249,2692,2579,2275,9892,3,5915,214,12999,7027,9983,3309
+diabetes-mellitus,Diabetes mellitus,mesh,22415,4724,17680,865,639,16171,5,344,181,2071,2355,2328,2044,9353,4,5440,204,12036,6573,9058,3028
+copd,Chronic obstructive pulmonary disease,conditions,4528,1292,3235,11,77,3143,4,19,26,236,448,390,335,1898,3,926,11,2298,793,1716,389
+copd,Chronic obstructive pulmonary disease,broad,5655,1608,4046,14,95,3933,4,24,35,318,593,563,454,2200,3,1356,12,2678,1044,2069,470
+copd,Chronic obstructive pulmonary disease,mesh,5448,1523,3925,13,106,3802,4,22,34,355,564,561,441,2075,3,1379,12,2534,1049,1943,466
+hemorrhagic-stroke,Haemorrhagic stroke,conditions,972,383,589,0,0,589,0,2,10,63,142,82,50,291,0,64,1,524,181,360,97
+hemorrhagic-stroke,Haemorrhagic stroke,broad,1160,455,705,1,0,704,0,2,14,67,167,97,66,347,0,79,1,625,214,430,112
+hemorrhagic-stroke,Haemorrhagic stroke,mesh,234,74,160,0,0,160,0,0,3,8,15,12,11,116,0,23,0,137,60,121,47
+dementia,Alzheimer disease and other dementias,conditions,5177,1125,4044,37,64,3942,1,23,68,605,827,405,185,2137,0,1241,48,2755,1944,2496,1178
+dementia,Alzheimer disease and other dementias,broad,5955,1298,4648,43,77,4527,1,31,76,673,924,431,211,2540,0,1326,63,3259,2228,2870,1349
+dementia,Alzheimer disease and other dementias,mesh,5913,1334,4570,50,89,4430,1,34,83,693,959,438,200,2417,0,1350,64,3156,2203,2810,1321
+anxiety-disorders,Anxiety disorders,conditions,6643,839,5803,685,85,5033,0,300,39,151,339,220,192,4954,0,351,31,5421,2061,4095,1379
+anxiety-disorders,Anxiety disorders,broad,9488,1305,8182,1084,150,6946,2,508,59,211,460,277,250,7064,0,422,46,7714,2603,5850,1718
+anxiety-disorders,Anxiety disorders,mesh,8887,1258,7628,882,130,6616,0,431,53,224,524,282,260,6429,0,415,46,7167,2576,5330,1636
+ischemic-stroke,Ischaemic stroke,conditions,2210,669,1539,0,5,1534,0,6,12,127,332,289,147,738,0,315,5,1219,289,1002,155
+ischemic-stroke,Ischaemic stroke,broad,3029,944,2083,0,5,2078,0,11,14,168,448,388,205,1005,0,410,5,1668,398,1315,203
+ischemic-stroke,Ischaemic stroke,mesh,2655,801,1851,0,6,1845,0,9,14,135,376,335,154,954,0,343,2,1506,367,1274,211
+depressive-disorders,Depressive disorders,conditions,10011,1468,8538,1004,95,7437,2,303,93,486,1007,736,668,5795,0,1087,87,7364,3926,5100,2125
+depressive-disorders,Depressive disorders,broad,12117,1946,10166,1240,118,8805,3,399,110,547,1135,826,753,7077,0,1173,104,8889,4505,6117,2403
+depressive-disorders,Depressive disorders,mesh,4554,677,3872,546,34,3292,0,139,43,293,660,536,434,2048,0,859,54,2959,1828,2125,890
+diarrheal-diseases,Diarrhoeal diseases,conditions,1073,175,898,16,24,858,0,12,12,117,193,191,107,345,0,241,18,639,208,426,96
+diarrheal-diseases,Diarrhoeal diseases,broad,1451,235,1215,32,30,1153,0,15,14,150,290,266,138,442,0,380,29,806,366,558,155
+diarrheal-diseases,Diarrhoeal diseases,mesh,730,96,634,22,18,594,0,9,6,61,145,130,69,269,0,169,9,456,198,254,66
+chronic-kidney-disease,Chronic kidney disease,conditions,4650,1247,3398,11,26,3360,1,28,31,322,620,461,469,1658,0,919,25,2454,1191,1870,629
+chronic-kidney-disease,Chronic kidney disease,broad,6049,1558,4483,23,98,4361,1,45,36,615,821,680,604,1934,0,1499,36,2948,1509,2481,788
+chronic-kidney-disease,Chronic kidney disease,mesh,4826,1249,3572,16,27,3527,2,26,32,364,596,504,524,1709,0,1011,30,2531,1336,1894,708
+hearing-loss,Hearing loss,conditions,1338,348,987,2,3,982,0,3,16,44,76,27,16,833,8,361,2,624,407,703,280
+hearing-loss,Hearing loss,broad,1483,397,1083,3,3,1077,0,4,17,55,98,39,21,888,8,383,3,697,449,764,306
+hearing-loss,Hearing loss,mesh,1395,371,1022,3,2,1017,0,3,13,62,109,36,18,826,8,385,3,634,437,722,303
+migraine,Migraine,conditions,1755,346,1407,81,8,1317,1,22,13,101,196,292,186,657,0,530,1,876,619,839,362
+migraine,Migraine,broad,1847,374,1471,83,8,1379,1,23,13,106,205,301,193,693,0,547,1,923,648,870,378
+migraine,Migraine,mesh,1576,328,1246,71,8,1166,1,19,9,101,177,250,168,575,0,465,1,780,562,721,313
+birth-asphyxia-trauma,Birth asphyxia and birth trauma,conditions,295,102,193,10,0,183,0,3,8,32,35,24,3,108,0,8,0,185,49,124,37
+birth-asphyxia-trauma,Birth asphyxia and birth trauma,broad,342,119,223,16,0,207,0,3,8,37,40,27,3,128,0,9,0,214,57,138,39
+birth-asphyxia-trauma,Birth asphyxia and birth trauma,mesh,106,27,79,9,0,70,0,2,1,7,7,11,1,55,0,6,0,73,11,50,8
+hypertensive-heart-disease,Hypertensive heart disease,conditions,24,8,16,0,1,15,0,1,0,1,2,1,3,9,0,2,0,14,5,8,1
+hypertensive-heart-disease,Hypertensive heart disease,broad,38,14,24,0,2,22,0,1,0,2,3,4,6,10,0,4,0,20,6,11,2
+hypertensive-heart-disease,Hypertensive heart disease,mesh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tuberculosis,Tuberculosis,conditions,1538,458,1079,21,21,1037,0,10,10,191,282,173,94,395,0,118,67,894,117,564,40
+tuberculosis,Tuberculosis,broad,1638,487,1150,21,23,1106,0,13,10,217,291,177,103,423,0,130,69,951,124,599,43
+tuberculosis,Tuberculosis,mesh,1557,466,1090,21,21,1048,0,13,10,201,279,168,100,399,0,118,66,906,116,568,41
+cirrhosis,Cirrhosis of the liver,conditions,1790,619,1170,3,11,1156,0,8,12,125,250,179,154,540,2,185,20,965,280,675,171
+cirrhosis,Cirrhosis of the liver,broad,2307,799,1507,3,16,1488,0,9,14,164,339,268,199,640,2,300,35,1172,407,852,228
+cirrhosis,Cirrhosis of the liver,mesh,1528,600,926,6,8,912,0,7,13,119,232,144,105,387,0,213,15,698,236,575,151
+malaria,Malaria,conditions,1405,230,1175,87,38,1050,0,15,10,316,257,208,209,279,1,184,71,920,101,494,39
+malaria,Malaria,broad,1484,248,1236,99,40,1097,0,19,10,335,268,216,221,297,1,192,72,972,112,522,47
+malaria,Malaria,mesh,1389,227,1162,84,38,1040,0,16,10,324,247,206,202,278,1,180,71,911,104,489,42
+osteoarthritis,Osteoarthritis,conditions,5887,1125,4760,117,19,4621,3,51,42,301,594,498,491,3026,5,1246,15,3499,1371,2855,751
+osteoarthritis,Osteoarthritis,broad,6418,1250,5164,128,22,5011,3,58,49,328,631,537,519,3306,5,1337,17,3810,1482,3114,814
+osteoarthritis,Osteoarthritis,mesh,5698,1079,4617,116,22,4476,3,49,42,291,572,497,475,2926,4,1214,16,3387,1312,2740,688
+alcohol-use-disorders,Alcohol use disorders,conditions,1619,183,1436,28,58,1350,0,39,31,129,372,123,131,725,0,96,65,1275,960,789,497
+alcohol-use-disorders,Alcohol use disorders,broad,1747,208,1539,34,59,1446,0,40,33,141,400,132,136,780,0,100,72,1367,1019,832,517
+alcohol-use-disorders,Alcohol use disorders,mesh,1685,191,1494,33,57,1404,0,41,30,137,387,125,125,770,0,100,69,1325,997,818,516
+covid-19,COVID-19,conditions,8148,3268,4845,52,29,4764,0,63,60,704,1550,990,269,1841,0,1419,49,3377,1394,4755,1362
+covid-19,COVID-19,broad,10264,4319,5905,86,47,5772,0,88,80,818,1717,1095,315,2503,0,1570,58,4277,1681,5800,1643
+covid-19,COVID-19,mesh,7987,3209,4746,58,32,4656,0,65,60,685,1462,932,250,1888,0,1342,54,3350,1390,4663,1360
+asthma,Asthma,conditions,5013,1398,3614,39,45,3528,2,26,27,415,736,652,466,1427,0,1526,51,2037,1399,1564,575
+asthma,Asthma,broad,5267,1481,3784,44,51,3687,2,27,27,447,766,685,482,1494,0,1602,54,2128,1447,1645,598
+asthma,Asthma,mesh,4582,1290,3291,39,50,3200,2,21,25,405,681,616,443,1221,0,1449,52,1790,1299,1329,491
+iron-deficiency-anemia,Iron-deficiency anaemia,conditions,372,67,304,110,0,194,0,36,3,15,31,67,63,134,0,74,5,225,79,186,44
+iron-deficiency-anemia,Iron-deficiency anaemia,broad,477,83,393,135,0,258,0,40,3,25,42,91,81,162,0,95,5,293,108,237,56
+iron-deficiency-anemia,Iron-deficiency anaemia,mesh,590,125,465,156,0,309,0,48,4,26,43,92,103,209,0,96,5,364,120,303,67
+hiv-aids,HIV/AIDS,conditions,8902,1663,7220,718,617,5884,1,427,44,1526,1474,922,761,2871,0,1566,1082,4572,3945,2740,1235
+hiv-aids,HIV/AIDS,broad,10148,1889,8238,854,746,6636,2,522,55,1682,1691,1016,842,3386,0,1673,1145,5420,4454,3286,1480
+hiv-aids,HIV/AIDS,mesh,6763,1275,5473,485,402,4585,1,287,26,1262,1150,721,574,2028,0,1339,1025,3109,3174,1836,849
+schizophrenia,Schizophrenia,conditions,3519,510,3008,25,87,2895,1,14,26,362,456,469,448,1358,0,912,21,2075,1311,1255,493
+schizophrenia,Schizophrenia,broad,3798,560,3237,29,92,3115,1,18,29,390,488,480,465,1504,0,945,23,2269,1387,1374,515
+schizophrenia,Schizophrenia,mesh,3535,518,3016,26,86,2903,1,15,27,372,452,465,455,1358,0,906,21,2089,1317,1240,484
+cocaine-use-disorders,Cocaine use disorders,conditions,337,29,308,7,12,289,0,3,23,71,132,20,9,81,0,20,15,273,263,94,73
+cocaine-use-disorders,Cocaine use disorders,broad,469,34,435,12,26,397,0,3,24,97,210,26,14,94,0,22,77,336,377,106,81
+cocaine-use-disorders,Cocaine use disorders,mesh,417,30,387,12,28,347,0,0,10,92,200,25,16,69,0,12,97,278,340,57,37
+edentulism,Edentulism (tooth loss),conditions,859,148,711,2,16,692,1,6,3,9,20,11,25,655,0,95,0,616,92,486,40
+edentulism,Edentulism (tooth loss),broad,946,167,779,2,17,759,1,7,3,9,21,14,26,719,0,97,0,682,99,534,44
+edentulism,Edentulism (tooth loss),mesh,289,54,235,1,2,232,0,1,0,2,3,4,5,223,0,48,0,187,33,150,12
+neonatal-sepsis,Neonatal sepsis and infections,conditions,227,107,120,18,0,102,0,5,2,9,13,27,14,63,0,7,0,113,18,78,12
+neonatal-sepsis,Neonatal sepsis and infections,broad,271,124,147,25,0,122,0,5,2,9,15,33,17,80,0,8,1,138,22,85,12
+neonatal-sepsis,Neonatal sepsis and infections,mesh,195,87,108,14,0,94,0,4,2,4,11,25,17,56,0,4,0,104,8,70,4
+cardiomyopathy-myocarditis-endocarditis,"Cardiomyopathy, myocarditis and endocarditis",conditions,1600,775,822,21,11,788,2,10,8,89,181,128,91,387,0,191,9,622,266,505,152
+cardiomyopathy-myocarditis-endocarditis,"Cardiomyopathy, myocarditis and endocarditis",broad,1878,915,960,26,21,911,2,15,9,114,216,146,106,443,0,222,10,728,313,576,175
+cardiomyopathy-myocarditis-endocarditis,"Cardiomyopathy, myocarditis and endocarditis",mesh,1394,677,715,16,21,676,2,9,6,101,177,111,67,318,0,168,12,535,248,403,131
+congenital-heart-anomalies,Congenital heart anomalies,conditions,1093,494,599,18,0,581,0,3,4,42,90,51,34,415,0,58,3,538,204,369,118
+congenital-heart-anomalies,Congenital heart anomalies,broad,1350,612,738,20,1,717,0,3,7,48,103,69,41,512,0,72,4,662,242,432,134
+congenital-heart-anomalies,Congenital heart anomalies,mesh,2115,992,1118,63,9,1046,0,17,11,99,179,133,79,680,0,207,16,895,430,646,234
+parkinson-disease,Parkinson disease,conditions,4562,1102,3451,8,37,3405,1,17,57,441,626,293,182,2012,1,854,43,2554,1262,2159,740
+parkinson-disease,Parkinson disease,broad,4822,1170,3643,8,37,3597,1,17,64,458,652,311,192,2133,1,892,45,2706,1321,2287,776
+parkinson-disease,Parkinson disease,mesh,4553,1112,3434,8,37,3388,1,18,58,437,605,292,173,2027,1,835,44,2555,1254,2141,732
+meningitis,Meningitis,conditions,494,123,371,5,2,364,0,3,4,34,111,128,58,61,0,210,8,153,100,129,19
+meningitis,Meningitis,broad,576,145,430,11,2,417,0,5,4,38,130,150,65,72,0,249,8,173,119,154,24
+meningitis,Meningitis,mesh,448,112,335,9,2,324,0,4,4,33,97,116,43,66,0,183,8,144,97,127,19
+autism-spectrum,Autism and Asperger syndrome,conditions,2222,427,1794,15,50,1728,1,17,17,106,253,97,37,1343,1,146,16,1632,902,1214,550
+autism-spectrum,Autism and Asperger syndrome,broad,2382,465,1916,27,61,1827,1,21,21,115,273,101,39,1430,1,157,17,1742,958,1290,578
+autism-spectrum,Autism and Asperger syndrome,mesh,2292,441,1850,22,54,1773,1,16,18,111,269,93,38,1381,1,152,17,1681,932,1239,559
+amphetamine-use-disorders,Amphetamine use disorders,conditions,229,16,213,8,22,183,0,6,9,35,59,12,8,99,0,11,6,196,147,106,66
+amphetamine-use-disorders,Amphetamine use disorders,broad,267,17,250,8,28,214,0,6,10,43,75,13,11,110,0,13,17,220,179,113,70
+amphetamine-use-disorders,Amphetamine use disorders,mesh,61,4,57,1,10,46,0,0,0,17,15,5,2,21,0,2,11,44,29,16,4
+bipolar-disorder,Bipolar disorder,conditions,1712,347,1364,14,7,1343,0,1,12,83,179,266,234,631,0,292,26,1046,752,555,268
+bipolar-disorder,Bipolar disorder,broad,1861,382,1478,16,7,1455,0,3,13,88,196,286,254,685,0,318,27,1133,799,608,282
+bipolar-disorder,Bipolar disorder,mesh,1683,352,1331,16,7,1308,0,1,12,76,177,229,232,648,0,230,27,1074,705,551,238
+epilepsy,Epilepsy,conditions,2366,683,1660,25,29,1606,0,8,27,168,295,356,162,726,0,635,18,1007,728,931,401
+epilepsy,Epilepsy,broad,2552,743,1785,26,30,1729,0,10,29,189,322,392,171,765,0,684,22,1079,788,1010,435
+epilepsy,Epilepsy,mesh,2336,657,1657,25,32,1600,0,7,25,186,297,349,160,715,0,653,20,984,743,922,404
+protein-energy-malnutrition,Protein-energy malnutrition,conditions,304,54,250,13,0,237,0,2,0,4,19,21,8,205,0,11,0,239,9,171,6
+protein-energy-malnutrition,Protein-energy malnutrition,broad,428,81,347,20,1,326,0,6,0,5,33,33,13,274,0,16,0,331,12,228,8
+protein-energy-malnutrition,Protein-energy malnutrition,mesh,40,8,32,1,0,31,0,0,0,0,0,2,1,29,0,2,0,30,4,21,2
+gallbladder-biliary-disease,Gallbladder and biliary diseases,conditions,978,316,662,17,4,641,0,5,5,41,84,47,57,448,1,68,4,590,129,398,65
+gallbladder-biliary-disease,Gallbladder and biliary diseases,broad,1138,373,764,18,4,742,0,5,6,45,93,57,67,519,1,81,4,679,149,468,77
+gallbladder-biliary-disease,Gallbladder and biliary diseases,mesh,2293,602,1675,26,7,1641,1,8,12,271,590,200,107,642,1,362,52,1261,541,989,285
+rheumatic-heart-disease,Rheumatic heart disease,conditions,67,25,42,2,0,39,1,0,0,2,8,11,0,24,0,0,0,42,0,28,0
+rheumatic-heart-disease,Rheumatic heart disease,broad,82,34,48,3,0,44,1,0,0,2,8,11,0,30,0,0,0,48,0,31,0
+rheumatic-heart-disease,Rheumatic heart disease,mesh,60,22,38,3,0,34,1,0,0,2,5,9,0,24,0,0,0,38,0,24,0
+upper-respiratory-infections,Upper respiratory infections,conditions,543,91,452,2,5,443,2,1,4,25,61,87,71,213,0,191,5,256,121,222,49
+upper-respiratory-infections,Upper respiratory infections,broad,674,114,560,3,5,550,2,2,4,28,80,110,89,261,0,245,5,310,140,282,57
+upper-respiratory-infections,Upper respiratory infections,mesh,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+pertussis,Whooping cough (pertussis),conditions,345,64,281,17,1,263,0,4,2,27,47,128,67,23,0,215,8,58,48,88,12
+pertussis,Whooping cough (pertussis),broad,408,70,338,30,1,307,0,8,2,30,56,152,82,33,0,249,8,81,64,110,22
+pertussis,Whooping cough (pertussis),mesh,271,57,214,21,1,192,0,5,2,23,33,90,54,23,0,146,8,60,41,70,10
+periodontal-disease,Periodontal disease,conditions,2535,649,1886,62,18,1802,4,35,44,72,197,158,178,1324,2,214,3,1669,204,1281,118
+periodontal-disease,Periodontal disease,broad,2736,697,2039,66,21,1947,5,37,46,81,213,169,186,1433,3,242,3,1794,233,1388,133
+periodontal-disease,Periodontal disease,mesh,4116,925,3191,67,28,3090,6,50,62,110,278,204,255,2404,2,282,3,2906,343,2284,203
+non-migraine-headache,Non-migraine headache,conditions,350,62,287,11,2,274,0,6,1,16,45,34,21,184,0,35,0,252,90,187,57
+non-migraine-headache,Non-migraine headache,broad,400,77,322,11,3,308,0,6,1,19,48,42,28,201,0,44,1,277,105,200,61
+non-migraine-headache,Non-migraine headache,mesh,2170,444,1723,132,11,1579,1,48,13,130,237,292,204,906,0,503,2,1218,682,1063,392
+gout,Gout,conditions,396,70,326,1,26,299,0,5,5,69,88,64,40,73,0,206,0,120,158,199,83
+gout,Gout,broad,413,71,342,1,26,315,0,5,5,71,97,66,42,74,0,218,0,124,166,205,85
+gout,Gout,mesh,335,60,275,1,23,251,0,1,4,60,77,51,32,62,0,176,0,99,146,161,71
+measles,Measles,conditions,127,27,100,2,2,96,0,0,0,5,18,41,27,14,0,54,3,43,19,32,2
+measles,Measles,broad,175,31,144,3,2,139,0,0,0,11,23,54,40,23,0,68,4,72,32,54,9
+measles,Measles,mesh,126,25,101,3,1,97,0,0,0,5,18,43,23,18,0,54,4,43,21,34,3
+multiple-sclerosis,Multiple sclerosis,conditions,3605,1066,2534,53,20,2458,3,26,32,294,480,343,228,1299,0,682,43,1809,999,1475,551
+multiple-sclerosis,Multiple sclerosis,broad,3746,1106,2634,55,21,2555,3,27,35,301,498,356,231,1360,0,702,43,1889,1018,1546,563
+multiple-sclerosis,Multiple sclerosis,mesh,3588,1062,2521,55,20,2443,3,26,34,296,473,314,216,1332,0,627,43,1851,961,1478,529
+rheumatoid-arthritis,Rheumatoid arthritis,conditions,2893,913,1972,53,26,1893,0,18,16,329,487,395,283,560,0,1094,18,860,663,844,234
+rheumatoid-arthritis,Rheumatoid arthritis,broad,3348,1046,2292,61,29,2202,0,19,19,386,575,468,321,638,0,1275,24,993,774,967,268
+rheumatoid-arthritis,Rheumatoid arthritis,mesh,3611,1127,2474,74,34,2366,0,21,30,431,650,478,342,679,0,1338,35,1101,841,1085,307
+viral-hepatitis-acute,Acute viral hepatitis,conditions,1155,295,858,33,13,812,0,13,6,121,194,199,236,144,0,470,24,364,136,377,56
+viral-hepatitis-acute,Acute viral hepatitis,broad,1610,401,1206,50,22,1134,0,15,8,178,280,270,312,224,0,612,35,559,209,520,83
+viral-hepatitis-acute,Acute viral hepatitis,mesh,4084,1007,3066,60,66,2938,2,28,16,574,812,678,654,499,0,1638,98,1330,930,1171,299
+eating-disorders,Eating disorders,conditions,1072,277,795,254,3,538,0,64,13,36,76,52,18,629,0,34,5,756,390,523,236
+eating-disorders,Eating disorders,broad,1185,309,876,271,4,601,0,70,13,39,80,55,19,700,0,37,7,832,412,569,246
+eating-disorders,Eating disorders,mesh,1320,340,980,273,5,702,0,67,15,44,87,58,22,787,0,40,7,933,449,653,280
+endometriosis,Endometriosis,conditions,917,358,559,529,6,24,0,118,9,42,117,63,47,304,0,132,8,419,127,378,75
+endometriosis,Endometriosis,broad,972,385,587,553,7,27,0,124,9,45,118,67,52,319,0,142,8,437,133,398,79
+endometriosis,Endometriosis,mesh,898,342,556,526,5,25,0,116,9,40,111,63,49,306,0,131,8,417,128,372,74
+uterine-fibroids,Uterine fibroids,conditions,406,98,308,296,1,11,0,34,7,21,36,68,41,146,0,119,1,188,103,156,51
+uterine-fibroids,Uterine fibroids,broad,478,125,353,337,1,15,0,39,8,24,47,82,43,162,0,131,4,218,120,176,56
+uterine-fibroids,Uterine fibroids,mesh,432,116,316,302,1,13,0,30,5,23,45,69,41,143,0,126,4,186,122,157,58
+polycystic-ovary-syndrome,Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome),conditions,1038,249,789,774,1,14,0,182,30,43,85,82,134,450,0,45,6,738,154,470,71
+polycystic-ovary-syndrome,Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome),broad,1157,281,876,859,1,16,0,201,34,52,94,100,152,484,0,48,6,822,160,517,72
+polycystic-ovary-syndrome,Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome),mesh,962,231,731,715,1,15,0,166,27,44,77,80,120,417,0,44,6,681,146,415,63
+preeclampsia,Pre-eclampsia,conditions,875,390,485,472,0,13,0,108,16,29,57,62,72,275,0,19,4,462,162,314,115
+preeclampsia,Pre-eclampsia,broad,1008,444,564,547,0,17,0,130,18,30,65,70,81,328,0,19,4,541,182,370,125
+preeclampsia,Pre-eclampsia,mesh,893,406,487,472,0,15,0,108,13,27,56,61,68,286,0,19,4,464,155,313,101
+postpartum-hemorrhage,Postpartum haemorrhage,conditions,434,90,343,319,1,23,0,67,8,16,32,45,60,195,0,17,0,326,48,213,37
+postpartum-hemorrhage,Postpartum haemorrhage,broad,508,100,407,380,1,26,0,91,10,18,37,56,71,232,0,17,0,390,50,255,39
+postpartum-hemorrhage,Postpartum haemorrhage,mesh,473,96,376,349,1,26,0,78,8,15,34,52,62,219,0,17,0,359,46,235,36
+vulvar-cancer,Vulvar cancer,conditions,223,53,170,117,0,53,0,23,2,31,63,18,1,67,0,26,10,134,86,108,53
+vulvar-cancer,Vulvar cancer,broad,258,61,197,131,0,66,0,26,2,43,69,23,1,73,0,37,12,148,98,121,55
+vulvar-cancer,Vulvar cancer,mesh,237,59,178,121,0,57,0,21,2,36,56,23,1,69,0,33,9,136,85,105,43
+penile-cancer,Penile cancer,conditions,109,13,96,2,42,52,0,7,0,23,61,2,0,18,0,14,10,72,43,72,33
+penile-cancer,Penile cancer,broad,122,16,106,2,42,62,0,7,0,30,62,3,0,19,0,19,11,76,51,74,34
+penile-cancer,Penile cancer,mesh,101,14,87,2,36,49,0,7,0,25,46,3,0,19,0,13,9,65,38,58,22
+erectile-dysfunction,Erectile dysfunction,conditions,649,117,532,2,513,17,0,119,3,78,81,106,84,207,0,225,0,307,149,272,70
+erectile-dysfunction,Erectile dysfunction,broad,723,135,588,2,565,21,0,127,3,81,97,110,97,229,0,239,0,349,167,296,77
+erectile-dysfunction,Erectile dysfunction,mesh,675,121,554,2,533,19,0,114,3,77,86,111,104,197,0,251,0,303,157,259,67
+systemic-lupus-erythematosus,Systemic lupus erythematosus,conditions,1254,307,944,61,4,879,0,14,53,289,298,131,71,192,0,440,33,471,379,534,209
+systemic-lupus-erythematosus,Systemic lupus erythematosus,broad,1499,386,1109,84,5,1020,0,21,57,332,345,161,80,244,0,504,40,565,451,635,245
+systemic-lupus-erythematosus,Systemic lupus erythematosus,mesh,1419,343,1072,77,5,990,0,20,52,318,334,156,79,235,0,494,39,539,455,615,250
+sjogren-syndrome,Sjogren syndrome,conditions,403,114,288,19,0,269,0,4,14,58,112,35,21,78,0,107,12,169,81,188,54
+sjogren-syndrome,Sjogren syndrome,broad,433,123,309,21,0,288,0,4,15,63,121,39,21,82,0,118,12,179,91,201,60
+sjogren-syndrome,Sjogren syndrome,mesh,327,102,224,16,0,208,0,2,14,46,79,26,17,66,0,78,11,135,73,143,44
+systemic-sclerosis,Systemic sclerosis,conditions,741,198,541,11,1,529,0,8,34,122,194,65,19,175,0,159,9,373,190,332,106
+systemic-sclerosis,Systemic sclerosis,broad,814,222,590,11,1,578,0,8,35,127,210,79,25,187,0,179,9,402,210,356,114
+systemic-sclerosis,Systemic sclerosis,mesh,765,199,564,10,1,553,0,8,33,126,201,73,24,180,0,171,9,384,201,343,110
+hashimoto-thyroiditis,Hashimoto (autoimmune) thyroiditis,conditions,58,23,35,9,0,26,0,6,0,1,3,2,2,28,0,1,0,34,4,21,3
+hashimoto-thyroiditis,Hashimoto (autoimmune) thyroiditis,broad,73,30,43,9,1,33,0,6,0,2,4,3,4,31,0,4,0,39,8,26,5
+hashimoto-thyroiditis,Hashimoto (autoimmune) thyroiditis,mesh,55,23,32,7,1,24,0,4,0,2,5,4,2,22,0,6,0,26,10,21,7
+osteoporosis,Osteoporosis,conditions,1715,480,1234,683,55,495,1,98,8,120,176,239,213,508,0,381,34,819,413,483,103
+osteoporosis,Osteoporosis,broad,1963,565,1397,743,63,590,1,104,8,130,200,271,235,592,0,409,38,950,463,545,115
+osteoporosis,Osteoporosis,mesh,1770,492,1277,703,56,517,1,93,7,126,183,243,220,530,0,382,37,858,439,467,104
+fibromyalgia,Fibromyalgia,conditions,1193,270,922,284,3,634,1,62,12,31,105,89,47,666,0,127,9,786,309,528,119
+fibromyalgia,Fibromyalgia,broad,1271,289,981,305,3,672,1,70,12,32,110,96,51,709,0,133,9,839,328,568,128
+fibromyalgia,Fibromyalgia,mesh,1259,288,970,294,4,671,1,66,12,30,110,96,50,701,0,133,9,828,322,556,124
+primary-biliary-cholangitis,Primary biliary cholangitis,conditions,172,43,129,2,2,125,0,0,4,21,52,38,12,16,0,56,0,73,50,91,31
+primary-biliary-cholangitis,Primary biliary cholangitis,broad,209,53,155,2,2,151,0,0,4,26,61,47,14,17,0,73,6,76,65,104,38
+primary-biliary-cholangitis,Primary biliary cholangitis,mesh,215,56,158,3,2,153,0,0,4,26,63,44,15,20,0,72,6,80,66,108,39
+ankylosing-spondylitis,Ankylosing spondylitis,conditions,580,234,344,4,4,336,0,5,4,22,69,80,60,126,0,137,1,206,59,219,37
+ankylosing-spondylitis,Ankylosing spondylitis,broad,695,274,419,4,5,410,0,5,4,25,76,112,77,144,0,178,2,239,78,255,46
+ankylosing-spondylitis,Ankylosing spondylitis,mesh,530,223,306,1,3,302,0,4,4,20,57,82,59,98,0,136,2,168,59,160,33
+hemophilia-a,Haemophilia A,conditions,634,226,405,2,288,115,0,53,4,91,70,153,71,55,0,293,2,110,192,223,95
+hemophilia-a,Haemophilia A,broad,672,239,430,3,301,126,0,54,5,96,75,161,75,59,0,305,3,122,203,239,102
+hemophilia-a,Haemophilia A,mesh,796,307,488,4,334,150,0,62,6,100,72,157,67,124,0,299,4,185,203,285,102
+abdominal-aortic-aneurysm,Abdominal aortic aneurysm,conditions,360,164,191,1,8,182,0,1,7,9,15,8,10,147,0,70,0,121,71,83,31
+abdominal-aortic-aneurysm,Abdominal aortic aneurysm,broad,447,204,238,1,8,229,0,1,7,11,19,10,18,178,0,87,0,151,87,102,36
+abdominal-aortic-aneurysm,Abdominal aortic aneurysm,mesh,496,228,264,1,8,255,0,1,7,10,22,10,18,202,0,93,0,171,104,125,47

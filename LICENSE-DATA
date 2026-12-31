@@ -15,6 +15,9 @@ particular:
 
 - UK Research and Innovation data is under the Open Government Licence v3.0.
 - CORDIS data is (c) European Union, CC BY 4.0.
+- Registered trial counts (data/trials/) come from
+  ClinicalTrials.gov under its terms; they are not covered by CC BY 4.0 and are
+  left out of release archives.
 - Wellcome and other 360Giving data keep each publisher's licence
   (licenses/360giving_publishers.md).
 - European Medicines Agency data is reused with the agency acknowledged.

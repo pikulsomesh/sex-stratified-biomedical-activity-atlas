@@ -1,0 +1,14 @@
+{
+  "source": "ClinicalTrials.gov",
+  "api": "https://clinicaltrials.gov/api/v2",
+  "api_version": "2.0.5",
+  "data_processed_by_registry": "2026-12-29T10:00:05",
+  "retrieved": "2026-12-31T06:34:10Z",
+  "studies_read": 618020,
+  "registry_total": 618020,
+  "studies_matched_any_method": 278147,
+  "repository_commit_of_term_lists": "12056bded159ad9c16d705254194d1b6e6a9a55d",
+  "how": "Read through the registry's public API in a web browser; matched and counted in the page by a JavaScript copy of scripts/fetch_trials.py, identical to it on 34,289 test strings and 6,000 made-up records. No record was saved. Counts were copied into the tables and checked against the page's grand total.",
+  "modifications": "This project matched each record to its own condition list and counted the matches.",
+  "terms": "https://clinicaltrials.gov/about-site/terms-conditions"
+}

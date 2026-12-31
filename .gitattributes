@@ -1,0 +1,3 @@
+# Left out of release archives (the copy Zenodo takes): ClinicalTrials.gov asks that
+# its data be kept current, so no frozen copy of the counts is made.
+data/trials/** export-ignore
