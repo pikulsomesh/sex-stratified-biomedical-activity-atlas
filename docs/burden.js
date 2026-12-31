@@ -141,7 +141,7 @@
     host.replaceChildren(
       el("div", { class: hasBurden ? "grid2 maps" : "maps" },
         !hasBurden ? "" : C.panel({
-          title: "Disease burden", note: `${condition.name} · ${measure.label} · darker means more`, sources: [],
+          title: "Disease burden", note: `${condition.name} · ${measure.label} · the legend runs from low to high`, sources: [],
           foot: `Source: World Health Organization, Global Health Estimates ${data.year}, disability-adjusted life years by cause and country${data.accessed ? `, accessed ${data.accessed}` : ""}; data from WHO Member States. Rates per 100,000 are calculated by the atlas from WHO figures. WHO figures keep WHO's terms, not CC BY 4.0. WHO has not endorsed this project. Gray with a dashed edge: no estimate.`,
           body: el("div", null, el("div", { class: "map-bar" }, toggle, burdenMap.regions), burdenMap.node,
             el("ul", { class: "map-legend" }, measure.classes.map((label, k) => el("li", null, el("i", { class: "k" + (k + 1) }), label)), el("li", null, el("i", { class: "knc" }), "No estimate"))),
