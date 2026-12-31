@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "data/snapshots/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", "scripts/sex_mapping.py", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "data/snapshots/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", "scripts/sex_mapping.py", "scripts/atlas_common.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,6 +44,8 @@ jobs:
           pip install -r requirements.txt
           # Condition-to-sex labels, with any corrections, and WHO rate ratios for the table.
           python scripts/sex_mapping.py --site _site
+          # The words searched for each condition, built by the collectors' own function.
+          python -c 'import json,sys; sys.path.insert(0, "scripts"); import atlas_common as a; d=json.load(open("config/conditions_top100.json"))["conditions"]; json.dump({c["id"]: a.condition_terms(c) for c in d}, open("_site/search_terms.json","w"))'
           if python scripts/fetch_burden.py --out /tmp/who --raw /tmp/who-raw \
              && python scripts/add_burden_to_site.py /tmp/who _site/data; then
             echo "WHO figures added"

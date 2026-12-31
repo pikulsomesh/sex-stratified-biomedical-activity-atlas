@@ -25,6 +25,12 @@
     if (c.sex_bucket === "male_predominant_or_specific") return anatomy ? "male_anatomical" : "male_predominant";
     return "shared";
   };
+  /* Parts of a listed parent (pre-eclampsia and postpartum haemorrhage sit inside maternal
+     conditions) are left out of group figures, so nothing is counted twice. */
+  A.noParts = (list) => {
+    const ids = new Set(list.map((c) => c.id));
+    return list.filter((c) => !(c.parent_id && ids.has(c.parent_id)));
+  };
   A.isAnatomical = (c) => A.groupOf(c).endsWith("_anatomical");
   A.RECORD = {
     female_predominant_or_specific: "Female terms only",
@@ -51,6 +57,7 @@
     ukri: { name: "UKRI Gateway to Research", use: "grants", licence: "Open Government Licence", terms: "https://gtr.ukri.org/terms-of-use-for-gtr" },
     cordis: { name: "CORDIS (European Union)", use: "grants", licence: "CC BY 4.0", terms: "https://cordis.europa.eu/about/legal" },
     wellcome: { name: "Wellcome (360Giving)", use: "grants", licence: "Declared per dataset", terms: "https://registry.threesixtygiving.org/" },
+    dst_india: { name: "Department of Science and Technology, Government of India", use: "grants", countryOnly: true, licence: "Free reproduction with the source acknowledged", terms: "https://dst.gov.in/policies/copyright-policy" },
     gates: { name: "Gates Foundation", use: "grants", licence: "Not collected: terms bar redistribution", terms: "https://www.gatesfoundation.org/terms-of-use" },
     "360giving": { name: "Other 360Giving publishers", use: "grants", licence: "Declared per dataset", terms: "https://registry.threesixtygiving.org/" },
   };
@@ -117,6 +124,8 @@
     /* Optional: case shares and near-cut-off marks for the mapping table. */
     const audit = await fetch("sex_mapping_audit.csv").then((r) => (r.ok ? r.text() : "")).catch(() => "");
     A.data.audit = new Map(parseCSV(audit).map((r) => [r.condition_id, r]));
+    /* The words searched per condition, written when the site is built. */
+    A.data.terms = await getJSON("search_terms.json").catch(() => null);
     /* Group-level comparisons of three common statements, computed for one snapshot. */
     A.data.claims = await getJSON("data/claims.json").catch(() => null);
     const summary = await getJSON("data/condition_summary.json");

@@ -72,7 +72,8 @@
   const sourcesFor = (ids) => ids.filter((id) => A.data.state !== "ok" || A.usable(id));
 
   /* The main view: records per condition in each of the five groups. */
-  function groupPanel(conditions, f, pooled) {
+  function groupPanel(selected, f, pooled) {
+    const conditions = A.noParts(selected);
     const rows = [];
     const charts = A.MEASURES.map((m) => {
       const found = Object.keys(A.GROUPS).map((id) => {
@@ -98,12 +99,13 @@
       table: { headers: ["Records", "Group", "Conditions", "With a value", "Median per condition", "Total (condition-record pairs)"], rows },
       tables: yearTables(f),
       sources: sourcesFor(["openalex", "fda", "ema", ...A.GRANT_SOURCES]),
-      foot: "Groups describe the condition, not who is in a study, trial or grant. Each chart has its own scale.",
+      foot: "Groups describe the condition, not who is in a study, trial or grant. Each chart has its own scale. Pre-eclampsia and postpartum haemorrhage are not added again, because maternal conditions contains them.",
     });
   }
 
   /* The secondary measure: sex words on the record itself. */
-  function sexPanel(conditions, f, level) {
+  function sexPanel(selected, f, level) {
+    const conditions = A.noParts(selected);
     const open = conditions.filter((c) => !A.isAnatomical(c));
     const list = open.length ? open : conditions;
     const left = conditions.length - list.length;
@@ -344,9 +346,14 @@
     const find = (m, x, burden, estimator) => d.comparisons.find((c) => c.measure === m && c.definition === x && c.burden === burden && c.estimator === estimator);
     const rows = (burden, estimator) => d.measures.map((m) => [m.label, ...defs.map((x) => {
       const c = find(m.id, x, burden, estimator);
-      return `${fmt(c.ratio)} (${fmt(c.low)} to ${fmt(c.high)})`;
+      const sides = `${c.n_female} and ${c.n_male} conditions`;
+      return c.high === null || c.ratio === null ? `too uncertain to compare (${sides})` : `${fmt(c.ratio)} (${fmt(c.low)} to ${fmt(c.high)}); ${sides}`;
     })]);
     const amount = (v, unit) => (unit === "US dollars" ? `$${(v / 1e9).toFixed(2)} billion` : Math.round(v).toLocaleString("en-US"));
+    const sizes = ["Conditions (female / male)", ...defs.map((x) => {
+      const t = d.totals.find((r) => r.definition === x);
+      return `${t.n_female} / ${t.n_male}`;
+    })];
     const totals = d.measures.map((m) => [m.label, ...defs.map((x) => {
       const t = d.totals.find((r) => r.measure === m.id && r.definition === x);
       return `${amount(t.female, m.unit)} / ${amount(t.male, m.unit)}`;
@@ -359,14 +366,14 @@
     const paper = `${A.REPO}/blob/main/paper/manuscript.md`;
     return [
       ...title,
-      el("p", null, `Of ${d.tests} median and pooled comparisons, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. Where the interval includes 1, the records do not show less or more on the female side. That is not the same as showing the two are equal.`),
+      el("p", null, `Of ${d.tests} median and pooled comparisons with a limited interval, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. Where the interval includes 1, the records do not show less or more on the female side. That is not the same as showing the two are equal.`),
       research ? null : el("p", { class: "small" }, "Research publications are not compared yet: their counts are due to be collected again with the current term lists."),
       panel("Female figure as a multiple of the male figure, per burden", "claims-median",
         `Snapshot ${d.snapshot}. Median condition of each side, with a 95% bootstrap interval. Below 1 means less on the female side. Burden is disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) from the World Health Organization: US figures for NIH and FDA, EU figures for EU medicines${research ? ", global for papers" : ""}.`,
         rows("main", "median")),
       panel("The same, pooling each side", "claims-pooled", "Side total over side total DALYs, with a 95% bootstrap interval.", rows("main", "pooled")),
       panel("With the other burden region", "claims-other-burden", "Medians again, with global burden in place of US and EU burden (US in place of global for papers). Several results move.", rows("other", "median")),
-      panel("Totals, before burden", "claims-totals", "Female side / male side.", totals),
+      panel("Totals, before burden", "claims-totals", "Female side / male side.", [sizes, ...totals]),
       C.panel({
         title: "Limits", sources: [],
         body: el("ul", null, [
@@ -376,7 +383,7 @@
           "Conditions with good treatments have fewer DALYs, which raises their drugs per DALY.",
           "Endometriosis, fibroids and polycystic ovary syndrome have no burden figure of their own, so no per-burden comparison includes them.",
           "Menopause, contraception and infertility are not in the condition list.",
-          "Definition A compares very few conditions.",
+          "Definition A compares very few conditions, and so does B on the male side. With fewer than five on a side, read a multiple as a description of those conditions only.",
           "These comparisons are not recomputed by the monthly update; they stay as computed for the snapshot named above.",
         ].map((t) => el("li", { text: t }))),
       }),
@@ -498,7 +505,7 @@
         el("span", null, c.sex_url ? " · " : "", el("a", { href: "#/mapping", text: "How conditions are grouped" }))),
       ratioText(c) === null ? null : el("p", { class: "small" }, `Female to male DALY rate ratio: ${ratioText(c)} (age-standardised, World Health Organization).`),
       el("p", { class: "ids" }, code("Mondo", c.mondo_id), code("MeSH", c.mesh_id), code("ICD-10", c.icd10), code("ICD-11", c.icd11)),
-      c.synonyms && c.synonyms.length ? el("p", { class: "muted small", text: "Also searched as: " + c.synonyms.join(", ") }) : null,
+      A.data.terms && A.data.terms[c.id] ? el("p", { class: "muted small", text: "Words searched in approvals and grants: " + A.data.terms[c.id].join(", ") }) : null,
       sources,
       el("p", { class: "small" }, el("a", { href: `#/burden?condition=${c.id}`, text: "Government grant records by country" })),
       el("div", { class: "cards" },
@@ -536,7 +543,7 @@
       const items = [...data.totals].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([code, value]) => ({ label: A.countryName(code), value }));
       const info = A.MAP_LAYERS[state.layer];
       top.replaceChildren(C.panel({
-        title: `Top 15 countries: ${info.label.toLowerCase()}`, note: info.unit, file: "top-countries", sources: info.sources, tables: ["country_counts"],
+        title: `Top 15 countries: ${info.label.toLowerCase()}`, note: info.unit + (state.layer === "grant_recipient" ? ". UK Research and Innovation publishes no recipient country, so the United Kingdom figure leaves out its awards." : ""), file: "top-countries", sources: info.sources, tables: ["country_counts"],
         body: items.length ? el("div", { class: "table-wrap" }, C.ranked(items)) : C.empty(data.collected ? "No records for this selection." : "Not collected yet."),
         table: { headers: ["Country", "Count"], rows: items.map((i) => [i.label, i.value]) },
       }));
@@ -560,7 +567,7 @@
     const mark = (v) => el("span", { class: "avail " + (v === null ? "nc" : v > 0 ? "has" : ""), role: "img", "aria-label": word(v), "data-tip": word(v) });
     return [
       ...head("Coverage and missing data", "What was collected, what was not, and how complete the collected records are. Not collected is different from zero."),
-      C.panel({ title: "Sources", note: "Collected, partial, failed or not collected.", body: sourceTable(Object.keys(A.SOURCES)), sources: [], tables: ["source_rows"] }),
+      C.panel({ title: "Sources", note: "Collected, partial, failed or not collected.", body: sourceTable(Object.keys(A.SOURCES).filter((id) => !A.SOURCES[id].countryOnly)), sources: [], tables: ["source_rows"] }),
       C.panel({
         title: "Completeness of collected records", file: "coverage", tables: ["coverage"],
         body: percent.length ? el("div", { class: "table-wrap" }, C.table(["Dimension", "Source", "Measure", "Count", "Out of", "Percent", "Link"], percent, "stackable words")) : C.empty(),
@@ -580,6 +587,7 @@
             "Approvals cover the United States and the European Union or European Economic Area only.",
             "UK Research and Innovation records carry no recipient country.",
             "Grant funders read so far are listed under Sources; most countries' government funders are not read.",
+            "Some 360Giving publisher files could not be loaded, so charity grant counts are incomplete. The 360Giving query record names each failed file.",
             "Sex terms for grants are read from the title, and the abstract where the source publishes one.",
             "The total number of grants in each source is not known, so the share that matches a listed condition is not measured."].map((t) => el("li", { text: t }))),
       }),
@@ -619,6 +627,20 @@
       ])),
       text("Terms of reuse", el("div", { class: "table-wrap" }, C.table(["Source", "Used for", "Terms", "Page"],
         Object.values(A.SOURCES).map((s) => [s.name, s.use, s.licence, A.link(s.terms, "terms")]), "stackable words"))),
+      text("Credits and changes", el("div", null,
+        list([
+          "Contains data from UK Research and Innovation (UKRI) Gateway to Research, licensed under the Open Government Licence v3.0. Filtered, matched, converted to US dollars and totalled by this project.",
+          "European Union, CORDIS, https://cordis.europa.eu, CC BY 4.0. Changed: filtered, matched, converted and totalled.",
+          "Wellcome grants data via 360Giving, CC BY 4.0. Changed: filtered, matched, converted and totalled.",
+          "Other 360Giving publishers are credited by name and licence in the publisher list below.",
+          "Source: Department of Science and Technology, Government of India.",
+          "Source: NIH RePORTER. Source: US Food and Drug Administration, openFDA. Source: European Medicines Agency. Source: ECB statistics.",
+          "Data from OpenAlex (openalex.org), CC0.",
+          "Mondo Disease Ontology, CC BY 4.0. Courtesy of the U.S. National Library of Medicine (MeSH, MedlinePlus). MeSH as read on 2026-12-30; it may not reflect the most current data.",
+          "ICD-11, World Health Organization, CC BY-ND 3.0 IGO. ICD-10, World Health Organization. Codes are unchanged.",
+          "ISO 3166; Debian iso-codes via pycountry. Made with Natural Earth.",
+        ]),
+        el("p", null, A.link(`${A.REPO}/blob/main/DATA_SOURCES.md`, "Terms and credits for every source"), " · ", A.link(`${A.REPO}/blob/main/licenses/360giving_publishers.md`, "360Giving publisher list")))),
       text("Not an assessment", el("p", { text: "This site reports what public records contain and where they are missing. It does not explain why counts differ, and it is not medical, legal or policy advice." })),
     ];
   }
@@ -689,6 +711,14 @@
     $("filters-toggle").textContent = chips.length ? `Filters (${chips.length})` : "Filters";
   }
 
+  /* Publication counts read before the term lists were widened say so until they are collected again. */
+  const TERMS_WIDENED = "2026-12-31T03:00:00Z";
+  function oldPaperNotice() {
+    const s = A.source("openalex");
+    if (!["overview", "conditions", "condition", "map"].includes(state.view) || !s || !s.retrieved_at || s.retrieved_at >= TERMS_WIDENED) return null;
+    return el("p", { class: "empty-note", text: "Publication counts were collected before the condition search words were narrowed and widened. Some include another meaning of a word (for example “lupus” in wolf research, or the French “goût” for gout), and neonatal sepsis shows almost none. They are due to be collected again." });
+  }
+
   let lastRoute = "";
   function render() {
     readHash();
@@ -699,7 +729,7 @@
       if (view === (state.view === "condition" ? "conditions" : state.view)) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
-    $("view").replaceChildren(...VIEWS[state.view](active()).filter(Boolean));
+    $("view").replaceChildren(...[oldPaperNotice(), ...VIEWS[state.view](active())].filter(Boolean));
     const route = state.view + "/" + state.id;
     if (lastRoute && route !== lastRoute) window.scrollTo(0, 0);
     lastRoute = route;

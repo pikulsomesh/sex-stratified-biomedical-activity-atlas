@@ -344,6 +344,8 @@ def main():
             field = METRICS[m][0]
             left, right = DEFINITIONS[name]
             totals.append({"metric": m, "definition": name,
+                           "n_female": sum(group_of(d) in left for d in rows),
+                           "n_male": sum(group_of(d) in right for d in rows),
                            "female": round(sum(d[field] for d in rows if group_of(d) in left), 1),
                            "male": round(sum(d[field] for d in rows if group_of(d) in right), 1)})
     write(args.out / "chance.csv", tests)
@@ -399,7 +401,7 @@ def main():
     # 6. group membership under each mapping rule
     mem = []
     for mapping in MAPPINGS:
-        c = collections.Counter(group_of(d, mapping) for d in data.values())
+        c = collections.Counter(group_of(d, mapping) for d in rows)
         mem.append({"mapping": mapping, **{g: c[g] for g in ["F_anat", "breast", "F_skew", "M_anat", "M_skew", "shared"]}})
     write(args.out / "group_counts.csv", mem)
 

@@ -103,7 +103,8 @@
       [...names].sort((a, b) => a[1].localeCompare(b[1])).map(([c, name]) => el("option", { value: c, text: name, selected: c === code ? "" : null })));
     const note = data.registry[code] && data.registry[code].note;
     return C.panel({
-      title: "Within one country: burden beside grants found", file: `burden-and-grant-ranks-${code}`, sources: [], tables: ["country_condition"],
+      title: "Within one country: burden beside grants found", file: `burden-and-grant-ranks-${code}`, tables: ["country_condition"],
+      sources: [...new Set(data.table.filter((r) => r.iso2 === code).flatMap((r) => (r.gov_sources ? r.gov_sources.split(";") : [])))].filter((s) => A.SOURCES[s]),
       note: `${names.get(code)} · its 20 largest burdens of ${ranks.length ? ranks[0].of : 0} conditions with an estimate, and the condition selected above`,
       foot: `A grant counts when its collected text names the condition, so general words such as "stroke" or "heart disease" alone may be missed. "None" means no match was found, not that nothing was funded.${note ? " " + note : ""}`,
       body: el("div", null, el("label", { class: "pick" }, "Country ", select), el("div", { class: "table-wrap tall" }, C.table(headers, cells, "stackable words"))),
@@ -135,14 +136,14 @@
         hasBurden ? el("p", { text: `Burden: ${r && num(r.dalys_thousands) !== null ? `${show(num(r.dalys_thousands), 1)} thousand DALYs (${r.burden_year}), ${show(num(r.dalys_per_100k), 1)} per 100,000 (atlas calculation)` : "no estimate"}.` }) : "",
         el("p", null, "Government grant records: ", el("strong", { text: status.label }), `. ${status.meaning}`));
       if (r && r.gov_record_status === "records_found") {
-        readout.append(el("p", { text: `${show(num(r.gov_grant_count))} grants, record years ${r.gov_record_years || "not stated"}. Yearly awards USD ${show(num(r.gov_annual_award_usd))}. Multi-year commitments USD ${show(num(r.gov_total_commitment_usd))}.` }));
+        readout.append(el("p", { text: `${show(num(r.gov_grant_count))} grants, record years ${r.gov_record_years || "not stated"}. Annual awards, all record years added: USD ${show(num(r.gov_annual_award_usd))}. Multi-year commitments USD ${show(num(r.gov_total_commitment_usd))}.` }));
       }
       const note = data.registry[code] && data.registry[code].note;
       if (note) readout.append(el("p", { class: "muted small", text: note }));
       const iso3 = r && r.iso3;
       const list = data.funders.filter((f) => f.iso3 === iso3 && f.condition_id === conditionId).sort((a, b) => b.grant_count - a.grant_count);
       if (list.length) {
-        readout.append(el("div", { class: "table-wrap tall" }, C.table(["Funder", "Relation", "Type", "Grants", "Yearly awards (USD)", "Commitments (USD)", "Record years", "Source"],
+        readout.append(el("div", { class: "table-wrap tall" }, C.table(["Funder", "Relation", "Type", "Grants", "Annual awards, record years added (USD)", "Commitments (USD)", "Record years", "Source"],
           list.map((f) => [f.funder_name, f.relation === "domestic_government" ? "domestic government" : "international", f.funder_type,
             show(num(f.grant_count)), show(num(f.annual_award_usd)), show(num(f.total_commitment_usd)), f.record_years || "not stated", A.link(f.source_url, f.source)]), "stackable words")));
       }
@@ -172,7 +173,7 @@
       el("button", { type: "button", "aria-pressed": String(id === state.measure), text: m.short, title: m.label,
         onclick: () => { state.measure = id; draw(host, conditionId, data); } })));
 
-    const headers = ["Country", ...(hasBurden ? ["DALYs per 100,000 (atlas calculation)", "DALYs, thousands"] : []), "Government grant records", "Government grants", "Yearly awards (USD)", "Commitments (USD)", "Record years", "International grants", "International funders"];
+    const headers = ["Country", ...(hasBurden ? ["DALYs per 100,000 (atlas calculation)", "DALYs, thousands"] : []), "Government grant records", "Government grants", "Annual awards, record years added (USD)", "Commitments (USD)", "Record years", "International grants", "International funders"];
     const cells = (r) => [...(hasBurden ? [num(r.dalys_per_100k), num(r.dalys_thousands)] : []), statusOf(r.gov_record_status).label, num(r.gov_grant_count),
       num(r.gov_annual_award_usd), num(r.gov_total_commitment_usd), r.gov_record_years || null, num(r.intl_grant_count), num(r.intl_funder_count)];
     const rank = hasBurden ? "dalys_per_100k" : "gov_grant_count";

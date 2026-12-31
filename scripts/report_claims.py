@@ -54,7 +54,12 @@ def table(head, rows):
 
 
 def interval(entry):
-    return f"{shown(entry['ratio'])} ({shown(entry['low'])} to {shown(entry['high'])})"
+    """The multiple and its interval, with the number of conditions on each side. A
+    comparison whose interval has no upper limit cannot be read either way."""
+    sides = f"{entry['n_female']} and {entry['n_male']} conditions"
+    if entry["high"] is None or entry["ratio"] is None:
+        return f"too uncertain to compare ({sides})"
+    return f"{shown(entry['ratio'])} ({shown(entry['low'])} to {shown(entry['high'])}); {sides}"
 
 
 def money_or_count(value, unit):
@@ -78,11 +83,13 @@ def collect(results: Path, without_research: bool) -> dict:
             "burden": "main" if row["burden"] == "main" else "other",
             "estimator": row["estimator"], "ratio": number(row["ratio"]),
             "low": number(row["low"]), "high": number(row["high"]),
-            "p": round(float(row["p"]), 4)})
+            "p": round(float(row["p"]), 4),
+            "n_female": int(row["n_female"]), "n_male": int(row["n_male"])})
     totals = [{"measure": r["metric"], "definition": r["definition"][0],
+               "n_female": int(r["n_female"]), "n_male": int(r["n_male"]),
                "female": float(r["female"]), "male": float(r["male"])}
               for r in read(results / "raw_totals.csv") if r["metric"] in wanted]
-    main = [c for c in comparisons if c["burden"] == "main"]
+    main = [c for c in comparisons if c["burden"] == "main" and c["high"] is not None]
     counts = read(results / "group_counts.csv")[0]
     return {**run, "includes_research": not without_research,
             "definitions": {d: text for d, _, text in DEFS},
@@ -124,6 +131,7 @@ def paper_section(d: dict, results: Path) -> str:
         + "Drugs are new drug and biologics applications approved by the FDA and still marketed, centrally "
         "authorised medicines in the EU, and the distinct active ingredients each set contains (salt forms and "
         "biosimilar name suffixes removed). Generics are not counted in either; biosimilars are counted in both. "
+        "The EMA file has no field for hybrid medicines, so any are counted. "
         "NIH and FDA figures are divided by US DALYs, EU figures by EU DALYs"
         + (" and papers by global DALYs." if d["includes_research"] else "."), "",
         "#### Which conditions count", "",
@@ -146,7 +154,7 @@ def paper_section(d: dict, results: Path) -> str:
         "includes 1, or a large p value, means these conditions do not show a difference in either direction; it "
         "does not show that the two sides are equal.", "",
         "#### Results", "",
-        f"Of {d['tests']} median and pooled multiples in the main comparison, {d['tests_below_5_percent']} differ "
+        f"Of {d['tests']} median and pooled multiples in the main comparison that have a limited interval, {d['tests_below_5_percent']} differ "
         f"from random labelling at the 5 percent level; about {round(d['tests'] * 0.05)} would be expected to by "
         "chance alone.", "",
         "Median multiple (95 percent interval):", "",
@@ -158,7 +166,8 @@ def paper_section(d: dict, results: Path) -> str:
                "in place of US and EU, US in place of global):", ""]
     md += table(head, rows("other", "median"))
     md += ["", "Totals before dividing by burden (female side / male side):", ""]
-    md += table(head, [[m["label"]] + [
+    md += table(head, [["Conditions (female / male)"] + [
+        f"{total[(d['measures'][0]['id'], x)]['n_female']} / {total[(d['measures'][0]['id'], x)]['n_male']}" for x in letters]] + [[m["label"]] + [
         f"{money_or_count(total[(m['id'], x)]['female'], m['unit'])} / "
         f"{money_or_count(total[(m['id'], x)]['male'], m['unit'])}" for x in letters] for m in d["measures"]])
     link = links[("nih_usd", "fda")]
@@ -183,7 +192,8 @@ def paper_section(d: dict, results: Path) -> str:
            "- FDA dates are an application's first approval, not the date a use was added.",
            "- Conditions without their own burden figure, among them several female-skewed ones, are left out.",
            "- Menopause, contraception and infertility are not in the condition list.",
-           "- Group A compares very few conditions.", ""]
+           "- Group A compares very few conditions, and so does B on the male side. With fewer than five conditions on a side, "
+           "read a multiple as a description of those conditions only.", ""]
     return "\n".join(md)
 
 

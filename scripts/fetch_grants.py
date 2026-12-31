@@ -740,6 +740,7 @@ def collect_360giving(client, config, matchers, fx, args, gaps, meta):
     gaps.append("360Giving: funder_type comes from the publisher name; grants include "
                 "service and community awards, not only research")
     meta["datasets"], meta["rows_ok"] = used, True
+    meta["failed_files"] = len(failed)
     return out
 
 
@@ -842,6 +843,8 @@ def run_source(source, client, config, matchers, fx, args) -> int:
         "fx": {"source_url": config["ecb_url"], "snapshot_date": fx.date},
         "queries": client.queries, "datasets": meta.get("datasets", []), "gaps": gaps,
     }
+    if meta.get("failed_files"):  # some publisher files did not load, so the source is partial
+        manifest.update(complete=False, failed_files=meta["failed_files"])
     write_outputs(args.out, args.month, name, COLUMNS, rows, manifest, client.requests)
     print(f"{source}: {len(rows)} rows ({manifest['redistribution']}), "
           f"{matched} condition matches, {len(gaps)} gap notes")

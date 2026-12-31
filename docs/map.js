@@ -13,7 +13,7 @@
     paper_affiliation: { label: "Paper author affiliations", short: "Authors", unit: "condition-paper pairs", sources: ["openalex"],
       note: "A paper with authors in several countries counts once in each." },
     grant_recipient: { label: "Grant recipients", short: "Recipients", unit: "condition-grant pairs", sources: A.GRANT_SOURCES,
-      note: "Only the funders collected here. UKRI records carry no recipient country." },
+      note: "Only the funders collected here. UK Research and Innovation (UKRI) publishes no recipient country, so its awards count as no country recorded and are not in the United Kingdom figure." },
     grant_funder: { label: "Grant funders", short: "Funders", unit: "condition-grant pairs", sources: A.GRANT_SOURCES,
       note: "Countries with no collected funder source are shown in gray with a dashed edge: that is not zero." },
   };

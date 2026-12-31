@@ -129,7 +129,7 @@ def approvals(folder: Path) -> list[dict]:
             continue
         if not row.get("medicine_status", "").strip().lower().startswith("authoris"):
             continue
-        # US generics are left out above, so EU generics and hybrids are too.
+        # US generics are left out above, so EU generics are too. EMA's file has no hybrid field.
         if row.get("generic_or_hybrid", "").strip().lower() in ("yes", "true", "1"):
             continue
         out.append(_approval(row, "ema", "EU_EEA",
