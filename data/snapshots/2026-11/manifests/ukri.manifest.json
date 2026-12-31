@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T07:50:57Z",
+  "generated_at": "2026-12-31T15:17:20Z",
   "status": "ok",
   "source": "ukri",
   "mode": "full",
@@ -32,7 +32,7 @@
   "requests": [
     {
       "url": "https://gtr.ukri.org/downloads/gtr-bulk.zip",
-      "retrieved_at": "2026-12-31T07:27:48Z",
+      "retrieved_at": "2026-12-31T14:52:20Z",
       "sha256": "6c8908a25d3690b118ea5fbfe0e444a04a51f3ab3dbf2e66dd3b1b0795f83cc9",
       "bytes": 943802736
     }

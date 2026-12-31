@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T07:31:41Z",
+  "generated_at": "2026-12-31T14:56:36Z",
   "status": "ok",
   "source": "fwf",
   "mode": "full",
@@ -29,253 +29,253 @@
   "requests": [
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=0",
-      "retrieved_at": "2026-12-31T07:27:42Z",
+      "retrieved_at": "2026-12-31T14:52:18Z",
       "sha256": "3044b38b928261a73d25feef2ea3d9858178f34f76ab462a3513f8ae11c7b7d0",
       "bytes": 1275851
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=500",
-      "retrieved_at": "2026-12-31T07:27:45Z",
+      "retrieved_at": "2026-12-31T14:52:21Z",
       "sha256": "0b981439b819c52daa09a4b7259d5e4e8f392281928a228a3b32d48e45b9af90",
       "bytes": 2187712
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=1000",
-      "retrieved_at": "2026-12-31T07:27:49Z",
+      "retrieved_at": "2026-12-31T14:52:25Z",
       "sha256": "a1f25ee75eeed2512cab38c8fb2ef9bea6c1c2b2607389e0d5d94ea031c0df97",
       "bytes": 3504462
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=1500",
-      "retrieved_at": "2026-12-31T07:27:53Z",
+      "retrieved_at": "2026-12-31T14:52:30Z",
       "sha256": "c31837c9f66f24cbdb3ab0e68adc3c3634b09889d549e92010422699b8c9d4dd",
       "bytes": 3562651
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=2000",
-      "retrieved_at": "2026-12-31T07:27:58Z",
+      "retrieved_at": "2026-12-31T14:52:35Z",
       "sha256": "d0e09d013ebf606a6f67d9d09128c39de7360067bc539dbefbb15f6b5c27a3fe",
       "bytes": 3693188
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=2500",
-      "retrieved_at": "2026-12-31T07:28:02Z",
+      "retrieved_at": "2026-12-31T14:52:39Z",
       "sha256": "1de9cb7ffd80ecf0d3ffd8875ce2453931ed826a702de4ca53d18fe936c826d4",
       "bytes": 3983866
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=3000",
-      "retrieved_at": "2026-12-31T07:28:08Z",
+      "retrieved_at": "2026-12-31T14:52:45Z",
       "sha256": "cb0a8a9f7d8c039b7b1af986889a93746b2778d9212ba7d977743dbcfaaf2d56",
       "bytes": 4296157
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=3500",
-      "retrieved_at": "2026-12-31T07:28:13Z",
+      "retrieved_at": "2026-12-31T14:52:51Z",
       "sha256": "1eb11c05e5feb84f12d62da0e5049428b52c3b162723a0f6fcd717dff98bc512",
       "bytes": 4883007
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=4000",
-      "retrieved_at": "2026-12-31T07:28:19Z",
+      "retrieved_at": "2026-12-31T14:52:57Z",
       "sha256": "18862e0ffcaaad0faa021e4c7a839273067fc870dbcb26fbdf24140307caa75f",
       "bytes": 5168630
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=4500",
-      "retrieved_at": "2026-12-31T07:28:25Z",
+      "retrieved_at": "2026-12-31T14:53:04Z",
       "sha256": "0c106d4a552d1c7ab3faad069f8990ee6292835c284a2818b7a6fdd37ede1921",
       "bytes": 5662262
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=5000",
-      "retrieved_at": "2026-12-31T07:28:32Z",
+      "retrieved_at": "2026-12-31T14:53:10Z",
       "sha256": "b18ab5ee74c1bf0e550401d6a0e39c79cd143324c3071f8207cc84529603c19a",
       "bytes": 5793868
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=5500",
-      "retrieved_at": "2026-12-31T07:28:39Z",
+      "retrieved_at": "2026-12-31T14:53:17Z",
       "sha256": "c3998467c009e8667425f0092bc659b1a2fcaaf74f5dcd57918602718e093961",
       "bytes": 6002400
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=6000",
-      "retrieved_at": "2026-12-31T07:28:46Z",
+      "retrieved_at": "2026-12-31T14:53:24Z",
       "sha256": "35916a747fdaf8c1fc4af51224e4e07eeb9bfcac9df1e6acd36707992b1b287d",
       "bytes": 6225453
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=6500",
-      "retrieved_at": "2026-12-31T07:28:53Z",
+      "retrieved_at": "2026-12-31T14:53:31Z",
       "sha256": "7d91ee7bdafa098e4d6085ecd978b40cb0d9bbda5cb78cf5da158db637effbdc",
       "bytes": 6224783
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=7000",
-      "retrieved_at": "2026-12-31T07:29:00Z",
+      "retrieved_at": "2026-12-31T14:53:38Z",
       "sha256": "cfcdcd109e0ea6e08894b79e2076646c52ca46755050da2a85db062365730c19",
       "bytes": 6271898
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=7500",
-      "retrieved_at": "2026-12-31T07:29:07Z",
+      "retrieved_at": "2026-12-31T14:53:45Z",
       "sha256": "7b0edffa5d073107cfa8822ddcd172e5bd5ad0ac949cb991ce00a4a8dcec1c46",
       "bytes": 6114427
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=8000",
-      "retrieved_at": "2026-12-31T07:29:14Z",
+      "retrieved_at": "2026-12-31T14:53:52Z",
       "sha256": "89c3b145be6aa451cefda64b4bfeb2756d613639124edfbbe32f5610514718df",
       "bytes": 6184808
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=8500",
-      "retrieved_at": "2026-12-31T07:29:20Z",
+      "retrieved_at": "2026-12-31T14:53:59Z",
       "sha256": "c61404f041d74840ee4ba32ea34bc436da5f534b3a94be5c88ef3fb0b856f8cc",
       "bytes": 6181670
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=9000",
-      "retrieved_at": "2026-12-31T07:29:27Z",
+      "retrieved_at": "2026-12-31T14:54:06Z",
       "sha256": "cd2485fc472edefa98ae305dfabe82b1198c7dc1752b8fc288dc7aed2543ad99",
       "bytes": 6289906
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=9500",
-      "retrieved_at": "2026-12-31T07:29:34Z",
+      "retrieved_at": "2026-12-31T14:54:13Z",
       "sha256": "5c7b0a3f4f27161ae3efc0b75b0a4fb0796223eaa97d358adb10977d4c1d6519",
       "bytes": 6163752
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=10000",
-      "retrieved_at": "2026-12-31T07:29:41Z",
+      "retrieved_at": "2026-12-31T14:54:20Z",
       "sha256": "64edac81fdcf21015803ebeaea9ff2cb6747643b735dba7af681d3e9be9bc614",
       "bytes": 6032292
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=10500",
-      "retrieved_at": "2026-12-31T07:29:47Z",
+      "retrieved_at": "2026-12-31T14:54:26Z",
       "sha256": "409bb30bc4c8d1fa733de0c2fe3924d0a445e18cb30ea9a85dd99a8a1236c3e6",
       "bytes": 5973935
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=11000",
-      "retrieved_at": "2026-12-31T07:29:54Z",
+      "retrieved_at": "2026-12-31T14:54:33Z",
       "sha256": "dc194670173868a874b16425099b9567c650cdfd22ae9957e4e2687791322663",
       "bytes": 6088384
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=11500",
-      "retrieved_at": "2026-12-31T07:30:00Z",
+      "retrieved_at": "2026-12-31T14:54:40Z",
       "sha256": "b27b95eaa487a5f2384ef981171c33faf94e0182f095399572bafe3db5ce2ab2",
       "bytes": 5736569
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=12000",
-      "retrieved_at": "2026-12-31T07:30:07Z",
+      "retrieved_at": "2026-12-31T14:54:46Z",
       "sha256": "d8df5142f20425b94688d16ba00bd53c49dcab1a766022e938145b658c8f8ec5",
       "bytes": 5585335
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=12500",
-      "retrieved_at": "2026-12-31T07:30:14Z",
+      "retrieved_at": "2026-12-31T14:54:52Z",
       "sha256": "966ab476740ded5b7c89f0a847188f3985f1c45e938d2eba40c10715a8a38bf2",
       "bytes": 5323086
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=13000",
-      "retrieved_at": "2026-12-31T07:30:20Z",
+      "retrieved_at": "2026-12-31T14:54:59Z",
       "sha256": "6faeb43ca36df9bd06b70ddcdee27d68af9714f42d8ec4ee8501ecd6018c21df",
       "bytes": 5550838
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=13500",
-      "retrieved_at": "2026-12-31T07:30:26Z",
+      "retrieved_at": "2026-12-31T14:55:05Z",
       "sha256": "eb1143de8f545bd652f84d9deb8365766846765e8430b85037bdd23fbefe219e",
       "bytes": 5281106
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=14000",
-      "retrieved_at": "2026-12-31T07:30:32Z",
+      "retrieved_at": "2026-12-31T14:55:10Z",
       "sha256": "c2431a7292e357312c0191c4a284ddd8de3b7b847606bbbae099fb63b8436f1f",
       "bytes": 5072829
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=14500",
-      "retrieved_at": "2026-12-31T07:30:37Z",
+      "retrieved_at": "2026-12-31T14:55:16Z",
       "sha256": "27b2b8421c0b4b9d679fcf10f5c113d89b0270623118327a2f4e8b082a6bfe79",
       "bytes": 4737810
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=15000",
-      "retrieved_at": "2026-12-31T07:30:42Z",
+      "retrieved_at": "2026-12-31T14:55:21Z",
       "sha256": "684aeb68961e39a68fe6c8073138b7a9987afe36069e962354f53b8bec0c7706",
       "bytes": 4305865
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=15500",
-      "retrieved_at": "2026-12-31T07:30:47Z",
+      "retrieved_at": "2026-12-31T14:55:26Z",
       "sha256": "e98cfaf8987e28e43fdeb8d05ff6b6329c40c8c79d77c6b8438db27222729728",
       "bytes": 4511379
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=16000",
-      "retrieved_at": "2026-12-31T07:30:52Z",
+      "retrieved_at": "2026-12-31T14:55:32Z",
       "sha256": "986fe3071915b8422689fe41c54c55fe94063b19932a56a7f7c43eeb90d89521",
       "bytes": 4467382
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=16500",
-      "retrieved_at": "2026-12-31T07:30:57Z",
+      "retrieved_at": "2026-12-31T14:55:37Z",
       "sha256": "2fa84f3d75f54c40f53d77e24961586a7b41f12d28a70876a77491ba8e9d5d9f",
       "bytes": 4205122
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=17000",
-      "retrieved_at": "2026-12-31T07:31:02Z",
+      "retrieved_at": "2026-12-31T14:55:42Z",
       "sha256": "32fb6f74b2a3ca3433eefe6bc0b86a2a7468b686cabfec68ae604276d76d8925",
       "bytes": 4312695
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=17500",
-      "retrieved_at": "2026-12-31T07:31:07Z",
+      "retrieved_at": "2026-12-31T14:55:47Z",
       "sha256": "055d4de434ed70c68fdbc679e602396964465f3c78f5da08e4ffbb8d8cfa333b",
       "bytes": 3845364
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=18000",
-      "retrieved_at": "2026-12-31T07:31:11Z",
+      "retrieved_at": "2026-12-31T14:55:51Z",
       "sha256": "37132a244f94a3902a41a27482dec0bdec32ea88a5f432020ebc83bb7181d313",
       "bytes": 4089371
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=18500",
-      "retrieved_at": "2026-12-31T07:31:15Z",
+      "retrieved_at": "2026-12-31T14:55:55Z",
       "sha256": "7659676a396f24b07f25c810761ae11adc6f518b0d65272e65805ab7793f4e8e",
       "bytes": 2359841
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=19000",
-      "retrieved_at": "2026-12-31T07:31:17Z",
+      "retrieved_at": "2026-12-31T14:55:58Z",
       "sha256": "ad72fc98f3ef67c9a977684e2eeffbe00d027162cb404a1c8e58a4baf29c35f0",
       "bytes": 1781473
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=19500",
-      "retrieved_at": "2026-12-31T07:31:19Z",
+      "retrieved_at": "2026-12-31T14:56:01Z",
       "sha256": "d759879d1b8ca25d8dda47d1c06533bf64c386c9fa519bb437bdf5a1647b0b62",
       "bytes": 1326429
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=20000",
-      "retrieved_at": "2026-12-31T07:31:21Z",
+      "retrieved_at": "2026-12-31T14:56:02Z",
       "sha256": "15e1d512c2e762794e463b9645da931746dda7646a254a12c194fd4fc13661ac",
       "bytes": 958273
     },
     {
       "url": "https://openapi.fwf.ac.at/indexes/projects/documents?limit=500&offset=20500",
-      "retrieved_at": "2026-12-31T07:31:22Z",
+      "retrieved_at": "2026-12-31T14:56:04Z",
       "sha256": "6af7ee0326997c692e25383998ae731ab7ce9ffa1e17a2b1e307361085f4f753",
       "bytes": 555510
     }

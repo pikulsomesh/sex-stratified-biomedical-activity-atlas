@@ -1,10 +1,10 @@
 snapshot_id,source,dimension,status,records,retrieved_at,license,source_url
-2026-11,openalex,papers,collected,50942,2026-12-31T01:25:03Z,"OpenAlex data is released under CC0 1.0; attribution is welcome, not required (help.openalex.org, ""How is OpenAlex open"", checked 2026-12-30).",https://api.openalex.org/works
-2026-11,fda,approvals,collected,11715,2026-12-31T07:29:44Z,openFDA content is CC0 1.0 unless otherwise noted (open.fda.gov/license). Do not imply FDA endorsement.,https://api.fda.gov/drug/label.json
-2026-11,ema,approvals,collected,1960,2026-12-31T07:27:58Z,Source: European Medicines Agency. Reuse is permitted for commercial and non-commercial purposes provided EMA is acknowledged (ema.europa.eu/en/about-us/legal-notice). EMA logo and third-party content are excluded.,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
-2026-11,nih,grants,collected,240265,2026-12-31T07:34:18Z,nih.gov states most of its information is public domain (checked 2026-12-30). Abstract text is written by applicants and is not stored.,https://api.reporter.nih.gov/v2/projects/search
-2026-11,ukri,grants,collected,28040,2026-12-31T07:50:57Z,gtr.ukri.org/terms-of-use-for-gtr (checked 2026-12-30). Acknowledge Gateway to Research as the source.,https://gtr.ukri.org/find-research-and-innovation/bulk-download
-2026-11,cordis,grants,collected,7167,2026-12-31T07:33:25Z,"cordis.europa.eu/about/legal (checked 2026-12-30). Attribute European Union, CORDIS.",https://cordis.europa.eu/data/
-2026-11,wellcome,grants,collected,7418,2026-12-31T07:29:02Z,Rows only if the 360Giving registry declares an open licence.,https://registry.threesixtygiving.org/data.json
+2026-11,openalex,papers,collected,52480,2026-12-31T14:12:35Z,"OpenAlex data is released under CC0 1.0; attribution is welcome, not required (help.openalex.org, ""How is OpenAlex open"", checked 2026-12-30).",https://api.openalex.org/works
+2026-11,fda,approvals,collected,11715,2026-12-31T14:53:50Z,openFDA content is CC0 1.0 unless otherwise noted (open.fda.gov/license). Do not imply FDA endorsement.,https://api.fda.gov/drug/label.json
+2026-11,ema,approvals,collected,1960,2026-12-31T14:52:43Z,Source: European Medicines Agency. Reuse is permitted for commercial and non-commercial purposes provided EMA is acknowledged (ema.europa.eu/en/about-us/legal-notice). EMA logo and third-party content are excluded.,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
+2026-11,nih,grants,collected,240265,2026-12-31T14:55:39Z,nih.gov states most of its information is public domain (checked 2026-12-30). Abstract text is written by applicants and is not stored.,https://api.reporter.nih.gov/v2/projects/search
+2026-11,ukri,grants,collected,28040,2026-12-31T15:17:20Z,gtr.ukri.org/terms-of-use-for-gtr (checked 2026-12-30). Acknowledge Gateway to Research as the source.,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-11,cordis,grants,collected,7167,2026-12-31T14:59:02Z,"cordis.europa.eu/about/legal (checked 2026-12-30). Attribute European Union, CORDIS.",https://cordis.europa.eu/data/
+2026-11,wellcome,grants,collected,7418,2026-12-31T14:53:59Z,Rows only if the 360Giving registry declares an open licence.,https://registry.threesixtygiving.org/data.json
 2026-11,gates,grants,not_collected,,,,https://www.gatesfoundation.org/about/committed-grants
-2026-11,360giving,grants,partial,52128,2026-12-31T07:46:24Z,"Rows only for datasets the registry lists as CC0, CC BY or OGL.",https://registry.threesixtygiving.org/data.json
+2026-11,360giving,grants,partial,52128,2026-12-31T15:11:17Z,"Rows only for datasets the registry lists as CC0, CC BY or OGL.",https://registry.threesixtygiving.org/data.json

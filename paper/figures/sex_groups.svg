@@ -4,20 +4,20 @@
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Median records per condition, by sex group, 2022 to 2025</text>
 <text x="12.0" y="48.0" fill="#222222" font-size="12" font-weight="600">Papers</text>
 <text x="167.0" y="69.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
-<rect x="175" y="58" width="130.0" height="14" rx="3" fill="#A31F34"/>
-<text x="311.0" y="69.0" fill="#222222" font-size="12" >12,222 (total 119,623)</text>
+<rect x="175" y="58" width="170.9" height="14" rx="3" fill="#A31F34"/>
+<text x="351.9" y="69.0" fill="#222222" font-size="12" >19,824 (total 222,351)</text>
 <text x="167.0" y="91.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>
-<rect x="175" y="80" width="236.2" height="14" rx="3" fill="#A31F34"/>
-<text x="417.2" y="91.0" fill="#222222" font-size="12" >22,213 (total 1,063,824)</text>
+<rect x="175" y="80" width="202.3" height="14" rx="3" fill="#A31F34"/>
+<text x="383.3" y="91.0" fill="#222222" font-size="12" >23,465 (total 1,064,974)</text>
 <text x="167.0" y="113.0" fill="#4B4B4B" font-size="12" text-anchor="end">Shared by both sexes (37)</text>
 <rect x="175" y="102" width="330.0" height="14" rx="3" fill="#8A8B8C"/>
-<text x="511.0" y="113.0" fill="#222222" font-size="12" >31,031 (total 2,548,975)</text>
+<text x="511.0" y="113.0" fill="#222222" font-size="12" >38,275 (total 3,002,894)</text>
 <text x="167.0" y="135.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male-predominant (31)</text>
-<rect x="175" y="124" width="137.9" height="14" rx="3" fill="#1F5A96"/>
-<text x="318.9" y="135.0" fill="#222222" font-size="12" >12,965 (total 901,072)</text>
+<rect x="175" y="124" width="194.3" height="14" rx="3" fill="#1F5A96"/>
+<text x="375.3" y="135.0" fill="#222222" font-size="12" >22,541 (total 1,183,078)</text>
 <text x="167.0" y="157.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
-<rect x="175" y="146" width="74.5" height="14" rx="3" fill="#1F5A96"/>
-<text x="255.5" y="157.0" fill="#222222" font-size="12" >7,003 (total 84,505)</text>
+<rect x="175" y="146" width="71.7" height="14" rx="3" fill="#1F5A96"/>
+<text x="252.7" y="157.0" fill="#222222" font-size="12" >8,315 (total 90,198)</text>
 <text x="12.0" y="190.0" fill="#222222" font-size="12" font-weight="600">US applications</text>
 <text x="167.0" y="211.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
 <text x="181.0" y="211.0" fill="#222222" font-size="12" >0 (total 17)</text>

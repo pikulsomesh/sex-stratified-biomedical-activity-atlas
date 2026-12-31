@@ -1,6 +1,6 @@
 {
   "snapshot_id": "2026-11",
-  "generated_at": "2026-12-31T07:33:03Z",
+  "generated_at": "2026-12-31T14:58:38Z",
   "status": "ok",
   "source": "cihr",
   "mode": "full",
@@ -33,37 +33,37 @@
     },
     {
       "url": "https://open.canada.ca/data/api/action/package_show?id=49edb1d7-5cb4-4fa7-897c-515d1aad5da3",
-      "retrieved_at": "2026-12-31T07:27:56Z",
+      "retrieved_at": "2026-12-31T14:52:19Z",
       "sha256": "55574838eb60fbbfcba76833e03f7459f6dadede8a20e2fa489555b19b156367",
       "bytes": 51023
     },
     {
       "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/5fd71a96-66e0-463a-a45d-ac768f5fa7c5/download/cihr_investments_investissements_irsc_202122.xlsx",
-      "retrieved_at": "2026-12-31T07:28:18Z",
+      "retrieved_at": "2026-12-31T14:52:41Z",
       "sha256": "26ebf9638d5bb679fed9a2630b28e15a5e8ee4ef895127a58352e804ab62251e",
       "bytes": 11256909
     },
     {
       "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/66aff71a-a637-4810-ad0d-23b956323bc3/download/cihr_investments_investissements_irsc_202223.xlsx",
-      "retrieved_at": "2026-12-31T07:29:15Z",
+      "retrieved_at": "2026-12-31T14:53:51Z",
       "sha256": "df23c313c0d8d22d3f1d61c737f914e807551ec01ab47ee803d9a7e506a9808c",
       "bytes": 11467451
     },
     {
       "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/e712481d-2e86-4c3a-88ef-e047974665f0/download/cihr_investments_investissements_irsc_202324.xlsx",
-      "retrieved_at": "2026-12-31T07:30:15Z",
+      "retrieved_at": "2026-12-31T14:55:05Z",
       "sha256": "69c39b93cd544bafb8519fcec1e0c1e33cd7e582de9a8f1f0bcc3f8f0f234f3c",
       "bytes": 11951499
     },
     {
       "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/b9d0adcd-a898-4e70-9dca-5b96db76ffe3/download/cihr_investments_investissements_irsc_202425.xlsx",
-      "retrieved_at": "2026-12-31T07:31:17Z",
+      "retrieved_at": "2026-12-31T14:56:21Z",
       "sha256": "809f6ee583d76b084fdb3e669d827ee62d471444f8438653c190f8d69c2b43df",
       "bytes": 12514949
     },
     {
       "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/c7b21862-428e-4107-aa32-0b4a41d368cf/download/cihr_investments_investissements_irsc_202526.xlsx",
-      "retrieved_at": "2026-12-31T07:32:20Z",
+      "retrieved_at": "2026-12-31T14:57:40Z",
       "sha256": "7844602b4c3ab129c0bbd03623aee163b1880890b33b5fa1068fd36dac52771f",
       "bytes": 12049168
     }

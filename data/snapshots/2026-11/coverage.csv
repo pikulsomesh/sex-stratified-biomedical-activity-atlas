@@ -1,7 +1,7 @@
 snapshot_id,dimension,source,metric,numerator,denominator,percent,source_url
-2026-11,papers,openalex,condition-paper pairs with a sex term in title or abstract,3790479,17235760,22.0,https://api.openalex.org/works
-2026-11,papers,openalex,condition-paper pairs with a sex-analysis phrase,102250,17235760,0.6,https://api.openalex.org/works
-2026-11,countries,openalex,condition-paper pairs with no affiliation country,3242871,17235760,18.8,https://api.openalex.org/works
+2026-11,papers,openalex,condition-paper pairs with a sex term in title or abstract,4701325,20886215,22.5,https://api.openalex.org/works
+2026-11,papers,openalex,condition-paper pairs with a sex-analysis phrase,138763,20886215,0.7,https://api.openalex.org/works
+2026-11,countries,openalex,condition-paper pairs with no affiliation country,3989068,20886215,19.1,https://api.openalex.org/works
 2026-11,approvals,fda,NDA and BLA approvals mapped to a listed condition,1377,5880,23.4,https://api.fda.gov/drug/label.json
 2026-11,approvals,ema,human medicines mapped to a listed condition,1429,2376,60.1,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
 2026-11,sex,fda,mapped indications that name a sex,104,2076,5.0,https://api.fda.gov/drug/label.json
