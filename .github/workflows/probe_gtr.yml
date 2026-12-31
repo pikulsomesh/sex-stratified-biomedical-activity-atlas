@@ -21,24 +21,15 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code, dict(e.headers), e.read().decode("utf-8", "replace")
           base = "https://gtr.ukri.org"
-          status, _, body = get(base + "/api/v3/awards?query=%22testicular+cancer%22")
-          data = json.loads(body)
-          for key in ("paging", "totals", "common"):
-              print(key, json.dumps(data[key])[:900])
-          print("facets", [list(f)[:4] for f in data["facets"]][:3] if isinstance(data["facets"], list) else list(data["facets"]))
-          print("count", len(data["awardList"]), json.dumps(data["awardList"][0], indent=1)[:2500])
-          _, _, body = get(data["awardList"][0]["awardListItem"]["href"])
-          def shape(v, depth=0):
-              if isinstance(v, dict):
-                  return {k: (shape(x, depth + 1) if depth < 4 else "...") for k, x in v.items()}
-              if isinstance(v, list):
-                  return [shape(v[0], depth + 1)] + (["(%d)" % len(v)]) if v else []
-              return str(v)[:70]
-          print("DETAIL", json.dumps(shape(json.loads(body)), indent=1)[:7000])
-          for extra in ("&size=100", "&pageSize=100", "&s=100", "&page=2&size=50"):
-              st, _, b = get(base + "/api/v3/awards?query=endometriosis" + extra)
-              try:
-                  d = json.loads(b); print(extra, st, len(d["awardList"]), d["paging"])
-              except Exception:
-                  print(extra, st, b[:200])
+          _, _, body = get(base + "/api/v3/awards?query=endometriosis&size=100")
+          items = [i["awardListItem"] for i in json.loads(body)["awardList"]]
+          item = [i for i in items if i.get("grantCategory") == "Research Grant"][0]
+          _, _, body = get(item["href"]); d = json.loads(body)
+          d["projectAdditionalData"] = list(d.get("projectAdditionalData", {}))
+          print(json.dumps(d, indent=1)[:9000])
+          for path in (item["href"] + "/funds", base + "/api/v3/funds/" + item["id"], base + "/api/v3/awards/" + item["id"] + "?include=funds"):
+              st, _, b = get(path); print("TRY", path.split("/api/v3/")[1], st, b[:600] if st == 200 else "")
+          st, h, b = get(base + "/find-research-and-innovation/getting-started-with-the-gtr-api")
+          import re
+          print("DOC", st, sorted(set(re.findall(r"/api/v3/[A-Za-z0-9/{}_.?=&-]+", b)))[:30])
           PY
