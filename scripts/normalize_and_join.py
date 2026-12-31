@@ -32,6 +32,9 @@ EXTRA_NAMES = {
     "venezuela": "VE", "ivory coast": "CI", "england": "GB", "scotland": "GB",
     "wales": "GB", "northern ireland": "GB", "czech republic": "CZ", "turkey": "TR",
     "taiwan": "TW", "the netherlands": "NL", "the gambia": "GM",
+    # Spellings used by NIH RePORTER
+    "burkina": "BF", "bosnia-herzegovina": "BA", "congo dem rep": "CD", "cote d'ivoire": "CI",
+    "palestinian territories": "PS", "tanzania u rep": "TZ",
 }
 
 
