@@ -8,6 +8,7 @@ Titles and notes live in the captions, not in the artwork.
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -154,9 +155,9 @@ def ratio_chart(data: dict):
     measures = data["measures"]
     cell = {(c["measure"], c["definition"], c["burden"]): c for c in data["comparisons"]
             if c["estimator"] == "median"}
-    bar, head, foot = 0.31, 0.3, 0.27
+    bar, head, foot = 0.31, 0.3, 0.36
     block = head + bar * len(measures) + foot
-    figure, axes, write = _page(block * 2 + 0.3)
+    figure, axes, write = _page(block * 2 + 0.42)
     names = [re.sub(r", (FDA|EU|all years|\d{4} to \d{4})$", r",\n\1", m["label"]) for m in measures]
     low_edge, high_edge = 0.045, 80
     for i, definition in enumerate("ABCD"):
@@ -164,10 +165,8 @@ def ratio_chart(data: dict):
         left, width = (1.52, 2.36) if column == 0 else (4.06, 2.36)
         top = line * block
         first = cell[(measures[0]["id"], definition, "main")]
-        # Lower-case panel letters no longer name the definitions A to D, so the heading does.
         _heading(write, 0 if column == 0 else left, top, LETTERS[i],
-                 f"{first['n_female']} female v {first['n_male']} male conditions" if LETTERS[i] == definition
-                 else f"Definition {definition}: {first['n_female']} v {first['n_male']}")
+                 f"Definition {definition}: {first['n_female']} v {first['n_male']}")
         ax = axes(left, top + head, width, bar * len(measures))
         ax.set_xscale("log")
         ax.set_xlim(low_edge, high_edge)
@@ -177,14 +176,15 @@ def ratio_chart(data: dict):
             missing = []
             for burden, offset, color, marker in (("main", -0.17, style.INK, "o"), ("other", 0.17, GRAY, "s")):
                 found = cell[(measure["id"], definition, burden)]
-                if found["high"] is None or found["ratio"] is None:
+                if found["ratio"] is None:
                     missing.append(offset)
                     continue
                 y = row + offset
-                low, high = max(found["low"], low_edge), min(found["high"], high_edge)
+                upper = math.inf if found["high"] is None else found["high"]
+                low, high = max(found["low"], low_edge * 1.08), min(upper, high_edge)
                 ax.plot([low, high], [y, y], color=color, linewidth=1.2, solid_capstyle="butt", zorder=2)
-                for edge, beyond, arrow in ((low_edge, found["low"] < low_edge, "<"),
-                                            (high_edge, found["high"] > high_edge, ">")):
+                for edge, beyond, arrow in ((low_edge * 1.08, found["low"] < low_edge, "<"),
+                                            (high_edge, upper > high_edge, ">")):
                     if beyond:
                         ax.plot([edge], [y], marker=arrow, color=color, markersize=4, clip_on=False, zorder=3)
                 ax.plot([found["ratio"]], [y], marker=marker, color=color,
@@ -202,8 +202,8 @@ def ratio_chart(data: dict):
         for row in range(1, len(measures)):
             ax.axhline(row - 0.5, color=style.ATLAS["gray_bg"], linewidth=0.8, zorder=0)
     foot_top = block * 2
-    write(1.52, foot_top - 0.02, "Female-to-male multiple per unit of burden (log scale)", fontsize=9)
-    marks = axes(1.52, foot_top + 0.16, 4.9, 0.14)
+    write(2.55, foot_top + 0.02, "Female-to-male multiple per unit of burden (log scale)", fontsize=9)
+    marks = axes(1.52, foot_top + 0.2, 4.9, 0.14)
     marks.set_xlim(0, 4.9)
     marks.set_ylim(0, 1)
     marks.set_axis_off()
@@ -217,8 +217,8 @@ def ratio_chart(data: dict):
 def ratio_caption(data: dict) -> str:
     """The takeaway first, then what is drawn. Worded from the numbers, so it cannot drift."""
     own = [c for c in data["comparisons"] if c["burden"] == "main" and c["estimator"] == "median"
-           and c["high"] is not None and c["low"] is not None]
-    apart = sum(c["low"] > 1 or c["high"] < 1 for c in own)
+           and c["ratio"] is not None]
+    apart = sum(c["low"] > 1 or (c["high"] is not None and c["high"] < 1) for c in own)
     lead = ("With each measure divided by its own region’s burden, every median interval includes 1."
             if not apart else
             f"With each measure divided by its own region’s burden, {apart} of {len(own)} median intervals "
@@ -228,7 +228,7 @@ def ratio_caption(data: dict) -> str:
     return (f"{lead} Median female-to-male multiple per unit of burden with its 95% interval, for definitions "
             f"A to D. Circles use the measure’s own burden region and squares the other region ({other}). "
             "Right of the dashed line, the female-linked side has more activity per unit of burden. Arrowheads "
-            "mark intervals that run past the axis. n/e, not estimable, because the interval has no upper limit.")
+            "mark intervals that run past the axis, including those with no upper limit.")
 
 
 if __name__ == "__main__":

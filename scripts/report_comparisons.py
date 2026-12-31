@@ -60,9 +60,10 @@ def table(head, rows):
 def interval(entry):
     """The multiple and its interval. A comparison whose interval has no upper limit
     cannot be read either way."""
-    if entry["high"] is None or entry["ratio"] is None:
+    if entry["ratio"] is None:
         return "n/e"
-    return f"{shown(entry['ratio'])} ({shown(entry['low'])} to {shown(entry['high'])})"
+    high = "∞" if entry["high"] is None else shown(entry["high"])
+    return f"{shown(entry['ratio'])} ({shown(entry['low'])} to {high})"
 
 
 def money_or_count(value, unit):
@@ -92,7 +93,7 @@ def collect(results: Path, without_research: bool) -> dict:
                "n_female": int(r["n_female"]), "n_male": int(r["n_male"]),
                "female": float(r["female"]), "male": float(r["male"])}
               for r in read(results / "raw_totals.csv") if r["metric"] in wanted]
-    main = [c for c in comparisons if c["burden"] == "main" and c["high"] is not None]
+    main = [c for c in comparisons if c["burden"] == "main" and c["ratio"] is not None]
     counts = read(results / "group_counts.csv")[0]
     return {**run, "includes_research": not without_research,
             "definitions": {d: text for d, _, text in DEFS},
@@ -117,19 +118,22 @@ def publication_sentence(d: dict) -> str:
             f"relabelling at that level: {names}.")
 
 
+def includes_one(entry: dict) -> bool:
+    return entry["low"] <= 1 and (entry["high"] is None or entry["high"] >= 1)
+
+
 def finding_sentence(d: dict, main: list[dict], below: int, apart: int) -> str:
     """The headline of the main comparison; publications join it when they read the same way."""
     papers = [c for c in d["comparisons"] if c["measure"] == "papers" and c["burden"] == "main"
-              and c["low"] is not None and c["high"] is not None]
+              and c["ratio"] is not None]
     regions = "US for NIH and FDA, EU for EU medicines" + (", global for publications" if papers else "")
     lead = f"With each measure divided by the burden of its own region ({regions}), "
     if papers and not below and not apart \
-            and all(c["p"] >= 0.05 and c["low"] <= 1 <= c["high"] for c in papers):
-        return (lead + f"none of the {len(main) + len(papers)} median and pooled multiples that can be "
-                "estimated differs from random relabeling at the 5% level, and each of their 95% intervals "
-                "includes 1.")
+            and all(c["p"] >= 0.05 and includes_one(c) for c in papers):
+        return (lead + f"none of the {len(main) + len(papers)} median and pooled multiples differs from "
+                "random relabeling at the 5% level, and each of their 95% intervals includes 1.")
     return (lead + f"{below or 'none'} of the {len(main)} median and pooled multiples for research funding and "
-            "drugs that can be estimated differ from random relabeling at the 5% level, and "
+            "drugs differ from random relabeling at the 5% level, and "
             + ("each of their 95% intervals includes 1." if not apart else f"{apart} of their 95% intervals exclude 1.")
             + publication_sentence(d))
 
@@ -147,9 +151,21 @@ def other_region_sentence(d: dict) -> list[str]:
     names = "; ".join(f"for {labels[m][0].lower()}{labels[m][1:]} under {' and '.join(x)}"
                       for m, x in by_measure.items())
     passed = [c for c in found if c["p"] < 0.05]
-    return ["", f"With the other burden region, some median intervals exclude 1: {names}. "
-            + ("None of these differs from random relabeling." if not passed
+    words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
+    number_ = words[len(found)] if len(found) < len(words) else str(len(found))
+    count = "One of these intervals excludes" if len(found) == 1 else f"{number_} of these intervals exclude"
+    return ["", f"{count} 1: {names}. "
+            + ("None of these multiples differs from random relabeling." if not passed
                else f"{len(passed)} of them differ from random relabeling at the 5% level.")]
+
+
+def broadest_sentence(d: dict, cell: dict) -> str:
+    """The range of the medians under the broadest definition."""
+    found = sorted((cell[(m["id"], "D", "main", "median")]["ratio"], m["label"]) for m in d["measures"]
+                   if cell[(m["id"], "D", "main", "median")]["ratio"] is not None)
+    name = lambda label: label if label[:2].isupper() else label[0].lower() + label[1:]
+    return (f"Under the broadest definition (D), the medians run from {shown(found[0][0])} for "
+            f"{name(found[0][1])} to {shown(found[-1][0])} for {name(found[-1][1])}.")
 
 
 def direction_sentence(d: dict, total: dict) -> str:
@@ -170,7 +186,8 @@ def direction_sentence(d: dict, total: dict) -> str:
                 text += f", equal on {words[equal]}"
             said[text + f" and smaller on {words[lower]}"].append(x)
     parts = [f"under {' and '.join(letters)} {text}" for text, letters in said.items()]
-    return ("Which side has the larger total before dividing by burden depends on the definition: "
+    return ("Which side has the larger total before dividing by burden, counting conditions without a burden estimate, "
+            "depends on the definition: "
             + "; ".join(parts) + ".")
 
 
@@ -185,34 +202,34 @@ def paper_section(d: dict, results: Path) -> str:
     rows = lambda burden: [[m["label"]] + [interval(cell[(m["id"], x, burden, "median")]) for x in letters]
                            for m in d["measures"]]
     main = [c for c in d["comparisons"] if c["burden"] == "main" and c["measure"] != "papers"
-            and c["low"] is not None and c["high"] is not None]
+            and c["ratio"] is not None]
     below = sum(c["p"] < 0.05 for c in main)
-    apart = sum(c["low"] > 1 or c["high"] < 1 for c in main)
+    apart = sum(not includes_one(c) for c in main)
     link = {(x["x"], x["y"]): x for x in read(results / "activity_links.csv")}[("nih_usd", "fda")]
     note = ("Columns give the definition and the number of female-side and male-side conditions. "
-            "n/e: not estimable, because the interval has no upper limit.")
+            "The symbol ∞ means that the interval has no upper end, because in some resamples the male side has no activity.")
     if not apart:
         note += " Pooled multiples lead to the same reading and are published with the data."
     md = [
         "### 4.7 Female-linked and male-linked conditions relative to burden", "",
-        finding_sentence(d, main, below, apart)
-        + " The intervals are wide, so these results do not show that the two sides are equal.", "",
+        finding_sentence(d, main, below, apart), "",
         f'![{figures.ratio_caption(d)}](figures/multiples.svg "{FIGURE_NAME}")', "",
-        "Median female-to-male multiple per unit of burden (95% interval):", "",
+        "The intervals are wide, so these results do not show that the two sides are equal.", "",
+        broadest_sentence(d, cell), "",
     ]
     md += table(head, rows("main"))
     md += ["", note, "",
-           "The same medians using the other burden region (global in place of US and EU"
-           + (", US in place of global):" if d["includes_research"] else "):"), ""]
+           "Using the other burden region (global in place of US and EU"
+           + (", and US in place of global)" if d["includes_research"] else ")") + " moves some medians up and "
+           "others down.", ""]
     md += table(head, rows("other"))
     md += other_region_sentence(d)
-    md += ["", direction_sentence(d, total), "",
-           "Totals before dividing by burden (female side / male side), including conditions without a burden estimate:", ""]
+    md += ["", direction_sentence(d, total), ""]
     md += table(head[:1] + letters, [["Conditions"] + [
         f"{total[(first, x)]['n_female']} / {total[(first, x)]['n_male']}" for x in letters]] + [[m["label"]] + [
         f"{money_or_count(total[(m['id'], x)]['female'], m['unit'])} / "
         f"{money_or_count(total[(m['id'], x)]['male'], m['unit'])}" for x in letters] for m in d["measures"]])
-    md += ["", f"Across {link['conditions']} conditions, those with more NIH funding also tend to have more FDA "
+    md += ["", f"Across the {link['conditions']} conditions with a US burden estimate above zero, those with more NIH funding also tend to have more FDA "
            f"applications (rank correlation "
            f"{float(link['spearman_raw']):.2f}, where 1 means the same ordering). This is an association and does not "
            "show that funding determines approvals.", ""]

@@ -112,7 +112,9 @@ def funders(grants, nested) -> list[str]:
                      cell(total(rows, "grant_count")),
                      billions(total(rows, "annual_awarded_usd")) if nih else "not applicable",
                      "not applicable" if nih else billions(total(rows, "commitment_usd"))])
+    most = max(body, key=lambda row: int(row[2].replace(",", "")) if row[2] not in ("n/c", "") else 0)[0]
     return [f"### 4.3 Grants by source and type of funder, {WINDOW[0]} to {WINDOW[1]}",
+            f"{most} has the most grant-years of any source.",
             table(["Source", "Type of funder", "Grant-years", "NIH annual awards, US$ billions",
                    "Multi-year commitments, US$ billions"], body),
             "NIH reports the money awarded in each fiscal year and the other sources report whole "
@@ -200,9 +202,8 @@ def sensitivity(summary, measures, nested) -> list[str]:
             body.append([f"{cutoff}: {group}", len(ids)] + [
                 median_text(statistics.median(measures[n][i] for i in ids)) if ids else "n/c"
                 for n in shown])
-    return ["Group medians depend on where the cutoff is set"
-            + (" and on whose rates are used" if has_us else "")
-            + f". Medians per condition, {WINDOW[0]} to {WINDOW[1]}:",
+    return ["The order of the categories depends on the cutoff"
+            + (" and on whether global or US rates are used." if has_us else "."),
             table(["Cutoff and category", "Conditions"] + [f"{n}, median" for n in shown], body)]
 
 
@@ -229,7 +230,7 @@ def leading_categories(panels: dict) -> list[str]:
              "Female-predominant": "female-predominant conditions", "Male-predominant": "male-predominant conditions",
              "Shared by both sexes": "conditions shared by both sexes"}
     top = words[high.pop()]
-    return [f"{top[0].upper()}{top[1:]} have the highest median {' and '.join(n.lower() for n in names)}, "
+    return [f"At the 1.5 cutoff, {top} have the highest median {' and '.join(n.lower() for n in names)}, "
             f"and {words[low.pop()]} the lowest."]
 
 
@@ -283,14 +284,13 @@ def results(month: str, folder: Path, figures: Path) -> str:
     out = ["### 4.1 Records in the atlas"]
     day = collected_on(sources)
     out.append((f"Data were collected {day}" if day else "Data are those")
-               + f" (snapshot {month}, a dated monthly copy). Tables marked {WINDOW[0]} to "
+               + f" (snapshot {month}, a monthly copy named for the last complete month). Tables marked {WINDOW[0]} to "
                  f"{WINDOW[1]} use only complete years that every dated source covers.")
     out.append(table(["Source", "Rows collected", "Years covered"], [
         [SOURCE_NAME.get(s["source"], s["source"]),
          "counts only" if s["source"] == "openalex" else cell(s["records"]), span.get(s["source"], "n/c")]
         for s in sources if s["status"] in ("collected", "partial")]))
-    out.append("Rows are counted as collected, before exclusions; the 360Giving figure includes "
-               "the COVID-19 grants left out of totals.")
+    out.append("Rows are counted as collected, before exclusions.")
 
     out.append(f"### 4.2 Activity by category of condition, {WINDOW[0]} to {WINDOW[1]}")
     body = []
@@ -309,17 +309,20 @@ def results(month: str, folder: Path, figures: Path) -> str:
         body.append(row)
     leading = leading_categories(panels)
     out += leading
-    out.append("Each cell gives the category total, with the median per condition in brackets. "
-               "Totals add condition-record pairs, so a few large conditions can dominate a "
-               "category.")
-    out.append(table(["Category of condition", "Conditions", *measures], body))
     if panels:
         title = f"Median records per condition, by category, {WINDOW[0]} to {WINDOW[1]}"
         style.save(group_chart(list(panels.items())), figures / "sex_groups.svg")
-        caption = " ".join([*leading, f"{title}. Each bar is the median; its label gives the median and, in "
+        takeaway = [t.replace("At the 1.5 cutoff, conditions shared by both sexes have the highest median publications "
+                              "and grant-years, and conditions of male anatomy the lowest.",
+                              "Shared conditions lead on median publications and grant-years at the 1.5 cutoff.")
+                    for t in leading]
+        caption = " ".join([*takeaway, f"{title}. Each bar is the median; its label gives the median and, in "
                             "parentheses, the category total. The number after a category is its number of "
                             "conditions. Each panel has its own scale.", note])
         out.append(f'![{caption}](figures/sex_groups.svg "{title}")')
+    out.append("Category totals are shown with the median per condition in parentheses; a few large conditions "
+               "can dominate a total.")
+    out.append(table(["Category of condition", "Conditions", *measures], body))
     out += sensitivity(summary, measures, nested)
 
     out += funders(grants, nested)
@@ -360,8 +363,9 @@ def results(month: str, folder: Path, figures: Path) -> str:
         out.append(f"**{title}.**")
         out.append(table(["Country", unit, "Percent of pairs"],
                          [[name, cell(n), percent(n, whole)] for name, n in shown]))
-        out.append("A record counts once for each country it lists, so percentages can add to "
-                   "more than 100." + (" Years differ by funder." if grant else ""))
+        out.append("As in the publication table, percentages can add to more than 100. Years differ by funder, "
+                   "and the shares reflect the funders collected, not world research funding." if grant else
+                   "A record counts once for each country it lists, so percentages can add to more than 100.")
         if grant:
             out += no_recipient_note(coverage)
         placed = {code: n for code, n in counter.items() if len(code) == 2 and code != "EU"}
@@ -369,8 +373,8 @@ def results(month: str, folder: Path, figures: Path) -> str:
         lead = country_name(max((c for c in placed), key=lambda c: (placed[c], c)))
         lead = f"The {lead}" if lead.startswith("United ") else lead
         white = "none in the funders collected" if grant else "none found"
-        caption = (f"{lead} has the most {unit.lower()}. {title}, by country; a record counts once for each "
-                   f"country it lists. White means {white}; gray shapes have no country code. Not adjusted "
+        caption = (f"{lead} has the most {unit.lower()}. {title}, by country. "
+                   f"White means {white}; gray shapes have no country code. Not adjusted "
                    f"for population. k, thousand; M, million. Map: Natural Earth. {note}")
         out.append(f'![{caption}](figures/{slug}_map.svg "{title}, world map")')
 

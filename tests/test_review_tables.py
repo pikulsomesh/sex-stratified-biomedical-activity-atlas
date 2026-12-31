@@ -102,7 +102,7 @@ def test_comparison_figure_draws_every_estimate_and_words_its_takeaway():
     data = fs.comparison_data()
     figure = fs.ratio_chart(data)
     medians = [c for c in data["comparisons"] if c["estimator"] == "median"]
-    shown = sum(c["high"] is not None and c["ratio"] is not None for c in medians)
+    shown = sum(c["ratio"] is not None for c in medians)
     points = sum(line.get_marker() in ("o", "s") for axes in figure.axes[:4] for line in axes.lines)
     assert len(figure.axes) == 5 and points == shown
     assert fs.ratio_caption(data).startswith("With each measure divided by its own region")

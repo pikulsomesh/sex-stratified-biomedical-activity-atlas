@@ -367,7 +367,7 @@
     const rows = (burden, estimator) => d.measures.map((m) => [m.label, ...defs.map((x) => {
       const c = find(m.id, x, burden, estimator);
       const sides = `${c.n_female} and ${c.n_male} conditions`;
-      return c.high === null || c.ratio === null ? `too uncertain to compare (${sides})` : `${fmt(c.ratio)} (${fmt(c.low)} to ${fmt(c.high)}); ${sides}`;
+      return c.ratio === null ? `too uncertain to compare (${sides})` : `${fmt(c.ratio)} (${fmt(c.low)} to ${fmt(c.high)}); ${sides}`;
     })]);
     const amount = (v, unit) => (unit === "US dollars" ? `$${(v / 1e9).toFixed(2)} billion` : Math.round(v).toLocaleString("en-US"));
     const sizes = ["Conditions (female / male)", ...defs.map((x) => {
@@ -386,7 +386,7 @@
     const paper = `${A.REPO}/blob/main/paper/manuscript.md`;
     return [
       ...title,
-      el("p", null, `Of ${d.tests} median and pooled comparisons with a limited interval, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. An interval that includes 1 means the two sides cannot be told apart; it does not show that they are equal.`),
+      el("p", null, `Of ${d.tests} median and pooled comparisons, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. An interval that includes 1 means the two sides cannot be told apart; it does not show that they are equal.`),
       research ? null : el("p", { class: "small" }, "Research publications are not compared yet: their counts are due to be collected again with the current term lists."),
       panel("Female figure as a multiple of the male figure, per burden", "compare-median",
         `Snapshot ${d.snapshot}. Median condition of each side, with a 95% bootstrap interval. Below 1 means less on the female side. Burden is disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) from the World Health Organization: US figures for NIH and FDA, EU figures for EU medicines${research ? ", global for papers" : ""}.`,
