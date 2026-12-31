@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "data/snapshots/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "data/snapshots/**", "config/**", "scripts/fetch_burden.py", "scripts/add_burden_to_site.py", "scripts/sex_mapping.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,8 +39,10 @@ jobs:
       # repository. If WHO cannot be read, the site deploys with grant records alone.
       - name: Add WHO burden figures to the site
         run: |
-          if pip install -r requirements.txt \
-             && python scripts/fetch_burden.py --out /tmp/who --raw /tmp/who-raw \
+          pip install -r requirements.txt
+          # Condition-to-sex labels, with any corrections, and WHO rate ratios for the table.
+          python scripts/sex_mapping.py --site _site
+          if python scripts/fetch_burden.py --out /tmp/who --raw /tmp/who-raw \
              && python scripts/add_burden_to_site.py /tmp/who _site/data; then
             echo "WHO figures added"
           else

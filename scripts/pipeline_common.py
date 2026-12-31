@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+import sex_mapping
+
 ROOT = Path(__file__).resolve().parent.parent
 
 BUCKETS = ["female_predominant_or_specific", "male_predominant_or_specific",
@@ -44,7 +46,8 @@ def read_json(path: Path) -> dict:
 
 def load_conditions(root: Path = ROOT) -> list[dict]:
     data = read_json(root / "config" / "conditions_top100.json")
-    return data["conditions"] if isinstance(data, dict) else data
+    conditions = data["conditions"] if isinstance(data, dict) else data
+    return sex_mapping.apply(conditions, sex_mapping.read_mapping(root))
 
 
 def number(value) -> float:

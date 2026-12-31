@@ -148,6 +148,7 @@ jobs:
           python scripts/render_paper.py --month "$MONTH"
           # Release year, checksum and terms page only; the figures are fetched by pages.yml.
           python scripts/who_release.py --month "$MONTH" --flag /tmp/who_flag.md
+          python scripts/sex_mapping.py --check --flag /tmp/who_flag.md
       - name: Validate schemas, drift and repository checks
         run: |
           python scripts/check_drift.py --month "$MONTH"
