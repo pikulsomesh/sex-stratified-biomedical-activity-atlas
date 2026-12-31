@@ -10,6 +10,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -158,6 +159,24 @@ class Client:
 
 # --- taxonomy -----------------------------------------------------------------
 
+# Curated wordings per condition, shared by every collector.
+TERM_LISTS = Path(__file__).resolve().parent.parent / "config" / "condition_terms.json"
+_term_lists: dict | None = None
+
+
+def term_lists() -> dict:
+    """{condition id: {include, drop, abbreviations, exclude, always, openalex_*}}."""
+    global _term_lists
+    if _term_lists is None:
+        data = json.loads(TERM_LISTS.read_text(encoding="utf-8")) if TERM_LISTS.is_file() else {}
+        _term_lists = data.get("conditions", {})
+    return _term_lists
+
+
+def lists_for(condition: dict) -> dict:
+    return term_lists().get(condition.get("id"), {})
+
+
 def load_conditions(path: Path, offset: int = 0, limit: int | None = None) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict):
@@ -176,6 +195,10 @@ def load_conditions(path: Path, offset: int = 0, limit: int | None = None) -> li
         out.append(row)
     if not out:
         raise ValueError(f"no conditions in {path}")
+    for row in out:  # a parent row also counts the rows listed under it
+        parts = [child for child in out if child.get("parent_id") == row["id"]]
+        if parts:
+            row["parts"] = parts
     return out[offset: offset + limit if limit else None]
 
 
@@ -194,38 +217,116 @@ def split_parenthetical(name: str) -> list[str]:
     return [f"{before} {after}".strip(), f"{inside} {after}".strip()]
 
 
+# "cancer of the uterine" would match "cancer of the uterine cervix".
+ADJECTIVE_SITES = {
+    "biliary", "bronchial", "cervical", "colonic", "colorectal", "endometrial", "esophageal",
+    "gastric", "hepatic", "laryngeal", "mammary", "oesophageal", "oral", "ovarian",
+    "pancreatic", "penile", "pharyngeal", "prostatic", "rectal", "renal", "testicular",
+    "urothelial", "uterine", "vulvar",
+}
+
+
 def cancer_wordings(term: str) -> list[str]:
     """Other ways to write "<site> cancer", in the style of MeSH neoplasm headings."""
     if not term.lower().endswith(" cancer"):
         return []
     site = term[:-len(" cancer")]
-    return [f"{site} carcinoma", f"{site} neoplasm", f"cancer of the {site}"]
+    out = [f"{site} carcinoma", f"{site} neoplasm"]
+    if site.split()[-1].lower() not in ADJECTIVE_SITES:
+        out.append(f"cancer of the {site}")
+    return out
 
 
-def condition_terms(condition: dict, max_terms: int = 24, expand: bool = True) -> list[str]:
-    """Name and synonyms first, then added cancer wordings, de-duplicated. Very short
-    abbreviations are dropped because they collide with unrelated words ("MS", "ALL")."""
+def condition_terms(condition: dict, max_terms: int = 60, expand: bool = True) -> list[str]:
+    """What to search for: name, synonyms and curated phrases first, then (unless
+    expand is False) added cancer wordings, de-duplicated. Very short abbreviations
+    are dropped unless the term list allows them ("MS", "ALL" collide)."""
+    lists = lists_for(condition)
+    dropped = {clean_term(t).lower() for t in lists.get("drop", [])}
     base = [*split_parenthetical(condition["name"]), *condition.get("synonyms", [])]
+    base = [t for t in base if clean_term(t).lower() not in dropped]
+    allowed = lists.get("abbreviations", [])
+    curated = [*lists.get("include", []), *lists.get("always", [])]
+    for part in condition.get("parts", []):
+        base += condition_terms(part, max_terms, expand=False)
     extra = []
     if expand and condition.get("is_cancer"):
-        extra = [w for term in base for w in cancer_wordings(clean_term(term))]
+        extra = [w for term in [*base, *curated] if term.lower().endswith(" cancer")
+                 for w in cancer_wordings(clean_term(term))]
     seen, out = set(), []
-    for raw in [*base, *extra]:
+    for raw in [*base, *allowed, *curated, *extra]:
         term = clean_term(raw)
         key = term.lower()
-        if not term or key in seen or (len(term) <= 4 and term.isupper()):
+        short = len(term) <= 4 and term.isupper() and raw not in allowed
+        if not term or key in seen or key in dropped or short:
             continue
         seen.add(key)
         out.append(term)
     return out[:max_terms]
 
 
+def normalise(text: str) -> str:
+    """Drop accents, possessives and typographic dashes: "Sjögren’s" -> "Sjogren"."""
+    text = unicodedata.normalize("NFKD", text or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = re.sub("[\u2018\u2019\u02bc\u00b4]", "'", text)
+    text = re.sub("[\u2010-\u2015\u2212]", "-", text)
+    text = re.sub(r"[()\[\]]", " ", text)  # "tension (or muscle contraction) headache"
+    text = re.sub(r"(?<=\w)'s(?![A-Za-z])", "", text)
+    return re.sub(r"(?<=s)'(?![A-Za-z])", "", text)
+
+
+SINGULAR = re.compile(r"(?i)\b(disorder|disease|fibroid|infection|complication|condition)s$")
+
+
+def _phrase(term: str) -> str:
+    """One term as a pattern: space or hyphen between words, plural "s" optional."""
+    term = SINGULAR.sub(r"\1", normalise(term))
+    body = r"[\s\-]+".join(map(re.escape, re.split(r"[\s\-]+", term)))
+    if term.lower().endswith("anomalies"):
+        return body[:-3] + "(?:y|ies)"
+    return body + "s?"
+
+
+def _compile(terms: list[str], flags: int = re.I, block_non: bool = True) -> re.Pattern:
+    alternatives = "|".join(_phrase(t) for t in sorted(terms, key=len, reverse=True))
+    # "non-Hodgkin lymphoma" is not Hodgkin lymphoma.
+    non = r"(?<![Nn][Oo][Nn][\s\-])" if block_non else ""
+    return re.compile(rf"{non}(?<![A-Za-z0-9])(?:{alternatives})(?![A-Za-z0-9])", flags)
+
+
 def term_regex(terms: list[str]) -> re.Pattern:
-    """Whole-word match that also accepts a plural "s" ("breast neoplasms")."""
-    alternatives = "|".join(
-        r"[\s\-]+".join(map(re.escape, re.split(r"[\s\-]+", t)))
-        for t in sorted(terms, key=len, reverse=True))
-    return re.compile(rf"(?<![A-Za-z0-9])(?:{alternatives})s?(?![A-Za-z0-9])", re.I)
+    """Whole-word match for a plain list of terms. Use condition_matcher for
+    conditions: it also applies the term lists."""
+    return _compile(terms)
+
+
+class Matcher:
+    """search(text) like a compiled pattern, with one condition's term lists."""
+
+    def __init__(self, condition: dict):
+        lists = lists_for(condition)
+        short = set(lists.get("abbreviations", []))
+        words = [t for t in condition_terms(condition) if t not in short]
+        always = lists.get("always", [])
+        exclude = lists.get("exclude", [])
+        self.words = _compile(words) if words else None
+        self.abbreviations = _compile(sorted(short), 0) if short else None
+        self.always = _compile(always, block_non=False) if always else None
+        self.exclude = _compile(exclude, block_non=False) if exclude else None
+
+    def search(self, text: str):
+        text = normalise(text)
+        if self.always and (found := self.always.search(text)):
+            return found
+        if self.exclude:  # hide look-alikes before matching
+            text = self.exclude.sub(lambda m: "#" * len(m.group(0)), text)
+        return ((self.words.search(text) if self.words else None)
+                or (self.abbreviations.search(text) if self.abbreviations else None))
+
+
+def condition_matcher(condition: dict) -> Matcher:
+    return Matcher(condition)
 
 
 # --- indication text ----------------------------------------------------------
@@ -233,7 +334,12 @@ def term_regex(terms: list[str]) -> re.Pattern:
 NEGATION = re.compile(
     r"\bnot\s+(?:been\s+)?(?:indicated|recommended|approved|intended|established|for\s+use)\b"
     r"|\bshould\s+not\b|\bcontraindicated\b|\blimitations?\s+of\s+use\b"
-    r"|\bis\s+not\s+effective\b|\bdo\s+not\s+use\b", re.I)
+    r"|\bis\s+not\s+effective\b|\bdo\s+not\s+use\b"
+    r"|\bnot\s+(?:been\s+)?(?:shown|demonstrated|found|proven)\s+(?:to\s+be\s+)?(?:effective|safe)\b"
+    r"|\bnot\s+for\s+the\s+(?:treatment|relief|management|prevention)\b"
+    r"|\bno\s+(?:proven\s+)?(?:benefit|efficacy)\b", re.I)
+# A negation applies to its own clause, not to the whole sentence.
+CLAUSE_BREAK = re.compile(r",?\s*\b(?:but|however|although|though|whereas)\b", re.I)
 FEMALE = re.compile(r"\b(?:women|woman|females?|girls?)\b", re.I)
 MALE = re.compile(r"\b(?:men|man|males?|boys?)\b", re.I)
 BOTH_SEXES = re.compile(r"\bboth\s+(?:sexes|genders)\b", re.I)
@@ -248,7 +354,8 @@ def analyse_indication(text: str, pattern: re.Pattern) -> dict | None:
     hits = [s for s in split_sentences(text) if pattern.search(s)]
     if not hits:
         return None
-    positive = [s for s in hits if not NEGATION.search(s)]
+    positive = [clause for s in hits for clause in CLAUSE_BREAK.split(s)
+                if pattern.search(clause) and not NEGATION.search(clause)]
     scope = " ".join(positive or hits)
     return {
         "matched_term": pattern.search(scope).group(0).lower(),

@@ -58,14 +58,35 @@ def build_query(condition: dict, variant: str) -> tuple[str, list[str]]:
         terms = common.condition_terms(condition)
     names = {**VARIANTS, **SENSITIVITY_VARIANTS}[variant]
     extra = "".join(f" AND {SEX_QUERIES[name]}" for name in names)
-    budget = MAX_QUERY_CHARS - len(extra) - 2
+    # OpenAlex cannot mask a phrase: broad terms are searched as (broad NOT look-alikes),
+    # specific ones as they are.
+    lists = common.lists_for(condition) if variant != "name_only" else {}
+    excluded = [common.clean_term(t) for t in lists.get("openalex_exclude", [])]
+    broad = {t.lower() for t in lists.get("openalex_broad", [])} if excluded else set()
+
+    def assemble(chosen):
+        plain = [t for t in chosen if t.lower() not in broad]
+        narrowed = [t for t in chosen if t.lower() in broad]
+        parts = [any_of(plain)] if plain else []
+        if narrowed:
+            parts.append(f"(({any_of(narrowed)}) NOT ({any_of(excluded)}))")
+        return "(" + " OR ".join(parts) + ")" + extra
+
     used = []
     for term in terms:
-        candidate = " OR ".join(f'"{t}"' for t in [*used, term])
-        if used and len(candidate) > budget:
+        if used and len(assemble([*used, term])) > MAX_QUERY_CHARS:
             break
         used.append(term)
-    return "(" + " OR ".join(f'"{t}"' for t in used) + ")" + extra, used
+    return assemble(used), used
+
+
+def any_of(terms: list[str]) -> str:
+    return " OR ".join(f'"{t}"' for t in terms)
+
+
+def year_filter(condition: dict, base: str) -> str:
+    extra = common.lists_for(condition).get("openalex_filter")
+    return f"{base},{extra}" if extra else base
 
 
 def query_url(search: str, filters: str, group_by: str | None, cursor: str | None = None) -> str:
@@ -125,7 +146,7 @@ class Collector:
     def full(self, condition: dict, from_year: int, to_year: int) -> list[dict]:
         cid, rows = condition["id"], []
         window = (f"{from_year}-01-01", f"{to_year}-12-31")
-        filters = f"publication_year:{from_year}-{to_year}"
+        filters = year_filter(condition, f"publication_year:{from_year}-{to_year}")
         for variant in VARIANTS:
             search, _ = build_query(condition, variant)
             total, year_rows, url = self.grouped(
@@ -146,7 +167,8 @@ class Collector:
         for variant in SENSITIVITY_VARIANTS:
             search, _ = build_query(condition, variant)
             data, record = self.client.get_json(
-                query_url(search, f"publication_year:{from_year}-{to_year}", None))
+                query_url(search, year_filter(
+                    condition, f"publication_year:{from_year}-{to_year}"), None))
             rows.append(self.row(cid, variant, "total", "all", "", data["meta"]["count"],
                                  window, record["url"]))
         return rows
@@ -154,7 +176,8 @@ class Collector:
     def incremental(self, condition: dict, month: str, lookback: int) -> list[dict]:
         cid, rows = condition["id"], []
         for label, first, last in common.month_window(month, lookback):
-            filters = f"from_publication_date:{first},to_publication_date:{last}"
+            filters = year_filter(
+                condition, f"from_publication_date:{first},to_publication_date:{last}")
             for variant in VARIANTS:
                 search, _ = build_query(condition, variant)
                 if variant == "condition_only":

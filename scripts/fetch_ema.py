@@ -58,13 +58,16 @@ def parse_payload(payload) -> tuple[list[dict], dict]:
 
 def mesh_names(value) -> set[str]:
     parts = value if isinstance(value, list) else str(value or "").split(";")
-    return {common.clean_term(p).lower() for p in parts if p and p.strip()}
+    names = [p.strip() for p in parts if p and p.strip()]
+    # MeSH writes "Lupus Erythematosus, Systemic"; also try it the other way round.
+    names += [" ".join(reversed(n.split(", "))) for n in names if ", " in n]
+    return {common.normalise(common.clean_term(n)).lower() for n in names}
 
 
 def rows_for(condition: dict, records: list[dict], snapshot_id: str) -> list[dict]:
     terms = common.condition_terms(condition)
-    pattern = common.term_regex(terms)
-    wanted = {t.lower() for t in terms}
+    pattern = common.condition_matcher(condition)
+    wanted = {common.normalise(t).lower() for t in terms}
     rows = []
     for record in records:
         if str(record.get("category", "")).strip().lower() != "human":

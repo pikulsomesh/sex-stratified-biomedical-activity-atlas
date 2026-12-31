@@ -1,0 +1,2053 @@
+{
+ "schema_version": "1.0",
+ "how_to_use": "atlas_common.condition_terms (search terms) and atlas_common.condition_matcher (local matching). Keys: include, drop, abbreviations (case-sensitive), exclude, always, openalex_broad, openalex_exclude, openalex_filter, note.",
+ "conditions": {
+  "lip-oral-cavity-cancer": {
+   "include": [
+    "oral cavity cancer",
+    "lip cancer",
+    "tongue cancer",
+    "oral squamous cell carcinoma",
+    "oral cavity squamous cell carcinoma",
+    "tongue squamous cell carcinoma",
+    "squamous cell carcinoma of the oral cavity",
+    "carcinoma of the oral cavity",
+    "oral and oropharyngeal cancer",
+    "oral and pharyngeal cancer",
+    "buccal mucosa cancer"
+   ],
+   "exclude": [
+    "oral cancer drug",
+    "oral cancer medication",
+    "oral cancer medicine",
+    "oral cancer pill",
+    "oral cancer chemotherapy",
+    "base of tongue cancer"
+   ],
+   "note": "The full name is rarely written, so its parts and the squamous cell wordings were added. 'Oral cancer drugs' (medicines taken by mouth) are excluded. 'Head and neck cancer' is a broader family and was left out."
+  },
+  "nasopharyngeal-cancer": {
+   "include": [
+    "carcinoma of the nasopharynx",
+    "nasopharyngeal squamous cell carcinoma"
+   ],
+   "note": "'Nasopharyngeal carcinoma' is already added automatically; the 'of the' and squamous wordings were added. NPC was not used (also Niemann-Pick type C)."
+  },
+  "other-pharyngeal-cancer": {
+   "include": [
+    "pharyngeal cancer",
+    "oropharynx cancer",
+    "hypopharynx cancer",
+    "oropharyngeal squamous cell carcinoma",
+    "hypopharyngeal squamous cell carcinoma",
+    "carcinoma of the oropharynx",
+    "carcinoma of the hypopharynx",
+    "tonsil cancer",
+    "tonsillar cancer",
+    "base of tongue cancer",
+    "oropharyngeal and other head and neck cancer"
+   ],
+   "abbreviations": [
+    "OPSCC"
+   ],
+   "exclude": [
+    "naso-pharyngeal cancer",
+    "naso-pharyngeal carcinoma",
+    "naso-pharyngeal neoplasm"
+   ],
+   "note": "Added sub-sites and squamous wordings, and the HPV vaccine label wording. 'Naso-pharyngeal' is excluded because it belongs to another condition; 'head and neck cancer' alone is too broad."
+  },
+  "esophageal-cancer": {
+   "include": [
+    "esophagus cancer",
+    "esophageal squamous cell carcinoma",
+    "oesophageal squamous cell carcinoma",
+    "esophageal adenocarcinoma",
+    "oesophageal adenocarcinoma",
+    "carcinoma of the esophagus",
+    "carcinoma of the oesophagus",
+    "adenocarcinoma of the esophagus",
+    "esophageal or gastroesophageal junction",
+    "oesophageal or gastro-oesophageal junction"
+   ],
+   "note": "Added the two main histologies in both spellings and the checkpoint-inhibitor label wording 'esophageal or gastroesophageal junction (GEJ) carcinoma'. ESCC was not used (also epidural spinal cord compression)."
+  },
+  "stomach-cancer": {
+   "include": [
+    "gastric adenocarcinoma",
+    "adenocarcinoma of the stomach",
+    "carcinoma of the stomach",
+    "gastric or gastroesophageal junction",
+    "gastric or gastro-oesophageal junction",
+    "gastric and gastroesophageal junction",
+    "gastroesophageal junction adenocarcinoma",
+    "gastro-oesophageal junction adenocarcinoma",
+    "gastroesophageal junction cancer",
+    "gastric cardia cancer"
+   ],
+   "note": "Labels write 'gastric or gastroesophageal junction adenocarcinoma', which the old terms missed. Junction tumours are included because ICD-10 codes them to stomach (C16.0)."
+  },
+  "colorectal-cancer": {
+   "include": [
+    "colorectal adenocarcinoma",
+    "colon adenocarcinoma",
+    "colonic cancer",
+    "rectum cancer",
+    "adenocarcinoma of the colon",
+    "carcinoma of the colon",
+    "carcinoma of the rectum",
+    "colorectal tumor",
+    "colorectal tumour"
+   ],
+   "abbreviations": [
+    "mCRC"
+   ],
+   "exclude": [
+    "small bowel cancer",
+    "small bowel carcinoma",
+    "small bowel neoplasm"
+   ],
+   "note": "Added adenocarcinoma and 'of the colon/rectum' wordings. Small bowel cancer is excluded because 'bowel cancer' sits inside it. CRC was not used (many other meanings); mCRC is safe."
+  },
+  "liver-cancer": {
+   "include": [
+    "hepatic cancer",
+    "hepatocellular cancer",
+    "liver cell carcinoma",
+    "carcinoma of the liver",
+    "hepatoblastoma"
+   ],
+   "exclude": [
+    "cancer of the hepatic flexure"
+   ],
+   "note": "Added the hepatic and 'of the liver' wordings and hepatoblastoma. 'Hepatoma' (mostly HepG2 cell-line work), 'liver tumor' (often metastases) and HCC (also risk-adjustment categories) were left out."
+  },
+  "pancreatic-cancer": {
+   "include": [
+    "pancreatic adenocarcinoma",
+    "pancreatic ductal adenocarcinoma",
+    "adenocarcinoma of the pancreas",
+    "carcinoma of the pancreas",
+    "pancreatic tumor",
+    "pancreatic tumour"
+   ],
+   "abbreviations": [
+    "PDAC"
+   ],
+   "note": "Labels say 'adenocarcinoma of the pancreas', which was missed. Pancreatic neuroendocrine tumours were not added because they are usually treated as a separate disease."
+  },
+  "lung-cancer": {
+   "include": [
+    "lung adenocarcinoma",
+    "lung squamous cell carcinoma",
+    "carcinoma of the lung",
+    "adenocarcinoma of the lung",
+    "bronchogenic carcinoma",
+    "bronchial carcinoma",
+    "tracheal cancer",
+    "pulmonary adenocarcinoma",
+    "lung tumor",
+    "lung tumour"
+   ],
+   "abbreviations": [
+    "NSCLC",
+    "SCLC"
+   ],
+   "note": "'Non-small cell lung cancer' already matches through 'lung cancer'; added histology and 'of the lung' wordings and the safe abbreviations NSCLC and SCLC."
+  },
+  "melanoma-skin": {
+   "include": [
+    "melanoma",
+    "skin melanoma",
+    "cutaneous malignant melanoma",
+    "melanoma of the skin",
+    "metastatic melanoma",
+    "advanced melanoma",
+    "malignant melanoma",
+    "patients with melanoma",
+    "melanoma patients"
+   ],
+   "exclude": [
+    "non-melanoma",
+    "uveal melanoma",
+    "ocular melanoma",
+    "choroidal melanoma",
+    "intraocular melanoma",
+    "conjunctival melanoma",
+    "mucosal melanoma",
+    "iris melanoma",
+    "melanoma of the choroid",
+    "melanoma of the eye",
+    "absent in melanoma",
+    "melanoma differentiation associated",
+    "melanoma associated antigen",
+    "antigen in melanoma",
+    "melanoma cell adhesion molecule",
+    "malignant melanoma of the choroid",
+    "malignant melanoma of the eye"
+   ],
+   "openalex_exclude": [
+    "non-melanoma",
+    "uveal melanoma",
+    "choroidal melanoma",
+    "ocular melanoma",
+    "absent in melanoma",
+    "melanoma differentiation associated"
+   ],
+   "openalex_broad": [
+    "melanoma"
+   ],
+   "note": "Labels and papers mostly write plain 'melanoma', so it was added. Eye and mucosal melanoma, non-melanoma skin cancer and gene or protein names containing 'melanoma' are excluded."
+  },
+  "non-melanoma-skin-cancer": {
+   "include": [
+    "nonmelanoma skin cancer",
+    "basal cell carcinoma",
+    "basal cell skin cancer",
+    "cutaneous squamous cell carcinoma",
+    "squamous cell carcinoma of the skin",
+    "skin squamous cell carcinoma",
+    "squamous cell skin cancer",
+    "keratinocyte cancer"
+   ],
+   "note": "Labels name the two types, basal cell and cutaneous squamous cell carcinoma, not the umbrella term. Merkel cell carcinoma, actinic keratosis and bare 'skin cancer' were left out."
+  },
+  "breast-cancer": {
+   "include": [
+    "carcinoma of the breast",
+    "adenocarcinoma of the breast",
+    "breast adenocarcinoma",
+    "breast tumor",
+    "breast tumour",
+    "breast malignancy",
+    "breast and ovarian cancer",
+    "breast or ovarian cancer"
+   ],
+   "abbreviations": [
+    "TNBC"
+   ],
+   "exclude": [
+    "breast cancer resistance protein",
+    "breast cancer susceptibility gene",
+    "breast cancer susceptibility protein"
+   ],
+   "note": "Added older label wording and the joined 'breast and ovarian cancer'. The transporter 'breast cancer resistance protein' and the BRCA gene name are excluded. Ductal carcinoma in situ was not added."
+  },
+  "cervical-cancer": {
+   "include": [
+    "cervix cancer",
+    "carcinoma of the cervix",
+    "carcinoma of the uterine cervix",
+    "cancer of the uterine cervix",
+    "carcinoma of the cervix uteri",
+    "cervical squamous cell carcinoma",
+    "cervical adenocarcinoma",
+    "breast and cervical cancer",
+    "cervical, vulvar, vaginal",
+    "penis, cervix, and vulva",
+    "cancers affecting the cervix"
+   ],
+   "exclude": [
+    "cancer of the cervical esophagus",
+    "cancer of the cervical oesophagus"
+   ],
+   "note": "Added 'of the cervix' wordings and the list-style wordings of the HPV vaccines and bleomycin. Precancer (cervical intraepithelial neoplasia) was left out."
+  },
+  "endometrial-cancer": {
+   "include": [
+    "endometrium cancer",
+    "endometrial adenocarcinoma",
+    "carcinoma of the endometrium",
+    "adenocarcinoma of the endometrium",
+    "uterine corpus cancer",
+    "cancer of the uterus",
+    "carcinoma of the corpus uteri"
+   ],
+   "exclude": [
+    "cancer of the uterine cervix",
+    "uterine cervical cancer"
+   ],
+   "note": "Added adenocarcinoma and 'of the endometrium' wordings. Uterine sarcoma and endometrial hyperplasia were left out. 'Cancer of the uterine cervix' is excluded because the automatic wording 'cancer of the uterine' sits inside it."
+  },
+  "ovarian-cancer": {
+   "include": [
+    "epithelial ovarian",
+    "carcinoma of the ovary",
+    "adenocarcinoma of the ovary",
+    "ovarian adenocarcinoma",
+    "serous ovarian carcinoma",
+    "ovarian serous carcinoma",
+    "ovarian clear cell carcinoma",
+    "malignant ovarian tumor",
+    "malignant ovarian tumour",
+    "ovarian, fallopian tube"
+   ],
+   "abbreviations": [
+    "HGSOC"
+   ],
+   "note": "Labels write 'epithelial ovarian, fallopian tube, or primary peritoneal cancer', which was missed. Plain 'ovarian tumor' was left out because many are benign."
+  },
+  "prostate-cancer": {
+   "include": [
+    "carcinoma of the prostate",
+    "cancer of the prostate",
+    "adenocarcinoma of the prostate",
+    "prostate adenocarcinoma",
+    "prostatic adenocarcinoma",
+    "prostate tumor",
+    "prostate tumour"
+   ],
+   "abbreviations": [
+    "CRPC",
+    "mCRPC",
+    "mHSPC"
+   ],
+   "note": "Hormone drug labels write 'carcinoma of the prostate', which was missed. Added the castration-resistant abbreviations."
+  },
+  "testicular-cancer": {
+   "include": [
+    "testicular germ cell tumor",
+    "testicular germ cell tumour",
+    "testicular germ cell cancer",
+    "testicular tumor",
+    "testicular tumour",
+    "carcinoma of the testis",
+    "cancer of the testicle",
+    "seminoma",
+    "non-seminoma",
+    "nonseminomatous germ cell"
+   ],
+   "note": "Labels write 'testicular tumors' and papers 'testicular germ cell tumour' or 'seminoma'."
+  },
+  "kidney-cancer": {
+   "include": [
+    "renal cancer",
+    "renal cell cancer",
+    "carcinoma of the kidney",
+    "renal adenocarcinoma",
+    "clear cell renal carcinoma",
+    "Wilms tumor",
+    "Wilms' tumor",
+    "Wilms tumour",
+    "Wilms' tumour",
+    "nephroblastoma"
+   ],
+   "abbreviations": [
+    "ccRCC"
+   ],
+   "exclude": [
+    "Wilms tumor 1",
+    "Wilms' tumor 1",
+    "Wilms tumour 1",
+    "Wilms' tumour 1",
+    "Wilms tumor gene",
+    "Wilms' tumor gene",
+    "Wilms tumor suppressor",
+    "Wilms' tumor suppressor",
+    "Wilms tumor protein",
+    "Wilms' tumor protein"
+   ],
+   "openalex_exclude": [
+    "Wilms tumor 1",
+    "Wilms' tumor 1",
+    "Wilms tumour 1",
+    "Wilms' tumour 1",
+    "Wilms tumor suppressor",
+    "Wilms' tumor suppressor"
+   ],
+   "openalex_broad": [
+    "Wilms tumor",
+    "Wilms' tumor",
+    "Wilms tumour",
+    "Wilms' tumour"
+   ],
+   "note": "Added renal wordings and Wilms tumour, the childhood kidney cancer named in older labels (ICD-10 C64). The gene and protein WT1 are excluded. RCC was not used (other meanings)."
+  },
+  "bladder-cancer": {
+   "include": [
+    "urothelial carcinoma",
+    "urothelial cancer",
+    "carcinoma of the bladder",
+    "transitional cell carcinoma of the bladder",
+    "carcinoma in situ of the urinary bladder",
+    "carcinoma in situ of the bladder",
+    "bladder urothelial carcinoma",
+    "bladder tumor",
+    "bladder tumour"
+   ],
+   "abbreviations": [
+    "NMIBC",
+    "MIBC"
+   ],
+   "exclude": [
+    "upper tract urothelial carcinoma",
+    "upper tract urothelial cancer",
+    "upper urinary tract urothelial carcinoma",
+    "upper urinary tract urothelial cancer",
+    "gall bladder cancer",
+    "gall bladder carcinoma",
+    "gall bladder neoplasm",
+    "gall bladder tumor",
+    "gall bladder tumour"
+   ],
+   "openalex_exclude": [
+    "upper tract urothelial",
+    "upper urinary tract urothelial"
+   ],
+   "openalex_broad": [
+    "urothelial carcinoma",
+    "urothelial cancer"
+   ],
+   "note": "Current labels say 'urothelial carcinoma', about nine in ten of which arise in the bladder. Upper-tract disease and two-word 'gall bladder' cancer are excluded."
+  },
+  "brain-cns-cancer": {
+   "include": [
+    "brain tumor",
+    "brain tumour",
+    "glioblastoma",
+    "astrocytoma",
+    "medulloblastoma",
+    "oligodendroglioma",
+    "ependymoma",
+    "central nervous system tumor",
+    "central nervous system tumour",
+    "central nervous system cancer",
+    "nervous system cancer",
+    "CNS tumor",
+    "CNS tumour"
+   ],
+   "exclude": [
+    "glioma associated oncogene"
+   ],
+   "note": "Labels and papers name the tumour type (glioblastoma, astrocytoma, medulloblastoma) or say 'brain tumor'. Meningioma (mostly benign), neuroblastoma (peripheral) and GBM (other meanings) were left out."
+  },
+  "gallbladder-biliary-cancer": {
+   "include": [
+    "gallbladder cancer",
+    "gall bladder cancer",
+    "biliary tract cancer",
+    "biliary cancer",
+    "bile duct cancer",
+    "carcinoma of the gallbladder",
+    "gallbladder adenocarcinoma",
+    "cholangiocellular carcinoma",
+    "cancer of the bile duct",
+    "Klatskin tumor",
+    "Klatskin tumour"
+   ],
+   "note": "The joined name is rarely written, so 'gallbladder cancer', 'biliary tract cancer' and 'bile duct cancer' were added separately."
+  },
+  "laryngeal-cancer": {
+   "include": [
+    "laryngeal squamous cell carcinoma",
+    "carcinoma of the larynx",
+    "squamous cell carcinoma of the larynx",
+    "glottic cancer",
+    "supraglottic cancer"
+   ],
+   "note": "Added squamous, 'of the larynx' and sub-site wordings. 'Laryngeal tumor' (often benign papilloma) and LSCC (also lung) were left out."
+  },
+  "thyroid-cancer": {
+   "include": [
+    "carcinoma of the thyroid",
+    "cancer of the thyroid gland",
+    "papillary thyroid microcarcinoma",
+    "thyroid malignancy",
+    "thyroid adenocarcinoma"
+   ],
+   "note": "Papillary, medullary and anaplastic 'thyroid cancer/carcinoma' already match; only 'of the thyroid' and a few rarer wordings were added."
+  },
+  "mesothelioma": {
+   "exclude": [
+    "benign mesothelioma",
+    "multicystic mesothelioma",
+    "benign cystic mesothelioma"
+   ],
+   "note": "The name covers pleural and peritoneal forms. Only the benign and multicystic forms were excluded."
+  },
+  "hodgkin-lymphoma": {
+   "include": [
+    "Hodgkin's lymphoma",
+    "Hodgkins lymphoma",
+    "Hodgkin's disease",
+    "Hodgkins disease",
+    "classical Hodgkin lymphoma",
+    "classic Hodgkin lymphoma",
+    "classical Hodgkin's lymphoma",
+    "patients with Hodgkin lymphoma",
+    "Hodgkin and non-Hodgkin",
+    "Hodgkin's and non-Hodgkin's",
+    "Hodgkin or non-Hodgkin",
+    "Hodgkin's or non-Hodgkin's",
+    "Hodgkin lymphoma and non-Hodgkin lymphoma"
+   ],
+   "exclude": [
+    "non-Hodgkin",
+    "non-Hodgkin's",
+    "non-Hodgkins",
+    "non-Hodgkin lymphoma",
+    "non-Hodgkin's lymphoma",
+    "non-Hodgkins lymphoma",
+    "non-Hodgkin disease",
+    "non-Hodgkin's disease"
+   ],
+   "always": [
+    "Hodgkin and non-Hodgkin",
+    "Hodgkin's and non-Hodgkin's",
+    "Hodgkin or non-Hodgkin",
+    "Hodgkin's or non-Hodgkin's"
+   ],
+   "openalex_exclude": [
+    "non-Hodgkin lymphoma",
+    "non-Hodgkin's lymphoma",
+    "non-Hodgkins lymphoma"
+   ],
+   "openalex_broad": [
+    "Hodgkin lymphoma",
+    "Hodgkin's lymphoma",
+    "Hodgkins lymphoma"
+   ],
+   "note": "Added possessive spellings. Non-Hodgkin lymphoma is excluded, but 'Hodgkin and non-Hodgkin lymphoma' still counts for both conditions."
+  },
+  "non-hodgkin-lymphoma": {
+   "include": [
+    "non-Hodgkin's lymphoma",
+    "non-Hodgkins lymphoma",
+    "nonhodgkin lymphoma",
+    "large B-cell lymphoma",
+    "high-grade B-cell lymphoma",
+    "follicular lymphoma",
+    "mantle cell lymphoma",
+    "marginal zone lymphoma",
+    "Burkitt lymphoma",
+    "Burkitt's lymphoma",
+    "T-cell lymphoma",
+    "small lymphocytic lymphoma",
+    "mycosis fungoides",
+    "anaplastic large cell lymphoma"
+   ],
+   "drop": [
+    "NHL"
+   ],
+   "abbreviations": [
+    "DLBCL"
+   ],
+   "note": "Labels name the subtype, so the main subtypes were added. Bare 'B-cell lymphoma' was left out because of the protein 'B-cell lymphoma 2' (Bcl-2), and NHL was dropped (hockey league)."
+  },
+  "multiple-myeloma": {
+   "include": [
+    "myelomatosis",
+    "smoldering myeloma",
+    "smouldering myeloma",
+    "relapsed or refractory myeloma",
+    "relapsed refractory myeloma",
+    "refractory myeloma",
+    "newly diagnosed myeloma",
+    "myeloma patients",
+    "patients with myeloma"
+   ],
+   "abbreviations": [
+    "RRMM"
+   ],
+   "note": "Added common shorter wordings. Bare 'myeloma' was left out because of mouse myeloma cell lines used to make antibodies."
+  },
+  "leukemia": {
+   "include": [
+    "acute myeloid leukemia",
+    "acute lymphoblastic leukemia",
+    "chronic lymphocytic leukemia",
+    "chronic myeloid leukemia",
+    "chronic myelogenous leukemia",
+    "acute promyelocytic leukemia",
+    "acute myeloid leukaemia",
+    "acute lymphoblastic leukaemia",
+    "chronic lymphocytic leukaemia",
+    "chronic myeloid leukaemia",
+    "acute leukemia",
+    "childhood leukemia",
+    "patients with leukemia",
+    "leukemia patients"
+   ],
+   "exclude": [
+    "leukemia virus",
+    "leukemia viruses",
+    "leukemia inhibitory factor",
+    "myeloid cell leukemia 1",
+    "myeloid cell leukemia sequence 1",
+    "promyelocytic leukemia protein",
+    "promyelocytic leukemia nuclear bodies",
+    "promyelocytic leukemia zinc finger",
+    "leukaemia virus",
+    "leukaemia viruses",
+    "leukaemia inhibitory factor",
+    "myeloid cell leukaemia 1",
+    "myeloid cell leukaemia sequence 1",
+    "promyelocytic leukaemia protein",
+    "promyelocytic leukaemia nuclear bodies",
+    "promyelocytic leukaemia zinc finger"
+   ],
+   "openalex_exclude": [
+    "leukemia virus",
+    "leukemia viruses",
+    "leukemia inhibitory factor",
+    "leukaemia virus",
+    "leukaemia viruses",
+    "leukaemia inhibitory factor",
+    "myeloid cell leukemia 1",
+    "myeloid cell leukemia sequence 1"
+   ],
+   "openalex_broad": [
+    "leukemia",
+    "Leukaemia"
+   ],
+   "note": "Both spellings already match every subtype. Leukemia viruses, leukemia inhibitory factor and proteins named after leukemia are excluded; the subtype names are listed so that papers using them are kept on OpenAlex."
+  },
+  "maternal-conditions": {
+   "include": [
+    "complications of pregnancy",
+    "obstetric complications",
+    "maternal mortality",
+    "maternal morbidity",
+    "maternal death",
+    "hypertensive disorders of pregnancy",
+    "gestational hypertension",
+    "gestational diabetes",
+    "ectopic pregnancy",
+    "hyperemesis gravidarum",
+    "nausea and vomiting of pregnancy",
+    "maternal sepsis",
+    "puerperal sepsis",
+    "obstructed labour"
+   ],
+   "note": "Added named pregnancy complications, because the umbrella names are rarely written. Pre-eclampsia and postpartum haemorrhage are left to their own conditions, postpartum depression to depression."
+  },
+  "benign-prostatic-hyperplasia": {
+   "include": [
+    "benign prostatic hypertrophy",
+    "benign prostate hyperplasia",
+    "benign prostatic enlargement",
+    "benign prostatic obstruction",
+    "prostatic hyperplasia",
+    "prostate enlargement",
+    "symptomatic BPH",
+    "symptoms of BPH",
+    "patients with BPH",
+    "BPH patients",
+    "BPH surgery"
+   ],
+   "drop": [
+    "BPH"
+   ],
+   "note": "Bare BPH dropped: it is also the brown planthopper, a rice pest. Label and paper wordings added, with BPH only inside clinical phrases."
+  },
+  "ischemic-heart-disease": {
+   "include": [
+    "acute coronary syndrome",
+    "angina pectoris",
+    "stable angina",
+    "unstable angina",
+    "chronic angina",
+    "vasospastic angina",
+    "myocardial ischemia",
+    "myocardial ischaemia",
+    "ischemic cardiomyopathy",
+    "ischaemic cardiomyopathy",
+    "coronary atherosclerosis",
+    "coronary disease",
+    "heart attack"
+   ],
+   "exclude": [
+    "primarily strokes and myocardial infarctions",
+    "reductions in myocardial infarction and cardiovascular mortality"
+   ],
+   "note": "Adds acute coronary syndrome, the angina types and myocardial ischaemia. Bare 'angina' is left out (Ludwig's angina, and the class paragraph on blood-pressure labels). Two standard sentences found on blood-pressure drug labels are excluded so those drugs are not counted here."
+  },
+  "lower-respiratory-infections": {
+   "include": [
+    "lower respiratory tract infection",
+    "lower respiratory infection",
+    "lower respiratory tract disease",
+    "infections of the lower respiratory tract",
+    "lower respiratory tract illness",
+    "bronchopneumonia"
+   ],
+   "exclude": [
+    "interstitial pneumonia",
+    "organizing pneumonia",
+    "organising pneumonia",
+    "eosinophilic pneumonia",
+    "lipoid pneumonia",
+    "enzootic pneumonia",
+    "ovine progressive pneumonia"
+   ],
+   "note": "Adds the 'respiratory tract' wordings used in labels and vaccine indications. Excludes the non-infectious lung diseases called pneumonia, and pneumonia of livestock."
+  },
+  "opioid-use-disorders": {
+   "include": [
+    "opioid addiction",
+    "opioid abuse",
+    "opioid dependency",
+    "opiate use disorder",
+    "opiate dependence",
+    "opiate addiction",
+    "opiate abuse",
+    "heroin use disorder",
+    "heroin dependence",
+    "heroin addiction",
+    "heroin abuse",
+    "opioid-dependent patients",
+    "opioid-dependent individuals"
+   ],
+   "note": "Added the addiction, abuse and heroin wordings used in older labels and grants. \"Opioid misuse\", \"opioid overdose\", \"opioid withdrawal\" and the abbreviation OUD (also a musical instrument and a Dutch word) are left out."
+  },
+  "preterm-birth-complications": {
+   "include": [
+    "preterm birth",
+    "premature birth",
+    "preterm delivery",
+    "preterm labor",
+    "preterm labour",
+    "preterm infant",
+    "premature infant",
+    "preterm neonate",
+    "premature neonate",
+    "preterm newborn",
+    "premature newborn",
+    "retinopathy of prematurity",
+    "apnea of prematurity",
+    "bronchopulmonary dysplasia"
+   ],
+   "drop": [
+    "prematurity"
+   ],
+   "exclude": [
+    "including term and preterm neonates",
+    "including term and preterm infants",
+    "including preterm neonates"
+   ],
+   "note": "Bare prematurity dropped (cardiac beats, optimisation algorithms). Replaced with preterm birth and infant phrases and three complications of prematurity. Excludes cover labels that only list preterm babies among the ages treated."
+  },
+  "back-neck-pain": {
+   "include": [
+    "back pain",
+    "lower back pain",
+    "back or neck pain",
+    "neck and back pain",
+    "neck and shoulder pain",
+    "backache",
+    "lumbago",
+    "cervicalgia",
+    "spinal pain",
+    "failed back surgery syndrome"
+   ],
+   "note": "Added plain back pain and the label word backache; the combined name is rarely written. Cervical pain is left out (it can mean the uterine cervix), as is sciatica."
+  },
+  "diabetes-mellitus": {
+   "include": [
+    "type 2 diabetes",
+    "type 1 diabetes",
+    "diabetic patients",
+    "diabetic retinopathy",
+    "diabetic macular edema",
+    "diabetic macular oedema",
+    "diabetic nephropathy",
+    "diabetic kidney disease",
+    "diabetic neuropathy",
+    "diabetic peripheral neuropathy",
+    "diabetic ketoacidosis",
+    "diabetic foot ulcer"
+   ],
+   "abbreviations": [
+    "T2DM",
+    "T1DM"
+   ],
+   "exclude": [
+    "diabetes insipidus",
+    "pre-diabetes",
+    "diabetes management, antithrombotic therapy",
+    "patients with diabetes or hyperlipidemia",
+    "heart failure, or diabetic kidney disease"
+   ],
+   "openalex_exclude": [
+    "diabetes insipidus"
+   ],
+   "openalex_broad": [
+    "diabetes"
+   ],
+   "note": "Excludes diabetes insipidus and pre-diabetes, and the standard paragraph on blood-pressure labels that mentions diabetes. Adds the named complications of diabetes, which labels often give without the word 'diabetes'."
+  },
+  "copd": {
+   "include": [
+    "chronic obstructive lung disease",
+    "chronic obstructive airway disease",
+    "chronic obstructive airways disease",
+    "chronic bronchitis",
+    "pulmonary emphysema",
+    "emphysema patients"
+   ],
+   "abbreviations": [
+    "COPD"
+   ],
+   "exclude": [
+    "subcutaneous emphysema",
+    "surgical emphysema",
+    "interstitial emphysema",
+    "mediastinal emphysema",
+    "lobar emphysema",
+    "orbital emphysema",
+    "epidural emphysema"
+   ],
+   "openalex_exclude": [
+    "subcutaneous emphysema",
+    "surgical emphysema",
+    "interstitial emphysema",
+    "mediastinal emphysema",
+    "lobar emphysema",
+    "orbital emphysema"
+   ],
+   "openalex_broad": [
+    "emphysema"
+   ],
+   "note": "Adds older names and chronic bronchitis, which WHO and MeSH place within this disease. Excludes emphysema that means trapped air outside the lung airways."
+  },
+  "hemorrhagic-stroke": {
+   "include": [
+    "intracerebral haemorrhage",
+    "subarachnoid haemorrhage",
+    "cerebral hemorrhage",
+    "cerebral haemorrhage",
+    "hemorrhagic cerebrovascular accident"
+   ],
+   "exclude": [
+    "traumatic subarachnoid hemorrhage",
+    "traumatic subarachnoid haemorrhage",
+    "traumatic intracerebral hemorrhage",
+    "traumatic intracerebral haemorrhage",
+    "traumatic cerebral hemorrhage",
+    "traumatic cerebral haemorrhage"
+   ],
+   "always": [
+    "non-traumatic subarachnoid hemorrhage",
+    "non-traumatic subarachnoid haemorrhage",
+    "non-traumatic intracerebral hemorrhage",
+    "non-traumatic intracerebral haemorrhage"
+   ],
+   "note": "Added British spellings and the \"cerebral hemorrhage\" wording. Head-injury bleeds are excluded; \"intracranial hemorrhage\" is left out because it includes subdural and other traumatic bleeding."
+  },
+  "dementia": {
+   "include": [
+    "Alzheimer's disease",
+    "Alzheimers disease",
+    "Alzheimer's patients",
+    "Lewy body disease",
+    "frontotemporal lobar degeneration",
+    "major neurocognitive disorder"
+   ],
+   "exclude": [
+    "dementia praecox"
+   ],
+   "note": "Added the possessive spelling and the dementia diseases often named without the word dementia. Mild cognitive impairment is left out because it is not dementia; \"dementia praecox\" is an old name for schizophrenia."
+  },
+  "anxiety-disorders": {
+   "include": [
+    "anxiety disorder",
+    "generalized anxiety",
+    "generalised anxiety",
+    "social anxiety disorder",
+    "panic disorder",
+    "agoraphobia",
+    "social phobia",
+    "specific phobia",
+    "phobic disorder"
+   ],
+   "exclude": [
+    "preoperative anxiety",
+    "pre-operative anxiety",
+    "dental anxiety",
+    "math anxiety",
+    "mathematics anxiety",
+    "test anxiety",
+    "language anxiety",
+    "climate anxiety",
+    "eco-anxiety",
+    "statistics anxiety",
+    "computer anxiety",
+    "status anxiety"
+   ],
+   "openalex_exclude": [
+    "preoperative anxiety",
+    "pre-operative anxiety",
+    "dental anxiety",
+    "math anxiety",
+    "mathematics anxiety",
+    "test anxiety",
+    "language anxiety",
+    "climate anxiety",
+    "eco-anxiety",
+    "statistics anxiety",
+    "computer anxiety",
+    "status anxiety"
+   ],
+   "openalex_broad": [
+    "anxiety"
+   ],
+   "note": "Bare \"anxiety\" is kept because labels use it, but situational and educational anxiety (before surgery, maths, tests, languages, climate) is excluded. Panic disorder and the phobias are added; OCD and PTSD are not."
+  },
+  "ischemic-stroke": {
+   "include": [
+    "cerebral infarct",
+    "brain infarction",
+    "ischemic cerebrovascular accident",
+    "cardioembolic stroke",
+    "embolic stroke",
+    "thromboembolic stroke",
+    "thrombotic stroke",
+    "lacunar stroke",
+    "lacunar infarction",
+    "cryptogenic stroke",
+    "large vessel occlusion stroke"
+   ],
+   "note": "Added stroke subtypes and infarction wordings. Bare \"stroke\", \"stroke and systemic embolism\" and \"cerebral ischemia\" are left out because they are not specific to ischaemic stroke."
+  },
+  "depressive-disorders": {
+   "include": [
+    "major depression",
+    "clinical depression",
+    "unipolar depression",
+    "depressive illness",
+    "persistent depressive disorder",
+    "dysthymia",
+    "dysthymic disorder",
+    "postpartum depression",
+    "postnatal depression",
+    "perinatal depression",
+    "antenatal depression",
+    "treatment-resistant depression",
+    "late-life depression",
+    "seasonal affective disorder"
+   ],
+   "exclude": [
+    "respiratory depression",
+    "ventilatory depression",
+    "CNS depression",
+    "central nervous system depression",
+    "bone marrow depression",
+    "myocardial depression",
+    "cardiac depression",
+    "cardiovascular depression",
+    "cardiorespiratory depression",
+    "circulatory depression",
+    "ST depression",
+    "ST-segment depression",
+    "spreading depression",
+    "long-term depression",
+    "long-lasting depression",
+    "synaptic depression",
+    "homosynaptic depression",
+    "paired-pulse depression",
+    "post-activation depression",
+    "inbreeding depression",
+    "Great Depression",
+    "economic depression",
+    "tropical depression",
+    "freezing point depression",
+    "melting point depression",
+    "milk fat depression",
+    "metabolic depression",
+    "bipolar depression",
+    "manic depression",
+    "manic depressive disorder",
+    "manic depressive illness",
+    "bipolar depressive disorder"
+   ],
+   "openalex_exclude": [
+    "respiratory depression",
+    "ventilatory depression",
+    "CNS depression",
+    "central nervous system depression",
+    "bone marrow depression",
+    "myocardial depression",
+    "cardiac depression",
+    "cardiovascular depression",
+    "cardiorespiratory depression",
+    "circulatory depression",
+    "ST depression",
+    "ST-segment depression",
+    "spreading depression",
+    "long-term depression",
+    "long-lasting depression",
+    "synaptic depression",
+    "homosynaptic depression",
+    "paired-pulse depression",
+    "post-activation depression",
+    "inbreeding depression",
+    "Great Depression",
+    "economic depression",
+    "tropical depression",
+    "freezing point depression",
+    "melting point depression",
+    "milk fat depression",
+    "metabolic depression",
+    "bipolar depression",
+    "manic depression",
+    "manic depressive disorder",
+    "manic depressive illness",
+    "bipolar depressive disorder"
+   ],
+   "openalex_broad": [
+    "depression"
+   ],
+   "note": "\"Depression\" keeps its psychiatric sense only: breathing, bone marrow, heart tracing, synaptic, weather, economic and physical-chemistry senses are excluded, and bipolar depression goes to bipolar disorder. Specific diagnoses are added so OpenAlex keeps a paper that also mentions an excluded phrase. MDD is left out as it has engineering meanings."
+  },
+  "diarrheal-diseases": {
+   "include": [
+    "diarrhoea",
+    "diarrheal disease",
+    "diarrhoeal disease",
+    "diarrheal illness",
+    "diarrhoeal illness",
+    "cholera",
+    "shigellosis",
+    "bacillary dysentery",
+    "rotavirus infection",
+    "rotavirus disease"
+   ],
+   "exclude": [
+    "bovine viral diarrhea",
+    "bovine viral diarrhoea",
+    "porcine epidemic diarrhea",
+    "porcine epidemic diarrhoea",
+    "transmissible gastroenteritis",
+    "cholera toxin",
+    "fowl cholera",
+    "hog cholera",
+    "eosinophilic gastroenteritis",
+    "irritable bowel syndrome with diarrhea",
+    "irritable bowel syndrome with diarrhoea",
+    "diarrhea-predominant irritable bowel syndrome",
+    "diarrhoea-predominant irritable bowel syndrome",
+    "carcinoid syndrome diarrhea",
+    "carcinoid syndrome diarrhoea",
+    "chemotherapy-induced diarrhea",
+    "chemotherapy-induced diarrhoea"
+   ],
+   "openalex_exclude": [
+    "bovine viral diarrhea",
+    "bovine viral diarrhoea",
+    "porcine epidemic diarrhea",
+    "porcine epidemic diarrhoea",
+    "transmissible gastroenteritis",
+    "cholera toxin",
+    "fowl cholera",
+    "hog cholera"
+   ],
+   "openalex_broad": [
+    "diarrhea",
+    "diarrhoea",
+    "gastroenteritis",
+    "cholera"
+   ],
+   "note": "Adds the British spelling 'diarrhoea', cholera, shigellosis and rotavirus disease. Excludes livestock viruses, cholera toxin used as a laboratory reagent, and named non-infectious causes."
+  },
+  "chronic-kidney-disease": {
+   "include": [
+    "chronic renal disease",
+    "chronic renal failure",
+    "chronic kidney failure",
+    "chronic renal insufficiency",
+    "chronic kidney insufficiency",
+    "end-stage renal disease",
+    "end-stage kidney disease",
+    "end-stage renal failure",
+    "diabetic kidney disease",
+    "diabetic nephropathy"
+   ],
+   "abbreviations": [
+    "CKD",
+    "ESRD",
+    "ESKD"
+   ],
+   "exclude": [
+    "heart failure, or diabetic kidney disease"
+   ],
+   "note": "Adds the older 'renal' wordings, end-stage disease and diabetic kidney disease. Excludes the standard blood-pressure label sentence that names diabetic kidney disease only as an example."
+  },
+  "hearing-loss": {
+   "include": [
+    "hearing impairment",
+    "hearing impaired",
+    "hard of hearing",
+    "hypoacusis",
+    "presbycusis",
+    "deaf children",
+    "deaf patients"
+   ],
+   "exclude": [
+    "word deafness",
+    "tone deafness",
+    "stress deafness",
+    "inattentional deafness"
+   ],
+   "note": "Added impairment, age-related and \"hard of hearing\" wordings. Language and attention terms such as \"word deafness\" are excluded. Bare \"deaf\" is left out because it often refers to a language community."
+  },
+  "migraine": {
+   "include": [
+    "migrainous",
+    "migraineur"
+   ],
+   "note": "Added the adjective and patient forms. \"Non-migraine headache\" is blocked by the built-in non- rule; the one-word spelling is a different word."
+  },
+  "birth-asphyxia-trauma": {
+   "include": [
+    "birth asphyxia",
+    "perinatal asphyxia",
+    "neonatal asphyxia",
+    "asphyxia neonatorum",
+    "birth trauma",
+    "birth injury",
+    "hypoxic-ischemic encephalopathy",
+    "hypoxic-ischaemic encephalopathy",
+    "neonatal hypoxic-ischemic encephalopathy",
+    "neonatal hypoxic-ischaemic encephalopathy",
+    "neonatal hypoxic-ischemic brain injury",
+    "neonatal hypoxia-ischemia"
+   ],
+   "exclude": [
+    "birth trauma scale",
+    "psychological birth trauma",
+    "maternal birth trauma",
+    "hypoxic-ischemic encephalopathy after cardiac arrest",
+    "hypoxic-ischaemic encephalopathy after cardiac arrest",
+    "hypoxic-ischemic encephalopathy following cardiac arrest",
+    "hypoxic-ischaemic encephalopathy following cardiac arrest"
+   ],
+   "openalex_exclude": [
+    "cardiac arrest",
+    "birth trauma scale",
+    "psychological birth trauma",
+    "maternal birth trauma",
+    "posttraumatic stress",
+    "post-traumatic stress"
+   ],
+   "openalex_broad": [
+    "hypoxic-ischemic encephalopathy",
+    "hypoxic-ischaemic encephalopathy",
+    "birth trauma"
+   ],
+   "note": "The name was searched only as one whole phrase, so its two halves are now separate terms, with the perinatal and hypoxic-ischaemic wordings. Encephalopathy after cardiac arrest in adults and \"birth trauma\" as a mother's psychological experience or pelvic injury are excluded."
+  },
+  "hypertensive-heart-disease": {
+   "include": [
+    "hypertensive cardiomyopathy",
+    "hypertensive cardiac disease",
+    "hypertensive heart failure",
+    "hypertensive left ventricular hypertrophy",
+    "hypertensive cardiac hypertrophy",
+    "hypertensive patients with left ventricular hypertrophy",
+    "hypertension and left ventricular hypertrophy",
+    "hypertension-induced heart failure"
+   ],
+   "exclude": [
+    "pulmonary hypertensive heart disease"
+   ],
+   "note": "Only wordings that join high blood pressure to heart damage are added. Hypertension alone is a different, much broader condition and is not searched."
+  },
+  "tuberculosis": {
+   "include": [
+    "pulmonary TB",
+    "latent TB",
+    "active TB",
+    "TB infection",
+    "TB patients",
+    "TB treatment",
+    "TB control",
+    "MDR-TB",
+    "XDR-TB",
+    "tuberculous meningitis",
+    "tuberculous pleurisy",
+    "tuberculous pericarditis",
+    "tuberculous spondylitis"
+   ],
+   "drop": [
+    "TB"
+   ],
+   "note": "Drops bare 'TB', which also means terabyte and the element terbium once case is ignored, and replaces it with fixed phrases."
+  },
+  "cirrhosis": {
+   "include": [
+    "cirrhosis",
+    "hepatic cirrhosis",
+    "cirrhotic patients",
+    "cirrhotic liver",
+    "cirrhotic ascites",
+    "cirrhotic portal hypertension"
+   ],
+   "exclude": [
+    "without cirrhosis or with compensated cirrhosis",
+    "with or without compensated cirrhosis",
+    "with or without cirrhosis",
+    "without cirrhosis"
+   ],
+   "note": "Adds bare 'cirrhosis', the usual wording. Excludes hepatitis C label phrases that mention cirrhosis only to define who can take the drug."
+  },
+  "malaria": {
+   "include": [
+    "Plasmodium falciparum",
+    "Plasmodium vivax",
+    "P. falciparum infection",
+    "P. vivax infection"
+   ],
+   "exclude": [
+    "avian malaria"
+   ],
+   "note": "Adds the two main human parasites by name. Excludes avian malaria; 'malarial' is left out because 'anti-malarial' drugs are widely used for other diseases."
+  },
+  "osteoarthritis": {
+   "include": [
+    "osteoarthrosis",
+    "osteoarthritic",
+    "osteoarthritides",
+    "degenerative joint disease",
+    "degenerative arthritis",
+    "gonarthrosis",
+    "coxarthrosis",
+    "knee OA",
+    "hip OA"
+   ],
+   "note": "Added older and European names, the adjective, and OA only when tied to a joint, because bare OA also means open access."
+  },
+  "alcohol-use-disorders": {
+   "include": [
+    "alcohol use disorder",
+    "alcohol dependence",
+    "alcohol dependency",
+    "alcohol addiction",
+    "alcohol abuse",
+    "alcohol withdrawal",
+    "alcohol-dependent patients",
+    "alcohol-dependent individuals",
+    "ethanol dependence"
+   ],
+   "note": "Added \"alcohol dependence\", the wording in US labels, plus addiction, abuse and withdrawal. \"Alcoholic\", drinking in general and \"alcohol misuse\" are left out; AUD is also the Australian dollar."
+  },
+  "covid-19": {
+   "include": [
+    "SARS-CoV-2",
+    "COVID",
+    "COVID19",
+    "coronavirus disease 2019",
+    "2019-nCoV",
+    "2019 novel coronavirus",
+    "novel coronavirus pneumonia"
+   ],
+   "note": "Adds the virus name and the full, short and early names of the disease. Bare 'coronavirus' is left out because it covers MERS, SARS and animal viruses."
+  },
+  "asthma": {
+   "include": [
+    "asthmatic patients",
+    "asthmatic children",
+    "asthmatic subjects",
+    "asthmatics",
+    "status asthmaticus"
+   ],
+   "exclude": [
+    "cardiac asthma",
+    "equine asthma"
+   ],
+   "note": "Adds the 'asthmatic' wordings. Excludes cardiac asthma (heart failure) and equine asthma."
+  },
+  "iron-deficiency-anemia": {
+   "include": [
+    "iron deficiency anaemia",
+    "iron deficiency anemia",
+    "iron-deficient anemia",
+    "iron-deficient anaemia",
+    "anemia due to iron deficiency",
+    "anaemia due to iron deficiency",
+    "anemia caused by iron deficiency",
+    "sideropenic anemia"
+   ],
+   "note": "Adds unhyphenated, British and reversed wordings. 'Iron deficiency' alone is left out: it is a wider state and is common in plant research."
+  },
+  "hiv-aids": {
+   "include": [
+    "HIV infection",
+    "HIV-1",
+    "HIV-2",
+    "human immunodeficiency virus",
+    "acquired immune deficiency syndrome",
+    "people living with HIV",
+    "patients with AIDS",
+    "AIDS epidemic",
+    "AIDS pandemic",
+    "AIDS-defining",
+    "AIDS-related Kaposi's sarcoma"
+   ],
+   "abbreviations": [
+    "HIV"
+   ],
+   "exclude": [
+    "HIV-negative",
+    "HIV-uninfected",
+    "HIV-seronegative"
+   ],
+   "note": "Searches HIV itself, its two types and the full name. Bare 'AIDS' is left out because of hearing aids and 'aids' as a verb; it is reached through fixed phrases."
+  },
+  "schizophrenia": {
+   "include": [
+    "schizophrenic disorder",
+    "schizophrenic patients"
+   ],
+   "note": "Added older wordings only. Schizoaffective disorder and broad \"psychosis\" are left out as separate or wider conditions, and bare \"schizophrenic\" because it is also used figuratively."
+  },
+  "cocaine-use-disorders": {
+   "include": [
+    "cocaine use disorder",
+    "cocaine addiction",
+    "cocaine abuse",
+    "cocaine dependency",
+    "cocaine abuser",
+    "cocaine-dependent patients",
+    "cocaine-dependent individuals",
+    "crack cocaine dependence",
+    "crack cocaine addiction"
+   ],
+   "note": "Added addiction, abuse and patient wordings. Bare \"cocaine\" and \"cocaine use\" are left out because they include the anaesthetic and laboratory studies."
+  },
+  "edentulism": {
+   "include": [
+    "edentulous",
+    "edentulousness",
+    "missing teeth",
+    "loss of teeth",
+    "teeth loss"
+   ],
+   "exclude": [
+    "gear tooth loss",
+    "gear teeth loss",
+    "gear with missing teeth",
+    "gears with missing teeth",
+    "congenitally missing teeth",
+    "edentulous pterosaur",
+    "edentulous theropod"
+   ],
+   "openalex_exclude": [
+    "gear",
+    "congenitally missing"
+   ],
+   "openalex_broad": [
+    "missing teeth",
+    "teeth loss"
+   ],
+   "note": "Added edentulous, the word most papers use. Gear faults and teeth missing from birth are excluded; edentate and toothless are left out because they describe animals."
+  },
+  "neonatal-sepsis": {
+   "include": [
+    "neonatal sepsis",
+    "neonatal infection",
+    "neonatal septicemia",
+    "neonatal septicaemia",
+    "neonatal bacterial infection",
+    "neonatal meningitis",
+    "neonatal bloodstream infection",
+    "sepsis in neonates",
+    "sepsis in newborns",
+    "newborn sepsis",
+    "early-onset sepsis",
+    "late-onset sepsis",
+    "possible serious bacterial infection",
+    "neonatal omphalitis"
+   ],
+   "note": "The joined name almost never appears in text, so it is split into the wordings used in papers, grants and antibiotic labels."
+  },
+  "cardiomyopathy-myocarditis-endocarditis": {
+   "include": [
+    "cardiomyopathy",
+    "cardiomyopathies",
+    "infective endocarditis",
+    "bacterial endocarditis",
+    "myopericarditis",
+    "perimyocarditis"
+   ],
+   "exclude": [
+    "ischemic cardiomyopathy",
+    "ischaemic cardiomyopathy"
+   ],
+   "always": [
+    "non-ischemic cardiomyopathy",
+    "non-ischaemic cardiomyopathy"
+   ],
+   "note": "Adds cardiomyopathy as its own term, since the joined name hid it. Ischaemic cardiomyopathy is excluded because it is counted under ischaemic heart disease."
+  },
+  "congenital-heart-anomalies": {
+   "include": [
+    "congenital heart disease",
+    "congenital heart malformation",
+    "congenital heart abnormalities",
+    "congenital cardiac anomalies",
+    "congenital cardiac defect",
+    "congenital cardiac disease",
+    "congenital cardiac malformation",
+    "tetralogy of Fallot",
+    "ventricular septal defect",
+    "atrial septal defect",
+    "patent ductus arteriosus",
+    "hypoplastic left heart syndrome",
+    "transposition of the great arteries"
+   ],
+   "exclude": [
+    "postinfarction ventricular septal defect",
+    "post-infarction ventricular septal defect",
+    "post-myocardial infarction ventricular septal defect",
+    "iatrogenic atrial septal defect",
+    "congenital heart disease with repaired shunts",
+    "congenital heart disease with left-to-right shunts",
+    "corrected simple congenital heart disease"
+   ],
+   "note": "Added congenital heart disease, the usual wording, and the main named defects. Septal defects caused by infarction or procedures are excluded, as are pulmonary hypertension labels that name repaired shunts only as a cause."
+  },
+  "parkinson-disease": {
+   "include": [
+    "Parkinson's disease",
+    "Parkinsons disease",
+    "parkinsonism",
+    "Parkinson's patients",
+    "paralysis agitans"
+   ],
+   "exclude": [
+    "Wolff-Parkinson-White",
+    "drug-induced parkinsonism",
+    "atypical parkinsonism",
+    "vascular parkinsonism"
+   ],
+   "note": "Added the possessive spelling, which labels use, and parkinsonism. Drug-induced, vascular and atypical parkinsonism are excluded as different conditions, and bare \"Parkinson\" is never searched because of Wolff-Parkinson-White syndrome."
+  },
+  "meningitis": {
+   "include": [
+    "meningococcal disease",
+    "meningococcal meningitis",
+    "meningococcal infection",
+    "invasive disease caused by Neisseria meningitidis"
+   ],
+   "exclude": [
+    "lymphomatous meningitis",
+    "carcinomatous meningitis",
+    "neoplastic meningitis",
+    "leukemic meningitis",
+    "leukaemic meningitis",
+    "malignant meningitis"
+   ],
+   "note": "Added meningococcal disease, because vaccine labels name the invasive disease and not meningitis. Cancer spread to the meninges is excluded."
+  },
+  "autism-spectrum": {
+   "include": [
+    "autism",
+    "autistic",
+    "autistic disorder",
+    "autistic spectrum disorder",
+    "Asperger syndrome",
+    "Asperger's syndrome",
+    "Asperger's disorder",
+    "pervasive developmental disorder"
+   ],
+   "exclude": [
+    "post-autistic economics"
+   ],
+   "note": "The name was searched only as one whole phrase, so \"autism\" and \"Asperger syndrome\" are now separate terms, with \"autistic\" and the label wording \"autistic disorder\". ASD is left out because it also means atrial septal defect."
+  },
+  "amphetamine-use-disorders": {
+   "include": [
+    "amphetamine use disorder",
+    "amphetamine dependence",
+    "amphetamine addiction",
+    "amphetamine abuse",
+    "methamphetamine use disorder",
+    "methamphetamine dependence",
+    "methamphetamine addiction",
+    "methamphetamine abuse",
+    "amphetamine-type stimulant use disorder",
+    "methamphetamine-dependent patients",
+    "methamphetamine-dependent individuals"
+   ],
+   "note": "Added methamphetamine wordings, the most common form in papers. The existing synonym \"stimulant use disorder\" is kept although it also covers cocaine."
+  },
+  "bipolar-disorder": {
+   "include": [
+    "bipolar I disorder",
+    "bipolar II disorder",
+    "bipolar 1 disorder",
+    "bipolar 2 disorder",
+    "bipolar affective disorder",
+    "bipolar spectrum disorder",
+    "bipolar and related disorders",
+    "bipolar depression",
+    "bipolar mania",
+    "bipolar illness",
+    "manic depression",
+    "manic-depressive illness",
+    "manic-depressive disorder",
+    "manic-depressive psychosis"
+   ],
+   "note": "Added \"bipolar I disorder\" and \"bipolar II disorder\", the label wording that the plain phrase misses, and the older manic-depressive names. Bare \"bipolar\" is never searched because it is common in surgery and electronics."
+  },
+  "epilepsy": {
+   "include": [
+    "epilepsies",
+    "epileptic seizures",
+    "epileptic encephalopathy",
+    "epileptic patients",
+    "partial-onset seizures",
+    "partial seizures",
+    "focal-onset seizures",
+    "tonic-clonic seizures",
+    "absence seizures",
+    "Lennox-Gastaut syndrome",
+    "Dravet syndrome",
+    "infantile spasms",
+    "status epilepticus",
+    "West syndrome"
+   ],
+   "note": "Added the seizure types and syndromes that anti-seizure labels name without the word epilepsy. Bare \"seizures\" and \"convulsions\" are left out because they include fever, eclampsia and drug toxicity."
+  },
+  "protein-energy-malnutrition": {
+   "include": [
+    "protein energy malnutrition",
+    "protein-calorie malnutrition",
+    "protein malnutrition",
+    "acute malnutrition",
+    "severe malnutrition",
+    "child malnutrition",
+    "childhood malnutrition",
+    "malnourished children",
+    "undernourished children",
+    "kwashiorkor",
+    "marasmus"
+   ],
+   "note": "Adds the current clinical terms and the two classic forms. Bare 'malnutrition' is left out because it also covers obesity, vitamin shortage and hospital malnutrition."
+  },
+  "gallbladder-biliary-disease": {
+   "include": [
+    "gallstone",
+    "gallstone disease",
+    "gallbladder disease",
+    "gallbladder stones",
+    "cholecystitis",
+    "choledocholithiasis",
+    "bile duct stones",
+    "biliary tract disease",
+    "biliary disease",
+    "biliary colic",
+    "biliary obstruction",
+    "cholangitis"
+   ],
+   "exclude": [
+    "primary biliary cholangitis"
+   ],
+   "openalex_exclude": [
+    "primary biliary cholangitis"
+   ],
+   "openalex_broad": [
+    "cholangitis"
+   ],
+   "note": "Adds the specific diseases, because the joined name rarely appears. Primary biliary cholangitis is excluded: it is a liver disease that WHO coding places with cirrhosis."
+  },
+  "rheumatic-heart-disease": {
+   "include": [
+    "acute rheumatic fever",
+    "rheumatic carditis",
+    "rheumatic valvular disease",
+    "rheumatic valve disease",
+    "rheumatic valvular heart disease",
+    "rheumatic mitral stenosis",
+    "rheumatic mitral valve disease",
+    "rheumatic mitral valve",
+    "rheumatic cardiac disease"
+   ],
+   "note": "Adds valve and carditis wordings and acute rheumatic fever. Bare 'rheumatic fever' is left out because many general antibiotic labels mention its prevention in a side remark."
+  },
+  "upper-respiratory-infections": {
+   "include": [
+    "upper respiratory tract infection",
+    "upper respiratory infection",
+    "infections of the upper respiratory tract",
+    "nasopharyngitis",
+    "tonsillitis",
+    "tonsillopharyngitis",
+    "acute sinusitis",
+    "acute bacterial sinusitis",
+    "acute maxillary sinusitis",
+    "acute rhinosinusitis",
+    "acute bacterial rhinosinusitis",
+    "acute laryngitis",
+    "strep throat",
+    "streptococcal sore throat"
+   ],
+   "exclude": [
+    "common cold-adapted",
+    "common cold stress",
+    "common cold-tolerant"
+   ],
+   "note": "Adds the 'respiratory tract' wordings and the acute throat and sinus infections. Chronic sinus disease and bare 'sore throat' (often after surgery) are left out."
+  },
+  "pertussis": {
+   "include": [
+    "Bordetella pertussis",
+    "pertussis vaccine",
+    "pertussis vaccination",
+    "pertussis infection",
+    "pertussis immunization",
+    "acellular pertussis",
+    "whole-cell pertussis"
+   ],
+   "exclude": [
+    "pertussis toxin"
+   ],
+   "openalex_exclude": [
+    "pertussis toxin"
+   ],
+   "openalex_broad": [
+    "pertussis"
+   ],
+   "note": "Excludes pertussis toxin, a common laboratory reagent that says nothing about whooping cough. Specific vaccine and bacterium phrases keep the real works."
+  },
+  "periodontal-disease": {
+   "include": [
+    "gum disease",
+    "gingivitis",
+    "periodontal infection",
+    "periodontal inflammation",
+    "periodontal bone loss",
+    "chronic periodontitis",
+    "aggressive periodontitis",
+    "severe periodontitis"
+   ],
+   "exclude": [
+    "apical periodontitis",
+    "periapical periodontitis",
+    "Vincent's gingivitis"
+   ],
+   "openalex_exclude": [
+    "apical periodontitis",
+    "periapical periodontitis"
+   ],
+   "openalex_broad": [
+    "periodontitis"
+   ],
+   "note": "Added gingivitis (within the MeSH heading) and plain wordings. Apical periodontitis, a root canal disease, is excluded, as is Vincent's gingivitis in penicillin labels."
+  },
+  "non-migraine-headache": {
+   "include": [
+    "tension headache",
+    "muscle contraction headache",
+    "cluster headache",
+    "medication-overuse headache",
+    "chronic daily headache",
+    "post-traumatic headache",
+    "posttraumatic headache",
+    "trigeminal autonomic cephalalgia",
+    "paroxysmal hemicrania",
+    "non-migrainous headache"
+   ],
+   "note": "Added tension, cluster, medication-overuse and post-traumatic headache, including the older label wording \"muscle contraction headache\". Bare \"headache\" (a symptom and side effect) and \"headache disorders\" (mostly migraine) are left out."
+  },
+  "gout": {
+   "include": [
+    "gouty arthritis",
+    "gouty",
+    "urate arthropathy",
+    "podagra"
+   ],
+   "exclude": [
+    "le goût",
+    "les goûts",
+    "du goût",
+    "des goûts",
+    "au goût",
+    "de goût",
+    "bon goût",
+    "mauvais goût",
+    "un goût",
+    "goût du",
+    "goût de",
+    "goût des",
+    "goût pour",
+    "visceral gout",
+    "avian gout",
+    "gosling gout",
+    "goose gout",
+    "poultry gout",
+    "gout fly"
+   ],
+   "openalex_exclude": [
+    "visceral gout",
+    "avian gout",
+    "gosling gout",
+    "goose astrovirus"
+   ],
+   "openalex_broad": [
+    "gout"
+   ],
+   "openalex_filter": "language:en",
+   "note": "Added gouty arthritis, the label wording. OpenAlex is limited to English because of French goût; French phrases, poultry gout and the gout fly are excluded. Hyperuricaemia is a separate state and left out."
+  },
+  "measles": {
+   "include": [
+    "measles virus infection",
+    "measles vaccine",
+    "measles vaccination",
+    "measles outbreak"
+   ],
+   "exclude": [
+    "German measles",
+    "oncolytic measles"
+   ],
+   "note": "Excludes German measles, which is rubella, and measles viruses engineered to treat cancer. 'Rubeola' is not added because it means rubella in Spanish."
+  },
+  "multiple-sclerosis": {
+   "include": [
+    "disseminated sclerosis"
+   ],
+   "note": "The name already covers label and paper wording; only the historical name is added. MS is left out because it has many other meanings."
+  },
+  "rheumatoid-arthritis": {
+   "include": [
+    "rheumatoid polyarthritis",
+    "rheumatoid arthritides",
+    "rheumatoid vasculitis",
+    "Felty syndrome",
+    "Felty's syndrome"
+   ],
+   "exclude": [
+    "juvenile rheumatoid arthritis"
+   ],
+   "note": "The name already works. A few subtype names added; juvenile rheumatoid arthritis, now classed as juvenile idiopathic arthritis, is excluded."
+  },
+  "viral-hepatitis-acute": {
+   "include": [
+    "hepatitis A virus",
+    "hepatitis A infection",
+    "hepatitis A vaccine",
+    "hepatitis A vaccination",
+    "hepatitis A outbreak",
+    "acute hepatitis A",
+    "hepatitis A and B",
+    "HAV infection",
+    "hepatitis E",
+    "acute hepatitis B",
+    "acute hepatitis C",
+    "hepatitis B vaccine",
+    "hepatitis B vaccination"
+   ],
+   "drop": [
+    "hepatitis A"
+   ],
+   "exclude": [
+    "chronic hepatitis B"
+   ],
+   "openalex_exclude": [
+    "chronic hepatitis B"
+   ],
+   "openalex_broad": [
+    "hepatitis B"
+   ],
+   "note": "Drops bare 'hepatitis A', which also matches 'hepatitis: a review' when case is ignored, and uses fixed phrases. Excludes chronic hepatitis B, since this condition is the acute disease, and adds hepatitis E."
+  },
+  "eating-disorders": {
+   "include": [
+    "eating disorder",
+    "binge eating disorder",
+    "binge-eating disorder",
+    "bulimia",
+    "avoidant/restrictive food intake disorder",
+    "avoidant restrictive food intake disorder",
+    "night eating syndrome"
+   ],
+   "note": "Added binge eating, bare \"bulimia\" and avoidant/restrictive food intake disorder. Bare \"anorexia\" is left out because it is mostly appetite loss in cancer or infection."
+  },
+  "endometriosis": {
+   "include": [
+    "endometrioses",
+    "endometrioma",
+    "endometriotic",
+    "chocolate cyst"
+   ],
+   "note": "Added endometrioma and the adjective endometriotic. Adenomyosis and endometrioid tumours are different conditions and left out."
+  },
+  "uterine-fibroids": {
+   "include": [
+    "fibroids",
+    "uterine leiomyomata",
+    "uterine leiomyomas",
+    "uterine myoma",
+    "uterine fibromyoma",
+    "fibroid uterus",
+    "leiomyoma of the uterus",
+    "leiomyoma uteri",
+    "leiomyomata uteri",
+    "myoma uteri",
+    "submucous myoma",
+    "intramural myoma"
+   ],
+   "exclude": [
+    "inflammatory fibroid polyp",
+    "inflammatory fibroid polyps"
+   ],
+   "openalex_exclude": [
+    "inflammatory fibroid polyp"
+   ],
+   "openalex_broad": [
+    "fibroids"
+   ],
+   "note": "Added the plural leiomyomata used in labels, myoma wordings and plain fibroids. Inflammatory fibroid polyp, a gut lesion, is excluded."
+  },
+  "polycystic-ovary-syndrome": {
+   "include": [
+    "polycystic ovarian disease",
+    "polycystic ovary disease",
+    "polycystic ovarian syndromes",
+    "polyendocrine metabolic ovary syndrome",
+    "Stein-Leventhal syndrome"
+   ],
+   "drop": [
+    "PMOS"
+   ],
+   "abbreviations": [
+    "PCOS"
+   ],
+   "note": "PMOS dropped: it is also a type of transistor. PCOS is kept as a case-sensitive short form; the full 2026 name is already searched. Older names added."
+  },
+  "preeclampsia": {
+   "include": [
+    "eclampsia",
+    "preeclamptic",
+    "pre-eclamptic",
+    "toxemia of pregnancy",
+    "toxaemia of pregnancy",
+    "HELLP syndrome"
+   ],
+   "note": "Added eclampsia, the adjectives, the older label wording toxemia of pregnancy, and HELLP syndrome. Gestational hypertension without pre-eclampsia is counted under maternal conditions."
+  },
+  "postpartum-hemorrhage": {
+   "include": [
+    "post-partum haemorrhage",
+    "post-partum hemorrhage",
+    "postpartum bleeding",
+    "post-partum bleeding",
+    "postpartum blood loss",
+    "postpartum atony",
+    "uterine atony",
+    "obstetric haemorrhage",
+    "obstetric hemorrhage"
+   ],
+   "note": "Added spaced spellings, postpartum bleeding and uterine atony, which oxytocin and ergot labels use. PPH is left out: it also means primary pulmonary hypertension."
+  },
+  "vulvar-cancer": {
+   "include": [
+    "vulva cancer",
+    "vulval cancer",
+    "carcinoma of the vulva",
+    "vulvar squamous cell carcinoma",
+    "squamous cell carcinoma of the vulva",
+    "vulvar and vaginal cancer",
+    "vulvar, vaginal",
+    "penis, cervix, and vulva"
+   ],
+   "note": "Added British and 'of the vulva' wordings and the list-style wordings of the HPV vaccines and bleomycin. Precancer (vulvar intraepithelial neoplasia) was left out."
+  },
+  "penile-cancer": {
+   "include": [
+    "penis cancer",
+    "carcinoma of the penis",
+    "penile squamous cell carcinoma",
+    "squamous cell carcinoma of the penis",
+    "penis, cervix, and vulva"
+   ],
+   "note": "Added squamous and 'of the penis' wordings and the bleomycin label list. Precancer was left out."
+  },
+  "erectile-dysfunction": {
+   "include": [
+    "erectile disorder",
+    "erectile failure",
+    "erectile impairment",
+    "erectile difficulties",
+    "erectile impotence",
+    "sexual impotence",
+    "male impotence",
+    "impotence in men",
+    "treatment of impotence",
+    "organic impotence",
+    "vasculogenic impotence",
+    "psychogenic impotence"
+   ],
+   "drop": [
+    "impotence"
+   ],
+   "note": "Bare impotence dropped because it is widely used figuratively (political impotence). Replaced with medical phrases."
+  },
+  "systemic-lupus-erythematosus": {
+   "include": [
+    "systemic lupus",
+    "lupus nephritis",
+    "neuropsychiatric lupus",
+    "lupus patients",
+    "patients with lupus",
+    "people with lupus",
+    "individuals with lupus",
+    "lupus flare",
+    "lupus-prone",
+    "murine lupus",
+    "lupus pathogenesis",
+    "lupus disease activity",
+    "patients with SLE",
+    "SLE patients"
+   ],
+   "drop": [
+    "lupus",
+    "SLE"
+   ],
+   "note": "Bare lupus dropped (Canis lupus, lupus vulgaris, lupus anticoagulant, skin-only lupus), as was SLE (also a mathematical equation and St. Louis encephalitis). Replaced with disease phrases."
+  },
+  "sjogren-syndrome": {
+   "include": [
+    "Sjögren's syndrome",
+    "Sjögren syndrome",
+    "Sjogren's syndrome",
+    "Sjögren's disease",
+    "Sjögren disease",
+    "Sjogren's disease",
+    "Sjogrens syndrome",
+    "Sjögrens syndrome",
+    "primary Sjögren's",
+    "primary Sjogren's",
+    "Sjögren's patients",
+    "sicca syndrome"
+   ],
+   "exclude": [
+    "Marinesco-Sjögren syndrome",
+    "Marinesco-Sjögren's syndrome"
+   ],
+   "note": "Added the possessive and accented spellings that raw searches need. Marinesco-Sjögren syndrome, a genetic ataxia, is excluded; Sjögren-Larsson syndrome does not match. Dry eye alone is left out."
+  },
+  "systemic-sclerosis": {
+   "include": [
+    "systemic scleroderma",
+    "SSc-ILD",
+    "CREST syndrome"
+   ],
+   "exclude": [
+    "localized scleroderma",
+    "localised scleroderma",
+    "linear scleroderma",
+    "circumscribed scleroderma",
+    "scleroderma spectrum of disease",
+    "scleroderma spectrum of diseases",
+    "PAH secondary to scleroderma",
+    "pulmonary arterial hypertension secondary to scleroderma",
+    "Scleroderma citrinum",
+    "Scleroderma verrucosum",
+    "Scleroderma bovista",
+    "Scleroderma sinnamariense",
+    "Scleroderma areolatum",
+    "Scleroderma polyrhizum",
+    "Scleroderma cepa",
+    "Scleroderma sp",
+    "Scleroderma spp"
+   ],
+   "openalex_exclude": [
+    "localized scleroderma",
+    "localised scleroderma",
+    "mycorrhizal",
+    "ectomycorrhizal"
+   ],
+   "openalex_broad": [
+    "scleroderma"
+   ],
+   "note": "Scleroderma kept, but localized scleroderma (morphea), the earthball fungus Scleroderma, and pulmonary hypertension labels naming scleroderma only as a cause are excluded."
+  },
+  "hashimoto-thyroiditis": {
+   "include": [
+    "Hashimoto's thyroiditis",
+    "Hashimoto thyroiditis",
+    "Hashimoto's disease",
+    "Hashimoto disease",
+    "chronic lymphocytic thyroiditis",
+    "autoimmune hypothyroidism",
+    "struma lymphomatosa"
+   ],
+   "note": "Added the possessive and the wordings used in thyroid hormone labels. Bare Hashimoto is left out (a common surname; also an encephalopathy); autoimmune thyroid disease is left out because it includes Graves disease."
+  },
+  "osteoporosis": {
+   "include": [
+    "osteoporotic",
+    "osteoporoses"
+   ],
+   "exclude": [
+    "osteoporosis-pseudoglioma",
+    "osteoporosis circumscripta",
+    "transient osteoporosis"
+   ],
+   "note": "Added the adjective, which covers osteoporotic fracture. Osteopenia and fragility fracture are left out; three differently caused conditions with osteoporosis in the name are excluded."
+  },
+  "fibromyalgia": {
+   "include": [
+    "fibromyalgic",
+    "fibrositis syndrome",
+    "fibromyositis"
+   ],
+   "note": "The name already works. Added the adjective and two older names; myofascial pain is a different condition."
+  },
+  "primary-biliary-cholangitis": {
+   "include": [
+    "patients with PBC",
+    "PBC patients",
+    "chronic nonsuppurative destructive cholangitis"
+   ],
+   "note": "Old and new names already work. PBC added only inside patient phrases, because alone it also means periodic boundary conditions."
+  },
+  "ankylosing-spondylitis": {
+   "include": [
+    "axial spondylarthritis",
+    "ankylosing spondylarthritis",
+    "ankylosing spondyloarthritis",
+    "Bechterew's disease",
+    "Bechterew disease",
+    "Marie-Strümpell disease",
+    "Marie-Strumpell disease"
+   ],
+   "abbreviations": [
+    "axSpA"
+   ],
+   "note": "Added spelling variants, older names and the case-sensitive short form axSpA. Plain spondyloarthritis is a broader family and left out."
+  },
+  "hemophilia-a": {
+   "include": [
+    "classic hemophilia",
+    "classical haemophilia",
+    "haemophilia type A",
+    "hemophilia type A",
+    "FVIII deficiency",
+    "factor 8 deficiency"
+   ],
+   "exclude": [
+    "factor V and factor VIII deficiency"
+   ],
+   "note": "Added classic haemophilia and FVIII deficiency. Combined factor V and VIII deficiency, a separate genetic disorder, is excluded. Plain haemophilia is left out because it includes type B."
+  },
+  "abdominal-aortic-aneurysm": {
+   "include": [
+    "aneurysm of the abdominal aorta",
+    "abdominal aorta aneurysm",
+    "infrarenal aortic aneurysm",
+    "juxtarenal aortic aneurysm",
+    "ruptured AAA",
+    "AAA repair",
+    "AAA rupture",
+    "AAA growth"
+   ],
+   "drop": [
+    "AAA"
+   ],
+   "note": "Drops bare 'AAA', which also means batteries, a protein family and a credit rating, and keeps it only inside fixed phrases."
+  }
+ }
+}

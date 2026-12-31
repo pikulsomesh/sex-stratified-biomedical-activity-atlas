@@ -1,0 +1,32 @@
+name: matching-audit
+
+# Before-and-after approval counts and a hand-check sample. Results are artifacts only.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "config/condition_terms.json"
+      - "scripts/atlas_common.py"
+      - "scripts/audit_matching.py"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Compare old and new matching
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+        run: python scripts/audit_matching.py --out audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matching-audit
+          path: audit/

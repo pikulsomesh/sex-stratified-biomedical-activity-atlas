@@ -24,7 +24,7 @@ LICENSE_NOTE = ("openFDA content is CC0 1.0 unless otherwise noted (open.fda.gov
                 "Do not imply FDA endorsement.")
 PAGE_SIZE = 1000
 MAX_SKIP = 25000
-MAX_TERMS = 24
+MAX_TERMS = 40
 
 COLUMNS = ["condition_id", "snapshot_id", "approval_jurisdiction", "application_number",
            "application_type", "sponsor_name", "brand_names", "active_ingredients",
@@ -141,7 +141,7 @@ def mentions_sex(label: dict) -> str:
 
 def match_condition(condition: dict, labels) -> dict:
     """Aggregate label matches by application number."""
-    pattern = common.term_regex(common.condition_terms(condition, MAX_TERMS))
+    pattern = common.condition_matcher(condition)
     by_app: dict[str, dict] = {}
     for label, page_url in labels:
         text = " ".join(label.get("indications_and_usage", []))

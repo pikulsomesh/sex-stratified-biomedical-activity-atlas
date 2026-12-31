@@ -76,11 +76,25 @@ def title_bucket(title: str, terms: dict) -> str:
     return "male_predominant_or_specific" if male else "unassigned_or_missing"
 
 
+def on_us_market(marketing_statuses: str) -> bool:
+    """False when every listed product is discontinued or only tentatively approved.
+
+    EU rows count only while authorised, so US rows need the matching rule. An
+    application with no listed status is kept, because its status is unknown.
+    """
+    statuses = marketing_statuses.lower()
+    if "prescription" in statuses or "over-the-counter" in statuses:
+        return True
+    return "discontinued" not in statuses and "tentative" not in statuses
+
+
 def approvals(folder: Path) -> list[dict]:
     out = []
     for row in pc.read_csv(folder / "fda.csv"):
         # Generic applications (ANDA) repeat an approval already counted.
         if row.get("mapping_status") != "mapped" or row.get("application_type") not in ("NDA", "BLA"):
+            continue
+        if not on_us_market(row.get("marketing_statuses", "")):
             continue
         out.append(_approval(row, "fda", "US", row["application_number"],
                              row.get("original_approval_date", "")))
