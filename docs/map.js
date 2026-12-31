@@ -13,7 +13,7 @@
     grant_recipient: { label: "Grant recipients", short: "Recipients", unit: "condition-grant pairs", sources: A.GRANT_SOURCES,
       note: "Only the funders collected here. UKRI records carry no recipient country." },
     grant_funder: { label: "Grant funders", short: "Funders", unit: "condition-grant pairs", sources: A.GRANT_SOURCES,
-      note: "Countries with no collected funder source are hatched: that is not zero." },
+      note: "Countries with no collected funder source are shown in gray with a dashed edge: that is not zero." },
   };
   // Viewbox of each region, as x, y, width, height in the projected map.
   const W = WORLD.width, H = WORLD.height;
@@ -118,7 +118,7 @@
       const rows = [...data.totals].sort((a, b) => b[1] - a[1]);
 
       const readout = el("p", { class: "readout", "aria-live": "polite",
-        text: data.collected ? "Select or point at a country for its count." : "Not collected yet: every country is hatched." });
+        text: data.collected ? "Select or point at a country for its count." : "Not collected yet: every country is gray." });
       const world = A.worldMap({
         label: `World map of ${info.label.toLowerCase()}. Arrow keys move through countries from the largest count.`,
         classFor: (code) => { const v = value(code); return v === null ? "knc" : "k" + classOf(v); },

@@ -11,21 +11,15 @@ WORLD_FILE = Path(__file__).resolve().parent.parent / "docs" / "world.js"
 
 RED, BLUE = "#A31F34", "#1F5A96"
 INK, GRAY_DARK, GRAY, GRAY_LIGHT, WHITE = "#222222", "#4B4B4B", "#8A8B8C", "#C2C0BF", "#FFFFFF"
+NONE = "#D6D5D4"
 # Record counts on maps: one hue, light to dark, as on the website.
 RAMP = ["#8FB3D9", "#6D99C9", "#4B7FB5", "#1F5A96", "#17467A", "#0C2C50"]
 CLASSES = ["0", "1 to 9", "10 to 99", "100 to 999", "1,000 to 9,999", "10,000 to 99,999",
            "100,000 or more"]
 FONT = "Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif"
-# Female, male, both, no term. Colour is always paired with a pattern and a label.
+# Female, male, both, no term. Solid fills, named by the legend and the printed values.
 SEX_LABELS = ["Female terms only", "Male terms only", "Both", "No sex term"]
-SEX_FILLS = [RED, "url(#male)", "url(#both)", WHITE]
-DEFS = (f'<defs><pattern id="male" patternUnits="userSpaceOnUse" width="6" height="6">'
-        f'<rect width="6" height="6" fill="{BLUE}"/><rect y="2" width="6" height="1.4" '
-        f'fill="{WHITE}"/></pattern><pattern id="both" patternUnits="userSpaceOnUse" width="6" '
-        f'height="6"><rect width="6" height="6" fill="{GRAY}"/><circle cx="3" cy="3" r="1.3" '
-        f'fill="{WHITE}"/></pattern><pattern id="nc" patternUnits="userSpaceOnUse" width="6" '
-        f'height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F4F4F4"/>'
-        f'<rect width="2" height="6" fill="{GRAY_LIGHT}"/></pattern></defs>')
+SEX_FILLS = [RED, BLUE, GRAY, NONE]
 
 
 def _text(x, y, value, fill=INK, size=12, extra=""):
@@ -61,10 +55,9 @@ def bar_chart(title: str, pairs: list[tuple[str, float]], note: str) -> str:
 def sex_split_chart(title: str, rows: list[tuple[str, list[float]]], note: str) -> str:
     """One 100% bar per kind of record: female only, male only, both, no term."""
     width, left, right, step = 760, 140, 20, 44
-    body, x = [DEFS], left
+    body, x = [], left
     for label, fill in zip(SEX_LABELS, SEX_FILLS):
-        body.append(f'<rect x="{x}" y="34" width="12" height="12" fill="{fill}" '
-                    f'stroke="{GRAY}"/>')
+        body.append(f'<rect x="{x}" y="34" width="12" height="12" fill="{fill}"/>')
         body.append(_text(x + 17, 44, label))
         x += 34 + 7 * len(label)
     for index, (label, values) in enumerate(rows):
@@ -73,8 +66,9 @@ def sex_split_chart(title: str, rows: list[tuple[str, list[float]]], note: str) 
         for value, fill in zip(values, SEX_FILLS):
             length = (width - left - right) * value / total
             if length:
-                body.append(f'<rect x="{x:.1f}" y="{y}" width="{length:.1f}" height="20" '
-                            f'fill="{fill}" stroke="{GRAY}"/>')
+                gap = 2 if length > 4 else 0
+                body.append(f'<rect x="{x:.1f}" y="{y}" width="{length - gap:.1f}" height="20" '
+                            f'fill="{fill}"/>')
                 x += length
         parts = " · ".join(f"{name.lower()} {100 * v / total:.1f}%"
                            for name, v in zip(SEX_LABELS, values))
@@ -87,11 +81,11 @@ def world_map(title: str, counts: dict[str, float], note: str) -> str:
     source = WORLD_FILE.read_text(encoding="utf-8")
     world = json.loads(source[source.index("window.ATLAS_WORLD=") + 19:].rstrip().rstrip(";"))
     width, height = world["width"], world["height"] + 92
-    body = [DEFS, '<g transform="translate(0 32)">',
+    body = ['<g transform="translate(0 32)">',
             f'<path d="{world["sphere"]}" fill="#FBFBFB" stroke="{GRAY_LIGHT}"/>']
     for country in world["countries"]:
         if not country["c"]:
-            fill = "url(#nc)"
+            fill = GRAY_LIGHT
         else:
             value = counts.get(country["c"], 0)
             fill = RAMP[min(int(math.log10(value)), 5)] if value >= 1 else WHITE

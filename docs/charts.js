@@ -1,4 +1,4 @@
-// Small chart helpers drawn as inline SVG. Colours and patterns come from style.css.
+// Small chart helpers drawn as inline SVG. Colours come from style.css.
 (function () {
   "use strict";
   const A = window.Atlas;
@@ -119,7 +119,7 @@
     for (const b of A.BUCKETS) {
       const w = 1000 * split[b] / total;
       if (!w) continue;
-      bar.append(svg("rect", { class: "seg-" + b, x: x + 1, y: 3, width: Math.max(w - 2, 1), height: 20, "data-tip": `${name}\n${A.RECORD[b]}: ${A.fmt(split[b])} (${pct(split[b])})` }));
+      bar.append(svg("rect", { class: "seg-" + b, x: x + 2, y: 3, width: Math.max(w - 4, 1), height: 20, "data-tip": `${name}\n${A.RECORD[b]}: ${A.fmt(split[b])} (${pct(split[b])})` }));
       x += w;
     }
     holder.append(bar, el("div", { class: "nums", text: A.BUCKETS.map((b) => `${A.SHORT[b] === "none" ? "no term" : A.SHORT[b]} ${pct(split[b])}`).join(" · ") + ` · ${A.fmt(total)} ${unit}` }));
