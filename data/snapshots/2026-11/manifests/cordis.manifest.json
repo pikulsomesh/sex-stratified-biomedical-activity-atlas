@@ -1,0 +1,43 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T02:17:56Z",
+  "status": "ok",
+  "source": "cordis",
+  "mode": "full",
+  "license": "CC BY 4.0",
+  "license_note": "cordis.europa.eu/about/legal (checked 2026-12-30). Attribute European Union, CORDIS.",
+  "redistribution": "rows",
+  "matched_condition_records": 5553,
+  "conditions": 100,
+  "conditions_sha256": "d870b379a245be1f43b948e1d1592b7f5cda891ed0de2bb68aaa00e6c57637ce",
+  "match_scope": "title and abstract or description",
+  "fiscal_years": null,
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "snapshot_date": "2026-11-30"
+  },
+  "queries": [],
+  "datasets": [],
+  "gaps": [
+    "CORDIS: ecMaxContribution is the EU ceiling, not money paid; no outlays are published in these files"
+  ],
+  "output": {
+    "file": "cordis.csv",
+    "rows": 5553,
+    "sha256": "3510872e9ff7963dcc1558e2b52379f66caea3f90c409a3c0a4e943b7caa8919"
+  },
+  "requests": [
+    {
+      "url": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
+      "retrieved_at": "2026-12-31T01:30:40Z",
+      "sha256": "8dce863d6c3f6b1152d7f72be85eb7161ce9c6e7a3502f8912c99b1a87863f6a",
+      "bytes": 38637598
+    },
+    {
+      "url": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",
+      "retrieved_at": "2026-12-31T01:32:13Z",
+      "sha256": "1c9938b6d2033e0ba0f2d9d9792950fad1754e3a3c7015abbe650edaebc5ea1b",
+      "bytes": 55311377
+    }
+  ]
+}

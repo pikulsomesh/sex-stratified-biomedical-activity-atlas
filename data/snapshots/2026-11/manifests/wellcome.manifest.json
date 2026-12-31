@@ -1,0 +1,47 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T02:15:03Z",
+  "status": "ok",
+  "source": "wellcome",
+  "mode": "full",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "license_note": "Rows only if the 360Giving registry declares an open licence.",
+  "redistribution": "rows",
+  "matched_condition_records": 5499,
+  "conditions": 100,
+  "conditions_sha256": "d870b379a245be1f43b948e1d1592b7f5cda891ed0de2bb68aaa00e6c57637ce",
+  "match_scope": "title and abstract or description",
+  "fiscal_years": null,
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "snapshot_date": "2026-11-30"
+  },
+  "queries": [],
+  "datasets": [
+    {
+      "publisher": "Wellcome",
+      "url": "https://cms.wellcome.org/sites/default/files/2026-09/Wellcome-grants-awarded-1-October-2000-to-9-September-2026.xlsx",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "gaps": [],
+  "output": {
+    "file": "wellcome.csv",
+    "rows": 5499,
+    "sha256": "e1c00ee52b91745a2bd2aaf50581ce9b48f95d8ae0631ab433c2db229eb110d8"
+  },
+  "requests": [
+    {
+      "url": "https://registry.threesixtygiving.org/data.json",
+      "retrieved_at": "2026-12-31T01:34:19Z",
+      "sha256": "69fd9a4d60fbca775c089fa05db8fb3a21012a3cf113412263908edeb253c782",
+      "bytes": 773035
+    },
+    {
+      "url": "https://cms.wellcome.org/sites/default/files/2026-09/Wellcome-grants-awarded-1-October-2000-to-9-September-2026.xlsx",
+      "retrieved_at": "2026-12-31T01:34:20Z",
+      "sha256": "5926cc12163ff17940148e231d51f5cf644e4f10bb6388d1e388b491812211e6",
+      "bytes": 17444787
+    }
+  ]
+}

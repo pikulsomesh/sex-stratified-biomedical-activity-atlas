@@ -112,7 +112,131 @@ Records are linked to conditions by name and synonym matching against indication
 
 <!-- BEGIN:results -->
 
-No snapshot has been built yet.
+Snapshot identifier: **2026-11**. Every table below is computed from files in [`data/snapshots/2026-11/`](../data/snapshots/2026-11/), where each row carries its source link. "n/c" means not collected. A record that matches several conditions is counted under each, so sums over conditions count condition-record pairs, not unique records.
+
+### Sources in this snapshot
+
+| Source | Status | Records collected | Retrieved (UTC) | Link |
+|---|---:|---:|---:|---:|
+| openalex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
+| fda | collected | 9,081 | 2026-12-31T02:14:48Z | <https://api.fda.gov/drug/label.json> |
+| ema | collected | 1,533 | 2026-12-31T02:13:58Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
+| nih | collected | 177,054 | 2026-12-31T02:15:10Z | <https://api.reporter.nih.gov/v2/projects/search> |
+| ukri | not collected | n/c | n/c | <https://gtr.ukri.org/gtr/api/projects> |
+| cordis | collected | 5,553 | 2026-12-31T02:17:56Z | <https://cordis.europa.eu/data/> |
+| wellcome | collected | 5,499 | 2026-12-31T02:15:03Z | <https://registry.threesixtygiving.org/data.json> |
+| gates | collected | 1,012 | 2026-12-31T02:15:12Z | <https://www.gatesfoundation.org/about/committed-grants> |
+| 360giving | not collected | n/c | n/c | <https://registry.threesixtygiving.org/data.json> |
+
+### Activity by the sex category of the condition
+
+| Category of condition | Conditions | Papers | US applications | EU medicines | Grants |
+|---|---:|---:|---:|---:|---:|
+| Female-specific or female-predominant | 29 | 5,513,362 | 503 | 265 | 26,972 |
+| Male-specific or male-predominant | 32 | 3,288,007 | 519 | 291 | 13,265 |
+| Shared by both sexes | 39 | 8,434,391 | 749 | 513 | 38,781 |
+| Unassigned or missing | 0 | n/c | n/c | n/c | n/c |
+
+Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
+
+### Sex recorded on the record itself
+
+| Record type | Female only | Male only | Both | No sex term |
+|---|---:|---:|---:|---:|
+| Papers (sex terms in title or abstract) | 1,754,171 | 1,102,959 | 933,349 | 13,445,281 |
+| US applications (indication text) | 38 | 18 | 40 | 1,675 |
+| EU medicines (indication text) | 22 | 27 | 41 | 979 |
+| Grants (title and abstract where read) | 2,276 | 441 | 3,087 | 73,919 |
+
+![Sex terms named on records, snapshot 2026-11](figures/sex_terms.svg)
+
+Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
+
+### Cancers by type
+
+| Cancer type | Category | Papers | US applications | EU medicines | Grants |
+|---|---:|---:|---:|---:|---:|
+| Breast cancer | Female-specific or female-predominant | 791,528 | 89 | 64 | 3,464 |
+| Trachea, bronchus and lung cancer | Male-specific or male-predominant | 453,288 | 84 | 63 | 1,974 |
+| Colorectal cancer | Shared by both sexes | 419,113 | 27 | 17 | 1,682 |
+| Leukaemia | Shared by both sexes | 416,670 | 98 | 84 | 2,127 |
+| Prostate cancer | Male-specific or male-predominant | 310,989 | 61 | 43 | 1,510 |
+| Liver cancer | Male-specific or male-predominant | 265,726 | 17 | 11 | 1,128 |
+| Stomach cancer | Male-specific or male-predominant | 157,746 | 17 | 19 | 226 |
+| Brain and nervous system cancer | Shared by both sexes | 144,276 | 11 | 10 | 1,067 |
+| Ovarian cancer | Female-specific or female-predominant | 141,720 | 17 | 7 | 791 |
+| Cervical cancer | Female-specific or female-predominant | 139,022 | 10 | 4 | 548 |
+| Pancreatic cancer | Shared by both sexes | 121,307 | 4 | 1 | 1,110 |
+| Multiple myeloma | Shared by both sexes | 105,364 | 44 | 46 | 416 |
+| Kidney cancer | Male-specific or male-predominant | 95,812 | 25 | 17 | 282 |
+| Hodgkin lymphoma | Male-specific or male-predominant | 94,558 | 15 | 5 | 179 |
+| Thyroid cancer | Female-specific or female-predominant | 90,304 | 25 | 9 | 145 |
+| Bladder cancer | Male-specific or male-predominant | 83,252 | 13 | 5 | 328 |
+| Non-Hodgkin lymphoma | Male-specific or male-predominant | 63,071 | 11 | 1 | 121 |
+| Esophageal cancer | Male-specific or male-predominant | 56,768 | 6 | 1 | 87 |
+| Gallbladder and biliary tract cancer | Shared by both sexes | 40,629 | 5 | 3 | 99 |
+| Lip and oral cavity cancer | Male-specific or male-predominant | 38,506 | 0 | 0 | 208 |
+| Mesothelioma | Male-specific or male-predominant | 29,337 | 10 | 8 | 90 |
+| Cutaneous melanoma | Shared by both sexes | 18,022 | 1 | 0 | 60 |
+| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-specific or male-predominant | 12,941 | 0 | 0 | 90 |
+| Testicular cancer | Male-specific or male-predominant | 11,645 | 4 | 0 | 33 |
+| Laryngeal cancer | Male-specific or male-predominant | 11,262 | 0 | 0 | 10 |
+| Non-melanoma skin cancer | Male-specific or male-predominant | 9,109 | 0 | 0 | 34 |
+| Uterine corpus (endometrial) cancer | Female-specific or female-predominant | 6,340 | 9 | 4 | 160 |
+| Nasopharyngeal cancer | Male-specific or male-predominant | 5,514 | 2 | 2 | 54 |
+| Penile cancer | Male-specific or male-predominant | 5,149 | 0 | 0 | 10 |
+| Vulvar cancer | Female-specific or female-predominant | 4,790 | 0 | 0 | 1 |
+
+Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
+
+### Countries
+
+![Author affiliation country (condition-paper pairs), snapshot 2026-11](figures/papers_by_country.svg)
+
+![Author affiliation country (condition-paper pairs), world map, snapshot 2026-11](figures/papers_by_country_map.svg)
+
+![Grant recipient country (condition-grant pairs), snapshot 2026-11](figures/grants_by_country.svg)
+
+![Grant recipient country (condition-grant pairs), world map, snapshot 2026-11](figures/grants_by_country_map.svg)
+
+| Approval jurisdiction | Condition-product pairs |
+|---|---:|
+| EU_EEA | 1,069 |
+| US | 1,771 |
+
+Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.csv) and [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv).
+
+![Conditions with the most papers, snapshot 2026-11](figures/papers_by_condition.svg)
+
+![Conditions with the most grants, snapshot 2026-11](figures/grants_by_condition.svg)
+
+![Conditions with the most US applications, snapshot 2026-11](figures/approvals_by_condition.svg)
+
+### Completeness
+
+| Measure | Source | Count | Out of | Percent |
+|---|---:|---:|---:|---:|
+| condition-paper pairs with a sex term in title or abstract | openalex | 3,790,479 | 17,235,760 | 22.0 |
+| condition-paper pairs with a sex-analysis phrase | openalex | 102,250 | 17,235,760 | 0.6 |
+| condition-paper pairs with no affiliation country | openalex | 3,242,871 | 17,235,760 | 18.8 |
+| NDA and BLA approvals mapped to a listed condition | fda | 1,178 | 5,880 | 20.0 |
+| human medicines mapped to a listed condition | ema | 1,196 | 2,376 | 50.3 |
+| mapped indications that name a sex | fda | 96 | 1,771 | 5.4 |
+| mapped indications that name a sex | ema | 90 | 1,069 | 8.4 |
+| award rows with a sex term in the title or abstract | nih | 13,869 | 177,054 | 7.8 |
+| grant rows with a recipient country | nih | 177,034 | 177,054 | 100.0 |
+| grant rows with an amount | nih | 152,042 | 177,054 | 85.9 |
+| award rows with a sex term in the title or abstract | cordis | 181 | 5,553 | 3.3 |
+| grant rows with a recipient country | cordis | 5,553 | 5,553 | 100.0 |
+| grant rows with an amount | cordis | 5,553 | 5,553 | 100.0 |
+| award rows with a sex term in the title or abstract | wellcome | 168 | 5,499 | 3.1 |
+| grant rows with a recipient country | wellcome | 5,494 | 5,499 | 99.9 |
+| grant rows with an amount | wellcome | 5,499 | 5,499 | 100.0 |
+| award rows with a sex term in the title or abstract | gates | 0 | 0 | n/c |
+| grant rows with a recipient country | gates | 1,011 | 1,012 | 99.9 |
+| grant rows with an amount | gates | 1,012 | 1,012 | 100.0 |
+
+Source file: [`coverage.csv`](../data/snapshots/2026-11/coverage.csv). The share of grants carrying a disease code is not measured: each collector retrieves only records that match a condition, so the total number of grants is not known.
 
 <!-- END:results -->
 

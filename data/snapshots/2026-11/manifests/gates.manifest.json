@@ -1,0 +1,37 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T02:15:12Z",
+  "status": "ok",
+  "source": "gates",
+  "mode": "full",
+  "license": "not verified",
+  "license_note": "Terms of use not read; only counts and sums are written.",
+  "redistribution": "aggregates_only",
+  "matched_condition_records": 2807,
+  "conditions": 100,
+  "conditions_sha256": "d870b379a245be1f43b948e1d1592b7f5cda891ed0de2bb68aaa00e6c57637ce",
+  "match_scope": "purpose",
+  "fiscal_years": null,
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "snapshot_date": "2026-11-30"
+  },
+  "queries": [],
+  "datasets": [],
+  "gaps": [
+    "Gates: matching uses the one-line purpose only, so counts are a lower bound"
+  ],
+  "output": {
+    "file": "gates.csv",
+    "rows": 1012,
+    "sha256": "18c0e3c396c45085cf97a9a9b1adf3086b117c4e35fa3ec3b19e32851b93bbe5"
+  },
+  "requests": [
+    {
+      "url": "https://www.gatesfoundation.org/wp-content/uploads/2026/08/BMGF-Grants.csv",
+      "retrieved_at": "2026-12-31T01:35:22Z",
+      "sha256": "91c320649551ca2ebd47cf836e82d746053f5fabcb9e1d0dd99277233dd20c46",
+      "bytes": 16859136
+    }
+  ]
+}

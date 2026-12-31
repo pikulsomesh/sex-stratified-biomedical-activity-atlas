@@ -1,0 +1,42 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T02:13:53Z",
+  "status": "ok",
+  "source": "burden_country",
+  "license": "WHO data terms (public health use with attribution; no additions or deletions without written permission)",
+  "license_note": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions. Confirm before publishing values. WHO has not endorsed this project.",
+  "gaps": [
+    "No GHE cause, so no burden estimate, for 18 conditions: endometriosis, uterine-fibroids, polycystic-ovary-syndrome, preeclampsia, postpartum-hemorrhage, vulvar-cancer, penile-cancer, erectile-dysfunction, systemic-lupus-erythematosus, sjogren-syndrome, systemic-sclerosis, hashimoto-thyroiditis, osteoporosis, fibromyalgia, primary-biliary-cholangitis, ankylosing-spondylitis, hemophilia-a, abdominal-aortic-aneurysm"
+  ],
+  "output": {
+    "file": "burden_country.csv",
+    "rows": 46513,
+    "sha256": "6981e55ab884e924a800806530b8c315faff19d8c1e7ec6499456860bb71b8f5"
+  },
+  "requests": [
+    {
+      "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/daly_bycountry_age_sex_2023_2026-10-01.xlsx?sfvrsn=ef0e85e4_2",
+      "retrieved_at": "2026-12-31T01:50:58Z",
+      "sha256": "6b8b44810f10a07b86954996ed036e1159e09baf588085b15756adda402658ac",
+      "bytes": 12311236
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/MALARIA_EST_INCIDENCE",
+      "retrieved_at": "2026-12-31T02:03:20Z",
+      "sha256": "34088d54f2522d6aead3a1c2b807f25ccecc89543ec4e1c5c431d2e0e970f54c",
+      "bytes": 1738280
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/MDG_0000000020",
+      "retrieved_at": "2026-12-31T02:03:21Z",
+      "sha256": "bf479cdf5684825f7acf61c1bb20d480afb5a7a4851e237d1b4bb21878d3606d",
+      "bytes": 3103982
+    },
+    {
+      "url": "https://ghoapi.azureedge.net/api/MDG_0000000029",
+      "retrieved_at": "2026-12-31T02:03:22Z",
+      "sha256": "f60edbec59b486ac996b809c4c45db93e91911c15c16bcf5334a7426798b4bf0",
+      "bytes": 2276180
+    }
+  ]
+}
