@@ -16,6 +16,8 @@ BUCKET_SHORT = {"female_predominant_or_specific": "female", "male_predominant_or
                 "shared_or_sex_neutral": "both", "unassigned_or_missing": "none"}
 GRANT_SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
 ALL_SOURCES = ["openalex", "fda", "ema", *GRANT_SOURCES]
+# Without these a month is not published. Every other source may fail and be left out.
+REQUIRED_SOURCES = ["openalex", "fda", "ema", "nih"]
 
 
 def rows_dir(month: str, raw: Path = ROOT / "data" / "raw") -> Path:

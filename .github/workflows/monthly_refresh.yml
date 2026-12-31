@@ -13,6 +13,9 @@ on:
       skip:
         description: "Sources not collected in this run, comma separated (for example ukri,360giving)"
         required: false
+      accept:
+        description: "Sources whose missing or changed data you have looked at and accept"
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -34,11 +37,11 @@ jobs:
   collect:
     needs: month
     runs-on: ubuntu-latest
-    # Open grant data from many small publishers can be slow. A slow
-    # or failed run of that or the UK bulk file does not block the others; the snapshot records
-    # them as not collected.
+    # OpenAlex, FDA, EMA and NIH are required (REQUIRED_SOURCES in pipeline_common).
+    # A slow or failed optional source does not block publishing; the snapshot records it
+    # as not collected.
     timeout-minutes: ${{ matrix.source == 'nih' && 350 || 90 }}
-    continue-on-error: ${{ contains(fromJSON('["ukri","360giving","charity"]'), matrix.source) }}
+    continue-on-error: ${{ contains(fromJSON('["cordis","charity","360giving","ukri"]'), matrix.source) }}
     strategy:
       fail-fast: false
       matrix:
@@ -114,8 +117,10 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+      statuses: read
     env:
       MONTH: ${{ needs.month.outputs.month }}
+      ACCEPT: ${{ inputs.accept }}
     steps:
       # The branch tip, not the commit at dispatch time, so a queued run builds on
       # the data an earlier run has just merged.
@@ -140,8 +145,15 @@ jobs:
           path: data/raw/${{ env.MONTH }}/rows
           run-id: ${{ inputs.openalex_run }}
           github-token: ${{ github.token }}
+      - name: Check the collected data before using it
+        run: |
+          # This month as it is published now, so a rerun cannot replace it with less.
+          if [ -d "data/snapshots/$MONTH" ]; then cp -r "data/snapshots/$MONTH" /tmp/published; fi
+          python scripts/check_drift.py --month "$MONTH" --rows "data/raw/$MONTH/rows" \
+            --published /tmp/published --accept "$ACCEPT"
       - name: Join, measure and render
         run: |
+          export CODE_COMMIT="$(git rev-parse HEAD)"
           python scripts/normalize_and_join.py --month "$MONTH"
           python scripts/build_metrics.py --month "$MONTH"
           python scripts/build_country_table.py --month "$MONTH"
@@ -151,7 +163,7 @@ jobs:
           python scripts/sex_mapping.py --check --flag /tmp/who_flag.md
       - name: Validate schemas, drift and repository checks
         run: |
-          python scripts/check_drift.py --month "$MONTH"
+          python scripts/check_drift.py --month "$MONTH" --published /tmp/published --accept "$ACCEPT"
           python scripts/ci_checks.py
       - name: Open a pull request and merge it when checks pass
         env:
@@ -160,13 +172,14 @@ jobs:
           if [ -z "$(git status --porcelain data/snapshots paper)" ]; then
             echo "No changes"; exit 0
           fi
-          branch="refresh/${MONTH}-${GITHUB_RUN_ID}"
+          branch="refresh/${MONTH}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add data/snapshots paper
           git commit -m "Monthly snapshot ${MONTH}"
           git push -u origin "$branch"
+          sha=$(git rev-parse HEAD)
           title="Monthly snapshot ${MONTH}"
           echo "Automated refresh. Merges only if the required check passes." > /tmp/body.md
           if [ -s /tmp/who_flag.md ]; then
@@ -175,14 +188,22 @@ jobs:
           fi
           url=$(gh pr create --base main --head "$branch" --title "$title" --body-file /tmp/body.md)
           # Pull requests opened with the workflow token do not start CI by themselves.
+          # The dispatched run reports its result as the "checks" status on this commit.
           gh workflow run ci.yml --ref "$branch"
-          sleep 30
-          gh pr merge --auto --squash "$url" || { sleep 120; gh pr merge --squash "$url"; }
+          result=""
+          for _ in $(seq 1 90); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/status" \
+              --jq '[.statuses[] | select(.context == "checks")][0].state // ""') || result=""
+            case "$result" in success|failure|error) break ;; esac
+            sleep 20
+          done
+          [ "$result" = success ] || { echo "::error::Checks did not pass (${result:-no result}); left open: $url"; exit 1; }
+          gh pr merge --auto --squash --match-head-commit "$sha" "$url"
           state=""
-          for _ in $(seq 1 60); do
+          for _ in $(seq 1 30); do
             state=$(gh pr view "$url" --json state --jq .state)
             [ "$state" = "MERGED" ] && break
-            sleep 20
+            sleep 10
           done
           [ "$state" = "MERGED" ] || { echo "::error::Pull request did not merge: $url"; exit 1; }
           gh workflow run pages.yml --ref main

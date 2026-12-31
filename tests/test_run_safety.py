@@ -1,0 +1,199 @@
+"""The monthly run: a failed optional source, a bad rerun and the merge step.
+
+All records are made-up fixtures in temporary folders.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests"))
+import build_metrics  # noqa: E402
+import check_drift  # noqa: E402
+import pipeline_common as pc  # noqa: E402
+from test_pipeline import make_root, run  # noqa: E402
+
+MONTH = "2026-11"
+
+
+def rows_folder(folder: Path, counts: dict) -> Path:
+    """Collector output: a count of rows, None for a failed source."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for source, count in counts.items():
+        status = {"status": "failed" if count is None else "ok"}
+        (folder / f"{source}.manifest.json").write_text(json.dumps(status))
+        if count is not None:
+            (folder / f"{source}.csv").write_text("id\n" + "x\n" * count)
+    return folder
+
+
+def snapshot(folder: Path, records: dict) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    body = "".join(f"{s},{n}\n" for s, n in records.items())
+    (folder / "source_rows.csv").write_text("source,records\n" + body)
+    return folder
+
+
+GOOD = {"openalex": 100, "fda": 100, "ema": 100, "nih": 100, "ukri": 100}
+
+
+def gate(tmp_path, counts, published=None, accept=()):
+    snapshot(tmp_path / "snap" / "2026-10", GOOD)
+    rows = rows_folder(tmp_path / "rows", counts)
+    public = snapshot(tmp_path / "public", published) if published else None
+    errors, warnings = check_drift.gate(MONTH, rows, tmp_path / "snap", public, set(accept))
+    return errors, warnings, rows
+
+
+@pytest.mark.parametrize("ukri", [None, 0, 5])
+def test_bad_optional_source_is_set_aside_and_publishing_goes_on(tmp_path, ukri):
+    errors, warnings, rows = gate(tmp_path, {**GOOD, "ukri": ukri})
+    assert errors == []
+    assert any(w.startswith("ukri:") for w in warnings)
+    assert check_drift.collected_rows(rows, "ukri") is None
+
+
+@pytest.mark.parametrize("fda", [None, 0, 5])
+def test_bad_required_source_stops_the_run(tmp_path, fda):
+    errors, _, _ = gate(tmp_path, {**GOOD, "fda": fda})
+    assert len(errors) == 1 and errors[0].startswith("fda:")
+
+
+@pytest.mark.parametrize("ukri", [None, 0, 5])
+def test_rerun_never_replaces_published_data_with_less(tmp_path, ukri):
+    errors, _, rows = gate(tmp_path, {**GOOD, "ukri": ukri}, published=GOOD)
+    assert len(errors) == 1 and "rerun would replace" in errors[0]
+    if ukri:
+        assert check_drift.collected_rows(rows, "ukri") == ukri  # nothing was deleted
+
+
+def test_accept_lets_a_looked_at_change_through(tmp_path):
+    errors, warnings, _ = gate(tmp_path, {**GOOD, "ukri": None}, published=GOOD, accept=["ukri"])
+    assert errors == [] and any("accepted" in w for w in warnings)
+
+
+def test_optional_source_never_collected_is_silent(tmp_path):
+    errors, warnings, _ = gate(tmp_path, GOOD)
+    assert errors == [] and warnings == []
+
+
+def test_vanished_condition_and_empty_table_are_errors(tmp_path):
+    before, after = tmp_path / "a", tmp_path / "b"
+    for folder, value in ((before, "40"), (after, "0")):
+        snapshot(folder, GOOD)
+        (folder / "condition_summary.csv").write_text(
+            f"condition_id,papers_total,fda_applications,ema_medicines\nasthma,100,{value},3\n"
+            f"gout,100,40,3\n")
+        (folder / "topics.csv").write_text("a\n" + ("x\n" if folder == before else ""))
+    problems = check_drift.compare_values(before, after, set())
+    assert any("asthma" in p for p in problems)
+    assert any(p.startswith("topics.csv") for p in problems)
+    assert any(p.startswith("total fda_applications") for p in problems)
+
+
+def test_published_2026_11_passes_against_itself():
+    current = ROOT / "data" / "snapshots" / MONTH
+    errors, _ = check_drift.check_snapshot(MONTH, current.parent, current, set())
+    assert errors == []
+
+
+def test_amounts_are_blank_when_the_source_has_none(tmp_path):
+    out = run(make_root(tmp_path))
+    breast = {r["condition_id"]: r for r in pc.read_csv(out / "condition_summary.csv")}
+    assert breast["breast-cancer"]["commitment_usd"] == ""
+    assert {r["commitment_usd"] for r in pc.read_csv(out / "grants_by_year.csv")} == {""}
+
+
+def test_one_sex_group_per_grant():
+    female, male, both, none = pc.BUCKETS
+    rows = [{"source": "nih", "grant_key": key, "record_sex_bucket": bucket} for key, bucket in
+            (("a", female), ("a", none), ("b", female), ("b", male), ("", none), ("", female))]
+    build_metrics.one_bucket_per_grant(rows)
+    assert [r["record_sex_bucket"] for r in rows] == [female, female, both, both, none, female]
+
+
+def test_rebuilding_an_older_month_keeps_latest(tmp_path):
+    root = make_root(tmp_path)
+    newer = root / "data" / "snapshots" / "2026-12"
+    newer.mkdir(parents=True)
+    run(root)
+    assert not (root / "data" / "snapshots" / "latest").exists()
+    shutil.rmtree(newer)
+    run(root)
+    assert (root / "data" / "snapshots" / "latest").is_dir()
+
+
+# The merge step of the workflow, run with a stand-in for the GitHub command line.
+
+def workflow(name: str) -> dict:
+    return yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text())
+
+
+def merge_script() -> str:
+    steps = workflow("monthly_refresh.yml")["jobs"]["publish"]["steps"]
+    return next(s["run"] for s in steps if s.get("name", "").startswith("Open a pull request"))
+
+
+FAKE_GH = """#!/bin/sh
+echo "$@" >> "$LOG"
+case "$1 $2" in
+  "pr create") echo https://example.invalid/pr/1 ;;
+  "pr view") echo MERGED ;;
+  api*) echo "$RESULT" ;;
+esac
+"""
+
+
+def run_merge_step(tmp_path, result: str):
+    bin_dir, repo, origin = tmp_path / "bin", tmp_path / "work", tmp_path / "origin.git"
+    bin_dir.mkdir()
+    for name, body in (("gh", FAKE_GH), ("sleep", "#!/bin/sh\n")):
+        (bin_dir / name).write_text(body)
+        (bin_dir / name).chmod(0o755)
+    env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+           "LOG": str(tmp_path / "gh.log"), "RESULT": result, "MONTH": MONTH,
+           "GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_REPOSITORY": "o/r"}
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    subprocess.run([*git, "init", "-q", "--bare", str(origin)], check=True)
+    subprocess.run([*git, "clone", "-q", str(origin), str(repo)], check=True)
+    for folder in ("data/snapshots", "paper"):
+        (repo / folder).mkdir(parents=True)
+        (repo / folder / "f").write_text("new")
+    done = subprocess.run(["bash", "-e", "-c", merge_script()], cwd=repo, env=env,
+                          capture_output=True, text=True)
+    return done, (tmp_path / "gh.log").read_text()
+
+
+def test_merges_only_after_the_checks_status_succeeds(tmp_path):
+    done, log = run_merge_step(tmp_path, "success")
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert log.index("workflow run ci.yml") < log.index("pr merge") < log.index("pages.yml")
+
+
+@pytest.mark.parametrize("result", ["failure", ""])
+def test_leaves_the_pull_request_open_without_a_pass(tmp_path, result):
+    done, log = run_merge_step(tmp_path, result)
+    assert done.returncode == 1
+    assert "pr merge" not in log and "pages.yml" not in log
+
+
+def test_dispatched_checks_report_under_the_required_name():
+    jobs = workflow("ci.yml")["jobs"]
+    assert jobs["report"]["needs"] == "checks"
+    assert jobs["report"]["permissions"] == {"statuses": "write"}
+    assert "context=checks" in jobs["report"]["steps"][0]["run"]
+
+
+def test_required_sources_stop_the_job_and_optional_ones_do_not():
+    collect = workflow("monthly_refresh.yml")["jobs"]["collect"]
+    optional = collect["continue-on-error"]
+    for source in collect["strategy"]["matrix"]["source"]:
+        name = "wellcome" if source == "charity" else source
+        assert (f'"{source}"' in optional) != (name in pc.REQUIRED_SOURCES)

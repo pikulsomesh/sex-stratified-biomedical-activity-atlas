@@ -29,6 +29,15 @@ The offline tests pass on synthetic fixtures. **No collector has run against a l
 and response field names (above all in the EMA JSON file) are taken from documentation.
 `collector_smoke.yml` runs all three live in GitHub Actions and prints row counts.
 
+## When a monthly run publishes
+
+- OpenAlex, FDA, EMA and NIH are required. If one is missing, empty, or its row count fell
+  more than 30% or more than doubled, nothing is published.
+- Any other source in that state is left out with a warning, and the rest is published.
+- A rerun of a published month may not drop or shrink any source.
+- To let a change through after looking at it, start `monthly-refresh` by hand and list the
+  sources in `accept`.
+
 ## Secrets
 
 `OPENALEX_API_KEY` (and optionally `OPENFDA_API_KEY`) come from the environment or a

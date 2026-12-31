@@ -152,6 +152,14 @@ def check_snapshots() -> list[str]:
     problems: list[str] = []
     schema = json.loads((ROOT / "schemas" / "manifest.schema.json").read_text())
     validator = Draft202012Validator(schema)
+    for copied in sorted(ROOT.glob("data/snapshots/*/manifests/*.manifest.json")):
+        try:
+            manifest = json.loads(copied.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            problems.append(f"{copied.relative_to(ROOT)}: invalid JSON ({exc})")
+            continue
+        problems += [f"{copied.relative_to(ROOT)}: {e.message}"
+                     for e in validator.iter_errors(manifest)]
     for manifest_path in sorted(ROOT.glob("data/snapshots/*/*.manifest.json")):
         rel = manifest_path.relative_to(ROOT)
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

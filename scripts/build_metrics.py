@@ -11,6 +11,7 @@ import argparse
 import collections
 import hashlib
 import json
+import os
 import shutil
 import urllib.parse
 from pathlib import Path
@@ -133,6 +134,29 @@ def approval_summary(rows, prefix: str) -> dict:
             **{f"{prefix}_{pc.BUCKET_SHORT[b]}": counts.get(b, 0) for b in pc.BUCKETS}}
 
 
+def one_bucket_per_grant(rows: list[dict]) -> None:
+    """A grant with several award-years or recipients gets one sex group (in place)."""
+    female, male, both, none = pc.BUCKETS[0], pc.BUCKETS[1], pc.BUCKETS[2], pc.BUCKETS[3]
+    seen = collections.defaultdict(set)
+    for row in rows:
+        if row["grant_key"]:
+            seen[row["source"], row["grant_key"]].add(row["record_sex_bucket"])
+    for row in rows:
+        found = seen.get((row["source"], row["grant_key"]))
+        if not found:
+            continue
+        if both in found or {female, male} <= found:
+            row["record_sex_bucket"] = both
+        else:
+            row["record_sex_bucket"] = next((b for b in (female, male) if b in found), none)
+
+
+def amount_sum(rows, column: str):
+    """Blank, not zero, when no row carries this kind of amount."""
+    values = [pc.number(r[column]) for r in rows if r[column] not in ("", None)]
+    return round(sum(values)) if values else ""
+
+
 def grant_groups(rows):
     """Collapse award-years into grants: {(source, key): [rows]}; aggregates stay apart."""
     groups = collections.defaultdict(list)
@@ -157,9 +181,8 @@ def grant_summary(rows, nih_year: str) -> dict:
     return {"grants_count": count_grants(rows),
             **{f"grants_{pc.BUCKET_SHORT[b]}": v for b, v in by_bucket.items()},
             "nih_fiscal_year": nih_year,
-            "nih_awarded_usd": round(sum(pc.number(r["annual_awarded_usd"]) for r in nih))
-            if nih_year else "",
-            "commitment_usd": round(sum(pc.number(r["commitment_usd"]) for r in other))}
+            "nih_awarded_usd": amount_sum(nih, "annual_awarded_usd"),
+            "commitment_usd": amount_sum(other, "commitment_usd")}
 
 
 def last_complete_us_fiscal_year(month: str) -> str:
@@ -186,6 +209,7 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
     papers = Papers(openalex_rows)
     approvals = pc.read_csv(normalized / "approvals.csv")
     grants = pc.read_csv(normalized / "grants.csv")
+    one_bucket_per_grant(grants)
     by_condition = collections.defaultdict(list)
     for row in approvals:
         by_condition[row["condition_id"], row["source"]].append(row)
@@ -235,8 +259,8 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
             count_grants):
         grant_years.append({
             **key, "snapshot_id": month, "grant_count": count,
-            "annual_awarded_usd": round(sum(pc.number(r["annual_awarded_usd"]) for r in members)),
-            "commitment_usd": round(sum(pc.number(r["commitment_usd"]) for r in members)),
+            "annual_awarded_usd": amount_sum(members, "annual_awarded_usd"),
+            "commitment_usd": amount_sum(members, "commitment_usd"),
             "source_url": SOURCE_HOME[key["source"]]})
 
     countries = [{"snapshot_id": month, "condition_id": r["condition_id"],
@@ -244,9 +268,10 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
                   "source_url": r["source_url"]} for r in papers.countries]
     for dimension, field in (("grant_recipient", "recipient_country"),
                              ("grant_funder", "funder_country")):
-        for key, count, members in group_count(grants, ["condition_id", field], count_grants):
+        placed = [{**r, field: r[field] or "unknown"} for r in grants]
+        for key, count, members in group_count(placed, ["condition_id", field], count_grants):
             countries.append({"snapshot_id": month, "condition_id": key["condition_id"],
-                              "dimension": dimension, "country": key[field] or "unknown",
+                              "dimension": dimension, "country": key[field],
                               "count": count, "source_url": manifest_ref})
     topics = []
     for cid, members in sorted(papers.topics.items()):
@@ -326,6 +351,8 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
         "source_rows": (SOURCE_COLUMNS, sources),
     }
     index = {"snapshot_id": month, "tables": {}}
+    if os.environ.get("CODE_COMMIT"):
+        index["code_commit"] = os.environ["CODE_COMMIT"]
     for name, (columns, rows) in tables.items():
         pc.write_csv(out / f"{name}.csv", columns, rows)
         index["tables"][name] = {
@@ -335,7 +362,10 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
     for path in sorted(rows_folder.glob("*.manifest.json")):
         shutil.copy(path, out / "manifests" / path.name)
     (out / "snapshot.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
-    write_latest(root / "data" / "snapshots" / "latest", month, tables)
+    # Rebuilding an older month must not move the dashboard back to it.
+    newest = max(p.name for p in out.parent.iterdir() if p.is_dir() and p.name != "latest")
+    if month == newest:
+        write_latest(out.parent / "latest", month, tables)
     return out
 
 
@@ -376,7 +406,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     folder = args.rows or pc.rows_dir(args.month)
     out = build(args.month, folder, folder.parent / "normalized", pc.ROOT)
-    print(f"wrote {out.relative_to(pc.ROOT)} and data/snapshots/latest")
+    print(f"wrote {out.relative_to(pc.ROOT)}")
     return 0
 
 
