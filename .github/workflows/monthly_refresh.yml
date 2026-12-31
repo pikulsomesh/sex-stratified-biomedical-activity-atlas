@@ -34,10 +34,10 @@ jobs:
   collect:
     needs: month
     runs-on: ubuntu-latest
-    # Open grant data from many small publishers and UK awards can be slow. A slow
-    # or failed run of those does not block the other sources; the snapshot records
+    # Open grant data from many small publishers can be slow. A slow
+    # or failed run of that or the UK bulk file does not block the others; the snapshot records
     # them as not collected.
-    timeout-minutes: ${{ matrix.source == '360giving' && 90 || 350 }}
+    timeout-minutes: ${{ matrix.source == 'nih' && 350 || 90 }}
     continue-on-error: ${{ contains(fromJSON('["ukri","360giving","burden","charity"]'), matrix.source) }}
     strategy:
       fail-fast: false
@@ -70,7 +70,7 @@ jobs:
         if: >-
           ${{ !(matrix.source == 'openalex' && inputs.openalex_run != '') &&
           !contains(format(',{0},', inputs.skip), format(',{0},', matrix.source)) }}
-        timeout-minutes: ${{ matrix.source == '360giving' && 75 || 320 }}
+        timeout-minutes: ${{ matrix.source == 'nih' && 320 || 75 }}
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}

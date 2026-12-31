@@ -99,7 +99,7 @@ first public release.
 - CORDIS covers Horizon 2020 and Horizon Europe only.
 - UKRI and CORDIS publish no monthly change feed; incremental mode filters on start or
   signature date and misses late-published awards. Use full snapshots for trends.
-- UKRI needs one request per matched project, so 100 conditions may take several hours.
-  Run it as its own job (GitHub Actions stops a job after six hours).
+- UKRI is read from the Gateway to Research bulk file (about 900 MB, rebuilt about monthly),
+  which the publisher offers in place of many rate-limited API requests.
 - `--sources` accepts any subset. To narrow 360Giving, list publisher names under
   `360giving_publishers` in a `--source-config` JSON file.

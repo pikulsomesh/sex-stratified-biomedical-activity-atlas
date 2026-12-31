@@ -100,6 +100,23 @@ def post_transport(url, headers, data):
                                 "results": results[payload["offset"]:]}).encode()
 
 
+def gtr_bulk():
+    """The publisher's bulk file: one JSON document per line under "_source"."""
+    def award(identifier, title, abstract):
+        return json.dumps({"_id": identifier, "_source": {
+            "awardListItem": {
+                "id": identifier, "projectTitle": title, "fundingOrgName": "MRC",
+                "grantRefNumber": "MR/X1/1", "totalGrantValue": 800,
+                "startDate": "2026-11-01T00:00:00Z", "uiPath": f"/find/project/{identifier}"},
+            "projectAdditionalData": {"abstractText": abstract},
+            "lastDataRefreshDate": "2026-12-02"}})
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("gtr_awards.jsonl", award("P1", "Breast cancer imaging", "") + "\n"
+                         + award("P2", "Soil microbes", "Nothing on a listed condition.") + "\n")
+    return buffer.getvalue()
+
+
 def transport(url, headers):
     parsed = urllib.parse.urlsplit(url)
     path = parsed.path
@@ -120,18 +137,8 @@ def transport(url, headers):
             "amountAwarded": 80, "awardDate": "2026-11-02T00:00:00Z"}]}).encode()
     if name == "broken.csv":
         return 404, {}, b"gone"
-    if path.endswith("/api/v3/awards"):
-        term = urllib.parse.parse_qs(parsed.query)["query"][0]
-        items = [{"awardListItem": {"id": "P1", "projectTitle": "Breast cancer imaging"}}] \
-            if "breast" in term else []
-        return 200, {}, json.dumps({"paging": {"totalPages": 1 if items else 0},
-                                    "awardList": items}).encode()
-    if path.endswith("/api/v3/awards/P1"):
-        return 200, {}, json.dumps({"awardListItem": {
-            "id": "P1", "projectTitle": "Breast cancer imaging", "fundingOrgName": "MRC",
-            "grantRefNumber": "MR/X1/1", "totalGrantValue": 800,
-            "startDate": "2026-11-01T00:00:00Z", "uiPath": "/find/project/P1"},
-            "projectAdditionalData": {"abstractText": ""}}).encode()
+    if name == "gtr-bulk.zip":
+        return 200, {}, gtr_bulk()
     return 404, {}, b"not found"
 
 
@@ -251,8 +258,8 @@ def test_schema_drift_fails_without_a_partial_csv(tmp_path):
 
 
 def test_request_cap_fails_the_source(tmp_path):
-    code, out = run(tmp_path, "--sources", "ukri", "--max-requests", "1")
-    assert code == 2 and not (out / "ukri.csv").exists()
+    code, out = run(tmp_path, "--sources", "cordis", "--max-requests", "1")
+    assert code == 2 and not (out / "cordis.csv").exists()
 
 
 def test_nih_splits_windows_over_the_paging_limit(monkeypatch):

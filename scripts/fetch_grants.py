@@ -14,23 +14,29 @@ from __future__ import annotations
 import argparse
 import bisect
 import collections
+import concurrent.futures
 import csv
 import datetime as dt
+import hashlib
+import http.client
 import io
 import json
+import os
 import re
+import shutil
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
 
-from atlas_common import (BudgetExhausted, Client, FetchError, add_snapshot_args,
+from atlas_common import (USER_AGENT, BudgetExhausted, Client, FetchError, add_snapshot_args,
                           build_url, condition_terms, finish_args, load_conditions,
                           month_window, sha256_bytes, term_regex, utcnow,
                           write_outputs,
-                          record_sex_terms)
+                          record_sex_terms, urllib_transport)
 
 SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
 
@@ -50,6 +56,7 @@ TOTAL = "total_multi_year_commitment"
 DEFAULT_CONFIG = {
     "nih_url": "https://api.reporter.nih.gov/v2/projects/search",
     "gtr_url": "https://gtr.ukri.org/api/v3",
+    "gtr_bulk_url": "https://gtr.ukri.org/downloads/gtr-bulk.zip",
     "cordis_urls": {
         "HORIZON": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
         "H2020": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",
@@ -140,6 +147,39 @@ class GrantClient(Client):
         self.requests.append(record)
         self.queries.append({"url": url, "payload": payload, "sha256": record["sha256"]})
         return json.loads(body.decode("utf-8-sig"))
+
+    def download(self, url: str) -> Path:
+        """Stream a large file to a temporary path, outside the response cache."""
+        handle, name = tempfile.mkstemp(suffix=".download")
+        os.close(handle)
+        path = Path(name)
+        if self.transport is not urllib_transport:  # tests
+            body, _ = self._send(url, url)
+            path.write_bytes(body)
+        else:
+            if self.max_requests is not None and self.sent >= self.max_requests:
+                raise BudgetExhausted(f"per-run request cap of {self.max_requests} reached")
+            self.sent += 1
+            for attempt in range(3):
+                try:
+                    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                    with urllib.request.urlopen(request, timeout=300) as response, \
+                            path.open("wb") as target:
+                        shutil.copyfileobj(response, target, 1 << 20)
+                    break
+                except (urllib.error.URLError, TimeoutError, ConnectionError,
+                        http.client.HTTPException) as err:
+                    if attempt == 2:
+                        path.unlink(missing_ok=True)
+                        raise FetchError(f"download failed for {url}: {err}", 0)
+                    self.sleep(30)
+        digest = hashlib.sha256()
+        with path.open("rb") as source:
+            for block in iter(lambda: source.read(1 << 20), b""):
+                digest.update(block)
+        self.requests.append({"url": url, "retrieved_at": utcnow(),
+                              "sha256": digest.hexdigest(), "bytes": path.stat().st_size})
+        return path
 
 
 # --- small parsers ------------------------------------------------------------
@@ -289,9 +329,15 @@ class Matchers:
             terms = condition_terms(condition)
             if terms:
                 self.items.append((condition["id"], terms, term_regex(terms)))
+        # The first word of each term: a cheap test before the slower pattern.
+        self.needles = {cid: {re.split(r"[\s\-]+", term)[0].lower() for term in terms}
+                        for cid, terms, _ in self.items}
 
     def match(self, text: str):
+        lowered = text.lower()
         for condition_id, _, pattern in self.items:
+            if not any(word in lowered for word in self.needles[condition_id]):
+                continue
             found = pattern.search(text)
             if found:
                 yield condition_id, found.group(0).lower()
@@ -398,62 +444,65 @@ def collect_nih(client, config, matchers, fx, args, gaps):
 
 # --- UKRI Gateway to Research -------------------------------------------------
 
+def bulk_awards(path: Path):
+    """Yield each award document in the Gateway to Research bulk zip."""
+    with zipfile.ZipFile(path) as archive:
+        members = [m for m in archive.namelist() if m.rsplit("/", 1)[-1] == "gtr_awards.jsonl"]
+        if not members:
+            raise SchemaError(f"GtR bulk zip has no gtr_awards.jsonl: {archive.namelist()}")
+        with archive.open(members[0]) as handle:
+            for line in io.TextIOWrapper(handle, encoding="utf-8"):
+                if line.strip():
+                    yield json.loads(line)["_source"]
+
+
 def collect_ukri(client, config, matchers, fx, args, gaps):
-    """Gateway to Research API version 3: search awards, then read each abstract."""
+    """Gateway to Research bulk file: every award and its abstract in one download.
+
+    The publisher offers it so that large users do not run into the API rate limits.
+    """
     base = config["gtr_url"]
-    awards, hits = {}, collections.defaultdict(set)
-    for condition_id, _, _ in matchers.items:
-        for term in matchers.base[condition_id]:
-            number, pages = 1, 1
-            while number <= pages:
-                reply, _record = client.get_json(build_url(
-                    f"{base}/awards", {"query": f'"{term}"', "size": 100, "page": number}))
-                if "awardList" not in reply or "totalPages" not in reply.get("paging", {}):
-                    raise SchemaError(f"GtR reply lacks awardList/paging: {sorted(reply)}")
-                pages = reply["paging"]["totalPages"]
-                for entry in reply["awardList"]:
-                    item = entry.get("awardListItem") or {}
-                    if not item.get("id"):
-                        raise SchemaError(f"GtR award lacks an id: {sorted(entry)}")
-                    awards[item["id"]] = item
-                    hits[item["id"]].add(condition_id)
-                number += 1
-    patterns = {condition_id: pattern for condition_id, _, pattern in matchers.items}
-    out, unfunded, dropped = [], 0, 0
-    for award_id in sorted(awards):
-        reply, _record = client.get_json(f"{base}/awards/{urllib.parse.quote(award_id)}")
-        item = {**awards[award_id], **(reply.get("awardListItem") or {})}
-        extra = reply.get("projectAdditionalData") or {}
-        text = f"{item.get('projectTitle') or ''}\n{extra.get('abstractText') or ''}"
-        matched = {cid: found.group(0).lower() for cid in sorted(hits[award_id])
-                   if (found := patterns[cid].search(text))}
-        if not matched:
-            dropped += 1
-            continue
-        commitment = money(item.get("totalGrantValue"))
-        unfunded += commitment is None
-        start = iso_date(item.get("startDate"))
-        path = item.get("uiPath") or ""
-        row = record(
-            award_id, fx=fx, basis=TOTAL, amount=commitment, currency="GBP",
-            grant_id=item.get("grantRefNumber") or award_id,
-            title=item.get("projectTitle") or "",
-            record_sex_terms=record_sex_terms(item.get("projectTitle"),
-                                              extra.get("abstractText")),
-            funder_name="UKRI: " + (item.get("fundingOrgName") or "unknown"),
-            funder_type="government", funder_country="GB",
-            recipient_name=item.get("leadOrgName") or "", recipient_country="",
-            award_date=start, start_date=start, end_date=iso_date(item.get("endDate")),
-            source_url=f"https://gtr.ukri.org{path}" if path.startswith("/")
-            else f"{base}/awards/{award_id}")
-        out.extend(tagged(row, cid, term) for cid, term in matched.items())
-    if dropped:
-        gaps.append(f"UKRI: {dropped} search hits dropped because no term is in title or abstract")
+    path = client.download(config["gtr_bulk_url"])
+    out, seen, unfunded, refreshed = [], 0, 0, ""
+    try:
+        for document in bulk_awards(path):
+            item = document.get("awardListItem") or {}
+            if not item.get("id"):
+                raise SchemaError(f"GtR award lacks an id: {sorted(document)}")
+            seen += 1
+            refreshed = max(refreshed, iso_date(document.get("lastDataRefreshDate")))
+            extra = document.get("projectAdditionalData") or {}
+            abstract = extra.get("abstractText")
+            matched = dict(matchers.match(f"{item.get('projectTitle') or ''}\n{abstract or ''}"))
+            if not matched:
+                continue
+            commitment = money(item.get("totalGrantValue"))
+            unfunded += commitment is None
+            start = iso_date(item.get("startDate"))
+            link = item.get("uiPath") or ""
+            row = record(
+                item["id"], fx=fx, basis=TOTAL, amount=commitment, currency="GBP",
+                grant_id=item.get("grantRefNumber") or item["id"],
+                title=item.get("projectTitle") or "",
+                record_sex_terms=record_sex_terms(item.get("projectTitle"), abstract),
+                funder_name="UKRI: " + (item.get("fundingOrgName") or "unknown"),
+                funder_type="government", funder_country="GB",
+                recipient_name=item.get("leadOrgName") or "", recipient_country="",
+                award_date=start, start_date=start, end_date=iso_date(item.get("endDate")),
+                source_url=f"https://gtr.ukri.org{link}" if link.startswith("/")
+                else f"{base}/awards/{item['id']}")
+            out.extend(tagged(row, cid, term) for cid, term in matched.items())
+    finally:
+        path.unlink(missing_ok=True)
+    if not seen:
+        raise SchemaError("GtR bulk file holds no awards")
+    print(f"ukri: read {seen} awards", flush=True)
+    gaps.append(f"UKRI: read from the Gateway to Research bulk file, {seen} awards, "
+                f"data refreshed {refreshed or 'on an unstated date'}")
     if unfunded:
         gaps.append(f"UKRI: {unfunded} matched awards publish no grant value")
     gaps.append("UKRI: recipient_country is not published; award_date is the start date; "
                 "spend to date is not published")
-    gaps.append("UKRI: searched on condition names and synonyms only, not added cancer wordings")
     return out
 
 
@@ -605,6 +654,7 @@ def collect_360giving(client, config, matchers, fx, args, gaps, meta):
     wanted = [w.lower() for w in config["360giving_publishers"]]
     datasets = registry_datasets(client, config)
     out, seen, used, closed, failed = [], set(), [], 0, []
+    files = []
     for dataset in datasets:
         name = dataset["publisher"].lower()
         if "wellcome" in name or (wanted and not any(w in name for w in wanted)):
@@ -614,9 +664,25 @@ def collect_360giving(client, config, matchers, fx, args, gaps, meta):
             continue
         funder_type = ("government" if GOVERNMENT_WORDS.search(dataset["publisher"])
                        else "philanthropic")
-        for url in dataset["urls"]:
+        files += [(dataset, funder_type, url) for url in dataset["urls"]]
+
+    def fetch(entry):
+        try:
+            return client.get(entry[2])[0]
+        except BudgetExhausted:
+            raise
+        except Exception as err:
+            return err
+
+    # Each file sits on its publisher's own site, so several can be read at once.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for number, ((dataset, funder_type, url), body) in enumerate(
+                zip(files, pool.map(fetch, files)), 1):
+            if number % 50 == 0 or number == len(files):
+                print(f"360giving: {number} of {len(files)} files read", flush=True)
             try:
-                body, _ = client.get(url)
+                if isinstance(body, Exception):
+                    raise body
                 out += parse_360(body, matchers, fx, funder=dataset["publisher"],
                                  funder_type=funder_type, license_url=dataset["license"],
                                  url=url, seen=seen)
@@ -663,19 +729,6 @@ def collect_gates(client, config, matchers, fx, args, gaps):
 
 
 # --- output -------------------------------------------------------------------
-
-def collapse_detail_requests(requests: list[dict], base: str) -> list[dict]:
-    """One manifest line for the thousands of per-award Gateway to Research lookups."""
-    details = [r for r in requests if "/awards/" in r["url"]]
-    if len(details) < 2:
-        return requests
-    digest = "\n".join(sorted(f"{r['url']} {r['sha256']}" for r in details))
-    return [r for r in requests if "/awards/" not in r["url"]] + [{
-        "url": f"{base}/awards/{{id}} ({len(details)} requests)",
-        "retrieved_at": max(r["retrieved_at"] for r in details),
-        "sha256": sha256_bytes(digest.encode()),
-        "bytes": sum(r["bytes"] for r in details)}]
-
 
 def aggregate(rows: list[dict], dataset_url: str) -> list[dict]:
     """Counts and sums per condition, funder, country and year; no record detail."""
@@ -747,8 +800,7 @@ def run_source(source, client, config, matchers, fx, args) -> int:
         "fx": {"source_url": config["ecb_url"], "snapshot_date": fx.date},
         "queries": client.queries, "datasets": meta.get("datasets", []), "gaps": gaps,
     }
-    write_outputs(args.out, args.month, name, COLUMNS, rows, manifest,
-                  collapse_detail_requests(client.requests, config["gtr_url"]))
+    write_outputs(args.out, args.month, name, COLUMNS, rows, manifest, client.requests)
     print(f"{source}: {len(rows)} rows ({manifest['redistribution']}), "
           f"{matched} condition matches, {len(gaps)} gap notes")
     for gap in gaps[:8]:
