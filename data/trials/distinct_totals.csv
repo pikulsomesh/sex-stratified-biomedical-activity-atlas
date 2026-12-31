@@ -1,25 +1,25 @@
 method,group,trials,sex_FEMALE,sex_MALE,sex_ALL,sex_missing
 conditions,female-linked,46542,17175,350,29008,9
+conditions,male-linked,59806,357,6900,52525,24
 conditions,female anatomy,8277,6776,10,1491,0
-broad,female-linked,53181,19099,456,33610,16
-broad,female anatomy,9343,7529,11,1801,2
-mesh,female-linked,46877,17898,370,28599,10
-mesh,female anatomy,11734,8486,28,3218,2
-conditions,shared,83908,2573,1686,79625,24
-broad,shared,94724,3084,2003,89609,28
-mesh,shared,81994,2649,1592,77727,26
-conditions,male-linked,59685,357,6900,52404,24
-conditions,male-skewed,53167,347,869,51929,22
-broad,male-linked,67679,432,7263,59960,24
-broad,male-skewed,60879,422,986,59449,22
-mesh,male-linked,60394,435,6511,53424,24
-mesh,male-skewed,54434,422,987,53003,22
-conditions,breast,11984,7445,24,4514,1
-broad,breast,13048,8045,29,4971,3
-mesh,breast,11381,6919,23,4437,2
-conditions,female-skewed,27245,3233,316,23688,8
-broad,female-skewed,32090,3941,416,27722,11
-mesh,female-skewed,25412,3226,321,21859,6
 conditions,male anatomy,7109,16,6057,1033,3
+conditions,breast,11984,7445,24,4514,1
+conditions,female-skewed,27245,3233,316,23688,8
+conditions,male-skewed,53288,347,869,52050,22
+conditions,shared,83965,2574,1686,79681,24
+broad,female-linked,53182,19099,456,33611,16
+broad,male-linked,67828,432,7263,60109,24
+broad,female anatomy,9343,7529,11,1801,2
 broad,male anatomy,7546,16,6310,1217,3
+broad,breast,13048,8045,29,4971,3
+broad,female-skewed,32091,3941,416,27723,11
+broad,male-skewed,61028,422,986,59598,22
+broad,shared,94732,3084,2003,89617,28
+mesh,female-linked,46877,17898,370,28599,10
+mesh,male-linked,60394,435,6511,53424,24
+mesh,female anatomy,11734,8486,28,3218,2
 mesh,male anatomy,6625,20,5558,1045,2
+mesh,breast,11381,6919,23,4437,2
+mesh,female-skewed,25412,3226,321,21859,6
+mesh,male-skewed,54434,422,987,53003,22
+mesh,shared,81994,2649,1592,77727,26
