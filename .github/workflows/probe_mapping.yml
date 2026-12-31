@@ -1,0 +1,25 @@
+# Temporary: builds the mapping table from WHO's file and prints it.
+name: probe-mapping
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - run: |
+          python scripts/sex_mapping.py --write
+          echo "@@CSV"; base64 -w 200 config/sex_mapping.csv; echo "@@END"
+          echo "@@RATIOS"
+          python -c "
+          import sys,json; sys.path.insert(0,'scripts'); import sex_mapping as s, pathlib
+          c=s.stored_conditions(pathlib.Path('.')); d,_=s.who_workbook(); y,r=s.ratios(c,d)
+          print(y, ' '.join(f'{k}={v:.3f}' for k,v in sorted(r.items(), key=lambda x:x[1])))"
