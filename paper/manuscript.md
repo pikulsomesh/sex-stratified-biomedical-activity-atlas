@@ -342,7 +342,7 @@ In 42 queries, NIH RePORTER returned fewer distinct projects than the total it s
 
 ### Comparing conditions that affect women with conditions that affect men
 
-Snapshot 2026-11, repository commit `472fe07`.
+Snapshot 2026-11, repository commit `8cf4fe1`.
 
 A common remark is that diseases of women receive less funding and less research, and so have fewer drugs. We compare what the records show for less funding and fewer drugs. We report multiples with their uncertainty and make no statement about why.
 
