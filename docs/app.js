@@ -324,49 +324,56 @@
     ];
   }
 
-  /* ---------- three statements: fixed comparisons of one snapshot ---------- */
+  /* Distinct active ingredients behind a condition's products; all years, so not shown when filtered. */
+  function ingredientNote(c, column, narrowed) {
+    const row = !narrowed && A.data.summaryById && A.data.summaryById.get(c.id);
+    const value = row && row[column];
+    return value === "" || value === undefined || value === false ? "" : ` · ${Number(value).toLocaleString("en-US")} distinct active ingredients`;
+  }
+
+  /* ---------- female against male: fixed comparisons of one snapshot ---------- */
   function claimsView() {
-    const title = head("Three common statements", "Do conditions that affect women get less funding, less research and fewer drugs? What the records show, under several meanings of the question. Nothing here says why any number is what it is.");
     const d = A.data.claims;
+    const research = d && d.includes_research;
+    const title = head("Common statements, compared",
+      `Do conditions that affect women get less funding${research ? ", less research" : ""} and fewer drugs? What the records show, under several meanings of the question. Nothing here says why any number is what it is.`);
     if (!d) return [...title, el("p", { text: "These comparisons are not available for this build." })];
-    const defs = ["A", "B", "C", "D"];
-    const text = (id) => `${id}. ${d.verdicts.find((v) => v.definition === id).definition_text}`;
-    const names = { funding: "Less funding", research: "Less research", drugs: "Fewer drugs" };
-    const headers = ["Statement", ...defs.map(text)];
-    const rows = Object.keys(names).map((c) => [names[c], ...defs.map((id) => d.verdicts.find((v) => v.claim === c && v.definition === id).verdict)]);
-    const measures = [...new Set(d.multiples.map((m) => m.measure))];
-    const cell = (m, id) => d.multiples.find((x) => x.measure === m && x.definition === id);
-    const mHeaders = ["Measure", ...defs.map(text)];
-    const mRows = measures.map((m) => [cell(m, "A").label, ...defs.map((id) => { const x = cell(m, id); return `${x.median.toFixed(2)} / ${x.pooled.toFixed(2)} / ${x.size_adjusted.toFixed(2)}`; })]);
-    const cRows = measures.map((m) => [cell(m, "A").label, ...defs.map((id) => { const x = cell(m, id); return `${x.choices_lower} / ${x.choices_equal} / ${x.choices_higher}`; })]);
+    const defs = Object.keys(d.definitions);
+    const headers = ["Measure", ...defs.map((x) => `${x}. ${d.definitions[x]}`)];
+    const fmt = (v) => (v === null ? "no upper limit" : v.toFixed(2));
+    const find = (m, x, burden, estimator) => d.comparisons.find((c) => c.measure === m && c.definition === x && c.burden === burden && c.estimator === estimator);
+    const rows = (burden, estimator) => d.measures.map((m) => [m.label, ...defs.map((x) => {
+      const c = find(m.id, x, burden, estimator);
+      return `${fmt(c.ratio)} (${fmt(c.low)} to ${fmt(c.high)})`;
+    })]);
+    const amount = (v, unit) => (unit === "US dollars" ? `$${(v / 1e9).toFixed(2)} billion` : Math.round(v).toLocaleString("en-US"));
+    const totals = d.measures.map((m) => [m.label, ...defs.map((x) => {
+      const t = d.totals.find((r) => r.measure === m.id && r.definition === x);
+      return `${amount(t.female, m.unit)} / ${amount(t.male, m.unit)}`;
+    })]);
+    const panel = (heading, file, note, body) => C.panel({
+      title: heading, file, sources: [], note,
+      body: el("div", { class: "table-wrap" }, C.table(headers, body, "stackable words")),
+      table: { headers, rows: body },
+    });
     const paper = `${A.REPO}/blob/main/paper/manuscript.md`;
-    const sources = [];
     return [
       ...title,
+      el("p", null, `Of ${d.tests} median and pooled comparisons, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. Where the interval includes 1, the records do not show less or more on the female side. That is not the same as showing the two are equal.`),
+      research ? null : el("p", { class: "small" }, "Research publications are not compared yet: their counts are due to be collected again with the current term lists."),
+      panel("Female figure as a multiple of the male figure, per burden", "claims-median",
+        `Snapshot ${d.snapshot}. Median condition of each side, with a 95% bootstrap interval. Below 1 means less on the female side. Burden is disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) from the World Health Organization: US figures for NIH and FDA, EU figures for EU medicines${research ? ", global for papers" : ""}.`,
+        rows("main", "median")),
+      panel("The same, pooling each side", "claims-pooled", "Side total over side total DALYs, with a 95% bootstrap interval.", rows("main", "pooled")),
+      panel("With the other burden region", "claims-other-burden", "Medians again, with global burden in place of US and EU burden (US in place of global for papers). Several results move.", rows("other", "median")),
+      panel("Totals, before burden", "claims-totals", "Female side / male side.", totals),
       C.panel({
-        title: "Answers depend on which conditions count", file: "claims-answers", sources,
-        note: `Snapshot ${d.snapshot}. "Supported" means at least 80% of analysis choices show less on the female side, "mostly" at least 65%. This is agreement between choices, not a statistical test.`,
-        body: el("div", { class: "table-wrap" }, C.table(headers, rows, "stackable words")),
-        table: { headers, rows },
-      }),
-      C.panel({
-        title: "Female value as a multiple of male value, per burden", file: "claims-multiples", sources,
-        note: "Each cell is median / pooled / size-adjusted. Below 1 means less on the female side. Burden is disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) from the World Health Organization.",
-        body: el("div", { class: "table-wrap" }, C.table(mHeaders, mRows, "stackable words")),
-        table: { headers: mHeaders, rows: mRows },
-      }),
-      C.panel({
-        title: "How many analysis choices agree", file: "claims-choices", sources,
-        note: "Each cell is female side lower / within 10% / higher.",
-        body: el("div", { class: "table-wrap" }, C.table(mHeaders, cRows, "stackable words")),
-        table: { headers: mHeaders, rows: cRows },
-      }),
-      C.panel({
-        title: "Limits", sources,
+        title: "Limits", sources: [],
         body: el("ul", null, [
           "Records are matched to conditions by words, which misses some and includes passing mentions.",
           "A whole grant is credited to every condition it mentions.",
-          "Burden is DALYs only; deaths are not analysed.",
+          "Generics are not counted; biosimilars are.",
+          "Conditions with good treatments have fewer DALYs, which raises their drugs per DALY.",
           "Endometriosis, fibroids and polycystic ovary syndrome have no burden figure of their own, so no per-burden comparison includes them.",
           "Menopause, contraception and infertility are not in the condition list.",
           "Definition A compares very few conditions.",
@@ -496,8 +503,8 @@
       el("p", { class: "small" }, el("a", { href: `#/burden?condition=${c.id}`, text: "Government grant records by country" })),
       el("div", { class: "cards" },
         card("Papers", A.value(c, "papers", f), "matched in title or abstract"),
-        card("US approvals", A.value(c, "fda", f), "applications"),
-        card("EU medicines", A.value(c, "ema", f), "authorised"),
+        card("US approvals", A.value(c, "fda", f), "applications" + ingredientNote(c, "fda_ingredients", narrowed)),
+        card("EU medicines", A.value(c, "ema", f), "authorised, not generic" + ingredientNote(c, "ema_ingredients", narrowed)),
         card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected")),
       sexPanel([c], f),
       C.panel({

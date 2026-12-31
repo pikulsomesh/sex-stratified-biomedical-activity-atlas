@@ -17,7 +17,7 @@ from pathlib import Path
 import pipeline_common as pc
 
 APPROVAL_COLUMNS = ["condition_id", "snapshot_id", "source", "jurisdiction", "product_id",
-                    "approval_date", "year", "record_sex_bucket", "source_url"]
+                    "approval_date", "year", "record_sex_bucket", "ingredients", "source_url"]
 GRANT_COLUMNS = ["condition_id", "snapshot_id", "source", "record_type", "funder_type",
                  "funder_country", "recipient_country", "year", "year_basis", "grant_key",
                  "grant_count", "annual_awarded_usd", "commitment_usd", "record_sex_bucket",
@@ -88,6 +88,31 @@ def on_us_market(marketing_statuses: str) -> bool:
     return "discontinued" not in statuses and "tentative" not in statuses
 
 
+# Salt, ester and water words that follow the name of an active ingredient.
+SALTS = frozenset("""acetate anhydrous axetil benzoate besilate besylate bitartrate bromide calcium citrate
+decanoate dihydrate dihydrochloride dimesylate dipivoxil dipropionate disodium disoproxil alafenamide ethanolate
+ethylsuccinate fumarate furoate gluconate hcl hemifumarate hydrate hydrobromide hydrochloride lactate magnesium
+maleate marboxil medoxomil mesilate mesylate mofetil monohydrate nitrate palmitate pamoate phosphate pivoxil
+potassium propionate proxetil sodium stearate succinate sulfate sulphate tartrate tosylate trihydrate valerate
+xinafoate""".split())
+QUALIFIERS = frozenset("conjugated esterified recombinant human micronized micronised synthetic".split())
+# FDA names biosimilars with a four-letter suffix: "aflibercept-jbvf" is aflibercept.
+BIOSIMILAR_SUFFIX = re.compile(r"(?<=(?:mab|ept|tim|ase|tin|ide|fen|ant))-[a-z]{4}\b")
+
+
+def ingredients(text: str, separators: str) -> list[str]:
+    """Distinct active ingredients named in one product, without salt forms."""
+    text = re.sub(r"\([^()]*\)", " ", (text or "").lower())
+    found = []
+    for part in re.split(separators, BIOSIMILAR_SUFFIX.sub("", text)):
+        words = part.split()
+        while len(words) > 1 and words[-1].strip(".") in SALTS:
+            words.pop()
+        if words and not all(w in QUALIFIERS for w in words):
+            found.append(" ".join(words))
+    return sorted(set(found))
+
+
 def approvals(folder: Path) -> list[dict]:
     out = []
     for row in pc.read_csv(folder / "fda.csv"):
@@ -97,22 +122,27 @@ def approvals(folder: Path) -> list[dict]:
         if not on_us_market(row.get("marketing_statuses", "")):
             continue
         out.append(_approval(row, "fda", "US", row["application_number"],
-                             row.get("original_approval_date", "")))
+                             row.get("original_approval_date", ""),
+                             ingredients(row.get("active_ingredients", ""), r"[;/,]")))
     for row in pc.read_csv(folder / "ema.csv"):
         if row.get("mapping_status") != "mapped":
             continue
         if not row.get("medicine_status", "").strip().lower().startswith("authoris"):
             continue
+        # US generics are left out above, so EU generics and hybrids are too.
+        if row.get("generic_or_hybrid", "").strip().lower() in ("yes", "true", "1"):
+            continue
         out.append(_approval(row, "ema", "EU_EEA",
                              row.get("ema_product_number") or row.get("name_of_medicine", ""),
-                             row.get("marketing_authorisation_date", "")))
+                             row.get("marketing_authorisation_date", ""),
+                             ingredients(row.get("active_substance") or row.get("inn", ""), r"[;+/]")))
     return out
 
 
-def _approval(row, source, jurisdiction, product, date) -> dict:
+def _approval(row, source, jurisdiction, product, date, active) -> dict:
     return {"condition_id": row["condition_id"], "snapshot_id": row["snapshot_id"],
             "source": source, "jurisdiction": jurisdiction, "product_id": product,
-            "approval_date": date, "year": pc.year_of(date),
+            "approval_date": date, "year": pc.year_of(date), "ingredients": "; ".join(active),
             "record_sex_bucket": SEX_WORD_BUCKET.get(row.get("indication_sex_terms", ""),
                                                      "unassigned_or_missing"),
             "source_url": row.get("source_url", "")}

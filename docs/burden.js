@@ -22,7 +22,7 @@
     dalys_thousands: { label: "DALYs, thousands", short: "Total", cuts: [1, 10, 100, 1000, 10000],
       classes: ["under 1", "1 to 9", "10 to 99", "100 to 999", "1,000 to 9,999", "10,000 or more"] },
   };
-  const state = { measure: "dalys_per_100k" };
+  const state = { measure: "dalys_per_100k", country: "IN" };
   let loading = null;
 
   const parseCSV = A.parseCSV;
@@ -51,6 +51,64 @@
 
   function statusLegend(codes) {
     return el("ul", { class: "map-legend" }, codes.map((c) => el("li", { title: STATUS[c].meaning }, el("i", { class: STATUS[c].cls }), STATUS[c].label)));
+  }
+
+  /* How much of one condition's burden sits in countries of each record status. */
+  function statusShares(rows) {
+    const known = rows.filter((r) => num(r.dalys_thousands) !== null);
+    const total = known.reduce((a, r) => a + num(r.dalys_thousands), 0);
+    return Object.keys(STATUS).map((code) => {
+      const list = known.filter((r) => r.gov_record_status === code).sort((a, b) => num(b.dalys_thousands) - num(a.dalys_thousands));
+      const part = list.reduce((a, r) => a + num(r.dalys_thousands), 0);
+      return { code, countries: list.length, share: total ? (100 * part) / total : 0, largest: list.slice(0, 3).map((r) => r.country) };
+    }).filter((s) => s.countries);
+  }
+
+  function sharePanel(condition, rows) {
+    const shares = statusShares(rows);
+    const headers = ["Government grant records", "Countries", "Share of DALYs (%)", "Largest burdens in this group"];
+    const cells = shares.map((s) => [STATUS[s.code].label, s.countries, show(s.share, 1), s.largest.join("; ")]);
+    return C.panel({
+      title: "Where the burden is, and whether records were read", file: `burden-by-record-status-${condition.id}`, sources: [], tables: ["country_condition"],
+      note: `${condition.name} · share of the DALYs of all countries with a WHO estimate`,
+      foot: "Only the first group has been read. No list found is not no funding: a country in any other group may well fund research on this condition.",
+      body: el("div", { class: "table-wrap" }, C.table(headers, cells, "stackable words")),
+      table: { headers, rows: cells },
+    });
+  }
+
+  /* Ranks inside one country: burden beside grants found. Ranks, never a ratio. */
+  function countryRanks(table, iso2) {
+    const rows = table.filter((r) => r.iso2 === iso2 && num(r.dalys_thousands) !== null);
+    const rankBy = (value) => {
+      const sorted = rows.map(value).sort((a, b) => b - a);
+      return (r) => sorted.indexOf(value(r)) + 1;
+    };
+    const burden = rankBy((r) => num(r.dalys_thousands));
+    const grants = rankBy((r) => num(r.gov_grant_count) || 0);
+    return rows.map((r) => ({ row: r, burden: burden(r), grants: num(r.gov_grant_count) ? grants(r) : null, of: rows.length }))
+      .sort((a, b) => a.burden - b.burden);
+  }
+
+  function countryPanel(host, conditionId, data) {
+    const names = new Map(data.table.filter((r) => r.gov_record_status === "records_found").map((r) => [r.iso2, r.country]));
+    if (!names.size) return "";
+    const code = names.has(state.country) ? state.country : [...names.keys()][0];
+    const ranks = countryRanks(data.table, code);
+    const picked = ranks.filter((x) => x.burden <= 20 || x.row.condition_id === conditionId);
+    const headers = ["Condition", "Burden rank", "DALYs, thousands", "Government grants", "Rank by grants", "Government grant records"];
+    const cells = picked.map((x) => [x.row.condition_name, x.burden, show(num(x.row.dalys_thousands), 1),
+      num(x.row.gov_grant_count) === null ? "none" : show(num(x.row.gov_grant_count)), x.grants === null ? "none" : x.grants, statusOf(x.row.gov_record_status).label]);
+    const select = el("select", { "aria-label": "Country", onchange: (e) => { state.country = e.target.value; draw(host, conditionId, data); } },
+      [...names].sort((a, b) => a[1].localeCompare(b[1])).map(([c, name]) => el("option", { value: c, text: name, selected: c === code ? "" : null })));
+    const note = data.registry[code] && data.registry[code].note;
+    return C.panel({
+      title: "Within one country: burden beside grants found", file: `burden-and-grant-ranks-${code}`, sources: [], tables: ["country_condition"],
+      note: `${names.get(code)} · its 20 largest burdens of ${ranks.length ? ranks[0].of : 0} conditions with an estimate, and the condition selected above`,
+      foot: `A grant counts when its collected text names the condition, so general words such as "stroke" or "heart disease" alone may be missed. "None" means no match was found, not that nothing was funded.${note ? " " + note : ""}`,
+      body: el("div", null, el("label", { class: "pick" }, "Country ", select), el("div", { class: "table-wrap tall" }, C.table(headers, cells, "stackable words"))),
+      table: { headers, rows: cells },
+    });
   }
 
   function draw(host, conditionId, data) {
@@ -137,6 +195,8 @@
           body: el("div", null, el("div", { class: "map-bar" }, govMap.regions), govMap.node, statusLegend(used)),
         })),
       el("figure", { class: "panel" }, readout),
+      !hasBurden ? "" : sharePanel(condition, rows),
+      !hasBurden ? "" : countryPanel(host, conditionId, data),
       C.panel({
         title: "Country by country", file: `burden-and-grants-${conditionId}`, sources: [], tables: ["country_condition", "country_condition_funders"],
         note: (hasBurden ? "Sorted by DALYs per 100,000." : "Sorted by government grants found.") + " Grant years differ between sources, so amounts are not comparable across countries.",

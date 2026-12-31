@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-30",
+  "checked_on": "2026-12-31",
   "method": "Web search. A status describes what this project found, not what exists.",
   "statuses": {
     "collected": "government grant records are read by this pipeline",
@@ -186,6 +186,132 @@
       ],
       "note": "No project-level list found.",
       "url": ""
+    },
+    "FR": {
+      "status": "published_not_collected",
+      "funders": [
+        "Agence Nationale de la Recherche"
+      ],
+      "note": "Funded-project datasets on data.gouv.fr. Pages not opened.",
+      "url": "https://anr.fr/en/funded-projects-and-impact/datasets-on-funded-projects/"
+    },
+    "DE": {
+      "status": "published_not_collected",
+      "funders": [
+        "Deutsche Forschungsgemeinschaft"
+      ],
+      "note": "GEPRIS project database. Bulk download and reuse terms not confirmed.",
+      "url": "https://gepris.dfg.de/en"
+    },
+    "PL": {
+      "status": "published_not_collected",
+      "funders": [
+        "National Science Centre"
+      ],
+      "note": "Project search. Bulk download not confirmed.",
+      "url": "https://projekty.ncn.gov.pl/en"
+    },
+    "TR": {
+      "status": "published_not_collected",
+      "funders": [
+        "TUBITAK"
+      ],
+      "note": "A database of supported projects is announced. Pages not opened.",
+      "url": "https://www.tubitak.gov.tr/tr/duyuru/tubitak-destekli-projeler-veri-tabani-0"
+    },
+    "PH": {
+      "status": "published_not_collected",
+      "funders": [
+        "Philippine Council for Health Research and Development"
+      ],
+      "note": "Ongoing-project pages. Pages not opened.",
+      "url": "https://pchrd.dost.gov.ph/?p=3208"
+    },
+    "KR": {
+      "status": "published_not_collected",
+      "funders": [
+        "National R&D programmes (NTIS)"
+      ],
+      "note": "A national R&D information service is described. Public project download not confirmed."
+    },
+    "IT": {
+      "status": "published_not_collected",
+      "funders": [
+        "Ministry of Health"
+      ],
+      "note": "Lists of funded projects appear in documents. A national searchable list was not confirmed.",
+      "url": "https://www.salute.gov.it/new/it/tema/sistema-ricerca-del-ssn-enti-e-finanziamenti/la-ricerca-finalizzata/"
+    },
+    "ES": {
+      "status": "published_not_collected",
+      "funders": [
+        "Instituto de Salud Carlos III",
+        "Ministry of Science"
+      ],
+      "note": "Award resolutions published as documents. A project database was not confirmed.",
+      "url": "https://www.ciencia.gob.es/en/Noticias/2025/septiembre/resolucion-provisional-convocatoria-proyectos-I-D-I-salud.html"
+    },
+    "UA": {
+      "status": "published_not_collected",
+      "funders": [
+        "National Research Foundation of Ukraine"
+      ],
+      "note": "Lists of winning projects. Pages not opened.",
+      "url": "https://nrfu.org.ua/wp-content/uploads/2024/07/winners_excellent-1.pdf"
+    },
+    "VN": {
+      "status": "published_not_collected",
+      "funders": [
+        "NAFOSTED"
+      ],
+      "note": "Announcements of approved project lists. Pages not opened.",
+      "url": "https://nafosted.gov.vn/2nd-announcement-list-approved-basic-research-projects-natural-science-funded-nafosted-2013/"
+    },
+    "EG": {
+      "status": "no_open_record_found",
+      "funders": [
+        "Science and Technology Development Fund"
+      ],
+      "note": "No project-level public list found."
+    },
+    "TH": {
+      "status": "no_open_record_found",
+      "funders": [
+        "Health Systems Research Institute",
+        "Thailand Science Research and Innovation"
+      ],
+      "note": "No project-level public list found."
+    },
+    "IR": {
+      "status": "no_open_record_found",
+      "funders": [
+        "National Institute for Medical Research Development"
+      ],
+      "note": "No national project-level list found."
+    },
+    "BF": {
+      "status": "no_open_record_found",
+      "funders": [
+        "FONRID"
+      ],
+      "note": "News of funded projects only."
+    },
+    "CI": {
+      "status": "no_open_record_found",
+      "funders": [
+        "FONSTI"
+      ],
+      "note": "News of funded projects only."
+    },
+    "GH": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No government project-level list found."
+    },
+    "CM": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No government project-level list found."
     }
   }
 }

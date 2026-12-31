@@ -36,8 +36,8 @@ SUMMARY_COLUMNS = [
     "sex_basis", "mondo_id", "mesh_id",
     "papers_total", "papers_female_terms", "papers_male_terms", "papers_female_and_male_terms",
     "papers_no_sex_terms", "papers_sex_analysis_terms", "papers_open_access",
-    "fda_applications", "fda_female", "fda_male", "fda_both", "fda_none",
-    "ema_medicines", "ema_female", "ema_male", "ema_both", "ema_none",
+    "fda_applications", "fda_female", "fda_male", "fda_both", "fda_none", "fda_ingredients",
+    "ema_medicines", "ema_female", "ema_male", "ema_both", "ema_none", "ema_ingredients",
     "grants_count", "grants_female", "grants_male", "grants_both", "grants_none",
     "nih_fiscal_year", "nih_awarded_usd", "commitment_usd",
     "source_url_papers", "source_url_fda", "source_url_ema", "source_url_grants", "source_url",
@@ -130,7 +130,8 @@ def approval_summary(rows, prefix: str) -> dict:
         products[row["product_id"]] = row["record_sex_bucket"]
     counts = collections.Counter(products.values())
     total_key = "fda_applications" if prefix == "fda" else "ema_medicines"
-    return {total_key: len(products),
+    active = {name for row in rows for name in (row.get("ingredients") or "").split("; ") if name}
+    return {total_key: len(products), f"{prefix}_ingredients": len(active),
             **{f"{prefix}_{pc.BUCKET_SHORT[b]}": counts.get(b, 0) for b in pc.BUCKETS}}
 
 

@@ -23,6 +23,7 @@ import collections
 import csv
 import json
 import math
+import random
 import statistics as st
 import subprocess
 import sys
@@ -52,10 +53,12 @@ METRICS = {
     "fda": ("fda", "us", 1e5, "FDA applications, all years, per 100,000 US DALYs"),
     "fda_recent": ("fda_recent", "us", 1e5, "FDA applications 2015-2025 per 100,000 US DALYs"),
     "ema": ("ema", "eu", 1e5, "EU medicines per 100,000 EU-27 DALYs"),
+    "fda_ingr": ("fda_ingr", "us", 1e5, "distinct active ingredients in US applications per 100,000 US DALYs"),
+    "ema_ingr": ("ema_ingr", "eu", 1e5, "distinct active ingredients in EU medicines per 100,000 EU-27 DALYs"),
 }
 CLAIMS = {"funding": ["nih_usd", "nih_projects", "other_grants"],
           "research": ["papers", "papers_all"],
-          "drugs": ["fda", "fda_recent", "ema"]}
+          "drugs": ["fda", "fda_recent", "fda_ingr", "ema", "ema_ingr"]}
 
 
 def read(path):
@@ -87,9 +90,11 @@ def load(args):
                          "cancer": c["is_cancer"], "papers": 0.0, "papers_all": 0.0,
                          "nih_usd": 0.0, "nih_n": 0.0, "other_n": 0.0, "fda": 0.0,
                          "fda_recent": 0.0, "ema": 0.0, "ema_recent": 0.0,
+                         "fda_ingr": 0.0, "ema_ingr": 0.0,
                          "labels": {m: audit.get(c["id"], {}).get(col) for m, col in AUDIT_COLUMNS.items()}}
     for r in read(snap / "condition_summary.csv"):
         d = data[r["condition_id"]]
+        d["fda_ingr"], d["ema_ingr"] = num(r.get("fda_ingredients")), num(r.get("ema_ingredients"))
         d["papers_all"] = num(r["papers_total"])
         d["papers_sex_words"] = num(r["papers_total"]) - num(r["papers_no_sex_terms"])
     for r in read(snap / "papers_by_year.csv"):
@@ -207,6 +212,43 @@ def ratio(x, y):
     return round(x / y, 3) if y else ""
 
 
+DRAWS = 10000
+
+
+def multiple(left, right, field, geo, estimator):
+    """Female figure over male figure per DALY; inf when the male figure is zero."""
+    def figure(rows):
+        if estimator == "median":
+            return st.median(d[field] / d["daly_" + geo] for d in rows)
+        return sum(d[field] for d in rows) / sum(d["daly_" + geo] for d in rows)
+    top, bottom = figure(left), figure(right)
+    return top / bottom if bottom else math.inf
+
+
+def chance(rows, metric, definition, burden, estimator, seed=2026):
+    """The multiple, a bootstrap 95% interval (conditions redrawn within each side)
+    and a permutation p value (female and male labels shuffled between conditions)."""
+    field, geo, _, _ = METRICS[metric]
+    geo = BURDENS[burden].get(geo, geo)
+    left, right = (
+        [d for d in rows if group_of(d) in side and d["daly_" + geo]] for side in DEFINITIONS[definition])
+    if not left or not right:
+        return None
+    observed = multiple(left, right, field, geo, estimator)
+    def distance(x):
+        return abs(math.log(min(max(x, 1e-9), 1e9)))
+    rng = random.Random(seed)
+    boot = sorted(multiple(rng.choices(left, k=len(left)), rng.choices(right, k=len(right)),
+                           field, geo, estimator) for _ in range(DRAWS))
+    pool, extreme = left + right, 0
+    for _ in range(DRAWS):
+        rng.shuffle(pool)
+        extreme += distance(multiple(pool[:len(left)], pool[len(left):], field, geo, estimator)) \
+            >= distance(observed) - 1e-12
+    return {"ratio": observed, "low": boot[int(0.025 * DRAWS)], "high": boot[int(0.975 * DRAWS) - 1],
+            "p": (extreme + 1) / (DRAWS + 1), "n_female": len(left), "n_male": len(right)}
+
+
 def write(path, rows):
     with open(path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
@@ -286,6 +328,26 @@ def main():
                     "vs_burden_fit_female": round(a["typical"], 3), "vs_burden_fit_other": round(b["typical"], 3), "vs_burden_fit_ratio": ratio(a["typical"], b["typical"]),
                     "zero_female": a["zero"], "zero_other": b["zero"]})
     write(args.out / "per_burden_by_definition.csv", main_rows)
+
+    # 3b. main choices with intervals and a test against random labelling, and raw totals
+    tests, totals = [], []
+    for m in ["nih_usd", "papers", "fda", "fda_recent", "fda_ingr", "ema", "ema_ingr"]:
+        if not any(d[METRICS[m][0]] for d in rows):   # this snapshot has no such column
+            continue
+        for name in list(DEFINITIONS)[:4]:
+            for burden in BURDENS:
+                for estimator in ("median", "pooled"):
+                    found = chance(rows, m, name, burden, estimator)
+                    if found:
+                        tests.append({"metric": m, "definition": name, "burden": burden,
+                                      "estimator": estimator, **found})
+            field = METRICS[m][0]
+            left, right = DEFINITIONS[name]
+            totals.append({"metric": m, "definition": name,
+                           "female": round(sum(d[field] for d in rows if group_of(d) in left), 1),
+                           "male": round(sum(d[field] for d in rows if group_of(d) in right), 1)})
+    write(args.out / "chance.csv", tests)
+    write(args.out / "raw_totals.csv", totals)
 
     # 4. robustness: every combination of choices
     detail = []
