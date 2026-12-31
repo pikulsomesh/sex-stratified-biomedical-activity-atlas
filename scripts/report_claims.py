@@ -112,7 +112,8 @@ def paper_section(d: dict, results: Path) -> str:
     links = {(x["x"], x["y"]): x for x in read(results / "activity_links.csv")}
     countries = read(results / "countries_by_condition.csv")
     median = lambda k: st.median(float(x[k]) for x in countries)
-    statements = " and ".join(STATEMENTS[m] for m in dict.fromkeys(m["statement"] for m in d["measures"]))
+    words = [STATEMENTS[m] for m in dict.fromkeys(m["statement"] for m in d["measures"])]
+    statements = " and ".join([", ".join(words[:-1]), words[-1]] if len(words) > 1 else words)
     md = [
         "### Comparing conditions that affect women with conditions that affect men", "",
         f"Snapshot {d['snapshot']}, repository commit `{d['repository_commit'][:7]}`.", "",
@@ -132,7 +133,7 @@ def paper_section(d: dict, results: Path) -> str:
         "authorised medicines in the EU, and the distinct active ingredients each set contains (salt forms and "
         "biosimilar name suffixes removed). Generics are not counted in either; biosimilars are counted in both. "
         "The EMA file has no field for hybrid medicines, so any are counted. "
-        "NIH and FDA figures are divided by US DALYs, EU figures by EU DALYs"
+        "NIH and FDA figures are divided by US DALYs, EU figures by the DALYs of the 27 European Union member states (EU-27)"
         + (" and papers by global DALYs." if d["includes_research"] else "."), "",
         "#### Which conditions count", "",
         "\"Diseases of women\" can mean several sets, so each is reported. "
@@ -143,8 +144,8 @@ def paper_section(d: dict, results: Path) -> str:
         "figure of their own, so they are in none of the per-burden comparisons.", "",
         f"The mapping places {counts['F_anat']} conditions under female anatomy, {counts['M_anat']} under male "
         f"anatomy, {counts['F_skew']} as female-predominant besides breast cancer, {counts['M_skew']} as "
-        f"male-predominant and {counts['shared']} as shared. Only conditions with a burden figure enter the "
-        "comparisons.", "",
+        f"male-predominant and {counts['shared']} as shared. Pre-eclampsia and postpartum haemorrhage are not counted separately, because "
+        "maternal conditions contains them. Only conditions with a burden figure enter the comparisons.", "",
         "#### How each comparison is made", "",
         "A *multiple* is the female figure divided by the male figure: below 1 means less on the female side. The "
         "*median* multiple compares the middle condition of each group; the *pooled* multiple compares group total "

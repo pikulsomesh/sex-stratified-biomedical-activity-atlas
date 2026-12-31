@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="580" viewBox="0 0 760 580" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
-<rect width="760" height="580" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="566" viewBox="0 0 760 566" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+<rect width="760" height="566" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Conditions with the most grants, 1998 to 2027</text>
 <rect x="270" y="34" width="12" height="12" fill="#A31F34"/>
@@ -68,6 +68,5 @@
 <text x="262.0" y="527.0" fill="#4B4B4B" font-size="12" text-anchor="end">Colorectal cancer</text>
 <rect x="270" y="516" width="56.0" height="14" rx="3" fill="#1F5A96"/>
 <text x="332.0" y="527.0" fill="#222222" font-size="12" >2,111</text>
-<text x="12.0" y="556.0" fill="#4B4B4B" font-size="11" >Color shows the sex group of the condition, not of the people in the records. Snapshot 2026-11. Sources and query links:</text>
-<text x="12.0" y="570.0" fill="#4B4B4B" font-size="11" >data/snapshots/2026-11/.</text>
+<text x="12.0" y="556.0" fill="#4B4B4B" font-size="11" >Color shows the sex group of the condition, not of the people in the records. Snapshot 2026-11.</text>
 </svg>

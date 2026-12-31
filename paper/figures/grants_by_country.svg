@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
-<rect width="760" height="460" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="446" viewBox="0 0 760 446" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
+<rect width="760" height="446" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Grant recipient country, grants, 1998 to 2027</text>
 <text x="262.0" y="47.0" fill="#4B4B4B" font-size="12" text-anchor="end">United States</text>
@@ -50,6 +50,5 @@
 <text x="262.0" y="407.0" fill="#4B4B4B" font-size="12" text-anchor="end">No country recorded</text>
 <rect x="270" y="396" width="207.6" height="14" rx="3" fill="#8A8B8C"/>
 <text x="483.6" y="407.0" fill="#222222" font-size="12" >44,631</text>
-<text x="12.0" y="436.0" fill="#4B4B4B" font-size="11" >Condition-grant pairs; a record counts once for each country. Snapshot 2026-11. Sources and query links:</text>
-<text x="12.0" y="450.0" fill="#4B4B4B" font-size="11" >data/snapshots/2026-11/.</text>
+<text x="12.0" y="436.0" fill="#4B4B4B" font-size="11" >Condition-grant pairs; a record counts once for each country. Snapshot 2026-11.</text>
 </svg>

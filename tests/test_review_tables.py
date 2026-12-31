@@ -73,7 +73,7 @@ def test_funder_amounts_stay_in_separate_columns(monkeypatch):
             {**row, "source": "ukri", "annual_awarded_usd": "", "commitment_usd": "70"},
             {**row, "source": "ukri", "annual_awarded_usd": "", "commitment_usd": "5",
              "condition_id": "inside"}]
-    text = "\n".join(render_paper.funders(rows, {"inside"}, "."))
+    text = "\n".join(render_paper.funders(rows, {"inside"}))
     assert "| NIH RePORTER | government | 1 | 100 | not applicable |" in text
     assert "| UK Research and Innovation | government | 1 | not applicable | 70 |" in text
 

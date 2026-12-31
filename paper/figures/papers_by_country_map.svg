@@ -325,5 +325,5 @@
 <rect x="804.9000000000001" y="516" width="14" height="11" fill="#092241" stroke="#8A8B8C"/>
 <text x="823.9" y="526.0" fill="#222222" font-size="11" >1,000,000 or more</text>
 <text x="12.0" y="550.0" fill="#4B4B4B" font-size="11" >White = none found. Not adjusted for population. Map: Natural Earth.</text>
-<text x="12.0" y="568.0" fill="#4B4B4B" font-size="11" >Condition-paper pairs; a record counts once for each country. Snapshot 2026-11. Sources and query links: data/snapshots/2026-11/.</text>
+<text x="12.0" y="568.0" fill="#4B4B4B" font-size="11" >Condition-paper pairs; a record counts once for each country. Snapshot 2026-11.</text>
 </svg>

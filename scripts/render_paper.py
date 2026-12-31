@@ -97,7 +97,7 @@ def nih_shortfall(folder: Path) -> str:
             f"stated: {missing:,} of {stated:,} results were not retrieved.")
 
 
-def funders(grants, nested, base) -> list[str]:
+def funders(grants, nested) -> list[str]:
     """Grants by source and funder type. Annual and multi-year amounts never share a column."""
     groups = collections.defaultdict(list)
     for r in grants:
@@ -121,8 +121,7 @@ def funders(grants, nested, base) -> list[str]:
             "awarded for each fiscal year, and the other sources report a whole commitment, placed "
             "in its start or award year. A grant that matches several conditions is counted, with "
             "its full amount, under each, so amounts are not unique spending. Grants without a "
-            "published amount are in the count and not in the amounts. " + LEFT_OUT,
-            f"Source file: [`grants_by_year.csv`]({base}/grants_by_year.csv)."]
+            "published amount are in the count and not in the amounts. " + LEFT_OUT]
 
 
 def set_apart(summary) -> list[str]:
@@ -149,7 +148,6 @@ def appendix(month: str, folder: Path) -> str:
     rows = sorted(summary, key=lambda r: (
         GROUPS.index(group_of(r)) if group_of(r) in GROUPS else len(GROUPS),
         r["condition_name"].lower()))
-    base = f"../data/snapshots/{month}"
     return "\n\n".join([
         f"All {len(rows)} conditions, {WINDOW[0]} to {WINDOW[1]}, snapshot {month}. \"n/c\" means not "
         "collected. Grant-years count a grant once in each year it is recorded, for all funders "
@@ -159,10 +157,7 @@ def appendix(month: str, folder: Path) -> str:
         table(["Condition", "Category", *measures], [
             [r["condition_name"].replace("|", "/") + (" \\*" if r["condition_id"] in nested else ""),
              group_of(r)] + ["n/c" if counts is None else cell(counts[r["condition_id"]])
-                             for counts in measures.values()] for r in rows]),
-        f"Source files: [`papers_by_year.csv`]({base}/papers_by_year.csv), "
-        f"[`approvals_by_year.csv`]({base}/approvals_by_year.csv) and "
-        f"[`grants_by_year.csv`]({base}/grants_by_year.csv)."])
+                             for counts in measures.values()] for r in rows])])
 
 
 # Rows that sit inside another row would be counted twice when conditions are added.
@@ -246,18 +241,16 @@ def results(month: str, folder: Path, figures: Path) -> str:
     countries = pc.read_csv(folder / "country_counts.csv")
     approvals = pc.read_csv(folder / "approvals_by_year.csv")
     sources = pc.read_csv(folder / "source_rows.csv")
-    base = f"../data/snapshots/{month}"
-    note = f"Snapshot {month}. Sources and query links: data/snapshots/{month}/."
-    out = [f"Snapshot identifier: **{month}**. Every table below is computed from files in "
-           f"[`data/snapshots/{month}/`]({base}/), where each row links to its source or to the "
-           "query records. "
+    note = f"Snapshot {month}."
+    out = [f"Snapshot identifier: **{month}**. Every table below is computed from this "
+           "snapshot, where each row links to its source or to the query records. "
            "\"n/c\" means not collected. A record that matches several conditions is counted "
            "under each, so sums over conditions count condition-record pairs, not unique records."]
 
     out.append("### Sources in this snapshot")
-    out.append(table(["Source", "Status", "Records collected", "Retrieved (Coordinated Universal Time, UTC)", "Link"], [
+    out.append(table(["Source", "Status", "Records collected", "Retrieved (Coordinated Universal Time, UTC)"], [
         [SOURCE_NAME.get(s["source"], s["source"]), s["status"].replace("_", " "), cell(s["records"]),
-         s["retrieved_at"] or "n/c", f"<{s['source_url']}>"] for s in sources]))
+         s["retrieved_at"] or "n/c"] for s in sources]))
 
     papers = pc.read_csv(folder / "papers_by_year.csv")
     grants = pc.read_csv(folder / "grants_by_year.csv")
@@ -308,12 +301,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
             "Each panel has its own scale. " + note), encoding="utf-8")
         out.append(f"![{title}, snapshot {month}](figures/sex_groups.svg)")
     out += sensitivity(summary, measures, nested)
-    out.append(f"Source files: [`condition_summary.csv`]({base}/condition_summary.csv), "
-               f"[`papers_by_year.csv`]({base}/papers_by_year.csv), "
-               f"[`approvals_by_year.csv`]({base}/approvals_by_year.csv) and "
-               f"[`grants_by_year.csv`]({base}/grants_by_year.csv).")
-
-    out += funders(grants, nested, base)
+    out += funders(grants, nested)
     out += set_apart(summary)
 
     out.append("### Records that mention sex")
@@ -348,8 +336,6 @@ def results(month: str, folder: Path, figures: Path) -> str:
                             "Conditions tied to female or male anatomy or pregnancy are left "
                             "out. " + note), encoding="utf-8")
         out.append(f"![Sex terms named on records, snapshot {month}](figures/sex_terms.svg)")
-    out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
-
     out.append(f"### Cancers by type, {WINDOW[0]} to {WINDOW[1]}")
     cancers = sorted((r for r in summary if r["is_cancer"] == "true"),
                      key=lambda r: -(measures["Papers"] or {}).get(r["condition_id"], 0))
@@ -359,7 +345,6 @@ def results(month: str, folder: Path, figures: Path) -> str:
             "n/c" if counts is None else cell(counts[r["condition_id"]])
             for counts in measures.values()]
         for r in cancers]))
-    out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
 
     out.append("### Countries")
     for dimension, title, slug in (
@@ -415,8 +400,6 @@ def results(month: str, folder: Path, figures: Path) -> str:
                          approvals, lambda r, k=k: r["jurisdiction"] == k), cell(v)]
                       for k, v in sorted(by_jurisdiction.items())]))
     out.append(LEFT_OUT)
-    out.append(f"Source files: [`country_counts.csv`]({base}/country_counts.csv) and "
-               f"[`approvals_by_year.csv`]({base}/approvals_by_year.csv).")
 
     for metric, title, slug, prefix in (
             ("papers_total", "Conditions with the most papers", "papers_by_condition", "openalex"),
@@ -441,7 +424,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
          span.get(r["source"], "n/c"), cell(r["numerator"]),
          cell(r["denominator"]),
          r["percent"] or "n/c"] for r in coverage]))
-    out.append(f"Source file: [`coverage.csv`]({base}/coverage.csv). The share of grants "
+    out.append("The share of grants "
                "carrying a disease code is not measured: each collector retrieves only records "
                "that match a condition, so the total number of grants is not known. Counts of pairs or rows in this table "
                "include pre-eclampsia and postpartum haemorrhage as well as maternal conditions, "

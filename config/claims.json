@@ -1,6 +1,6 @@
 {
  "snapshot": "2026-11",
- "repository_commit": "8cf4fe1f6e9d1dc70cc32277f1bf6a09a1f10e53",
+ "repository_commit": "3ff9b30e480f5c7f7e75702f15cc8109705b35f3",
  "paper_years": [
   2019,
   2023
@@ -13,7 +13,7 @@
   2019,
   2025
  ],
- "includes_research": false,
+ "includes_research": true,
  "definitions": {
   "A": "Sex organs and pregnancy",
   "B": "The same, plus breast cancer",
@@ -27,6 +27,13 @@
    "label": "NIH award dollars a year",
    "burden": "US",
    "unit": "US dollars"
+  },
+  {
+   "id": "papers",
+   "statement": "research",
+   "label": "Papers a year, 2019 to 2023",
+   "burden": "global",
+   "unit": "papers"
   },
   {
    "id": "fda",
@@ -254,6 +261,198 @@
    "low": 0.498,
    "high": 3.175,
    "p": 0.5777,
+   "n_female": 14,
+   "n_male": 31
+  },
+  {
+   "measure": "papers",
+   "definition": "A",
+   "burden": "main",
+   "estimator": "median",
+   "ratio": 0.673,
+   "low": 0.391,
+   "high": 1.814,
+   "p": 0.2874,
+   "n_female": 4,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "A",
+   "burden": "main",
+   "estimator": "pooled",
+   "ratio": 0.656,
+   "low": 0.455,
+   "high": 1.447,
+   "p": 0.2615,
+   "n_female": 4,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "A",
+   "burden": "other",
+   "estimator": "median",
+   "ratio": 1.81,
+   "low": 0.559,
+   "high": 16.232,
+   "p": 0.373,
+   "n_female": 4,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "A",
+   "burden": "other",
+   "estimator": "pooled",
+   "ratio": 2.147,
+   "low": 0.79,
+   "high": 6.532,
+   "p": 0.3976,
+   "n_female": 4,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "B",
+   "burden": "main",
+   "estimator": "median",
+   "ratio": 0.719,
+   "low": 0.391,
+   "high": 1.818,
+   "p": 0.3571,
+   "n_female": 5,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "B",
+   "burden": "main",
+   "estimator": "pooled",
+   "ratio": 0.84,
+   "low": 0.516,
+   "high": 1.861,
+   "p": 0.7498,
+   "n_female": 5,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "B",
+   "burden": "other",
+   "estimator": "median",
+   "ratio": 1.766,
+   "low": 0.602,
+   "high": 16.232,
+   "p": 0.4566,
+   "n_female": 5,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "B",
+   "burden": "other",
+   "estimator": "pooled",
+   "ratio": 1.904,
+   "low": 0.961,
+   "high": 4.169,
+   "p": 0.3032,
+   "n_female": 5,
+   "n_male": 3
+  },
+  {
+   "measure": "papers",
+   "definition": "C",
+   "burden": "main",
+   "estimator": "median",
+   "ratio": 1.517,
+   "low": 0.138,
+   "high": 5.895,
+   "p": 0.4731,
+   "n_female": 9,
+   "n_male": 28
+  },
+  {
+   "measure": "papers",
+   "definition": "C",
+   "burden": "main",
+   "estimator": "pooled",
+   "ratio": 1.432,
+   "low": 0.455,
+   "high": 3.231,
+   "p": 0.5454,
+   "n_female": 9,
+   "n_male": 28
+  },
+  {
+   "measure": "papers",
+   "definition": "C",
+   "burden": "other",
+   "estimator": "median",
+   "ratio": 1.331,
+   "low": 0.186,
+   "high": 3.4,
+   "p": 0.5303,
+   "n_female": 9,
+   "n_male": 28
+  },
+  {
+   "measure": "papers",
+   "definition": "C",
+   "burden": "other",
+   "estimator": "pooled",
+   "ratio": 1.467,
+   "low": 0.449,
+   "high": 3.62,
+   "p": 0.5389,
+   "n_female": 9,
+   "n_male": 28
+  },
+  {
+   "measure": "papers",
+   "definition": "D",
+   "burden": "main",
+   "estimator": "median",
+   "ratio": 1.668,
+   "low": 0.854,
+   "high": 3.249,
+   "p": 0.1919,
+   "n_female": 14,
+   "n_male": 31
+  },
+  {
+   "measure": "papers",
+   "definition": "D",
+   "burden": "main",
+   "estimator": "pooled",
+   "ratio": 1.717,
+   "low": 0.711,
+   "high": 3.528,
+   "p": 0.2939,
+   "n_female": 14,
+   "n_male": 31
+  },
+  {
+   "measure": "papers",
+   "definition": "D",
+   "burden": "other",
+   "estimator": "median",
+   "ratio": 1.549,
+   "low": 0.806,
+   "high": 3.177,
+   "p": 0.1408,
+   "n_female": 14,
+   "n_male": 31
+  },
+  {
+   "measure": "papers",
+   "definition": "D",
+   "burden": "other",
+   "estimator": "pooled",
+   "ratio": 1.848,
+   "low": 0.741,
+   "high": 4.336,
+   "p": 0.2559,
    "n_female": 14,
    "n_male": 31
   },
@@ -1252,6 +1451,38 @@
    "male": 6033058456.7
   },
   {
+   "measure": "papers",
+   "definition": "A",
+   "n_female": 8,
+   "n_male": 5,
+   "female": 47821.4,
+   "male": 21127.6
+  },
+  {
+   "measure": "papers",
+   "definition": "B",
+   "n_female": 9,
+   "n_male": 5,
+   "female": 91359.0,
+   "male": 21127.6
+  },
+  {
+   "measure": "papers",
+   "definition": "C",
+   "n_female": 16,
+   "n_male": 31,
+   "female": 181723.8,
+   "male": 267485.2
+  },
+  {
+   "measure": "papers",
+   "definition": "D",
+   "n_female": 25,
+   "n_male": 36,
+   "female": 273082.8,
+   "male": 288612.8
+  },
+  {
    "measure": "fda",
    "definition": "A",
    "n_female": 8,
@@ -1412,7 +1643,7 @@
    "male": 276.0
   }
  ],
- "tests": 36,
+ "tests": 44,
  "tests_below_5_percent": 0,
  "groups": {
   "F_anat": 8,

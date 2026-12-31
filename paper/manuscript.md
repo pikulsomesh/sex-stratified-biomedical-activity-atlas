@@ -4,7 +4,7 @@
 
 ## Abstract
 
-This paper describes a reproducible, monthly observatory of public records on biomedical activity. It counts research publications, drug approvals and research grants for 100 conditions, with cancers kept by type, and reports them by country and by five groups of conditions: female anatomy, female-predominant, shared, male-predominant and male anatomy. Each condition is assigned to a group by a published rule. Publications are counted from 2000 onward, approvals in the United States and through the European Union's central procedure over the full period each regulator's file covers, and grants from funders mainly in the United States, the European Union and the United Kingdom over the years each source provides. Because these periods differ, the main tables use only complete years that every dated source covers. Coverage is partial: most records do not mention sex, some lack a country, and most approvals from other regulators and most funders elsewhere are not included. The observatory reports counts, coverage rates and missing data. It does not estimate causes and does not judge whether any level of activity is appropriate.
+This paper describes a reproducible, monthly observatory of public records on biomedical activity. It counts research publications, drug approvals and research grants for 100 conditions, with cancers kept by type, and reports them by country and by five groups of conditions: female anatomy, female-predominant, shared, male-predominant and male anatomy. Each condition is assigned to a group by a published rule. Publications are counted from 2000 onward, approvals in the United States and through the European Union's central procedure over the full period each regulator's file covers, and grants from funders mainly in the United States, the European Union and the United Kingdom over the years each source provides. Because these periods differ, the main tables use only complete years that every dated source covers. Coverage is partial: most records do not mention sex, some lack a country, and most approvals from other regulators and most funders elsewhere are not included. The observatory reports counts, coverage rates and missing data. Its contribution is a method: one condition list and a published grouping rule, with the sensitivity of each comparison to the conditions included, the disease burden used and the unit counted. In the main comparisons of research, funding and drug approvals per unit of disease burden, every 95 percent interval includes 1 and none of the 44 multiples differs from random relabelling at the 5 percent level. These records show neither less nor more activity for female-linked conditions, and do not show equality. The observatory does not estimate causes and does not judge whether any level of activity is appropriate.
 
 ## 1. Introduction
 
@@ -49,17 +49,17 @@ Comparisons of publications, trials, approvals or funding with disease burden, i
 - **EU approvals:** the EMA's table of centrally authorised human medicines. Only medicines whose status is currently authorised are counted, and national authorisations are not included. US and EU counts therefore both describe products still marketed or authorised, not every approval ever granted. Generics are not counted in either (US abbreviated applications; medicines the EMA file marks as generic; the file has no separate field for hybrid medicines, so any hybrids are counted); biosimilars are counted in both. Beside the product counts, the atlas counts the **distinct active ingredients** in each condition's products: the ingredient names of all counted products, with salt forms and biosimilar name suffixes removed. A combination product contributes each of its ingredients.
 - **Grants:** NIH RePORTER, for the six most recent US fiscal years; the Gateway to Research of UK Research and Innovation (UKRI), the main public research funder in the United Kingdom (UK); the EU Community Research and Development Information Service (CORDIS); Wellcome; and other publishers in the 360Giving registry of open grant data. Four further sources feed only the repository's country table, not the tables in this paper: a directory of projects funded by Indian government agencies in 2022-23; the Canadian Institutes of Health Research; the Research Council of Norway, matched on project titles only; and the Austrian Science Fund.
 
-Terms of reuse for each source are listed in [`DATA_SOURCES.md`](../DATA_SOURCES.md).
+Terms of reuse for each source are listed in the project repository.
 
 ### 3.2 Condition list
 
-The first list holds 100 conditions: all site-specific cancers reported in the WHO Global Health Estimates (GHE) 2023, two sex-restricted non-cancer causes, a set of conditions that GHE does not report separately, and other GHE causes ranked by DALYs. Conditions carry identifiers from the Mondo Disease Ontology (Mondo), Medical Subject Headings (MeSH) and the International Classification of Diseases, 10th and 11th Revisions (ICD-10, ICD-11) where one exists. Cancers are never pooled into a single row in the primary tables. The list and its selection rules are in [`config/conditions_top100.json`](../config/conditions_top100.json); WHO burden values are not redistributed and can be downloaded from [WHO](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys).
+The first list holds 100 conditions: all site-specific cancers reported in the WHO Global Health Estimates (GHE) 2023, two sex-restricted non-cancer causes, a set of conditions that GHE does not report separately, and other GHE causes ranked by DALYs. Conditions carry identifiers from the Mondo Disease Ontology (Mondo), Medical Subject Headings (MeSH) and the International Classification of Diseases, 10th and 11th Revisions (ICD-10, ICD-11) where one exists. Cancers are never pooled into a single row in the primary tables. The list and its selection rules are published with the code; WHO burden values are not redistributed and can be downloaded from [WHO](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys).
 
 ### 3.3 Sex categories
 
-The main sex measure is the **sex category of the condition**: female, male or shared, fixed for each condition by one rule. Female and male conditions are each split into those tied to anatomy and those that are predominant in one sex, which gives the five groups in the results. Conditions tied to female or male anatomy or pregnancy are labelled by anatomy. Other conditions that WHO GHE 2023 estimates are labelled from age-standardised DALY rates: female if the female rate is at least 1.5 times the male rate, male if the male rate is at least 1.5 times the female rate, shared otherwise. Rates use each sex's own population, with the age structure of both sexes together as the standard. The oldest age band is 70 years and over, so age differences within it are not adjusted. A rate of DALYs is not a rate of cases. The 1.5 cut-off is a choice, so results are also shown at 1.25 and 1.85, and an audit table ([`config/sex_mapping_audit.csv`](../config/sex_mapping_audit.csv)) sets each label beside case figures from US federal sources where one was found; figures not read from the source page itself are marked. The remaining conditions follow a cited public source, and rows whose source gives no figure are marked. The mapping, with the rule that decided each row, is in [`config/sex_mapping.csv`](../config/sex_mapping.csv).
+The main sex measure is the **sex category of the condition**: female, male or shared, fixed for each condition by one rule. Female and male conditions are each split into those tied to anatomy and those that are predominant in one sex, which gives the five groups in the results. Conditions tied to female or male anatomy or pregnancy are labelled by anatomy. Other conditions that WHO GHE 2023 estimates are labelled from age-standardised DALY rates: female if the female rate is at least 1.5 times the male rate, male if the male rate is at least 1.5 times the female rate, shared otherwise. Rates use each sex's own population, with the age structure of both sexes together as the standard. The oldest age band is 70 years and over, so age differences within it are not adjusted. A rate of DALYs is not a rate of cases. The 1.5 cut-off is a choice, so results are also shown at 1.25 and 1.85, and an audit table sets each label beside case figures from US federal sources where one was found; figures not read from the source page itself are marked. The remaining conditions follow a cited public source, and rows whose source gives no figure are marked. The mapping, with the rule that decided each row, is in the project repository.
 
-Two checks show where the categories are close. First, applying the same 1.5 cut-off to all-age DALY totals, with no age or population adjustment, changes six conditions: Alzheimer disease and other dementias and osteoarthritis move from shared to female, and colorectal cancer, chronic obstructive pulmonary disease, haemorrhagic stroke and Parkinson disease move from male to shared. Among conditions not tied to anatomy or pregnancy, the female, male and shared counts are then 19, 27 and 39, compared with 17, 31 and 37 in the main mapping. The comparison is in the `all_ages_category` column of the mapping file, and it is not used in the tables. Second, sources for ankylosing spondylitis and fibromyalgia include ratios near or below the cut-off; both rows say so, and their sources are listed in [`config/conditions_top100.json`](../config/conditions_top100.json).
+Two checks show where the categories are close. First, applying the same 1.5 cut-off to all-age DALY totals, with no age or population adjustment, changes six conditions: Alzheimer disease and other dementias and osteoarthritis move from shared to female, and colorectal cancer, chronic obstructive pulmonary disease, haemorrhagic stroke and Parkinson disease move from male to shared. Among conditions not tied to anatomy or pregnancy, the female, male and shared counts are then 19, 27 and 39, compared with 17, 31 and 37 in the main mapping. The comparison is recorded with the mapping and is not used in the tables. Second, sources for ankylosing spondylitis and fibromyalgia include ratios near or below the cut-off; both rows say so and list their sources.
 
 A separate review by an artificial intelligence (AI) assistant proposed no label changes. Its two blind reviewers did not see the labels or any WHO figure; they were given the condition names and the all-age version of the rule. Their start-up context also held project notes, including that a mapping existed, so they were not blind to the aim, and both were the same model, so their agreement with each other is not independent evidence. They agreed with 91 of the 100 labels: six of the nine differences come from age adjustment and three from reviewer estimates that WHO's counts contradict. The review did not recompute the age-standardised ratios.
 
@@ -67,7 +67,7 @@ A secondary measure, **records that mention sex**, reads sex words from each rec
 
 ### 3.4 Linking and counting
 
-Records are linked to conditions by matching names, synonyms and a published list of added and excluded wordings ([`config/condition_terms.json`](../config/condition_terms.json)) against indication text, titles and abstracts, with identifiers kept for later code-based linking. EU matching also accepts a medicine whose MeSH therapeutic area has the same name as one of the condition's terms; US matching uses label text only, so the two are not fully comparable. One record can match several conditions and is counted under each.
+Records are linked to conditions by matching names, synonyms and a published list of added and excluded wordings against indication text, titles and abstracts, with identifiers kept for later code-based linking. EU matching also accepts a medicine whose MeSH therapeutic area has the same name as one of the condition's terms; US matching uses label text only, so the two are not fully comparable. One record can match several conditions and is counted under each.
 
 In approval text, a mention does not count when its own clause negates the use, for example "not indicated for", "limitations of use", or a statement that a product does not prevent a condition. A negation applies to its clause, not to a whole sentence joined by words such as "but" or "however". An approval matched only through negated clauses is left out, unless, for EU medicines, the MeSH area also matches.
 
@@ -97,21 +97,21 @@ Because grant errors are mostly passing mentions, a stricter grant count is give
 
 <!-- BEGIN:results -->
 
-Snapshot identifier: **2026-11**. Every table below is computed from files in [`data/snapshots/2026-11/`](../data/snapshots/2026-11/), where each row links to its source or to the query records. "n/c" means not collected. A record that matches several conditions is counted under each, so sums over conditions count condition-record pairs, not unique records.
+Snapshot identifier: **2026-11**. Every table below is computed from this snapshot, where each row links to its source or to the query records. "n/c" means not collected. A record that matches several conditions is counted under each, so sums over conditions count condition-record pairs, not unique records.
 
 ### Sources in this snapshot
 
-| Source | Status | Records collected | Retrieved (Coordinated Universal Time, UTC) | Link |
-|---|---:|---:|---:|---:|
-| OpenAlex | collected | 52,480 | 2026-12-31T14:12:35Z | <https://api.openalex.org/works> |
-| openFDA | collected | 11,715 | 2026-12-31T14:53:50Z | <https://api.fda.gov/drug/label.json> |
-| EMA | collected | 1,960 | 2026-12-31T14:52:43Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
-| NIH RePORTER | collected | 240,265 | 2026-12-31T14:55:39Z | <https://api.reporter.nih.gov/v2/projects/search> |
-| UK Research and Innovation | collected | 28,040 | 2026-12-31T15:17:20Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
-| CORDIS (EU) | collected | 7,167 | 2026-12-31T14:59:02Z | <https://cordis.europa.eu/data/> |
-| Wellcome | collected | 7,418 | 2026-12-31T14:53:59Z | <https://registry.threesixtygiving.org/data.json> |
-| Gates Foundation | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
-| 360Giving | partial | 52,128 | 2026-12-31T15:11:17Z | <https://registry.threesixtygiving.org/data.json> |
+| Source | Status | Records collected | Retrieved (Coordinated Universal Time, UTC) |
+|---|---:|---:|---:|
+| OpenAlex | collected | 52,480 | 2026-12-31T14:12:35Z |
+| openFDA | collected | 11,715 | 2026-12-31T14:53:50Z |
+| EMA | collected | 1,960 | 2026-12-31T14:52:43Z |
+| NIH RePORTER | collected | 240,265 | 2026-12-31T14:55:39Z |
+| UK Research and Innovation | collected | 28,040 | 2026-12-31T15:17:20Z |
+| CORDIS (EU) | collected | 7,167 | 2026-12-31T14:59:02Z |
+| Wellcome | collected | 7,418 | 2026-12-31T14:53:59Z |
+| Gates Foundation | not collected | n/c | n/c |
+| 360Giving | partial | 52,128 | 2026-12-31T15:11:17Z |
 
 ### Years covered
 
@@ -159,8 +159,6 @@ Sums count condition-record pairs, so a large condition can dominate a group; th
 | 1.5, US rates: Shared by both sexes | 39 | 38,275 | 2 | 999 |
 | 1.5, US rates: Male-predominant | 31 | 22,541 | 2 | 633 |
 
-Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv), [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
-
 ### Grants by source and type of funder, 2022 to 2025
 
 | Source | Type of funder | Grant-years | NIH annual awards, US dollars | Multi-year commitments, US dollars |
@@ -173,8 +171,6 @@ Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summ
 | 360Giving | philanthropic | 2,555 | not applicable | 172,612,103 |
 
 The two amount columns are different measures and are not added: NIH reports the money awarded for each fiscal year, and the other sources report a whole commitment, placed in its start or award year. A grant that matches several conditions is counted, with its full amount, under each, so amounts are not unique spending. Grants without a published amount are in the count and not in the amounts. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
-
-Source file: [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
 
 Shown apart and not in any grant figure in this paper: 34,133 COVID-19 grants from 360Giving publishers other than Wellcome (all years, 1.29 billion US dollars of commitments). Most of those checked paid for relief and running services rather than work on the disease (section 3.5).
 
@@ -190,8 +186,6 @@ Shown apart and not in any grant figure in this paper: 34,133 COVID-19 grants fr
 Condition-record pairs for 85 conditions. The 15 conditions tied to female or male anatomy or pregnancy are left out, because sex words add little there. A word shows that sex was mentioned, not that results were analysed by sex.
 
 ![Sex terms named on records, snapshot 2026-11](figures/sex_terms.svg)
-
-Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
 
 ### Cancers by type, 2022 to 2025
 
@@ -227,8 +221,6 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 | Laryngeal cancer | Male-predominant | 3,874 | 0 | 0 | 15 | 4 |
 | Vulvar cancer | Female, by anatomy | 1,975 | 0 | 0 | 5 | 0 |
 | Penile cancer | Male, by anatomy | 1,754 | 0 | 0 | 25 | 6 |
-
-Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
 
 ### Countries
 
@@ -297,8 +289,6 @@ The United Kingdom figure is low for a reason in the records: UK Research and In
 
 Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
-Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.csv) and [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv).
-
 ![Conditions with the most papers, 2000 to 2026, snapshot 2026-11](figures/papers_by_condition.svg)
 
 ![Conditions with the most grants, 1998 to 2027, snapshot 2026-11](figures/grants_by_condition.svg)
@@ -332,7 +322,7 @@ Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.cs
 | grant rows with a recipient country | 360Giving | 1998 to 2026 | 14,452 | 52,128 | 27.7 |
 | grant rows with an amount | 360Giving | 1998 to 2026 | 52,128 | 52,128 | 100.0 |
 
-Source file: [`coverage.csv`](../data/snapshots/2026-11/coverage.csv). The share of grants carrying a disease code is not measured: each collector retrieves only records that match a condition, so the total number of grants is not known. Counts of pairs or rows in this table include pre-eclampsia and postpartum haemorrhage as well as maternal conditions, because the file does not separate them.
+The share of grants carrying a disease code is not measured: each collector retrieves only records that match a condition, so the total number of grants is not known. Counts of pairs or rows in this table include pre-eclampsia and postpartum haemorrhage as well as maternal conditions, because the file does not separate them.
 
 In 42 queries, NIH RePORTER returned fewer distinct projects than the total it stated: 92 of 73,727 results were not retrieved.
 
@@ -342,21 +332,19 @@ In 42 queries, NIH RePORTER returned fewer distinct projects than the total it s
 
 ### Comparing conditions that affect women with conditions that affect men
 
-Snapshot 2026-11, repository commit `8cf4fe1`.
+Snapshot 2026-11, repository commit `3ff9b30`.
 
-A common remark is that diseases of women receive less funding and less research, and so have fewer drugs. We compare what the records show for less funding and fewer drugs. We report multiples with their uncertainty and make no statement about why.
-
-Research publications are not compared here: publication counts are due to be collected again with the current term lists.
+A common remark is that diseases of women receive less funding and less research, and so have fewer drugs. We compare what the records show for less funding, less research and fewer drugs. We report multiples with their uncertainty and make no statement about why.
 
 #### Measures
 
-*Burden* is the number of DALYs a condition causes, taken from the WHO Global Health Estimates for 2023. Each activity is divided by burden. Funding is the annual value of NIH awards, fiscal years 2023 to 2025. Drugs are new drug and biologics applications approved by the FDA and still marketed, centrally authorised medicines in the EU, and the distinct active ingredients each set contains (salt forms and biosimilar name suffixes removed). Generics are not counted in either; biosimilars are counted in both. The EMA file has no field for hybrid medicines, so any are counted. NIH and FDA figures are divided by US DALYs, EU figures by EU DALYs.
+*Burden* is the number of DALYs a condition causes, taken from the WHO Global Health Estimates for 2023. Each activity is divided by burden. Funding is the annual value of NIH awards, fiscal years 2023 to 2025. Research is the number of papers a year, 2019 to 2023. Drugs are new drug and biologics applications approved by the FDA and still marketed, centrally authorised medicines in the EU, and the distinct active ingredients each set contains (salt forms and biosimilar name suffixes removed). Generics are not counted in either; biosimilars are counted in both. The EMA file has no field for hybrid medicines, so any are counted. NIH and FDA figures are divided by US DALYs, EU figures by the DALYs of the 27 European Union member states (EU-27) and papers by global DALYs.
 
 #### Which conditions count
 
 "Diseases of women" can mean several sets, so each is reported. **A**: conditions of the sex organs and pregnancy, female against male. **B**: A with breast cancer added to the female side. **C**: conditions whose burden rate is higher in one sex under the atlas mapping rule, breast cancer excluded. **D**: A, B and C together. Endometriosis, uterine fibroids and polycystic ovary syndrome have no burden figure of their own, so they are in none of the per-burden comparisons.
 
-The mapping places 8 conditions under female anatomy, 5 under male anatomy, 16 as female-predominant besides breast cancer, 31 as male-predominant and 37 as shared. Only conditions with a burden figure enter the comparisons.
+The mapping places 8 conditions under female anatomy, 5 under male anatomy, 16 as female-predominant besides breast cancer, 31 as male-predominant and 37 as shared. Pre-eclampsia and postpartum haemorrhage are not counted separately, because maternal conditions contains them. Only conditions with a burden figure enter the comparisons.
 
 #### How each comparison is made
 
@@ -364,13 +352,14 @@ A *multiple* is the female figure divided by the male figure: below 1 means less
 
 #### Results
 
-Of 36 median and pooled multiples in the main comparison that have a limited interval, 0 differ from random labelling at the 5 percent level; about 2 would be expected to by chance alone.
+Of 44 median and pooled multiples in the main comparison that have a limited interval, 0 differ from random labelling at the 5 percent level; about 2 would be expected to by chance alone.
 
 Median multiple (95 percent interval):
 
 | Measure | A. Sex organs and pregnancy | B. The same, plus breast cancer | C. Conditions more common in one sex | D. All female-linked against all male-linked |
 |---|---|---|---|---|
 | NIH award dollars a year | 1.41 (0.28 to 20.83); 4 and 3 conditions | 1.30 (0.28 to 11.56); 5 and 3 conditions | 1.27 (0.12 to 3.77); 9 and 28 conditions | 2.05 (0.67 to 3.90); 14 and 31 conditions |
+| Papers a year, 2019 to 2023 | 0.67 (0.39 to 1.81); 4 and 3 conditions | 0.72 (0.39 to 1.82); 5 and 3 conditions | 1.52 (0.14 to 5.89); 9 and 28 conditions | 1.67 (0.85 to 3.25); 14 and 31 conditions |
 | FDA applications, all years | 0.99 (0.31 to 1.89); 4 and 3 conditions | 0.87 (0.34 to 1.89); 5 and 3 conditions | 0.84 (0.35 to 16.06); 9 and 28 conditions | 1.48 (0.39 to 7.34); 14 and 31 conditions |
 | FDA applications, 2015 to 2025 | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.85 (0.13 to 20.96); 9 and 28 conditions | 1.57 (0.40 to 13.60); 14 and 31 conditions |
 | Distinct active ingredients, FDA | 0.63 (0.20 to 2.15); 4 and 3 conditions | 0.61 (0.20 to 1.69); 5 and 3 conditions | 0.74 (0.22 to 14.14); 9 and 28 conditions | 1.10 (0.35 to 6.24); 14 and 31 conditions |
@@ -382,6 +371,7 @@ Pooled multiple (95 percent interval):
 | Measure | A. Sex organs and pregnancy | B. The same, plus breast cancer | C. Conditions more common in one sex | D. All female-linked against all male-linked |
 |---|---|---|---|---|
 | NIH award dollars a year | 1.67 (0.54 to 6.92); 4 and 3 conditions | 1.50 (0.76 to 4.79); 5 and 3 conditions | 1.11 (0.27 to 3.00); 9 and 28 conditions | 1.49 (0.54 to 3.75); 14 and 31 conditions |
+| Papers a year, 2019 to 2023 | 0.66 (0.46 to 1.45); 4 and 3 conditions | 0.84 (0.52 to 1.86); 5 and 3 conditions | 1.43 (0.46 to 3.23); 9 and 28 conditions | 1.72 (0.71 to 3.53); 14 and 31 conditions |
 | FDA applications, all years | 0.83 (0.38 to 1.44); 4 and 3 conditions | 0.84 (0.48 to 1.23); 5 and 3 conditions | 1.17 (0.41 to 4.08); 9 and 28 conditions | 1.42 (0.55 to 4.24); 14 and 31 conditions |
 | FDA applications, 2015 to 2025 | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.88 (0.24 to 3.61); 9 and 28 conditions | 1.29 (0.41 to 4.55); 14 and 31 conditions |
 | Distinct active ingredients, FDA | 0.96 (0.31 to 1.61); 4 and 3 conditions | 0.97 (0.33 to 1.36); 5 and 3 conditions | 1.01 (0.36 to 3.50); 9 and 28 conditions | 1.26 (0.50 to 3.71); 14 and 31 conditions |
@@ -393,6 +383,7 @@ The result changes with whose burden is used. The same medians with the other bu
 | Measure | A. Sex organs and pregnancy | B. The same, plus breast cancer | C. Conditions more common in one sex | D. All female-linked against all male-linked |
 |---|---|---|---|---|
 | NIH award dollars a year | 0.39 (0.28 to 3.96); 4 and 3 conditions | 0.45 (0.28 to 4.64); 5 and 3 conditions | 0.97 (0.07 to 3.23); 9 and 28 conditions | 1.18 (0.62 to 2.65); 14 and 31 conditions |
+| Papers a year, 2019 to 2023 | 1.81 (0.56 to 16.23); 4 and 3 conditions | 1.77 (0.60 to 16.23); 5 and 3 conditions | 1.33 (0.19 to 3.40); 9 and 28 conditions | 1.55 (0.81 to 3.18); 14 and 31 conditions |
 | FDA applications, all years | 0.27 (0.08 to 1.26); 4 and 3 conditions | 0.43 (0.08 to 1.13); 5 and 3 conditions | 1.19 (0.24 to 37.92); 9 and 28 conditions | 1.06 (0.37 to 8.09); 14 and 31 conditions |
 | FDA applications, 2015 to 2025 | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 1.13 (0.08 to 52.99); 9 and 28 conditions | 1.45 (0.29 to 22.57); 14 and 31 conditions |
 | Distinct active ingredients, FDA | 0.47 (0.05 to 0.99); 4 and 3 conditions | 0.64 (0.06 to 0.98); 5 and 3 conditions | 0.74 (0.21 to 33.17); 9 and 28 conditions | 0.66 (0.26 to 7.99); 14 and 31 conditions |
@@ -405,6 +396,7 @@ Totals before dividing by burden (female side / male side):
 |---|---|---|---|---|
 | Conditions (female / male) | 8 / 5 | 9 / 5 | 16 / 31 | 25 / 36 |
 | NIH award dollars a year | $0.82 billion / $0.47 billion | $1.66 billion / $0.47 billion | $2.94 billion / $5.56 billion | $4.59 billion / $6.03 billion |
+| Papers a year, 2019 to 2023 | 47,821 / 21,128 | 91,359 / 21,128 | 181,724 / 267,485 | 273,083 / 288,613 |
 | FDA applications, all years | 71 / 82 | 158 / 82 | 333 / 614 | 491 / 696 |
 | FDA applications, 2015 to 2025 | 35 / 35 | 84 / 35 | 112 / 279 | 196 / 314 |
 | Distinct active ingredients, FDA | 50 / 43 | 102 / 43 | 200 / 411 | 302 / 454 |
@@ -414,6 +406,10 @@ Totals before dividing by burden (female side / male side):
 #### Do research funding and drugs go together?
 
 Across 80 conditions, those with more NIH money also have more FDA applications (rank correlation 0.57, where 1 means the same ordering). This is an association. These records cannot show that less funding leads to fewer drugs.
+
+#### Countries
+
+For the middle condition, the US accounts for 21% of author-country entries and 5% of DALYs. Countries that each supply under 1 percent of a condition's papers hold 40% of its DALYs. The author country is unknown for 15%.
 
 #### Limits
 
@@ -430,8 +426,6 @@ Across 80 conditions, those with more NIH money also have more FDA applications 
 
 ## 5. Missing data and ascertainment
 
-In this snapshot, publication counts were collected before the condition term lists were widened; approvals and grants use the widened lists. Publication counts for some conditions are therefore low until the next collection.
-
 - **Reporting lags:** recent months are undercounted while sources catch up; NIH disease category tables are published about a year behind.
 - **Language and region:** coverage of non-English and non-Western records is uneven. Approval data cover the US and the EU central procedure only, and the grant tables here cover no Japanese, Chinese, Indian, Canadian or Australian funder. Indian, Canadian, Norwegian and Austrian records are in the country table only.
 - **Funding disclosure:** government funders disclose more than philanthropic funders, and no open, machine-readable source of company grants is collected, so private funding is absent from this version.
@@ -439,16 +433,56 @@ In this snapshot, publication counts were collected before the condition term li
 - **Text matching:** matching can miss records that use other wording and can include records that mention a condition in passing.
 - **Vaccines and cell therapies:** Drugs@FDA omits most products regulated by the FDA Center for Biologics Evaluation and Research.
 
-## 6. Reproducibility
+## 6. Discussion
 
-Each snapshot folder, `data/snapshots/YYYY-MM/`, holds the aggregate tables, a `snapshot.json` file with their Secure Hash Algorithm 256-bit (SHA-256) checksums, and one manifest per source with the query links (keys removed), retrieval times, response checksums and license note. The scripts are in [`scripts/`](../scripts/) and the schedule is in the repository's monthly workflow. Record-level files are kept as workflow artifacts for a limited time and are not committed.
+### 6.1 What the comparisons show
 
-## 7. Statements
+The comparisons in section 4 were set up to examine a common remark: that diseases of women receive less funding and less research, and so have fewer drugs. In these records the answer is not a single number. In the main comparisons of research, funding and drugs, per unit of burden, the multiples fall on both sides of 1, every interval includes 1, and none of the 44 median and pooled multiples with a limited interval differs from random relabelling at the 5 percent level. The intervals are wide. For example, the median multiple for NIH award dollars in group A (sex organs and pregnancy) is 1.41, with an interval of 0.28 to 20.83. These records therefore do not show less or more on the female side, and they do not show that the two sides are equal.
+
+### 6.2 How the choices change the figures
+
+Three choices move the figures.
+
+**Which conditions count as diseases of women.** Before dividing by burden, group A has 71 FDA applications on the female side and 82 on the male side. Adding breast cancer alone (group B) gives 158 and 82. Under the widest definition (group D), NIH award dollars are $4.59 billion a year on the female side and $6.03 billion on the male side, and FDA applications are 491 and 696, over 25 female-linked and 36 male-linked conditions. Per unit of burden, the point estimates for group D are above 1 for both measures, with intervals that include 1. A raw total and a multiple per burden answer different questions, and both are reported.
+
+**Whose burden is used.** In the main comparison, NIH awards and FDA approvals are divided by US burden (EU medicines by EU burden). Dividing by global burden instead moves the group A median multiple from 1.41 to 0.39 for NIH award dollars, from 0.99 to 0.27 for FDA applications and from 0.63 to 0.47 for distinct active ingredients. Six of the group A and B intervals on global burden lie entirely below 1: the two median intervals for distinct active ingredients, shown in the table in section 4, and four pooled intervals that are not shown there. None of the six passes the relabelling test (p values 0.14 to 0.26), and they compare four or five female-side conditions with three male-side ones. They are read here as a reason to report both burden regions, not as evidence of a general difference. For publications the main comparison uses global burden; with US burden instead, the group A median moves from 0.67 to 1.81.
+
+**What is counted.** One drug can have several applications, and the group A median for FDA approvals is 0.99 counting applications and 0.63 counting distinct active ingredients. For grants, the stricter matching rule keeps between 45 and 69 percent of grant-years in 2022 to 2025, depending on the group of conditions, so the rule for when a grant is about a condition can change how groups compare.
+
+### 6.3 Research publications
+
+Publications are compared as papers a year from 2019 to 2023, per unit of global burden. The median multiple is 0.67 (95 percent interval 0.39 to 1.81) for group A and 1.67 (0.85 to 3.25) for group D. Every interval in the main comparison includes 1, and none of the multiples differs from random relabelling. Before dividing by burden, group A has 47,821 papers a year on the female side and 21,128 on the male side, and group D has 273,083 and 288,613. As with funding and drugs, these records do not show less or more research on the female side.
+
+### 6.4 Relation to earlier work
+
+Using the NIH's own spending categories, Mirin reported that in 25 of 34 sex-dominant diseases, a female-dominant condition was funded below the level fitted from burden or a male-dominant one above it [@mirin2021]. This atlas matches award text to conditions by words and credits each award in full to every condition it names, so its funding multiples are not a replication of that analysis and neither confirm nor refute it.
+
+Zaaijer and Groen reported about 1.5 times as many approvals for female-predominant indications as for male-predominant ones from 2015 to 2023 [@zaaijer2026]. The closest comparison here (group C, which leaves breast cancer out) counts 112 applications over 16 female-skewed conditions and 279 over 31 male-skewed ones for 2015 to 2025. Per unit of burden the median multiple is 0.85, with an interval of 0.13 to 20.96, which is too wide to agree or disagree with a ratio of 1.5. The two studies differ in what they count, which indications they include and how they group them.
+
+### 6.5 What the counts measure
+
+A count in this atlas is a record that names a condition. In checks by an AI model, 83 percent of matched drug approvals were approvals to treat the condition. For grants, the condition was a central or real part of the funded work in 71 percent of matched NIH grants, and in 57 to 100 percent across the sources checked (section 3.5). No person has checked these matches. Publication counts and grants from Austria and India were not checked. A record that names a sex is also not a record that analyses results by sex: in publications, 22.5 percent of condition-paper pairs have a sex word in the title or abstract and 0.7 percent have a phrase about sex analysis.
+
+Coverage limits what the country figures can show. 19.1 percent of condition-paper pairs and 30.3 percent of condition-grant pairs have no recorded country. The grant figures reflect the funders whose records are collected, so a country with few or no grants here may fund research that the atlas does not read.
+
+### 6.6 What would narrow the uncertainty
+
+The uncertainty comes partly from the number of conditions, which more months of data will not change: group A compares only a handful. Other limits can be reduced. These include a check of sampled matches by people; grant sources from more countries and from private funders; approvals from more regulators; the date each new use of a drug was approved, rather than the date of the first approval; and burden figures for conditions that have none of their own, including endometriosis, uterine fibroids and polycystic ovary syndrome. Conditions outside the list, including menopause, contraception and infertility, are not counted at all.
+
+## 7. Conclusion
+
+This atlas places publications, drug approvals and research grants for 100 conditions on one condition list, keeps cancers by type, and states which fields are missing. For research, funding and drugs, the records in this snapshot do not support a general statement in either direction about conditions that affect women compared with conditions that affect men. What the figures show depends on which conditions are included, whose burden they are divided by and what is counted, and the intervals are wide. The atlas is intended to make those choices visible, so that a reader can see which of them a given statement rests on. It reports what public records contain and does not estimate why.
+
+## 8. Reproducibility
+
+Each monthly snapshot is kept in the [project repository](https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas) with the aggregate tables, their Secure Hash Algorithm 256-bit (SHA-256) checksums and, for each source, the query links (keys removed), retrieval times, response checksums and license note. The collection scripts and the monthly schedule are in the same repository. Record-level files are kept for a limited time and are not published.
+
+## 9. Statements
 
 - **Data availability:** aggregate tables, code and the condition mapping are in the [project repository](https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas). WHO figures are shown on the website under their own terms and are not included.
-- **Funding:** [author to confirm]
-- **Competing interests:** [author to confirm]
-- **Use of AI:** an AI assistant wrote much of the code and drafted text under the author's direction. The author is responsible for the content.
+- **Funding:** this research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+- **Competing interests:** the author declares no competing interests.
+- **Use of AI:** AI tools were used to collect and analyze the data, write code, and draft the manuscript; all materials were reviewed and authorized by the author.
 
 ## References
 
@@ -562,7 +596,5 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Penile cancer | Male, by anatomy | 1,754 | 0 | 0 | 25 | 6 | 24 |
 | Prostate cancer | Male, by anatomy | 66,837 | 19 | 21 | 2,999 | 2,163 | 2,831 |
 | Testicular cancer | Male, by anatomy | 4,647 | 0 | 0 | 80 | 17 | 73 |
-
-Source files: [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
 
 <!-- END:appendix -->
