@@ -22,10 +22,11 @@ jobs:
           url = re.search(r"https://cdn\.who\.int/[^\"'\s<>]*daly_global_[^\"'\s<>]*\.xlsx[^\"'\s<>]*", page).group(0)
           print("URL", url)
           book = openpyxl.load_workbook(io.BytesIO(get(url)), read_only=True, data_only=True)
-          for ws in book.worksheets:
+          for ws in [book["Global 2023"]]:
+              ws.reset_dimensions()
               print("=== SHEET", ws.title, ws.max_row, ws.max_column)
               for i, row in enumerate(ws.iter_rows(values_only=True)):
-                  if i < 16:
+                  if i < 16 or (i < 40 and i % 1 == 0):
                       print("R%d" % i, [c if not isinstance(c, float) else round(c, 1) for c in row][:40])
                   elif any(c in ("Migraine", "Alzheimer disease and other dementias") or c == 950 for c in row[:8]):
                       print("R%d" % i, [c if not isinstance(c, float) else round(c, 1) for c in row][:40])
