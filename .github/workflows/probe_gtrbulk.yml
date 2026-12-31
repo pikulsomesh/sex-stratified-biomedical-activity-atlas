@@ -1,0 +1,42 @@
+# Temporary: prints the file list and field names of the Gateway to Research bulk file.
+name: probe-gtrbulk
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          time curl -sSfL -A "biomedical-activity-atlas/0.1" -o gtr.zip https://gtr.ukri.org/downloads/gtr-bulk.zip
+          ls -l gtr.zip
+          unzip -l gtr.zip
+      - run: |
+          python3 - <<'PY'
+          import io, json, zipfile, time
+          z = zipfile.ZipFile("gtr.zip")
+          for name in z.namelist():
+              low = name.lower()
+              if low.endswith((".md", ".txt", ".json")) and "jsonl" not in low:
+                  print("-----", name); print(z.read(name).decode("utf-8", "replace")[:6000])
+          for name in z.namelist():
+              if "award" in name.lower() and name.lower().endswith((".jsonl", ".ndjson", ".json")):
+                  t = time.time(); n = 0; keys = {}; first = None
+                  with z.open(name) as f:
+                      for line in io.TextIOWrapper(f, "utf-8"):
+                          if not line.strip(): continue
+                          r = json.loads(line); n += 1
+                          for k, v in r.items():
+                              keys.setdefault(k, type(v).__name__)
+                          if first is None: first = r
+                  print(name, "records", n, "seconds", round(time.time() - t, 1))
+                  print(json.dumps(keys))
+                  def shape(v):
+                      if isinstance(v, dict): return {k: shape(x) for k, x in v.items()}
+                      if isinstance(v, list): return [shape(x) for x in v[:1]]
+                      return type(v).__name__
+                  print(json.dumps(shape(first))[:4000])
+          PY
