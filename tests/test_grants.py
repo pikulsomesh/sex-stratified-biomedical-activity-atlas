@@ -120,18 +120,18 @@ def transport(url, headers):
             "amountAwarded": 80, "awardDate": "2026-11-02T00:00:00Z"}]}).encode()
     if name == "broken.csv":
         return 404, {}, b"gone"
-    if path.endswith("/funds"):
-        return 200, {}, json.dumps({"fund": [
-            {"valuePounds": {"amount": 800, "currencyCode": "GBP"}, "category": "INCOME_ACTUAL",
-             "start": 1793491200000, "end": 1825027200000},
-            {"valuePounds": {"amount": 80, "currencyCode": "GBP"},
-             "category": "EXPENDITURE_ACTUAL"}]}).encode()
-    if path.endswith("/gtr/api/projects"):
-        term = urllib.parse.parse_qs(parsed.query)["q"][0]
-        projects = [{"id": "P1", "title": "Breast cancer imaging", "leadFunder": "MRC",
-                     "identifiers": {"identifier": [{"value": "MR/X1/1"}]}}] if "breast" in term else []
-        return 200, {}, json.dumps({"totalPages": 1 if projects else 0,
-                                    "project": projects}).encode()
+    if path.endswith("/api/v3/awards"):
+        term = urllib.parse.parse_qs(parsed.query)["query"][0]
+        items = [{"awardListItem": {"id": "P1", "projectTitle": "Breast cancer imaging"}}] \
+            if "breast" in term else []
+        return 200, {}, json.dumps({"paging": {"totalPages": 1 if items else 0},
+                                    "awardList": items}).encode()
+    if path.endswith("/api/v3/awards/P1"):
+        return 200, {}, json.dumps({"awardListItem": {
+            "id": "P1", "projectTitle": "Breast cancer imaging", "fundingOrgName": "MRC",
+            "grantRefNumber": "MR/X1/1", "totalGrantValue": 800,
+            "startDate": "2026-11-01T00:00:00Z", "uiPath": "/find/project/P1"},
+            "projectAdditionalData": {"abstractText": ""}}).encode()
     return 404, {}, b"not found"
 
 
@@ -185,9 +185,9 @@ def test_full_run_all_sources(tmp_path):
     assert manifest(out, "nih")["queries"][0]["payload"]["criteria"]["fiscal_years"] == [2026]
 
     [ukri] = rows(out, "ukri")
-    assert ukri["total_commitment_usd"] == "1200.0" and ukri["outlay_usd"] == "120.0"
+    assert ukri["total_commitment_usd"] == "1200.0" and ukri["outlay_usd"] == ""
     assert ukri["reported_currency"] == "GBP" and ukri["fx_snapshot_date"] == "2026-11-30"
-    assert ukri["source_url"].endswith("ref=MR%2FX1%2F1")
+    assert ukri["source_url"] == "https://gtr.ukri.org/find/project/P1"
 
     cordis = rows(out, "cordis")
     assert {r["condition_id"] for r in cordis} == {"breast_cancer", "ovarian_cancer"}

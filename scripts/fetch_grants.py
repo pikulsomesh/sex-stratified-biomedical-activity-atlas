@@ -48,7 +48,7 @@ TOTAL = "total_multi_year_commitment"
 
 DEFAULT_CONFIG = {
     "nih_url": "https://api.reporter.nih.gov/v2/projects/search",
-    "gtr_url": "https://gtr.ukri.org/gtr/api",
+    "gtr_url": "https://gtr.ukri.org/api/v3",
     "cordis_urls": {
         "HORIZON": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
         "H2020": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",
@@ -68,9 +68,9 @@ LICENSES = {
     "nih": {"rows_ok": True, "license": "US government work (public domain)",
             "note": "nih.gov states most of its information is public domain (checked "
                     "2026-12-30). Abstract text is written by applicants and is not stored."},
-    "ukri": {"rows_ok": True, "license": "Open Government Licence",
-             "note": "Stated on the Gateway to Research about page (checked 2026-12-30). "
-                     "Attribute UK Research and Innovation, Gateway to Research."},
+    "ukri": {"rows_ok": True, "license": "Open Government Licence v3.0",
+             "note": "gtr.ukri.org/terms-of-use-for-gtr (checked 2026-12-30). "
+                     "Acknowledge Gateway to Research as the source."},
     "cordis": {"rows_ok": True, "license": "CC BY 4.0",
                "note": "cordis.europa.eu/about/legal (checked 2026-12-30). "
                        "Attribute European Union, CORDIS."},
@@ -393,79 +393,59 @@ def collect_nih(client, config, matchers, fx, args, gaps):
 
 # --- UKRI Gateway to Research -------------------------------------------------
 
-def listing(value, key):
-    """GtR wraps lists as {"links": {"link": [...]}} and similar."""
-    inner = (value or {}).get(key) if isinstance(value, dict) else value
-    return inner if isinstance(inner, list) else [inner] if inner else []
-
-
 def collect_ukri(client, config, matchers, fx, args, gaps):
+    """Gateway to Research API version 3: search awards, then read each abstract."""
     base = config["gtr_url"]
-    projects, hits = {}, collections.defaultdict(dict)
-    for condition_id, terms, pattern in matchers.items:
+    awards, hits = {}, collections.defaultdict(set)
+    for condition_id, terms, _ in matchers.items:
         for term in terms:
             number, pages = 1, 1
             while number <= pages:
-                reply, _ = client.get_json(build_url(
-                    f"{base}/projects", {"q": f'"{term}"', "p": number, "s": 100}))
-                if "totalPages" not in reply:
-                    raise SchemaError(f"GtR reply lacks totalPages: {sorted(reply)}")
-                pages = reply["totalPages"]
-                for project in listing(reply, "project"):
-                    found = pattern.search(f"{project.get('title') or ''}\n"
-                                           f"{project.get('abstractText') or ''}")
-                    if found:
-                        projects[project["id"]] = project
-                        hits[project["id"]][condition_id] = found.group(0).lower()
+                reply, _record = client.get_json(build_url(
+                    f"{base}/awards", {"query": f'"{term}"', "size": 100, "page": number}))
+                if "awardList" not in reply or "totalPages" not in reply.get("paging", {}):
+                    raise SchemaError(f"GtR reply lacks awardList/paging: {sorted(reply)}")
+                pages = reply["paging"]["totalPages"]
+                for entry in reply["awardList"]:
+                    item = entry.get("awardListItem") or {}
+                    if not item.get("id"):
+                        raise SchemaError(f"GtR award lacks an id: {sorted(entry)}")
+                    awards[item["id"]] = item
+                    hits[item["id"]].add(condition_id)
                 number += 1
-    out, unfunded, categories = [], 0, collections.Counter()
-    for project_id, project in projects.items():
-        reply, _ = client.get_json(f"{base}/projects/{urllib.parse.quote(project_id)}/funds?s=100")
-        commitment = outlay = None
-        currency, starts, ends = "GBP", [], []
-        for fund in listing(reply, "fund"):
-            value = fund.get("valuePounds") or {}
-            amount = money(value.get("amount"))
-            category = fund.get("category") or ""
-            currency = value.get("currencyCode") or currency
-            if amount is None:
-                continue
-            if category.startswith("INCOME") or not category:
-                commitment = (commitment or 0) + amount
-                starts.append(iso_date(fund.get("start")))
-                ends.append(iso_date(fund.get("end")))
-            elif category.startswith("EXPENDITURE"):
-                outlay = (outlay or 0) + amount
-            else:
-                categories[category] += 1
-        for link in listing(project.get("links"), "link"):
-            if link.get("rel") == "FUND":
-                starts.append(iso_date(link.get("start")))
-                ends.append(iso_date(link.get("end")))
-        starts, ends = [d for d in starts if d], [d for d in ends if d]
+    patterns = {condition_id: pattern for condition_id, _, pattern in matchers.items}
+    out, unfunded, dropped = [], 0, 0
+    for award_id in sorted(awards):
+        reply, _record = client.get_json(f"{base}/awards/{urllib.parse.quote(award_id)}")
+        item = {**awards[award_id], **(reply.get("awardListItem") or {})}
+        extra = reply.get("projectAdditionalData") or {}
+        text = f"{item.get('projectTitle') or ''}\n{extra.get('abstractText') or ''}"
+        matched = {cid: found.group(0).lower() for cid in sorted(hits[award_id])
+                   if (found := patterns[cid].search(text))}
+        if not matched:
+            dropped += 1
+            continue
+        commitment = money(item.get("totalGrantValue"))
         unfunded += commitment is None
-        identifiers = listing(project.get("identifiers"), "identifier")
-        reference = identifiers[0].get("value", "") if identifiers else ""
-        lead = [p for p in listing(project.get("participantValues"), "participant")
-                if p.get("role") == "LEAD_PARTICIPANT"]
+        start = iso_date(item.get("startDate"))
+        path = item.get("uiPath") or ""
         row = record(
-            project_id, fx=fx, basis=TOTAL, amount=commitment, outlay=outlay,
-            currency=currency, grant_id=reference or project_id,
-            title=project.get("title") or "",
-            funder_name="UKRI: " + (project.get("leadFunder") or "unknown"),
+            award_id, fx=fx, basis=TOTAL, amount=commitment, currency="GBP",
+            grant_id=item.get("grantRefNumber") or award_id,
+            title=item.get("projectTitle") or "",
+            funder_name="UKRI: " + (item.get("fundingOrgName") or "unknown"),
             funder_type="government", funder_country="GB",
-            recipient_name=lead[0].get("organisationName", "") if lead else "",
-            award_date=min(starts) if starts else "",
-            start_date=min(starts) if starts else "",
-            end_date=max(ends) if ends else "",
-            source_url=("https://gtr.ukri.org/projects?ref=" + urllib.parse.quote(reference, safe=""))
-            if reference else f"{base}/projects/{project_id}")
-        out.extend(tagged(row, cid, term) for cid, term in hits[project_id].items())
+            recipient_name=item.get("leadOrgName") or "", recipient_country="",
+            award_date=start, start_date=start, end_date=iso_date(item.get("endDate")),
+            source_url=f"https://gtr.ukri.org{path}" if path.startswith("/")
+            else f"{base}/awards/{award_id}")
+        out.extend(tagged(row, cid, term) for cid, term in matched.items())
+    if dropped:
+        gaps.append(f"UKRI: {dropped} search hits dropped because no term is in title or abstract")
     if unfunded:
-        gaps.append(f"UKRI: {unfunded} matched projects publish no award amount")
-    if categories:
-        gaps.append(f"UKRI: fund categories not summed: {dict(categories)}")
-    gaps.append("UKRI: recipient_country is not in the project record; award_date is the start date")
+        gaps.append(f"UKRI: {unfunded} matched awards publish no grant value")
+    gaps.append("UKRI: recipient_country is not published; award_date is the start date; "
+                "spend to date is not published")
     return out
 
 
@@ -673,17 +653,18 @@ def collect_gates(client, config, matchers, fx, args, gaps):
 
 # --- output -------------------------------------------------------------------
 
-def collapse_fund_requests(requests: list[dict], base: str) -> list[dict]:
-    """One manifest line for the thousands of per-project GtR fund lookups."""
-    funds = [r for r in requests if "/funds" in r["url"]]
-    if len(funds) < 2:
+def collapse_detail_requests(requests: list[dict], base: str) -> list[dict]:
+    """One manifest line for the thousands of per-award Gateway to Research lookups."""
+    details = [r for r in requests if "/awards/" in r["url"]]
+    if len(details) < 2:
         return requests
-    digest = "\n".join(sorted(f"{r['url']} {r['sha256']}" for r in funds))
-    return [r for r in requests if "/funds" not in r["url"]] + [{
-        "url": f"{base}/projects/{{id}}/funds?s=100 ({len(funds)} requests)",
-        "retrieved_at": max(r["retrieved_at"] for r in funds),
+    digest = "\n".join(sorted(f"{r['url']} {r['sha256']}" for r in details))
+    return [r for r in requests if "/awards/" not in r["url"]] + [{
+        "url": f"{base}/awards/{{id}} ({len(details)} requests)",
+        "retrieved_at": max(r["retrieved_at"] for r in details),
         "sha256": sha256_bytes(digest.encode()),
-        "bytes": sum(r["bytes"] for r in funds)}]
+        "bytes": sum(r["bytes"] for r in details)}]
+
 
 def aggregate(rows: list[dict], dataset_url: str) -> list[dict]:
     """Counts and sums per condition, funder, country and year; no record detail."""
@@ -756,7 +737,7 @@ def run_source(source, client, config, matchers, fx, args) -> int:
         "queries": client.queries, "datasets": meta.get("datasets", []), "gaps": gaps,
     }
     write_outputs(args.out, args.month, name, COLUMNS, rows, manifest,
-                  collapse_fund_requests(client.requests, config["gtr_url"]))
+                  collapse_detail_requests(client.requests, config["gtr_url"]))
     print(f"{source}: {len(rows)} rows ({manifest['redistribution']}), "
           f"{matched} condition matches, {len(gaps)} gap notes")
     for gap in gaps[:8]:
@@ -810,7 +791,7 @@ def main(argv=None, transport=None, post_transport=urllib_post, sleep=None) -> i
         extra["sleep"] = sleep
 
     def client(source, **kwargs):
-        headers = {"Accept": "application/vnd.rcuk.gtr.json-v7"} if source == "ukri" else None
+        headers = {"Accept": "application/json"} if source == "ukri" else None
         interval = {"nih": 1.0, "ukri": 0.25}.get(source, 0.5)
         return GrantClient(args.raw / args.month / "grants" / source, headers=headers,
                            min_interval=interval, max_requests=args.max_requests,
