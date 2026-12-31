@@ -1,5 +1,5 @@
-// Disease burden by country, set beside the government grant records found. The two are shown
-// side by side and never divided into one another: grant years differ between sources.
+// Government grant records by country. Disease burden values are linked, not republished;
+// a local build that has them shows both side by side, never divided into one another.
 (function () {
   "use strict";
   const A = window.Atlas;
@@ -81,14 +81,16 @@
       return (data.registry[code] && data.registry[code].status) || "not_searched";
     };
     const hasData = rows.length > 0;
+    // Burden values are not republished; they appear only in a local build that has them.
+    const hasBurden = rows.some((r) => num(r.dalys_thousands) !== null);
 
     const readout = el("div", { class: "readout", "aria-live": "polite" },
-      hasData ? "Select a country on either map, or a name in the table." : "No burden or grant values yet. The right map shows where government grant records were looked for.");
+      hasData ? "Select a country on the map, or a name in the table." : "No grant values yet. The map shows where government grant records were looked for.");
     function describe(code, name) {
       const r = byCode.get(code);
       const status = statusOf(govStatus(code));
       readout.replaceChildren(el("h3", { text: name }),
-        el("p", { text: `Burden: ${r && num(r.dalys_thousands) !== null ? `${show(num(r.dalys_thousands), 1)} thousand DALYs (${r.burden_year}), ${show(num(r.dalys_per_100k), 1)} per 100,000` : "no estimate"}.` }),
+        hasBurden ? el("p", { text: `Burden: ${r && num(r.dalys_thousands) !== null ? `${show(num(r.dalys_thousands), 1)} thousand DALYs (${r.burden_year}), ${show(num(r.dalys_per_100k), 1)} per 100,000` : "no estimate"}.` }) : "",
         el("p", null, "Government grant records: ", el("strong", { text: status.label }), `. ${status.meaning}`));
       if (r && r.gov_record_status === "records_found") {
         readout.append(el("p", { text: `${show(num(r.gov_grant_count))} grants, record years ${r.gov_record_years || "not stated"}. Yearly awards USD ${show(num(r.gov_annual_award_usd))}. Multi-year commitments USD ${show(num(r.gov_total_commitment_usd))}.` }));
@@ -126,17 +128,18 @@
       el("button", { type: "button", "aria-pressed": String(id === state.measure), text: m.short, title: m.label,
         onclick: () => { state.measure = id; draw(host, conditionId, data); } })));
 
-    const headers = ["Country", "DALYs per 100,000", "DALYs, thousands", "Government grant records", "Government grants", "Yearly awards (USD)", "Commitments (USD)", "Record years", "International grants", "International funders"];
-    const cells = (r) => [num(r.dalys_per_100k), num(r.dalys_thousands), statusOf(r.gov_record_status).label, num(r.gov_grant_count),
+    const headers = ["Country", ...(hasBurden ? ["DALYs per 100,000", "DALYs, thousands"] : []), "Government grant records", "Government grants", "Yearly awards (USD)", "Commitments (USD)", "Record years", "International grants", "International funders"];
+    const cells = (r) => [...(hasBurden ? [num(r.dalys_per_100k), num(r.dalys_thousands)] : []), statusOf(r.gov_record_status).label, num(r.gov_grant_count),
       num(r.gov_annual_award_usd), num(r.gov_total_commitment_usd), r.gov_record_years || null, num(r.intl_grant_count), num(r.intl_funder_count)];
-    const sorted = [...rows].sort((a, b) => (num(b.dalys_per_100k) ?? -1) - (num(a.dalys_per_100k) ?? -1));
+    const rank = hasBurden ? "dalys_per_100k" : "gov_grant_count";
+    const sorted = [...rows].sort((a, b) => (num(b[rank]) ?? -1) - (num(a[rank]) ?? -1) || a.country.localeCompare(b.country));
     const tableRows = sorted.map((r) => [el("button", { type: "button", class: "link", text: r.country, onclick: () => { describe(r.iso2, r.country); readout.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }),
       ...cells(r).map((v) => (v === null ? "none" : typeof v === "number" ? show(v, 1) : v))]);
 
     const sources = data.table.length ? [...new Set(rows.flatMap((r) => (r.gov_sources ? r.gov_sources.split(";") : [])))].filter((s) => A.SOURCES[s]) : [];
     host.replaceChildren(
-      el("div", { class: "grid2 maps" },
-        C.panel({
+      el("div", { class: hasBurden ? "grid2 maps" : "maps" },
+        !hasBurden ? "" : C.panel({
           title: "Disease burden", note: `${condition.name} · ${measure.label} · darker means more`, sources: [],
           foot: "Source: World Health Organization, Global Health Estimates 2023. WHO has not endorsed this project. Gray with a dashed edge: no estimate.",
           body: el("div", null, el("div", { class: "map-bar" }, toggle, burdenMap.regions), burdenMap.node,
@@ -150,7 +153,7 @@
       el("figure", { class: "panel" }, readout),
       C.panel({
         title: "Country by country", file: `burden-and-grants-${conditionId}`, sources: [],
-        note: "Sorted by DALYs per 100,000. Grant years differ between sources, so amounts are not comparable across countries.",
+        note: (hasBurden ? "Sorted by DALYs per 100,000." : "Sorted by government grants found.") + " Grant years differ between sources, so amounts are not comparable across countries.",
         body: hasData ? el("div", { class: "table-wrap tall" }, C.table(headers, tableRows, "stackable words")) : C.empty("Not collected yet."),
         table: { headers: headers.concat(["ISO3"]), rows: sorted.map((r) => [r.country, ...cells(r).map((v) => v ?? ""), r.iso3]) },
       }));
@@ -163,8 +166,9 @@
     const host = el("div", null, C.empty("Loading country values."));
     load().then((data) => draw(host, A.data.byId.has(id) ? id : "tuberculosis", data));
     return [
-      el("h1", { text: "Disease burden and government grant records" }),
-      el("p", { class: "lede", text: "Healthy life years lost in each country, beside the government grant records found for the same condition. A DALY is a disability-adjusted life year: one year of healthy life lost." }),
+      el("h1", { text: "Government grant records by country" }),
+      el("p", { class: "lede" }, "The government grant records found for each condition, by country. Disease burden figures are not copied here: see ",
+        A.link("https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys", "WHO Global Health Estimates"), "."),
       el("label", { class: "pick" }, "Condition ", select),
       host,
     ];

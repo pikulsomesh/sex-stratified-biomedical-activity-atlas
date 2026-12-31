@@ -87,7 +87,7 @@ first public release.
 | CORDIS | CC BY 4.0, with attribution | rows |
 | Wellcome | whatever the 360Giving registry declares | rows only if CC0, CC BY or OGL, else sums |
 | Other 360Giving | per dataset, from the registry | only CC0, CC BY and OGL datasets are read |
-| Gates Foundation | not verified | counts and sums only (`--rows-ok gates` after reading the terms) |
+| Gates Foundation | terms bar redistribution | off by default; runs only with `--sources gates` and a `gates_url` you may use; do not publish |
 | ECB rates | reuse with source acknowledged | rate used, file not committed |
 
 ## Known gaps

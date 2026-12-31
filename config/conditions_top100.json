@@ -67,8 +67,8 @@
    "ghe_codes": [
     621
    ],
-   "female_daly_share_global": 0.276,
-   "female_daly_share_us": 0.324,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "narrower",
    "mesh_match": "close",
@@ -93,8 +93,8 @@
    "ghe_codes": [
     622
    ],
-   "female_daly_share_global": 0.263,
-   "female_daly_share_us": 0.279,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -120,8 +120,8 @@
    "ghe_codes": [
     623
    ],
-   "female_daly_share_global": 0.167,
-   "female_daly_share_us": 0.19,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "broader",
    "mesh_match": "broader",
@@ -147,8 +147,8 @@
    "ghe_codes": [
     630
    ],
-   "female_daly_share_global": 0.265,
-   "female_daly_share_us": 0.193,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -173,8 +173,8 @@
    "ghe_codes": [
     640
    ],
-   "female_daly_share_global": 0.343,
-   "female_daly_share_us": 0.395,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -201,8 +201,8 @@
    "ghe_codes": [
     650
    ],
-   "female_daly_share_global": 0.43,
-   "female_daly_share_us": 0.433,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -227,8 +227,8 @@
    "ghe_codes": [
     660
    ],
-   "female_daly_share_global": 0.281,
-   "female_daly_share_us": 0.331,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -253,8 +253,8 @@
    "ghe_codes": [
     670
    ],
-   "female_daly_share_global": 0.438,
-   "female_daly_share_us": 0.459,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -279,8 +279,8 @@
    "ghe_codes": [
     680
    ],
-   "female_daly_share_global": 0.312,
-   "female_daly_share_us": 0.467,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "close",
@@ -305,8 +305,8 @@
    "ghe_codes": [
     691
    ],
-   "female_daly_share_global": 0.428,
-   "female_daly_share_us": 0.368,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -331,8 +331,8 @@
    "ghe_codes": [
     692
    ],
-   "female_daly_share_global": 0.393,
-   "female_daly_share_us": 0.328,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "close",
    "mesh_match": "exact",
@@ -358,8 +358,8 @@
    "ghe_codes": [
     700
    ],
-   "female_daly_share_global": 0.979,
-   "female_daly_share_us": 0.988,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -384,8 +384,8 @@
    "ghe_codes": [
     710
    ],
-   "female_daly_share_global": 1.0,
-   "female_daly_share_us": 1.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -411,8 +411,8 @@
    "ghe_codes": [
     720
    ],
-   "female_daly_share_global": 1.0,
-   "female_daly_share_us": 1.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -437,8 +437,8 @@
    "ghe_codes": [
     730
    ],
-   "female_daly_share_global": 1.0,
-   "female_daly_share_us": 1.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -463,8 +463,8 @@
    "ghe_codes": [
     740
    ],
-   "female_daly_share_global": 0.0,
-   "female_daly_share_us": 0.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -489,8 +489,8 @@
    "ghe_codes": [
     742
    ],
-   "female_daly_share_global": 0.0,
-   "female_daly_share_us": 0.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -515,8 +515,8 @@
    "ghe_codes": [
     745
    ],
-   "female_daly_share_global": 0.345,
-   "female_daly_share_us": 0.311,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -541,8 +541,8 @@
    "ghe_codes": [
     750
    ],
-   "female_daly_share_global": 0.244,
-   "female_daly_share_us": 0.276,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -568,8 +568,8 @@
    "ghe_codes": [
     751
    ],
-   "female_daly_share_global": 0.427,
-   "female_daly_share_us": 0.433,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -594,8 +594,8 @@
    "ghe_codes": [
     752
    ],
-   "female_daly_share_global": 0.599,
-   "female_daly_share_us": 0.581,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -620,8 +620,8 @@
    "ghe_codes": [
     753
    ],
-   "female_daly_share_global": 0.121,
-   "female_daly_share_us": 0.2,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -646,8 +646,8 @@
    "ghe_codes": [
     754
    ],
-   "female_daly_share_global": 0.63,
-   "female_daly_share_us": 0.517,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -672,8 +672,8 @@
    "ghe_codes": [
     755
    ],
-   "female_daly_share_global": 0.312,
-   "female_daly_share_us": 0.283,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -698,8 +698,8 @@
    "ghe_codes": [
     761
    ],
-   "female_daly_share_global": 0.382,
-   "female_daly_share_us": 0.376,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -724,8 +724,8 @@
    "ghe_codes": [
     762
    ],
-   "female_daly_share_global": 0.4,
-   "female_daly_share_us": 0.397,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -750,8 +750,8 @@
    "ghe_codes": [
     763
    ],
-   "female_daly_share_global": 0.44,
-   "female_daly_share_us": 0.436,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -777,8 +777,8 @@
    "ghe_codes": [
     770
    ],
-   "female_daly_share_global": 0.426,
-   "female_daly_share_us": 0.401,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "cancer_site",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -804,8 +804,8 @@
    "ghe_codes": [
     420
    ],
-   "female_daly_share_global": 1.0,
-   "female_daly_share_us": 1.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "sex_restricted_cause",
    "mondo_match": "close",
    "mesh_match": "close",
@@ -831,8 +831,8 @@
    "ghe_codes": [
     1280
    ],
-   "female_daly_share_global": 0.0,
-   "female_daly_share_us": 0.0,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "sex_restricted_cause",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -860,8 +860,8 @@
    "ghe_codes": [
     1130
    ],
-   "female_daly_share_global": 0.374,
-   "female_daly_share_us": 0.356,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "close",
    "mesh_match": "close",
@@ -887,8 +887,8 @@
    "ghe_codes": [
     390
    ],
-   "female_daly_share_global": 0.444,
-   "female_daly_share_us": 0.461,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "",
    "mesh_match": "",
@@ -913,8 +913,8 @@
    "ghe_codes": [
     871
    ],
-   "female_daly_share_global": 0.367,
-   "female_daly_share_us": 0.367,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "narrower",
    "mesh_match": "close",
@@ -939,8 +939,8 @@
    "ghe_codes": [
     500
    ],
-   "female_daly_share_global": 0.447,
-   "female_daly_share_us": 0.474,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "",
    "mesh_match": "exact",
@@ -966,8 +966,8 @@
    "ghe_codes": [
     1380
    ],
-   "female_daly_share_global": 0.618,
-   "female_daly_share_us": 0.548,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "",
    "mesh_match": "exact",
@@ -992,8 +992,8 @@
    "ghe_codes": [
     800
    ],
-   "female_daly_share_global": 0.457,
-   "female_daly_share_us": 0.426,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1019,8 +1019,8 @@
    "ghe_codes": [
     1180
    ],
-   "female_daly_share_global": 0.442,
-   "female_daly_share_us": 0.524,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1047,8 +1047,8 @@
    "ghe_codes": [
     1142
    ],
-   "female_daly_share_global": 0.413,
-   "female_daly_share_us": 0.461,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1074,8 +1074,8 @@
    "ghe_codes": [
     950
    ],
-   "female_daly_share_global": 0.643,
-   "female_daly_share_us": 0.635,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1100,8 +1100,8 @@
    "ghe_codes": [
     880
    ],
-   "female_daly_share_global": 0.606,
-   "female_daly_share_us": 0.637,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1127,8 +1127,8 @@
    "ghe_codes": [
     1141
    ],
-   "female_daly_share_global": 0.461,
-   "female_daly_share_us": 0.541,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1154,8 +1154,8 @@
    "ghe_codes": [
     830
    ],
-   "female_daly_share_global": 0.602,
-   "female_daly_share_us": 0.627,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1182,8 +1182,8 @@
    "ghe_codes": [
     110
    ],
-   "female_daly_share_global": 0.484,
-   "female_daly_share_us": 0.538,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "close",
@@ -1209,8 +1209,8 @@
     1272,
     1273
    ],
-   "female_daly_share_global": 0.455,
-   "female_daly_share_us": 0.469,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1235,8 +1235,8 @@
    "ghe_codes": [
     1080
    ],
-   "female_daly_share_global": 0.499,
-   "female_daly_share_us": 0.46,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1259,8 +1259,8 @@
    "ghe_codes": [
     990
    ],
-   "female_daly_share_global": 0.687,
-   "female_daly_share_us": 0.732,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1285,8 +1285,8 @@
    "ghe_codes": [
     510
    ],
-   "female_daly_share_global": 0.44,
-   "female_daly_share_us": 0.417,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "close",
    "mesh_match": "close",
@@ -1309,8 +1309,8 @@
    "ghe_codes": [
     1120
    ],
-   "female_daly_share_global": 0.498,
-   "female_daly_share_us": 0.429,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "",
@@ -1335,8 +1335,8 @@
    "ghe_codes": [
     30
    ],
-   "female_daly_share_global": 0.385,
-   "female_daly_share_us": 0.362,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1361,8 +1361,8 @@
    "ghe_codes": [
     1230
    ],
-   "female_daly_share_global": 0.281,
-   "female_daly_share_us": 0.372,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1385,7 +1385,7 @@
    "ghe_codes": [
     220
    ],
-   "female_daly_share_global": 0.468,
+   "female_daly_share_global": null,
    "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
@@ -1409,8 +1409,8 @@
    "ghe_codes": [
     1360
    ],
-   "female_daly_share_global": 0.615,
-   "female_daly_share_us": 0.585,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1435,8 +1435,8 @@
    "ghe_codes": [
     860
    ],
-   "female_daly_share_global": 0.177,
-   "female_daly_share_us": 0.304,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "narrower",
    "mesh_match": "close",
@@ -1461,8 +1461,8 @@
    "ghe_codes": [
     395
    ],
-   "female_daly_share_global": 0.45,
-   "female_daly_share_us": 0.505,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1485,8 +1485,8 @@
    "ghe_codes": [
     1190
    ],
-   "female_daly_share_global": 0.515,
-   "female_daly_share_us": 0.548,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1512,8 +1512,8 @@
    "ghe_codes": [
     580
    ],
-   "female_daly_share_global": 0.639,
-   "female_daly_share_us": 0.693,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1539,8 +1539,8 @@
    "ghe_codes": [
     100
    ],
-   "female_daly_share_global": 0.455,
-   "female_daly_share_us": 0.258,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1563,8 +1563,8 @@
    "ghe_codes": [
     850
    ],
-   "female_daly_share_global": 0.465,
-   "female_daly_share_us": 0.472,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1589,8 +1589,8 @@
    "ghe_codes": [
     872
    ],
-   "female_daly_share_global": 0.265,
-   "female_daly_share_us": 0.248,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "narrower",
    "mesh_match": "close",
@@ -1615,8 +1615,8 @@
    "ghe_codes": [
     1500
    ],
-   "female_daly_share_global": 0.581,
-   "female_daly_share_us": 0.544,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "",
    "mesh_match": "exact",
@@ -1639,8 +1639,8 @@
    "ghe_codes": [
     520
    ],
-   "female_daly_share_global": 0.441,
-   "female_daly_share_us": 0.451,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1666,8 +1666,8 @@
    "ghe_codes": [
     1150
    ],
-   "female_daly_share_global": 0.337,
-   "female_daly_share_us": 0.373,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "partial",
    "mesh_match": "partial",
@@ -1692,8 +1692,8 @@
    "ghe_codes": [
     1440
    ],
-   "female_daly_share_global": 0.454,
-   "female_daly_share_us": 0.424,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1716,8 +1716,8 @@
    "ghe_codes": [
     960
    ],
-   "female_daly_share_global": 0.43,
-   "female_daly_share_us": 0.375,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1740,8 +1740,8 @@
    "ghe_codes": [
     170
    ],
-   "female_daly_share_global": 0.452,
-   "female_daly_share_us": 0.43,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1766,8 +1766,8 @@
    "ghe_codes": [
     900
    ],
-   "female_daly_share_global": 0.269,
-   "female_daly_share_us": 0.276,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1792,8 +1792,8 @@
    "ghe_codes": [
     873
    ],
-   "female_daly_share_global": 0.311,
-   "female_daly_share_us": 0.284,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "narrower",
    "mesh_match": "close",
@@ -1816,8 +1816,8 @@
    "ghe_codes": [
     840
    ],
-   "female_daly_share_global": 0.512,
-   "female_daly_share_us": 0.504,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1842,8 +1842,8 @@
    "ghe_codes": [
     970
    ],
-   "female_daly_share_global": 0.425,
-   "female_daly_share_us": 0.467,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1868,8 +1868,8 @@
    "ghe_codes": [
     550
    ],
-   "female_daly_share_global": 0.479,
-   "female_daly_share_us": 0.455,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1895,8 +1895,8 @@
    "ghe_codes": [
     1246
    ],
-   "female_daly_share_global": 0.583,
-   "female_daly_share_us": 0.571,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "close",
    "mesh_match": "exact",
@@ -1919,8 +1919,8 @@
    "ghe_codes": [
     1110
    ],
-   "female_daly_share_global": 0.55,
-   "female_daly_share_us": 0.578,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1946,8 +1946,8 @@
    "ghe_codes": [
     400
    ],
-   "female_daly_share_global": 0.49,
-   "female_daly_share_us": 0.508,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "broader",
    "mesh_match": "",
@@ -1972,8 +1972,8 @@
    "ghe_codes": [
     130
    ],
-   "female_daly_share_global": 0.518,
-   "female_daly_share_us": 0.458,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -1998,8 +1998,8 @@
    "ghe_codes": [
     1490
    ],
-   "female_daly_share_global": 0.494,
-   "female_daly_share_us": 0.476,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "close",
    "mesh_match": "exact",
@@ -2024,8 +2024,8 @@
    "ghe_codes": [
     1000
    ],
-   "female_daly_share_global": 0.594,
-   "female_daly_share_us": 0.595,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "broader",
    "mesh_match": "broader",
@@ -2048,8 +2048,8 @@
    "ghe_codes": [
     1370
    ],
-   "female_daly_share_global": 0.253,
-   "female_daly_share_us": 0.213,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -2072,7 +2072,7 @@
    "ghe_codes": [
     150
    ],
-   "female_daly_share_global": 0.465,
+   "female_daly_share_global": null,
    "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
@@ -2096,8 +2096,8 @@
    "ghe_codes": [
     980
    ],
-   "female_daly_share_global": 0.638,
-   "female_daly_share_us": 0.678,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -2120,8 +2120,8 @@
    "ghe_codes": [
     1350
    ],
-   "female_daly_share_global": 0.719,
-   "female_daly_share_us": 0.732,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",
@@ -2147,8 +2147,8 @@
    "ghe_codes": [
     185
    ],
-   "female_daly_share_global": 0.487,
-   "female_daly_share_us": 0.356,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "broader",
    "mesh_match": "broader",
@@ -2174,8 +2174,8 @@
    "ghe_codes": [
     890
    ],
-   "female_daly_share_global": 0.686,
-   "female_daly_share_us": 0.714,
+   "female_daly_share_global": null,
+   "female_daly_share_us": null,
    "selection_basis": "burden_rank",
    "mondo_match": "exact",
    "mesh_match": "exact",

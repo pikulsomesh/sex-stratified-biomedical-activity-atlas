@@ -125,8 +125,18 @@ def test_table_keeps_no_record_apart_from_not_funded(tmp_path, monkeypatch):
         table.pc.write_csv(rows / f"{source}.csv", sorted(set().union(*subset)), subset)
         (rows / f"{source}.manifest.json").write_text('{"status": "ok"}')
 
+    # Public tables carry no WHO value, only the link to it.
     assert table.main(["--month", "2026-11"], root=tmp_path) == 0
-    out = tmp_path / "data" / "snapshots" / "2026-11"
+    public = read(tmp_path / "data" / "snapshots" / "2026-11" / "country_condition.csv")
+    assert not any(r["dalys_thousands"] or r["dalys_per_100k"] or r["rate_value"] for r in public)
+    assert {r["burden_status"] for r in public} == {"see_source", "no_estimate_for_condition"}
+    assert all(r["burden_source_url"] == table.BURDEN_PAGE
+               for r in public if r["burden_status"] == "see_source")
+    with pytest.raises(SystemExit):
+        table.main(["--month", "2026-11", "--include-burden"], root=tmp_path)
+    out = tmp_path / "local"
+    assert table.main(["--month", "2026-11", "--include-burden", "--out", str(out)],
+                      root=tmp_path) == 0
     # The repository check accepts what the builder writes, and catches an edited file.
     monkeypatch.setattr(ci_checks, "ROOT", tmp_path)
     manifest = json.loads((out / "country_condition.manifest.json").read_text())

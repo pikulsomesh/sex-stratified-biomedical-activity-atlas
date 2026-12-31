@@ -21,7 +21,7 @@
     overview: "The overview already splits records by sex terms.",
     condition: "This page shows one condition, split by sex terms.",
     map: "Country counts are not split by sex terms or year.",
-    burden: "Burden and grant records are shown for one condition, all years.",
+    burden: "Grant records by country are shown for one condition, all years.",
     coverage: "Coverage describes the whole snapshot.",
     data: "Filters do not apply to this page.",
   };
@@ -295,7 +295,7 @@
       el("p", { class: "ids" }, code("Mondo", c.mondo_id), code("MeSH", c.mesh_id), code("ICD-10", c.icd10), code("ICD-11", c.icd11)),
       c.synonyms && c.synonyms.length ? el("p", { class: "muted small", text: "Also searched as: " + c.synonyms.join(", ") }) : null,
       sources,
-      el("p", { class: "small" }, el("a", { href: `#/burden?condition=${c.id}`, text: "Disease burden and government grant records by country" })),
+      el("p", { class: "small" }, el("a", { href: `#/burden?condition=${c.id}`, text: "Government grant records by country" })),
       el("div", { class: "cards" },
         card("Papers", A.value(c, "papers", f), "matched in title or abstract"),
         card("US approvals", A.value(c, "fda", f), "applications"),

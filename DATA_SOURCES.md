@@ -1,34 +1,47 @@
-# Data sources and terms of reuse
+# Data sources, licences and reuse
 
-Terms were read on 2026-12-30 unless noted. Each snapshot manifest repeats the note for its source.
+Terms were read at the source on 2026-12-30. "Committed" means what this repository holds.
+"Unread" means the page was not read, so nothing is assumed about it. This is a record of what
+the sources say, not legal advice. Each snapshot manifest repeats the note for its source.
 
-| Source | Used for | Terms | Page | What is committed |
+## Records the atlas reads
+
+| Source | Licence or terms (page read) | Credit to give | Committed | Restrictions |
 |---|---|---|---|---|
-| OpenAlex | papers | Creative Commons Zero (CC0) 1.0, public domain; attribution welcome | [How is OpenAlex open](https://help.openalex.org/hc/en-us/articles/28926392245399-How-is-OpenAlex-open) | counts |
-| openFDA / Drugs@FDA | US approvals | CC0 1.0 unless noted; no implied Food and Drug Administration endorsement | [open.fda.gov/license](https://open.fda.gov/license) | counts |
-| European Medicines Agency | EU approvals | reuse allowed with the agency acknowledged; logo and third-party content excluded | [legal notice](https://www.ema.europa.eu/en/about-us/legal-notice) | counts |
-| NIH RePORTER | grants | most National Institutes of Health information is public domain | [nih.gov FAQ](https://www.nih.gov/about-nih/frequently-asked-questions) | counts and sums |
-| UKRI Gateway to Research | grants | Open Government Licence v3.0, Gateway to Research acknowledged | [terms of use](https://gtr.ukri.org/terms-of-use-for-gtr) | counts and sums |
-| CORDIS | grants | Creative Commons Attribution 4.0 (CC BY 4.0) | [legal notice](https://cordis.europa.eu/about/legal) | counts and sums |
-| Wellcome and 360Giving publishers | grants | declared per dataset in the registry | [registry](https://registry.threesixtygiving.org/) | counts and sums |
-| Gates Foundation | grants | terms not verified | [terms of use](https://www.gatesfoundation.org/terms-of-use) | counts and sums only |
-| European Central Bank reference rates | currency conversion | reuse with the source acknowledged (not re-read) | ecb.europa.eu | rate applied, file not committed |
-| World Health Organization Global Health Estimates 2023 | condition list and burden reference | use, extraction and copying for public health purposes with acknowledgement; no sale, no commercial promotion, no implied endorsement; other additions or deletions need written permission | [WHO dataset terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) | `config/burden_who_ghe2023.csv`: an extract (all causes, 2023, global and United States) with values rounded |
-| World Health Organization Global Health Estimates 2023 by country, and Global Health Observatory rates | country burden beside grant records | same WHO terms as above: copying and extraction for public health purposes with acknowledgement; other additions or deletions need written permission. Rates per 100,000 are computed by this project from WHO values | [WHO dataset terms](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) | `data/snapshots/*/country_condition.csv` |
-| Natural Earth 1:50m, packaged by world-atlas 2.0.2 (ISC licence) | country outlines on maps | public domain | [naturalearthdata.com terms](https://www.naturalearthdata.com/about/terms-of-use/) | projected outlines in `docs/world.js` |
-| Mondo Disease Ontology | condition identifiers | CC BY 4.0 | [Mondo](https://www.ebi.ac.uk/ols4/ontologies/mondo) | identifiers |
-| Medical Subject Headings, US National Library of Medicine | condition identifiers | US government work | [MeSH](https://id.nlm.nih.gov/mesh/) | identifiers |
-| WHO ICD-10 and ICD-11 | condition codes | codes cited for record linkage only | [ICD](https://icd.who.int/) | codes |
+| OpenAlex (papers) | CC0 1.0 ([about](https://openalex.org/about): "Our data is CC0") | Not required. "Data from OpenAlex (openalex.org), CC0." | Counts | None on the data. API terms of service unread. |
+| openFDA / Drugs@FDA (US approvals) | CC0 1.0 unless noted ([license](https://open.fda.gov/license/)) | Not required. "Source: US Food and Drug Administration, openFDA." | Counts | No implied endorsement. GMDN device terms are licensed separately and are not used here. |
+| European Medicines Agency (EU approvals) | Reuse for any purpose with acknowledgement ([legal notice](https://www.ema.europa.eu/en/about-us/legal-notice)) | "Source: European Medicines Agency." | Counts | Logo and third-party content excluded. |
+| NIH RePORTER (grants) | Most US National Institutes of Health information is public domain ([FAQ](https://www.nih.gov/about-nih/frequently-asked-questions)); no separate RePORTER terms found | "Source: NIH RePORTER." | Counts and sums | No implied endorsement. Applicants' abstract text is not stored. |
+| UKRI Gateway to Research (grants) | Open Government Licence v3.0 ([terms](https://gtr.ukri.org/terms-of-use-for-gtr)); the bulk download page states no other licence | "Contains data from UKRI Gateway to Research, licensed under the Open Government Licence v3.0. Filtered, matched, converted to US dollars and totalled by this project." | Counts and sums | No logos; documents and images on the site are not covered. |
+| CORDIS (EU grants) | CC BY 4.0 ([legal notice](https://cordis.europa.eu/about/legal); [data note](https://cordis.europa.eu/llms.txt)) | "European Union, CORDIS, https://cordis.europa.eu, CC BY 4.0. Changed: filtered, matched, converted and totalled." | Counts and sums | Deliverables and reports by grant holders are not covered and are not used. |
+| Wellcome (grants) | CC BY 4.0 (declared in the [360Giving registry](https://registry.threesixtygiving.org/data.json)) | "Wellcome grants data via 360Giving, CC BY 4.0. Changed: filtered, matched, converted and totalled." | Counts and sums | Attribution. |
+| Other 360Giving publishers | CC0 1.0, CC BY 4.0 or Open Government Licence v3.0; CC BY-SA datasets are skipped. [One by one](licenses/360giving_publishers.md) | Name the publisher and its licence; the list does this | Counts and sums | Attribution. |
+| European Central Bank reference rates | Free reuse if the source is quoted and statistics are not modified ([policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html)) | "Source: ECB statistics." | Rate used for conversion; file not committed | Third-party series excluded. |
+| PubMed and MeSH lookup (term checks) | NCBI places no restrictions on molecular data; some site content is third-party copyright ([policies](https://ncbi.nlm.nih.gov/home/about/policies)) | "Courtesy of the U.S. National Library of Medicine." | Nothing (counts stay in workflow artifacts) | Abstracts may be copyrighted and are not stored. |
 
-## Required credits
+## Linked only, not redistributed
 
-- WHO, Global Health Estimates 2023: Disability-adjusted life years by cause, age and sex, 2000-2023. Accessed 30 December 2026. Based on data from WHO Member States. The World Health Organization has not endorsed this project.
-- `config/burden_who_ghe2023.csv` is not covered by this repository's licences; WHO's terms apply to it.
-- European Medicines Agency is the source of EU medicine data.
-- Contains data from UK Research and Innovation, Gateway to Research, under the Open Government Licence.
-- European Union, CORDIS, CC BY 4.0.
-- Data from OpenAlex (openalex.org), CC0.
+| Source | Why | Get it here |
+|---|---|---|
+| World Health Organization (WHO) Global Health Estimates 2023 and Global Health Observatory rates | The [terms for data on who.int](https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions) allow copying for public health purposes, bar sale and commercial promotion, and need written permission for other additions or deletions. A rounded extract with added rates does not clearly fit. ([data.who.int](https://data.who.int/about/data/terms-and-conditions) datasets are CC BY 4.0, but the files used here came from who.int.) | [WHO download page](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys), or run `scripts/fetch_burden.py` for your own use |
+| Gates Foundation committed grants | The [terms of use](https://www.gatesfoundation.org/terms-of-use) limit use to noncommercial and internal purposes and bar copying, distribution, derived works and automated collection. Their wording also bars linking. | Committed grants database on gatesfoundation.org |
+| Institute for Health Metrics and Evaluation (IHME) burden results | The [free user agreement](https://www.healthdata.org/Data-tools-practices/data-practices/ihme-free-charge-non-commercial-user-agreement) excludes for-profit organisations and their employees and bars redistribution. Not used at all. | IHME |
+| India: Central Drugs Standard Control Organization (CDSCO) records | [Copyright policy](https://cdsco.gov.in/opencms/opencms/en/Copyright-Policy/): no reproduction without permission. Not collected. | cdsco.gov.in |
+| India: Department of Science and Technology grant directory | Website copyright policy unread (page did not load). Not collected. | dst.gov.in |
 
-## Not used
+## Classifications, identifiers and maps
 
-Institute for Health Metrics and Evaluation Global Burden of Disease results are not committed: their free user agreement does not permit redistribution.
+| Material | Licence or terms | Credit | Committed |
+|---|---|---|---|
+| Mondo Disease Ontology, release 2026-12-01 | [CC BY 4.0](https://mondo.monarchinitiative.org/pages/download/) | "Mondo Disease Ontology, CC BY 4.0." | Identifiers |
+| Medical Subject Headings (MeSH) | [NLM terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html): free; credit NLM; say the version and that it may not be the latest | "Courtesy of the U.S. National Library of Medicine. MeSH as read on 2026-12-30; it may not reflect the most current data." | Identifiers |
+| WHO ICD-11 codes | [CC BY-ND 3.0 IGO](https://www.who.int/about/policies/publishing/copyright): use allowed with citation and no change to codes. Full licence agreement unread. | "ICD-11, World Health Organization, CC BY-ND 3.0 IGO." | Codes, unchanged; not under this project's CC BY |
+| WHO ICD-10 codes | Same WHO page names "ICD" among classifications under that licence; whether it reaches ICD-10 is not stated | "ICD-10, World Health Organization." | Codes, unchanged; not under this project's CC BY |
+| ISO 3166 country codes | [ISO](https://www.iso.org/iso-3166-country-codes.html) allows free use of the codes. Names and numbers were taken from [pycountry](https://pypi.org/p/pycountry) (LGPL-2.1, Debian iso-codes data) | "ISO 3166; Debian iso-codes via pycountry." | Codes and names |
+| EU and EEA membership list | EMA document, EMA terms above | As EMA | Country codes |
+| MedlinePlus and NIDDK pages (sex evidence) | MedlinePlus: US government summaries are public domain, the A.D.A.M. encyclopedia is copyrighted ([use of content](https://medlineplus.gov/about/using/usingcontent/)); NIDDK terms unread | "Source: MedlinePlus, National Library of Medicine." | Links and our own one-line notes |
+| Natural Earth 1:50m outlines | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) | Not required. "Made with Natural Earth." | Projected outlines in `docs/world.js` |
+
+Code libraries, fonts and figures are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Literature files in `paper/` hold bibliographic facts and this project's own summaries; no
+abstracts or full text are copied.

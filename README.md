@@ -33,9 +33,10 @@ same thing.
 Somesh Mohapatra, Independent Researcher. To cite the atlas, use
 [`CITATION.cff`](CITATION.cff); `.zenodo.json` holds the matching record for a
 Zenodo deposit. Code is under the MIT License and this project's tables and
-text under CC BY 4.0. Data from other organizations, including World Health
-Organization (WHO) values, keeps its own terms: see
-[`LICENSE-DATA`](LICENSE-DATA).
+text under CC BY 4.0. Data from other organizations keeps its own terms: see
+[`LICENSE-DATA`](LICENSE-DATA) and [`DATA_SOURCES.md`](DATA_SOURCES.md). World
+Health Organization (WHO) burden estimates and Gates Foundation grants are
+linked, not included.
 
 ## Neutrality statement
 
@@ -80,7 +81,6 @@ python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_grants.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/normalize_and_join.py --month 2026-11
 python scripts/build_metrics.py --month 2026-11
-python scripts/fetch_burden.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/build_country_table.py --month 2026-11
 python scripts/render_paper.py --month 2026-11
 ```
@@ -112,5 +112,5 @@ Record-level files are kept as workflow artifacts for 90 days.
 - Code: MIT (`LICENSE`).
 - Documentation and derived aggregates: CC BY 4.0, Creative Commons Attribution
   4.0 International (`LICENSE-DATA`).
-- Upstream records and the World Health Organization burden reference keep
-  their own terms (`DATA_SOURCES.md`).
+- Upstream records keep their own terms (`DATA_SOURCES.md`,
+  `THIRD_PARTY_NOTICES.md`).

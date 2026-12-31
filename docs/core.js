@@ -22,14 +22,14 @@
   A.FUNDERS = ["government", "private", "philanthropic"];
   A.GRANT_SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"];
   A.SOURCES = {
-    openalex: { name: "OpenAlex", use: "papers", licence: "CC0 1.0", terms: "https://help.openalex.org/hc/en-us/articles/28926392245399-How-is-OpenAlex-open" },
+    openalex: { name: "OpenAlex", use: "papers", licence: "CC0 1.0", terms: "https://openalex.org/about" },
     fda: { name: "openFDA / Drugs@FDA", use: "approvals", licence: "CC0 1.0 unless noted", terms: "https://open.fda.gov/license" },
     ema: { name: "European Medicines Agency", use: "approvals", licence: "Reuse with the agency acknowledged", terms: "https://www.ema.europa.eu/en/about-us/legal-notice" },
     nih: { name: "NIH RePORTER", use: "grants", licence: "Mostly US public domain", terms: "https://www.nih.gov/about-nih/frequently-asked-questions" },
     ukri: { name: "UKRI Gateway to Research", use: "grants", licence: "Open Government Licence", terms: "https://gtr.ukri.org/terms-of-use-for-gtr" },
     cordis: { name: "CORDIS (European Union)", use: "grants", licence: "CC BY 4.0", terms: "https://cordis.europa.eu/about/legal" },
     wellcome: { name: "Wellcome (360Giving)", use: "grants", licence: "Declared per dataset", terms: "https://registry.threesixtygiving.org/" },
-    gates: { name: "Gates Foundation", use: "grants", licence: "Terms not verified; counts and sums only", terms: "https://www.gatesfoundation.org/terms-of-use" },
+    gates: { name: "Gates Foundation", use: "grants", licence: "Not collected: terms bar redistribution", terms: "https://www.gatesfoundation.org/terms-of-use" },
     "360giving": { name: "Other 360Giving publishers", use: "grants", licence: "Declared per dataset", terms: "https://registry.threesixtygiving.org/" },
   };
   A.TABLES = ["condition_summary", "papers_by_year", "approvals_by_year", "grants_by_year", "country_counts", "topics", "coverage", "source_rows"];

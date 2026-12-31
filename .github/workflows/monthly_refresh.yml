@@ -38,11 +38,11 @@ jobs:
     # or failed run of that or the UK bulk file does not block the others; the snapshot records
     # them as not collected.
     timeout-minutes: ${{ matrix.source == 'nih' && 350 || 90 }}
-    continue-on-error: ${{ contains(fromJSON('["ukri","360giving","burden","charity"]'), matrix.source) }}
+    continue-on-error: ${{ contains(fromJSON('["ukri","360giving","charity"]'), matrix.source) }}
     strategy:
       fail-fast: false
       matrix:
-        source: [openalex, fda, ema, nih, cordis, charity, 360giving, ukri, burden]
+        source: [openalex, fda, ema, nih, cordis, charity, 360giving, ukri]
     env:
       MONTH: ${{ needs.month.outputs.month }}
       SOURCE: ${{ matrix.source }}
@@ -83,8 +83,7 @@ jobs:
             openalex) python scripts/fetch_openalex.py "${common[@]}" || status=$? ;;
             fda|ema) python "scripts/fetch_${SOURCE}.py" "${common[@]}" || status=$? ;;
             nih|cordis|360giving|ukri) python scripts/fetch_grants.py "${common[@]}" --sources "$SOURCE" || status=$? ;;
-            charity) python scripts/fetch_grants.py "${common[@]}" --sources wellcome,gates || status=$? ;;
-            burden) python scripts/fetch_burden.py "${common[@]}" || status=$? ;;
+            charity) python scripts/fetch_grants.py "${common[@]}" --sources wellcome || status=$? ;;
           esac
           if [ "$SOURCE" = openalex ] && [ "$status" = 3 ]; then
             echo "::warning::openalex skipped: required key is not set"
@@ -145,11 +144,7 @@ jobs:
         run: |
           python scripts/normalize_and_join.py --month "$MONTH"
           python scripts/build_metrics.py --month "$MONTH"
-          if [ -f "data/raw/$MONTH/rows/burden_country.csv" ]; then
-            python scripts/build_country_table.py --month "$MONTH"
-          else
-            echo "::warning::country burden not collected; country tables skipped"
-          fi
+          python scripts/build_country_table.py --month "$MONTH"
           python scripts/render_paper.py --month "$MONTH"
       - name: Validate schemas, drift and repository checks
         run: |

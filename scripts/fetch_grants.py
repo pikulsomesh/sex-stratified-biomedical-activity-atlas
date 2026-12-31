@@ -39,6 +39,9 @@ from atlas_common import (USER_AGENT, BudgetExhausted, Client, FetchError, add_s
                           record_sex_terms, urllib_transport)
 
 SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
+# The Gates Foundation's terms of use bar automated collection and redistribution
+# (read 2026-12-30), so it runs only when named, with a file or URL you may use.
+DEFAULT_SOURCES = [s for s in SOURCES if s != "gates"]
 
 COLUMNS = [
     "condition_id", "snapshot_id", "source", "record_type", "grant_id",
@@ -61,7 +64,7 @@ DEFAULT_CONFIG = {
         "HORIZON": "https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip",
         "H2020": "https://cordis.europa.eu/data/cordis-h2020projects-csv.zip",
     },
-    "gates_url": "https://www.gatesfoundation.org/wp-content/uploads/2026/08/BMGF-Grants.csv",
+    "gates_url": "",
     "registry_url": "https://registry.threesixtygiving.org/data.json",
     # Used only if the registry lists no Wellcome file. Wellcome renames it on update.
     "wellcome_url": "https://cms.wellcome.org/sites/default/files/2026-09/"
@@ -84,8 +87,8 @@ LICENSES = {
                        "Attribute European Union, CORDIS."},
     "wellcome": {"rows_ok": False, "license": "not verified",
                  "note": "Rows only if the 360Giving registry declares an open licence."},
-    "gates": {"rows_ok": False, "license": "not verified",
-              "note": "Terms of use not read; only counts and sums are written."},
+    "gates": {"rows_ok": False, "license": "Gates Foundation Terms of Use (no redistribution)",
+              "note": "gatesfoundation.org/terms-of-use (read 2026-12-30). Do not publish."},
     "360giving": {"rows_ok": False, "license": "per dataset (see datasets)",
                   "note": "Rows only for datasets the registry lists as CC0, CC BY or OGL."},
 }
@@ -705,6 +708,9 @@ def collect_360giving(client, config, matchers, fx, args, gaps, meta):
 
 
 def collect_gates(client, config, matchers, fx, args, gaps):
+    if not config["gates_url"]:
+        raise SchemaError("Gates is off: set gates_url with --source-config only if you "
+                          "have permission to use the file")
     body, _ = client.get(config["gates_url"])
     out = []
     rows = table_rows(body, (("PURPOSE",), ("AMOUNT COMMITTED",)), "Gates")
@@ -818,7 +824,7 @@ def parse_args(argv=None):
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     add_snapshot_args(parser)
     parser.add_argument("--mode", choices=["full", "incremental"], default="full")
-    parser.add_argument("--sources", default=",".join(SOURCES))
+    parser.add_argument("--sources", default=",".join(DEFAULT_SOURCES))
     parser.add_argument("--fiscal-years", type=fiscal_years,
                         help="NIH, e.g. 2021-2026 (default: the last six)")
     parser.add_argument("--offset", type=int, default=0, help="first condition")

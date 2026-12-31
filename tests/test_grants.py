@@ -146,6 +146,10 @@ def run(tmp_path, *extra, month="2026-11", t=transport, p=post_transport):
     conditions = tmp_path / "conditions.json"
     conditions.write_text(json.dumps(CONDITIONS))
     out = tmp_path / "out"
+    if "--source-config" not in extra:
+        override = tmp_path / "gates.json"
+        override.write_text(json.dumps({"gates_url": "https://example.org/BMGF-Grants.csv"}))
+        extra = (*extra, "--source-config", str(override))
     code = fg.main(["--month", month, "--conditions", str(conditions), "--out", str(out),
                     "--raw", str(tmp_path / "raw"), "--fiscal-years", "2026", *extra],
                    transport=t, post_transport=p, sleep=lambda s: None)
@@ -181,7 +185,7 @@ def test_fx_uses_last_rate_in_or_before_month():
 
 
 def test_full_run_all_sources(tmp_path):
-    code, out = run(tmp_path)
+    code, out = run(tmp_path, "--sources", ",".join(fg.SOURCES))
     assert code == 0
 
     nih = rows(out, "nih")
@@ -212,7 +216,7 @@ def test_full_run_all_sources(tmp_path):
 
 
 def test_redistribution_rules(tmp_path):
-    _, out = run(tmp_path)
+    _, out = run(tmp_path, "--sources", ",".join(fg.SOURCES))
     gates = rows(out, "gates")
     assert manifest(out, "gates")["redistribution"] == "aggregates_only"
     assert {r["record_type"] for r in gates} == {"aggregate_by_award_year"}
@@ -279,3 +283,8 @@ def test_nih_splits_windows_over_the_paging_limit(monkeypatch):
     window = (fg.dt.date(2025, 10, 1), fg.dt.date(2026, 9, 30))
     found = list(fg.nih_search(Fake(), "u", criteria, window, gaps))
     assert sorted(p["appl_id"] for p in found) == [1, 2, 3] and not gaps
+
+
+def test_gates_is_off_unless_named_with_a_file(tmp_path):
+    assert "gates" not in fg.parse_args(["--month", "2026-11"]).sources
+    assert fg.DEFAULT_CONFIG["gates_url"] == ""

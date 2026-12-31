@@ -22,6 +22,10 @@ import pipeline_common as pc
 from normalize_and_join import country_index, to_iso2
 
 GRANT_SOURCES = [*pc.GRANT_SOURCES, "dst_india"]
+# World Health Organization (WHO) terms do not clearly allow republishing these values,
+# so public tables carry this link and leave the burden and rate columns empty.
+BURDEN_PAGE = ("https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/"
+               "global-health-estimates-leading-causes-of-dalys")
 
 COLUMNS = [
     "snapshot_id", "iso2", "iso3", "country", "condition_id", "condition_name",
@@ -126,7 +130,8 @@ def build(month: str, burden: list[dict], records: list[dict], source_status: di
             abroad_names[(iso2, cid)].add(name)
 
     table = []
-    iso3s = sorted({key[0] for key in values} & set(by_iso3))
+    # With burden values (private use) keep the countries they cover; otherwise all.
+    iso3s = sorted(({key[0] for key in values} & set(by_iso3)) if values else by_iso3)
     for iso3 in iso3s:
         country = by_iso3[iso3]
         iso2 = country["alpha2"]
@@ -148,9 +153,12 @@ def build(month: str, burden: list[dict], records: list[dict], source_status: di
                 if population.get(iso3):
                     row["dalys_per_100k"] = round(
                         pc.number(both["value"]) / population[iso3] * 100_000, 2)
+            elif not condition.get("ghe_codes"):
+                row["burden_status"] = "no_estimate_for_condition"
+            elif values:
+                row["burden_status"] = "no_estimate"
             else:
-                row["burden_status"] = ("no_estimate_for_condition"
-                                        if not condition.get("ghe_codes") else "no_estimate")
+                row.update(burden_status="see_source", burden_source_url=BURDEN_PAGE)
             for measure in ("incidence", "prevalence"):
                 rate = values.get((iso3, cid, measure, "both"))
                 if rate:
@@ -211,19 +219,27 @@ def main(argv=None, root: Path = pc.ROOT) -> int:
     parser.add_argument("--month", required=True)
     parser.add_argument("--rows", type=Path, help="default data/raw/<month>/rows")
     parser.add_argument("--out", type=Path, help="default data/snapshots/<month>")
+    parser.add_argument("--include-burden", action="store_true",
+                        help="private use: add WHO values from burden_country.csv; "
+                             "--out must be outside data/snapshots")
     args = parser.parse_args(argv)
     rows = args.rows or root / "data" / "raw" / args.month / "rows"
     out = args.out or root / "data" / "snapshots" / args.month
 
-    burden = pc.read_csv(rows / "burden_country.csv")
-    if not burden:
-        print("country table: no burden_country.csv, skipped", file=sys.stderr)
-        return 3
+    burden = []
+    if args.include_burden:
+        if out.resolve().is_relative_to((root / "data" / "snapshots").resolve()):
+            parser.error("--include-burden needs --out outside data/snapshots")
+        burden = pc.read_csv(rows / "burden_country.csv")
+        if not burden:
+            print("country table: no burden_country.csv; run fetch_burden.py", file=sys.stderr)
+            return 3
     records, status = load_grants(rows)
     registry = pc.read_json(root / "config" / "government_funders.json")
     countries = pc.read_json(root / "config" / "countries.json")
     table, funders, notes = build(args.month, burden, records, status, registry,
                                   countries, pc.load_conditions(root))
+    out.mkdir(parents=True, exist_ok=True)
     pc.write_csv(out / "country_condition.csv", COLUMNS, table)
     pc.write_csv(out / "country_condition_funders.csv", FUNDER_COLUMNS, funders)
     (out / "country_condition.manifest.json").write_text(json.dumps({
