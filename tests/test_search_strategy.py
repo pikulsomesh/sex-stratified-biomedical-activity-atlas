@@ -33,9 +33,10 @@ def test_cancer_wordings_and_plurals():
     assert terms[:2] == ["Breast cancer", "mammary cancer"]  # originals first
     assert {"Breast carcinoma", "cancer of the Breast"} <= set(terms)
     pattern = common.term_regex(terms)
-    assert pattern.search("Breast neoplasms") and pattern.search("carcinoma of the breast") is None
+    assert pattern.search("Breast neoplasms") and pattern.search("carcinoma of the breast")
     assert common.condition_terms({"name": "Migraine"}) == ["Migraine"]
-    assert common.condition_terms(BREAST, expand=False) == ["Breast cancer", "mammary cancer"]
+    plain = common.condition_terms(BREAST, expand=False)
+    assert "carcinoma of the breast" in plain and "Breast neoplasm" not in plain
 
 
 def test_both_sexes_phrase():

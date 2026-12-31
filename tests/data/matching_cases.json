@@ -1,0 +1,2927 @@
+[
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Oral squamous cell carcinoma in betel quid users",
+  "match": true
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Survival after surgery for tongue cancer",
+  "match": true
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Screening for oral and oropharyngeal cancers",
+  "match": true
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Adherence to oral cancer drugs",
+  "match": false
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Carcinoma of the base of tongue: base of tongue cancer outcomes",
+  "match": false
+ },
+ {
+  "condition": "lip-oral-cavity-cancer",
+  "text": "Oral contraceptives and health",
+  "match": false
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Recurrent locally advanced or metastatic nasopharyngeal carcinoma",
+  "match": true
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Radiotherapy for carcinoma of the nasopharynx",
+  "match": true
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Oropharyngeal cancer and HPV",
+  "match": false
+ },
+ {
+  "condition": "nasopharyngeal-cancer",
+  "text": "Nasopharyngeal swab for influenza",
+  "match": false
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "HPV-positive oropharyngeal squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Prevention of oropharyngeal and other head and neck cancers caused by HPV",
+  "match": true
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Tonsillar cancer incidence",
+  "match": true
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Nasopharyngeal cancer in southern China",
+  "match": false
+ },
+ {
+  "condition": "other-pharyngeal-cancer",
+  "text": "Naso-pharyngeal cancer in southern China",
+  "match": false
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Unresectable advanced esophageal squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Locally advanced or metastatic esophageal or gastroesophageal junction (GEJ) carcinoma",
+  "match": true
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Oesophageal adenocarcinoma and Barrett's oesophagus",
+  "match": true
+ },
+ {
+  "condition": "esophageal-cancer",
+  "text": "Erosive esophagitis due to gastroesophageal reflux disease",
+  "match": false
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "HER2-positive gastric or gastroesophageal junction (GEJ) adenocarcinoma",
+  "match": true
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Adenocarcinoma of the stomach",
+  "match": true
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Helicobacter pylori and gastric cancer",
+  "match": true
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Active gastric ulcer",
+  "match": false
+ },
+ {
+  "condition": "stomach-cancer",
+  "text": "Gastrointestinal stromal tumor",
+  "match": false
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Metastatic carcinoma of the colon or rectum",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Adenocarcinoma of the colon",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Stage III colon cancer",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "First-line treatment of mCRC",
+  "match": true
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Small bowel cancer in Crohn's disease",
+  "match": false
+ },
+ {
+  "condition": "colorectal-cancer",
+  "text": "Irritable bowel syndrome",
+  "match": false
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Unresectable hepatocellular carcinoma",
+  "match": true
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Hepatic cancer mortality in Asia",
+  "match": true
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Cisplatin for hepatoblastoma",
+  "match": true
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Liver metastases from colorectal cancer",
+  "match": false
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "HepG2 hepatoma cells exposed to cadmium",
+  "match": false
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "Metastatic adenocarcinoma of the pancreas",
+  "match": true
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "Pancreatic ductal adenocarcinoma microenvironment",
+  "match": true
+ },
+ {
+  "condition": "pancreatic-cancer",
+  "text": "Exocrine pancreatic insufficiency due to chronic pancreatitis",
+  "match": false
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Metastatic non-small cell lung cancer",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "EGFR-mutated NSCLC",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Bronchogenic carcinoma",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Lung adenocarcinoma genomics",
+  "match": true
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Idiopathic pulmonary fibrosis",
+  "match": false
+ },
+ {
+  "condition": "lung-cancer",
+  "text": "Chronic obstructive lung disease",
+  "match": false
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Unresectable or metastatic melanoma",
+  "match": true
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Adjuvant treatment of melanoma with lymph node involvement",
+  "match": true
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Cutaneous melanoma incidence",
+  "match": true
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Metastatic uveal melanoma",
+  "match": false
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Non-melanoma skin cancer",
+  "match": false
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Nonmelanoma skin cancer",
+  "match": false
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Absent in melanoma 2 (AIM2) inflammasome",
+  "match": false
+ },
+ {
+  "condition": "melanoma-skin",
+  "text": "Anti-melanoma differentiation-associated gene 5 dermatomyositis",
+  "match": false
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Superficial basal cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Metastatic cutaneous squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Nonmelanoma skin cancer in transplant recipients",
+  "match": true
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Cutaneous melanoma",
+  "match": false
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Squamous cell carcinoma of the head and neck",
+  "match": false
+ },
+ {
+  "condition": "non-melanoma-skin-cancer",
+  "text": "Actinic keratosis of the face",
+  "match": false
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Palliative treatment of adenocarcinoma of the breast",
+  "match": true
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Hereditary breast and ovarian cancer",
+  "match": true
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "HER2-positive breast cancer",
+  "match": true
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Inhibitors of breast cancer resistance protein (BCRP)",
+  "match": false
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Breast cancer susceptibility gene mutated prostate tumours",
+  "match": false
+ },
+ {
+  "condition": "breast-cancer",
+  "text": "Breast augmentation surgery",
+  "match": false
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Stage IVB carcinoma of the cervix",
+  "match": true
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Prevention of cervical, vulvar, vaginal, and anal cancer caused by HPV",
+  "match": true
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Cancer of the uterine cervix",
+  "match": true
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Cervical spondylosis",
+  "match": false
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Cervical dystonia in adults",
+  "match": false
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Advanced adenocarcinoma of the endometrium",
+  "match": true
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Mismatch repair deficient endometrial carcinoma",
+  "match": true
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Cancer of the uterus",
+  "match": true
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Endometrial hyperplasia in postmenopausal women",
+  "match": false
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Uterine fibroids",
+  "match": false
+ },
+ {
+  "condition": "endometrial-cancer",
+  "text": "Cancer of the uterine cervix",
+  "match": false
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Recurrent epithelial ovarian, fallopian tube, or primary peritoneal cancer",
+  "match": true
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Metastatic carcinoma of the ovary",
+  "match": true
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "High-grade serous ovarian carcinoma",
+  "match": true
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Polycystic ovary syndrome",
+  "match": false
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Ovarian hyperstimulation syndrome",
+  "match": false
+ },
+ {
+  "condition": "ovarian-cancer",
+  "text": "Benign ovarian cyst",
+  "match": false
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Palliative treatment of advanced carcinoma of the prostate",
+  "match": true
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Progression in mCRPC",
+  "match": true
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Prostatic adenocarcinoma grading",
+  "match": true
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Benign prostatic hyperplasia",
+  "match": false
+ },
+ {
+  "condition": "prostate-cancer",
+  "text": "Chronic prostatitis",
+  "match": false
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Refractory testicular tumors",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Testicular germ cell tumours in young men",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Stage I seminoma",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Management of non-seminoma",
+  "match": true
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Testicular torsion",
+  "match": false
+ },
+ {
+  "condition": "testicular-cancer",
+  "text": "Testicular adrenal rest tumor",
+  "match": false
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Advanced renal cell cancer",
+  "match": true
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Wilms' tumor in children",
+  "match": true
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Renal cancer surgery",
+  "match": true
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Wilms tumor 1 (WT1) mutations in podocytes",
+  "match": false
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Wilms' tumor suppressor gene expression",
+  "match": false
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Chronic kidney disease",
+  "match": false
+ },
+ {
+  "condition": "kidney-cancer",
+  "text": "Renal cell injury",
+  "match": false
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Locally advanced or metastatic urothelial carcinoma",
+  "match": true
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "BCG-unresponsive carcinoma in situ of the urinary bladder",
+  "match": true
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Non-muscle invasive bladder cancer",
+  "match": true
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Upper tract urothelial carcinoma",
+  "match": false
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Gall bladder cancer in northern India",
+  "match": false
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Gallbladder cancer",
+  "match": false
+ },
+ {
+  "condition": "bladder-cancer",
+  "text": "Overactive bladder",
+  "match": false
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Newly diagnosed glioblastoma multiforme",
+  "match": true
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Refractory anaplastic astrocytoma",
+  "match": true
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Primary brain tumours in children",
+  "match": true
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Brain metastases from lung cancer",
+  "match": false
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Glioma-associated oncogene homolog 1 in development",
+  "match": false
+ },
+ {
+  "condition": "brain-cns-cancer",
+  "text": "Traumatic brain injury",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Locally advanced or metastatic biliary tract cancer",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Gallbladder cancer and gallstones",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Gall bladder carcinoma",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "FGFR2 fusion cholangiocarcinoma",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Primary biliary cholangitis",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-cancer",
+  "text": "Bladder cancer",
+  "match": false
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Laryngeal squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Early glottic carcinoma",
+  "match": true
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Carcinoma of the larynx",
+  "match": true
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Recurrent laryngeal nerve palsy",
+  "match": false
+ },
+ {
+  "condition": "laryngeal-cancer",
+  "text": "Laryngeal papillomatosis",
+  "match": false
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Advanced medullary thyroid cancer",
+  "match": true
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Papillary thyroid microcarcinoma",
+  "match": true
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Carcinoma of the thyroid",
+  "match": true
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Parathyroid carcinoma",
+  "match": false
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Benign thyroid nodule",
+  "match": false
+ },
+ {
+  "condition": "thyroid-cancer",
+  "text": "Hypothyroidism",
+  "match": false
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "Unresectable malignant pleural mesothelioma",
+  "match": true
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "Peritoneal mesothelioma",
+  "match": true
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "Benign multicystic mesothelioma",
+  "match": false
+ },
+ {
+  "condition": "mesothelioma",
+  "text": "Mesothelial hyperplasia",
+  "match": false
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Relapsed classical Hodgkin's lymphoma",
+  "match": true
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Palliative treatment of Hodgkin's disease",
+  "match": true
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Hodgkin and non-Hodgkin lymphoma survivors",
+  "match": true
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Relapsed non-Hodgkin lymphoma",
+  "match": false
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Non-Hodgkin's lymphoma",
+  "match": false
+ },
+ {
+  "condition": "hodgkin-lymphoma",
+  "text": "Hodgkin-Huxley model of the neuron",
+  "match": false
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Diffuse large B-cell lymphoma after two lines of therapy",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Relapsed follicular lymphoma",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Low-grade non-Hodgkin's lymphoma",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Cutaneous T-cell lymphoma",
+  "match": true
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Classical Hodgkin lymphoma",
+  "match": false
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "B-cell lymphoma 2 (Bcl-2) protein and apoptosis",
+  "match": false
+ },
+ {
+  "condition": "non-hodgkin-lymphoma",
+  "text": "Concussion in NHL players",
+  "match": false
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Relapsed or refractory multiple myeloma",
+  "match": true
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Smoldering myeloma progression",
+  "match": true
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Quality of life in myeloma patients",
+  "match": true
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Antibody produced in a murine myeloma cell line",
+  "match": false
+ },
+ {
+  "condition": "multiple-myeloma",
+  "text": "Monoclonal gammopathy of undetermined significance",
+  "match": false
+ },
+ {
+  "condition": "leukemia",
+  "text": "Philadelphia chromosome-positive chronic myeloid leukemia",
+  "match": true
+ },
+ {
+  "condition": "leukemia",
+  "text": "Acute lymphoblastic leukaemia in children",
+  "match": true
+ },
+ {
+  "condition": "leukemia",
+  "text": "Hairy cell leukemia",
+  "match": true
+ },
+ {
+  "condition": "leukemia",
+  "text": "Moloney murine leukemia virus vector",
+  "match": false
+ },
+ {
+  "condition": "leukemia",
+  "text": "Leukemia inhibitory factor in embryo implantation",
+  "match": false
+ },
+ {
+  "condition": "leukemia",
+  "text": "Feline leukaemia virus vaccination",
+  "match": false
+ },
+ {
+  "condition": "leukemia",
+  "text": "Myeloid cell leukemia-1 (MCL-1) in cardiomyocytes",
+  "match": false
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Vulvar squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Vulval cancer surgery",
+  "match": true
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Prevention of cervical, vulvar, vaginal, and anal cancer caused by HPV",
+  "match": true
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Vulvar and vaginal atrophy due to menopause",
+  "match": false
+ },
+ {
+  "condition": "vulvar-cancer",
+  "text": "Vulvodynia",
+  "match": false
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Penile squamous cell carcinoma",
+  "match": true
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Carcinoma of the penis",
+  "match": true
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Squamous cell carcinoma of the penis, cervix, and vulva",
+  "match": true
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Penile erection disorders",
+  "match": false
+ },
+ {
+  "condition": "penile-cancer",
+  "text": "Peyronie's disease with penile curvature",
+  "match": false
+ },
+ {
+  "condition": "cervical-cancer",
+  "text": "Cancer of the cervical esophagus",
+  "match": false
+ },
+ {
+  "condition": "liver-cancer",
+  "text": "Cancer of the hepatic flexure",
+  "match": false
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Detoxification treatment of opioid addiction (heroin or other morphine-like drugs)",
+  "match": true
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Buprenorphine for opioid use disorder in primary care",
+  "match": true
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "Management of pain severe enough to require an opioid analgesic",
+  "match": false
+ },
+ {
+  "condition": "opioid-use-disorders",
+  "text": "The oud in classical Arabic music",
+  "match": false
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Outcome after spontaneous intracerebral haemorrhage",
+  "match": true
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Improvement of neurological outcome in subarachnoid hemorrhage from ruptured aneurysms",
+  "match": true
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Management of non-traumatic subarachnoid hemorrhage",
+  "match": true
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Traumatic subarachnoid hemorrhage after head injury",
+  "match": false
+ },
+ {
+  "condition": "hemorrhagic-stroke",
+  "text": "Upper gastrointestinal hemorrhage in cirrhosis",
+  "match": false
+ },
+ {
+  "condition": "dementia",
+  "text": "Treatment of Alzheimer's disease",
+  "match": true
+ },
+ {
+  "condition": "dementia",
+  "text": "Mild to moderate dementia of the Alzheimer's type",
+  "match": true
+ },
+ {
+  "condition": "dementia",
+  "text": "Caregivers of people with dementia",
+  "match": true
+ },
+ {
+  "condition": "dementia",
+  "text": "Kraepelin and the history of dementia praecox",
+  "match": false
+ },
+ {
+  "condition": "dementia",
+  "text": "Alzheimer type II astrocytes in hepatic encephalopathy",
+  "match": false
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Short-term relief of the symptoms of anxiety",
+  "match": true
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Treatment of panic disorder with or without agoraphobia",
+  "match": true
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Generalised anxiety disorder in adults",
+  "match": true
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Mathematics anxiety in secondary school pupils",
+  "match": false
+ },
+ {
+  "condition": "anxiety-disorders",
+  "text": "Midazolam to reduce preoperative anxiety",
+  "match": false
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Treatment of acute ischemic stroke",
+  "match": true
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Acute ischaemic stroke thrombectomy",
+  "match": true
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Reduce the risk of thrombotic stroke",
+  "match": true
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Heat stroke in athletes",
+  "match": false
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Acute myocardial infarction",
+  "match": false
+ },
+ {
+  "condition": "ischemic-stroke",
+  "text": "Haemorrhagic stroke in young adults",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Treatment of major depressive disorder (MDD)",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Postpartum depression in new mothers",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Relief of symptoms of depression",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Major depression and respiratory depression after overdose",
+  "match": true
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Opioid-induced respiratory depression",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Hippocampal long-term depression at CA1 synapses",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "ST-segment depression on the electrocardiogram",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Inbreeding depression in wild plants",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Unemployment during the Great Depression",
+  "match": false
+ },
+ {
+  "condition": "depressive-disorders",
+  "text": "Acute treatment of bipolar depression",
+  "match": false
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Sensorineural hearing loss in children",
+  "match": true
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Cochlear implants for hearing-impaired adults",
+  "match": true
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Congenital deafness genes",
+  "match": true
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Pure word deafness after temporal lobe injury",
+  "match": false
+ },
+ {
+  "condition": "hearing-loss",
+  "text": "Inattentional deafness under visual load",
+  "match": false
+ },
+ {
+  "condition": "migraine",
+  "text": "Acute treatment of migraine with or without aura",
+  "match": true
+ },
+ {
+  "condition": "migraine",
+  "text": "Cortical excitability in migraineurs",
+  "match": true
+ },
+ {
+  "condition": "migraine",
+  "text": "Non-migraine headache in adults",
+  "match": false
+ },
+ {
+  "condition": "migraine",
+  "text": "Episodic cluster headache",
+  "match": false
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Therapeutic hypothermia for neonatal hypoxic-ischaemic encephalopathy",
+  "match": true
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Birth asphyxia in low-income countries",
+  "match": true
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Risk factors for birth trauma in macrosomic infants",
+  "match": true
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Validation of the City Birth Trauma Scale",
+  "match": false
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Hypoxic-ischemic encephalopathy after cardiac arrest",
+  "match": false
+ },
+ {
+  "condition": "birth-asphyxia-trauma",
+  "text": "Traumatic asphyxia in crowd crush",
+  "match": false
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Maintenance of abstinence from alcohol in patients with alcohol dependence",
+  "match": true
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Symptomatic relief of acute alcohol withdrawal",
+  "match": true
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Genetics of alcoholism",
+  "match": true
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Nonalcoholic fatty liver disease",
+  "match": false
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Alcohol-based hand sanitizer",
+  "match": false
+ },
+ {
+  "condition": "alcohol-use-disorders",
+  "text": "Fetal alcohol spectrum disorder",
+  "match": false
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Treatment of schizophrenia in adults",
+  "match": true
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Eye tracking in schizophrenic patients",
+  "match": true
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "Schizoid personality disorder",
+  "match": false
+ },
+ {
+  "condition": "schizophrenia",
+  "text": "A schizophrenic trade policy",
+  "match": false
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Contingency management for cocaine use disorder",
+  "match": true
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Vaccine for cocaine addiction",
+  "match": true
+ },
+ {
+  "condition": "cocaine-use-disorders",
+  "text": "Cocaine hydrochloride nasal solution for local anesthesia of the mucous membranes",
+  "match": false
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Treatment of Parkinson's disease",
+  "match": true
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Adjunct in all forms of parkinsonism",
+  "match": true
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Parkinson disease cohort",
+  "match": true
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Wolff-Parkinson-White syndrome",
+  "match": false
+ },
+ {
+  "condition": "parkinson-disease",
+  "text": "Drug-induced parkinsonism with antipsychotics",
+  "match": false
+ },
+ {
+  "condition": "meningitis",
+  "text": "Bacterial meningitis in infants",
+  "match": true
+ },
+ {
+  "condition": "meningitis",
+  "text": "Active immunization to prevent invasive disease caused by Neisseria meningitidis serogroup B",
+  "match": true
+ },
+ {
+  "condition": "meningitis",
+  "text": "Prevention of invasive meningococcal disease",
+  "match": true
+ },
+ {
+  "condition": "meningitis",
+  "text": "Intrathecal treatment of lymphomatous meningitis",
+  "match": false
+ },
+ {
+  "condition": "meningitis",
+  "text": "Resection of a meningioma",
+  "match": false
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Irritability associated with autistic disorder",
+  "match": true
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Sensory processing in autism",
+  "match": true
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Adults with Asperger's syndrome",
+  "match": true
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "Atrial septal defect (ASD) closure",
+  "match": false
+ },
+ {
+  "condition": "autism-spectrum",
+  "text": "The post-autistic economics movement",
+  "match": false
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Naltrexone and bupropion for methamphetamine use disorder",
+  "match": true
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Amphetamine dependence treatment",
+  "match": true
+ },
+ {
+  "condition": "amphetamine-use-disorders",
+  "text": "Amphetamine sulfate for attention deficit hyperactivity disorder",
+  "match": false
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Depressive episodes associated with bipolar I disorder",
+  "match": true
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Acute treatment of bipolar depression",
+  "match": true
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Bipolar disorder in adolescents",
+  "match": true
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Bipolar electrocautery during tonsillectomy",
+  "match": false
+ },
+ {
+  "condition": "bipolar-disorder",
+  "text": "Bipolar hemiarthroplasty for femoral neck fracture",
+  "match": false
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Treatment of partial-onset seizures in patients 4 years of age and older",
+  "match": true
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Seizures associated with Lennox-Gastaut syndrome",
+  "match": true
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Temporal lobe epilepsy surgery",
+  "match": true
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Psychogenic non-epileptic seizures",
+  "match": false
+ },
+ {
+  "condition": "epilepsy",
+  "text": "Febrile seizures in infancy",
+  "match": false
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Relief of the symptom complex of tension (or muscle contraction) headache",
+  "match": true
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Treatment of episodic cluster headache",
+  "match": true
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Burden of non-migraine headache",
+  "match": true
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Acute treatment of migraine with aura",
+  "match": false
+ },
+ {
+  "condition": "non-migraine-headache",
+  "text": "Common side effects were nausea and headache",
+  "match": false
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Relapsing forms of multiple sclerosis (MS)",
+  "match": true
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Amyotrophic lateral sclerosis",
+  "match": false
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Analysis by LC-MS/MS",
+  "match": false
+ },
+ {
+  "condition": "multiple-sclerosis",
+  "text": "Tuberous sclerosis complex",
+  "match": false
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Moderate to severe binge eating disorder in adults",
+  "match": true
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Family therapy for anorexia nervosa",
+  "match": true
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Anorexia associated with weight loss in patients with AIDS",
+  "match": false
+ },
+ {
+  "condition": "eating-disorders",
+  "text": "Cancer anorexia-cachexia syndrome",
+  "match": false
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Treatment of nausea and vomiting of pregnancy",
+  "match": true
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Trends in severe maternal morbidity",
+  "match": true
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Insulin therapy in gestational diabetes mellitus",
+  "match": true
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Maternal behaviour in normal pregnancy",
+  "match": false
+ },
+ {
+  "condition": "maternal-conditions",
+  "text": "Maternal effect genes in Drosophila",
+  "match": false
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Treatment of the signs and symptoms of benign prostatic hyperplasia (BPH)",
+  "match": true
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Benign prostatic hypertrophy in older men",
+  "match": true
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Quality of life in patients with BPH",
+  "match": true
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Rice resistance to the brown planthopper (BPH)",
+  "match": false
+ },
+ {
+  "condition": "benign-prostatic-hyperplasia",
+  "text": "Treatment of advanced prostate cancer",
+  "match": false
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "To reduce the risk of preterm birth in women with a singleton pregnancy",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Caffeine for apnea of prematurity",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Rescue treatment of respiratory distress syndrome in premature infants",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Primary apnoea of premature newborns",
+  "match": true
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Prematurity index of ventricular extrastimuli",
+  "match": false
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Avoiding prematurity of convergence in genetic algorithms",
+  "match": false
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Premature ventricular contractions",
+  "match": false
+ },
+ {
+  "condition": "preterm-birth-complications",
+  "text": "Parenteral nutrition in pediatric patients, including term and preterm neonates",
+  "match": false
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Management of chronic back pain",
+  "match": true
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Temporary relief of minor aches due to backache",
+  "match": true
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Exercise for low-back pain",
+  "match": true
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Growing pains in children",
+  "match": false
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Cervical ripening and labour pain",
+  "match": false
+ },
+ {
+  "condition": "back-neck-pain",
+  "text": "Neck dissection for thyroid nodules",
+  "match": false
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Relief of the signs and symptoms of osteoarthritis",
+  "match": true
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Gonarthrosis treated by arthroplasty",
+  "match": true
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Pain in knee OA",
+  "match": true
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Open access (OA) publishing",
+  "match": false
+ },
+ {
+  "condition": "osteoarthritis",
+  "text": "Septic arthritis of the knee",
+  "match": false
+ },
+ {
+  "condition": "edentulism",
+  "text": "Implant overdentures in edentulous patients",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Partially edentulous jaws",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Replacement of missing teeth",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Tooth loss in older adults",
+  "match": true
+ },
+ {
+  "condition": "edentulism",
+  "text": "Vibration signals of gear tooth loss",
+  "match": false
+ },
+ {
+  "condition": "edentulism",
+  "text": "Congenitally missing teeth in orthodontic patients",
+  "match": false
+ },
+ {
+  "condition": "edentulism",
+  "text": "Edentate mammals of South America",
+  "match": false
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Surgery for congenital heart disease",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "To close a clinically significant patent ductus arteriosus in premature infants",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Atrial septal defects in adults",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Neonates who have congenital heart defects",
+  "match": true
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Repair of postinfarction ventricular septal defect",
+  "match": false
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "PAH caused by congenital heart disease with repaired shunts",
+  "match": false
+ },
+ {
+  "condition": "congenital-heart-anomalies",
+  "text": "Ischaemic heart disease",
+  "match": false
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Adjunct to scaling in adults with periodontitis",
+  "match": true
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Treatment of gingivitis",
+  "match": true
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Gum disease and diabetes",
+  "match": true
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Healing of apical periodontitis after root canal treatment",
+  "match": false
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Vincent's gingivitis caused by fusospirochetes",
+  "match": false
+ },
+ {
+  "condition": "periodontal-disease",
+  "text": "Periodontal ligament stem cells",
+  "match": false
+ },
+ {
+  "condition": "gout",
+  "text": "Acute gouty arthritis",
+  "match": true
+ },
+ {
+  "condition": "gout",
+  "text": "Prophylaxis of gout flares",
+  "match": true
+ },
+ {
+  "condition": "gout",
+  "text": "Chronic gout refractory to conventional therapy",
+  "match": true
+ },
+ {
+  "condition": "gout",
+  "text": "Le goût du vin",
+  "match": false
+ },
+ {
+  "condition": "gout",
+  "text": "L'éducation au goût",
+  "match": false
+ },
+ {
+  "condition": "gout",
+  "text": "Goose astrovirus causing gosling gout",
+  "match": false
+ },
+ {
+  "condition": "gout",
+  "text": "Visceral gout in broiler chickens",
+  "match": false
+ },
+ {
+  "condition": "gout",
+  "text": "Resistance of wheat to the gout fly",
+  "match": false
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Adults with moderately to severely active rheumatoid arthritis",
+  "match": true
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Neutropenia in Felty's syndrome",
+  "match": true
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Juvenile rheumatoid arthritis and adult rheumatoid arthritis",
+  "match": true
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Polyarticular juvenile rheumatoid arthritis",
+  "match": false
+ },
+ {
+  "condition": "rheumatoid-arthritis",
+  "text": "Rheumatic fever",
+  "match": false
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Management of moderate to severe pain associated with endometriosis",
+  "match": true
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Surgery for ovarian endometriomas",
+  "match": true
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Endometriotic stromal cells",
+  "match": true
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Endometrioid carcinoma of the ovary",
+  "match": false
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Chronic endometritis",
+  "match": false
+ },
+ {
+  "condition": "endometriosis",
+  "text": "Diffuse adenomyosis",
+  "match": false
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Preoperative treatment of anemia caused by uterine leiomyomata (fibroids)",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Racial disparities in fibroids",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "A large uterine fibroid",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Hysteroscopic resection of submucous myoma",
+  "match": true
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Inflammatory fibroid polyp of the ileum",
+  "match": false
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Oesophageal leiomyoma",
+  "match": false
+ },
+ {
+  "condition": "uterine-fibroids",
+  "text": "Uterine leiomyosarcoma",
+  "match": false
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Insulin resistance in women with PCOS",
+  "match": true
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Polycystic ovarian disease and infertility",
+  "match": true
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Polyendocrine metabolic ovarian syndrome (PMOS)",
+  "match": true
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Threshold voltage of PMOS transistors",
+  "match": false
+ },
+ {
+  "condition": "polycystic-ovary-syndrome",
+  "text": "Autosomal dominant polycystic kidney disease",
+  "match": false
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Prevention and control of seizures in pre-eclampsia and eclampsia",
+  "match": true
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Placentas from preeclamptic women",
+  "match": true
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Severe toxemia of pregnancy",
+  "match": true
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Gestational hypertension without proteinuria",
+  "match": false
+ },
+ {
+  "condition": "preeclampsia",
+  "text": "Toxemia in sepsis",
+  "match": false
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Management of postpartum atony and hemorrhage",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "To control postpartum bleeding",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Tranexamic acid for post-partum haemorrhage",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Postpartum hemorrhage due to uterine atony",
+  "match": true
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Primary pulmonary hypertension (PPH)",
+  "match": false
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Postpartum depression",
+  "match": false
+ },
+ {
+  "condition": "postpartum-hemorrhage",
+  "text": "Subarachnoid haemorrhage",
+  "match": false
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Treatment of erectile dysfunction",
+  "match": true
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Vasculogenic impotence",
+  "match": true
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Male impotence after prostatectomy",
+  "match": true
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "The impotence of international law",
+  "match": false
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Premature ejaculation",
+  "match": false
+ },
+ {
+  "condition": "erectile-dysfunction",
+  "text": "Endothelial dysfunction",
+  "match": false
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Adults with active lupus nephritis",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "B cells in lupus-prone mice",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Fatigue in patients with SLE",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Adults with active systemic lupus erythematosus",
+  "match": true
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Diet of the grey wolf (Canis lupus)",
+  "match": false
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Lupus vulgaris of the face",
+  "match": false
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Lupus anticoagulant testing",
+  "match": false
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Chronic discoid lupus erythematosus",
+  "match": false
+ },
+ {
+  "condition": "systemic-lupus-erythematosus",
+  "text": "Conformal invariance and SLE curves",
+  "match": false
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Dry mouth in patients with Sjögren's Syndrome",
+  "match": true
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Sjogren's disease and lymphoma risk",
+  "match": true
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Primary Sjögren's: a cohort study",
+  "match": true
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "SIL1 mutations in Marinesco-Sjögren syndrome",
+  "match": false
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Sjögren-Larsson syndrome",
+  "match": false
+ },
+ {
+  "condition": "sjogren-syndrome",
+  "text": "Keratoconjunctivitis sicca",
+  "match": false
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Interstitial lung disease associated with systemic sclerosis",
+  "match": true
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Scleroderma renal crisis",
+  "match": true
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Localized scleroderma and systemic sclerosis",
+  "match": true
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Methotrexate for localized scleroderma",
+  "match": false
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Ectomycorrhizal fungus Scleroderma citrinum",
+  "match": false
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "PAH associated with the scleroderma spectrum of diseases",
+  "match": false
+ },
+ {
+  "condition": "systemic-sclerosis",
+  "text": "Multiple sclerosis",
+  "match": false
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Chronic lymphocytic thyroiditis (Hashimoto's thyroiditis)",
+  "match": true
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Selenium in Hashimoto's disease",
+  "match": true
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Children with autoimmune hypothyroidism",
+  "match": true
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Steroid-responsive Hashimoto's encephalopathy",
+  "match": false
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Subacute thyroiditis",
+  "match": false
+ },
+ {
+  "condition": "hashimoto-thyroiditis",
+  "text": "Graves disease",
+  "match": false
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Treatment of postmenopausal women with osteoporosis at high risk for fracture",
+  "match": true
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Osteoporotic vertebral fractures",
+  "match": true
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Osteoporosis-pseudoglioma syndrome",
+  "match": false
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Transient osteoporosis of the hip",
+  "match": false
+ },
+ {
+  "condition": "osteoporosis",
+  "text": "Osteopetrosis in infancy",
+  "match": false
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Management of fibromyalgia",
+  "match": true
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Sleep in fibromyalgic patients",
+  "match": true
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Myofascial pain syndrome",
+  "match": false
+ },
+ {
+  "condition": "fibromyalgia",
+  "text": "Polymyalgia rheumatica",
+  "match": false
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Treatment of primary biliary cholangitis in adults",
+  "match": true
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Pruritus in patients with PBC",
+  "match": true
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Primary biliary cirrhosis",
+  "match": true
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Periodic boundary conditions (PBC) in simulations",
+  "match": false
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Primary sclerosing cholangitis",
+  "match": false
+ },
+ {
+  "condition": "primary-biliary-cholangitis",
+  "text": "Secondary biliary cirrhosis",
+  "match": false
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Non-radiographic axial spondyloarthritis with objective signs of inflammation",
+  "match": true
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Uveitis in axSpA",
+  "match": true
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Bechterew's disease",
+  "match": true
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Peripheral spondyloarthritis",
+  "match": false
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Infectious spondylitis",
+  "match": false
+ },
+ {
+  "condition": "ankylosing-spondylitis",
+  "text": "Cervical spondylosis",
+  "match": false
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Routine prophylaxis in adults with hemophilia A (congenital factor VIII deficiency)",
+  "match": true
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Haemophilia A and B",
+  "match": true
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Classic hemophilia",
+  "match": true
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Hemophilia B (congenital factor IX deficiency)",
+  "match": false
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Combined factor V and factor VIII deficiency",
+  "match": false
+ },
+ {
+  "condition": "hemophilia-a",
+  "text": "Haemophilus influenzae infection",
+  "match": false
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "To reduce the risk of myocardial infarction in patients with acute coronary syndromes",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Management of chronic stable angina",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Outcomes in ischaemic heart disease",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Non-ST-elevation myocardial infarction in older adults",
+  "match": true
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Lowering blood pressure reduces the risk of fatal and nonfatal cardiovascular events, primarily strokes and myocardial infarctions",
+  "match": false
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Reductions in myocardial infarction and cardiovascular mortality also have been seen regularly",
+  "match": false
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Surgical drainage of Ludwig's angina",
+  "match": false
+ },
+ {
+  "condition": "ischemic-heart-disease",
+  "text": "Prognosis of non-ischemic cardiomyopathy",
+  "match": false
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Prevention of lower respiratory tract disease caused by respiratory syncytial virus",
+  "match": true
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Community-acquired bacterial pneumonia",
+  "match": true
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Acute lower respiratory infection in children",
+  "match": true
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Idiopathic interstitial pneumonia",
+  "match": false
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Cryptogenic organising pneumonia treated with steroids",
+  "match": false
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Idiopathic eosinophilic pneumonias",
+  "match": false
+ },
+ {
+  "condition": "lower-respiratory-infections",
+  "text": "Carriage of Klebsiella pneumoniae",
+  "match": false
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Treatment of diabetic macular edema",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Neuropathic pain associated with diabetic peripheral neuropathy",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Non-insulin-dependent diabetes mellitus",
+  "match": true
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Central diabetes insipidus",
+  "match": false
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Management of nephrogenic diabetes insipidus",
+  "match": false
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Comprehensive cardiovascular risk management, including lipid control, diabetes management, antithrombotic therapy, smoking cessation",
+  "match": false
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Lifestyle change in people with pre-diabetes",
+  "match": false
+ },
+ {
+  "condition": "diabetes-mellitus",
+  "text": "Outcomes in non-diabetic patients",
+  "match": false
+ },
+ {
+  "condition": "copd",
+  "text": "Maintenance treatment of airflow obstruction in COPD, including chronic bronchitis and emphysema",
+  "match": true
+ },
+ {
+  "condition": "copd",
+  "text": "Lung volume reduction in emphysema",
+  "match": true
+ },
+ {
+  "condition": "copd",
+  "text": "Chronic obstructive airways disease in smokers",
+  "match": true
+ },
+ {
+  "condition": "copd",
+  "text": "Subcutaneous emphysema after tooth extraction",
+  "match": false
+ },
+ {
+  "condition": "copd",
+  "text": "Pulmonary interstitial emphysema in preterm infants",
+  "match": false
+ },
+ {
+  "condition": "copd",
+  "text": "Congenital lobar emphysema",
+  "match": false
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Treatment of travellers' diarrhoea",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Active immunization against cholera",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Zinc for diarrheal disease in young children",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Acute gastroenteritis caused by rotavirus",
+  "match": true
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Bovine viral diarrhea virus in dairy herds",
+  "match": false
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Porcine epidemic diarrhoea virus",
+  "match": false
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Neurons labelled with cholera toxin subunit B",
+  "match": false
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Irritable bowel syndrome with diarrhea in adults",
+  "match": false
+ },
+ {
+  "condition": "diarrheal-diseases",
+  "text": "Eosinophilic gastroenteritis",
+  "match": false
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Anemia associated with chronic renal failure in patients on dialysis",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Control of serum phosphorus in end-stage renal disease",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "To slow eGFR decline in adults with chronic kidney disease",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Treatment of diabetic nephropathy with an elevated serum creatinine",
+  "match": true
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Acute kidney injury after cardiac surgery",
+  "match": false
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Many antihypertensive drugs have additional approved indications and effects (e.g., on angina, heart failure, or diabetic kidney disease)",
+  "match": false
+ },
+ {
+  "condition": "chronic-kidney-disease",
+  "text": "Polycystic ovary syndrome",
+  "match": false
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Reduce the risk of stroke in patients with hypertension and left ventricular hypertrophy",
+  "match": true
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Hypertensive heart failure in sub-Saharan Africa",
+  "match": true
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Echocardiography in hypertensive heart disease",
+  "match": true
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Treatment of hypertension, to lower blood pressure",
+  "match": false
+ },
+ {
+  "condition": "hypertensive-heart-disease",
+  "text": "Pulmonary hypertensive heart disease",
+  "match": false
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Treatment of latent TB infection",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Outcomes of MDR-TB in South Africa",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Pulmonary tuberculosis due to Mycobacterium tuberculosis",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Tuberculous meningitis in children",
+  "match": true
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "A 4 TB solid-state drive",
+  "match": false
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Tb-doped glass phosphors",
+  "match": false
+ },
+ {
+  "condition": "tuberculosis",
+  "text": "Non-tuberculous mycobacteria in cystic fibrosis",
+  "match": false
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Edema associated with cirrhosis of the liver",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Oedema due to hepatic cirrhosis",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Bleeding varices in cirrhotic patients",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Survival in compensated cirrhosis",
+  "match": true
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Chronic hepatitis C genotype 1 infection without cirrhosis or with compensated cirrhosis",
+  "match": false
+ },
+ {
+  "condition": "cirrhosis",
+  "text": "Non-cirrhotic portal hypertension",
+  "match": false
+ },
+ {
+  "condition": "malaria",
+  "text": "Treatment of acute uncomplicated malaria",
+  "match": true
+ },
+ {
+  "condition": "malaria",
+  "text": "Radical cure of Plasmodium vivax infection",
+  "match": true
+ },
+ {
+  "condition": "malaria",
+  "text": "Drug resistance in Plasmodium falciparum",
+  "match": true
+ },
+ {
+  "condition": "malaria",
+  "text": "Avian malaria in Hawaiian forest birds",
+  "match": false
+ },
+ {
+  "condition": "malaria",
+  "text": "Quinolines as anti-malarial compounds in lupus",
+  "match": false
+ },
+ {
+  "condition": "covid-19",
+  "text": "Mild-to-moderate coronavirus disease 2019 in adults",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "Long COVID symptoms at one year",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "Neutralisation of SARS-CoV-2 variants",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "COVID-19 vaccination in pregnancy",
+  "match": true
+ },
+ {
+  "condition": "covid-19",
+  "text": "Middle East respiratory syndrome coronavirus",
+  "match": false
+ },
+ {
+  "condition": "covid-19",
+  "text": "Outbreak of SARS-CoV in 2003",
+  "match": false
+ },
+ {
+  "condition": "asthma",
+  "text": "Maintenance treatment of asthma in patients aged 6 years and older",
+  "match": true
+ },
+ {
+  "condition": "asthma",
+  "text": "Airway inflammation in asthmatic children",
+  "match": true
+ },
+ {
+  "condition": "asthma",
+  "text": "Status asthmaticus in intensive care",
+  "match": true
+ },
+ {
+  "condition": "asthma",
+  "text": "Cardiac asthma in acute heart failure",
+  "match": false
+ },
+ {
+  "condition": "asthma",
+  "text": "Equine asthma in racehorses",
+  "match": false
+ },
+ {
+  "condition": "asthma",
+  "text": "Non-asthmatic eosinophilic bronchitis",
+  "match": false
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Treatment of iron deficiency anemia in adults with intolerance to oral iron",
+  "match": true
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Iron-deficiency anaemia in pregnancy",
+  "match": true
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Anaemia due to iron deficiency",
+  "match": true
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Iron deficiency chlorosis in soybean",
+  "match": false
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Anemia of chronic kidney disease",
+  "match": false
+ },
+ {
+  "condition": "iron-deficiency-anemia",
+  "text": "Sickle cell anemia",
+  "match": false
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Treatment of HIV-1 infection in adults",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Human immunodeficiency virus type 1 capsid inhibitor",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Antiretroviral therapy for people living with HIV",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Anorexia associated with weight loss in patients with AIDS",
+  "match": true
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Hearing aids for older adults",
+  "match": false
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Feline immunodeficiency virus in domestic cats",
+  "match": false
+ },
+ {
+  "condition": "hiv-aids",
+  "text": "Cryptococcal meningitis in HIV-negative patients",
+  "match": false
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Bacterial neonatal sepsis caused by Pseudomonas aeruginosa",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Risk factors for late-onset sepsis in preterm infants",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Neonatal infections in low-income countries",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Treatment of possible serious bacterial infection in young infants",
+  "match": true
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Septic shock in adults",
+  "match": false
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Neonatal hypoxic-ischaemic encephalopathy",
+  "match": false
+ },
+ {
+  "condition": "neonatal-sepsis",
+  "text": "Neonatal jaundice",
+  "match": false
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Symptomatic obstructive hypertrophic cardiomyopathy",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Staphylococcus aureus bacteremia with right-sided infective endocarditis",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Viral myocarditis in young men",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Genetics of inherited cardiomyopathies",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Prognosis of non-ischemic cardiomyopathy",
+  "match": true
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Left ventricular dysfunction due to ischemic cardiomyopathy",
+  "match": false
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Revascularisation in ischaemic cardiomyopathy",
+  "match": false
+ },
+ {
+  "condition": "cardiomyopathy-myocarditis-endocarditis",
+  "text": "Acute pericarditis",
+  "match": false
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Ready-to-use therapeutic food for severe acute malnutrition",
+  "match": true
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Kwashiorkor and the gut microbiome",
+  "match": true
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Maternal and child undernutrition",
+  "match": true
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Vitamin D deficiency in adults",
+  "match": false
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Obesity and overnutrition in cities",
+  "match": false
+ },
+ {
+  "condition": "protein-energy-malnutrition",
+  "text": "Protein-energy wasting in haemodialysis",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Dissolution of gallstones in patients who are poor surgical candidates",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Complicated intra-abdominal infections including acute cholecystitis",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Endoscopic removal of common bile duct stones",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Primary sclerosing cholangitis",
+  "match": true
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Primary biliary cholangitis in adults",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Gallbladder cancer",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Biliary tract cancer",
+  "match": false
+ },
+ {
+  "condition": "gallbladder-biliary-disease",
+  "text": "Kidney stones",
+  "match": false
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Secondary prophylaxis after acute rheumatic fever",
+  "match": true
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Maintenance therapy in acute rheumatic carditis",
+  "match": true
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Echocardiographic screening for rheumatic heart disease",
+  "match": true
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Rheumatic diseases and pregnancy",
+  "match": false
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Treatment of streptococcal infections, including the prophylaxis of rheumatic fever",
+  "match": false
+ },
+ {
+  "condition": "rheumatic-heart-disease",
+  "text": "Rheumatoid arthritis",
+  "match": false
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Temporarily relieves nasal congestion due to the common cold",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Streptococcal pharyngitis and tonsillitis",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Acute bacterial sinusitis caused by Haemophilus influenzae",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Antibiotics for upper respiratory tract infections",
+  "match": true
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Chronic rhinosinusitis with nasal polyps",
+  "match": false
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "The most common cold-adapted bacteria in glaciers",
+  "match": false
+ },
+ {
+  "condition": "upper-respiratory-infections",
+  "text": "Lower respiratory tract infection",
+  "match": false
+ },
+ {
+  "condition": "pertussis",
+  "text": "Booster immunization against tetanus, diphtheria and pertussis",
+  "match": true
+ },
+ {
+  "condition": "pertussis",
+  "text": "Bordetella pertussis in adolescents",
+  "match": true
+ },
+ {
+  "condition": "pertussis",
+  "text": "Resurgence of whooping cough",
+  "match": true
+ },
+ {
+  "condition": "pertussis",
+  "text": "The response was blocked by pertussis toxin",
+  "match": false
+ },
+ {
+  "condition": "pertussis",
+  "text": "Pertussis toxin-sensitive G proteins",
+  "match": false
+ },
+ {
+  "condition": "measles",
+  "text": "Active immunization for the prevention of measles, mumps and rubella",
+  "match": true
+ },
+ {
+  "condition": "measles",
+  "text": "Measles outbreaks in Europe",
+  "match": true
+ },
+ {
+  "condition": "measles",
+  "text": "Rubella (German measles)",
+  "match": false
+ },
+ {
+  "condition": "measles",
+  "text": "Oncolytic measles virus for glioblastoma",
+  "match": false
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Active immunization against disease caused by hepatitis A virus",
+  "match": true
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Prevention of infection caused by hepatitis B virus",
+  "match": true
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Hepatitis E in pregnant women",
+  "match": true
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Treatment of chronic hepatitis B virus infection in adults",
+  "match": false
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Autoimmune hepatitis: a review",
+  "match": false
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Autoimmune hepatitis - a case report",
+  "match": false
+ },
+ {
+  "condition": "viral-hepatitis-acute",
+  "text": "Alcoholic hepatitis",
+  "match": false
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Screening for abdominal aortic aneurysms in men",
+  "match": true
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Endovascular AAA repair",
+  "match": true
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Aneurysm of the abdominal aorta",
+  "match": true
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "AAA batteries",
+  "match": false
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "AAA+ ATPases in protein unfolding",
+  "match": false
+ },
+ {
+  "condition": "abdominal-aortic-aneurysm",
+  "text": "Ascending thoracic aortic aneurysm",
+  "match": false
+ }
+]

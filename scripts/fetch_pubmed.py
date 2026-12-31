@@ -50,6 +50,20 @@ def title_abstract(term: str) -> str:
     return f'"{term}"[tiab:~0]' if " " in term else f'"{term}"[tiab]'
 
 
+def text_query(condition: dict) -> str:
+    """The atlas's text terms in PubMed syntax, look-alikes removed from broad ones."""
+    lists = common.lists_for(condition)
+    excluded = lists.get("openalex_exclude", [])
+    broad = {t.lower() for t in lists.get("openalex_broad", [])} if excluded else set()
+    terms = common.condition_terms(condition)
+    plain = " OR ".join(title_abstract(t) for t in terms if t.lower() not in broad)
+    narrowed = " OR ".join(title_abstract(t) for t in terms if t.lower() in broad)
+    if not narrowed:
+        return plain
+    removed = " OR ".join(title_abstract(common.clean_term(t)) for t in excluded)
+    return " OR ".join(p for p in (plain, f"(({narrowed}) NOT ({removed}))") if p)
+
+
 def queries(condition: dict, label: str, period: str) -> dict[str, str]:
     heading = f'"{label}"[mh]'
     human = f"{heading} AND {HUMANS}"
@@ -58,7 +72,7 @@ def queries(condition: dict, label: str, period: str) -> dict[str, str]:
            "male_tag": f"{human} AND {MALE}",
            "female_and_male_tags": f"{human} AND {FEMALE} AND {MALE}"}
     if period == "all":
-        text = " OR ".join(map(title_abstract, common.condition_terms(condition)))
+        text = text_query(condition)
         out.update({
             "mesh": f"{heading} AND medline[sb]",
             "text": f"({text})",
