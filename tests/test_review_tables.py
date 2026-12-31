@@ -110,3 +110,12 @@ def test_stricter_grant_count_is_blank_unless_every_row_has_it():
     total = {"source": "wellcome", "grant_key": "", "grant_count": 5, "strict_count": "3"}
     assert build_metrics.count_strict([row, later, total]) == 4
     assert build_metrics.count_strict([row, {**row, "strict_count": ""}]) == ""
+
+
+def test_relief_grants_are_set_apart_from_totals():
+    assert pc.apart({"source": "360giving", "condition_id": "covid-19"})
+    assert not pc.apart({"source": "wellcome", "condition_id": "covid-19"})
+    assert not pc.apart({"source": "360giving", "condition_id": "asthma"})
+    assert render_paper.set_apart([{"grants_count_apart": "", "commitment_usd_apart": ""}]) == []
+    note = render_paper.set_apart([{"grants_count_apart": "3", "commitment_usd_apart": "2000000000"}])
+    assert "3 COVID-19 grants" in note[0] and "2.00 billion" in note[0]

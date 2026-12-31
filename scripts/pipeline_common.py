@@ -15,6 +15,13 @@ BUCKETS = ["female_predominant_or_specific", "male_predominant_or_specific",
 BUCKET_SHORT = {"female_predominant_or_specific": "female", "male_predominant_or_specific": "male",
                 "shared_or_sex_neutral": "both", "unassigned_or_missing": "none"}
 GRANT_SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
+
+
+def apart(row) -> bool:
+    """A grant row shown on its own and left out of every grant total. COVID-19 grants from
+    360Giving publishers other than Wellcome mostly paid for relief and running services, not
+    work on the disease (second hand check, AI-graded)."""
+    return row.get("source") == "360giving" and row.get("condition_id") == "covid-19"
 ALL_SOURCES = ["openalex", "fda", "ema", *GRANT_SOURCES]
 # Without these a month is not published. Every other source may fail and be left out.
 REQUIRED_SOURCES = ["openalex", "fda", "ema", "nih"]

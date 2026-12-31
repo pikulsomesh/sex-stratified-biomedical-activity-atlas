@@ -105,7 +105,8 @@
    "exclude": [
     "small bowel cancer",
     "small bowel carcinoma",
-    "small bowel neoplasm"
+    "small bowel neoplasm",
+    "deleted in colorectal cancer"
    ],
    "note": "Added adenocarcinoma and 'of the colon/rectum' wordings. Small bowel cancer is excluded because 'bowel cancer' sits inside it. CRC was not used (many other meanings); mCRC is safe."
   },
@@ -960,7 +961,9 @@
     "manic depression",
     "manic depressive disorder",
     "manic depressive illness",
-    "bipolar depressive disorder"
+    "bipolar depressive disorder",
+    "synaptic depression",
+    "synaptic long-term depression"
    ],
    "openalex_exclude": [
     "respiratory depression",
@@ -1174,6 +1177,9 @@
    ],
    "drop": [
     "TB"
+   ],
+   "exclude": [
+    "bovine tuberculosis"
    ],
    "note": "Drops bare 'TB', which also means terabyte and the element terbium once case is ignored, and replaces it with fixed phrases."
   },

@@ -41,6 +41,7 @@ SUMMARY_COLUMNS = [
     "grants_count", "grants_female", "grants_male", "grants_both", "grants_none",
     "grants_count_strict",
     "nih_fiscal_year", "nih_awarded_usd", "commitment_usd",
+    "grants_count_apart", "commitment_usd_apart",
     "source_url_papers", "source_url_fda", "source_url_ema", "source_url_grants", "source_url",
 ]
 PAPER_YEAR_COLUMNS = ["snapshot_id", "condition_id", "year", "query_variant", "count", "source_url"]
@@ -223,8 +224,13 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
     openalex_rows = pc.read_csv(rows_folder / "openalex.csv") if "openalex" in usable else []
     papers = Papers(openalex_rows)
     approvals = pc.read_csv(normalized / "approvals.csv")
-    grants = pc.read_csv(normalized / "grants.csv")
-    one_bucket_per_grant(grants)
+    all_grants = pc.read_csv(normalized / "grants.csv")
+    one_bucket_per_grant(all_grants)
+    grants = [r for r in all_grants if not pc.apart(r)]
+    set_apart = collections.defaultdict(list)
+    for row in all_grants:
+        if pc.apart(row):
+            set_apart[row["condition_id"]].append(row)
     by_condition = collections.defaultdict(list)
     for row in approvals:
         by_condition[row["condition_id"], row["source"]].append(row)
@@ -257,6 +263,9 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
                 row[f"source_url_{source}"] = approval_url(source, cid)
         if grant_sources:
             row.update(grant_summary(grants_by.get(cid, []), nih_year))
+            if cid in set_apart:
+                row["grants_count_apart"] = count_grants(set_apart[cid])
+                row["commitment_usd_apart"] = amount_sum(set_apart[cid], "commitment_usd")
             row["source_url_grants"] = manifest_ref
         summary.append(row)
 
@@ -338,7 +347,7 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
                     sum(v != "unassigned_or_missing" for v in members.values()), len(members),
                     SOURCE_HOME[source])
     for source in grant_sources:
-        members = [r for r in grants if r["source"] == source]
+        members = [r for r in all_grants if r["source"] == source]
         awards = [r for r in members if not r["record_type"].startswith("aggregate")]
         url = SOURCE_HOME[source]
         measure("sex", source, "award rows with a sex term in the title or abstract",

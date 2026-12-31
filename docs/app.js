@@ -173,6 +173,12 @@
     return ` · ${A.fmt(total)} by the stricter rule (title, or two or more sentences)`;
   }
 
+  /* Grants left out of every total, noted where they would have counted. */
+  function apartNote(s) {
+    if (!s.grants_count_apart) return "";
+    return `. Not counted: ${Number(s.grants_count_apart).toLocaleString("en-US")} grants from other 360Giving publishers, mostly relief and service funding`;
+  }
+
   function statusPill(status) { return el("span", { class: "state " + status, text: status.replace("_", " ") }); }
 
   /* ---------- overview ---------- */
@@ -591,7 +597,7 @@
         card("Papers", A.value(c, "papers", f), "matched in title or abstract"),
         card("US approvals", A.value(c, "fda", f), "applications" + ingredientNote(c, "fda_ingredients", narrowed)),
         card("EU medicines", A.value(c, "ema", f), "authorised, not generic" + ingredientNote(c, "ema_ingredients", narrowed)),
-        card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected" + strictNote([c.id], f, narrowed)),
+        card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected" + strictNote([c.id], f, narrowed) + apartNote(s)),
         trialCard(c)),
       sexPanel([c], f),
       C.panel({
@@ -712,6 +718,7 @@
         "Cancer types are listed one by one and are not added together.",
         "Maternal conditions overlap pre-eclampsia and postpartum haemorrhage; do not add them.",
         "Yearly grant figures are grant-years. NIH yearly awards and multi-year commitments are never added.",
+        "COVID-19 grants from 360Giving publishers other than Wellcome are mostly relief and service funding: they are shown on the COVID-19 page only and are in no grant total.",
         "Country counts overlap and are not adjusted for population.",
         "The latest year may be incomplete.",
       ])),
@@ -734,13 +741,15 @@
         ]),
         el("p", null, A.link(`${A.REPO}/blob/main/DATA_SOURCES.md`, "Terms and credits for every source"), " · ", A.link(`${A.REPO}/blob/main/licenses/360giving_publishers.md`, "360Giving publisher list")))),
       text("How well matching works", el("div", null,
-        el("p", { text: "A sample of matches in the 2026-11 snapshot was checked by an artificial intelligence (AI) model, not by people. Ranges are 95% intervals." }),
+        el("p", { text: "Samples of matches in the 2026-11 snapshot were checked by an artificial intelligence (AI) model, not by people. Ranges are 95% intervals." }),
         list([
           "Drug approvals: 98% of matched records relate to the condition (97 to 100), and 83% are approvals to treat it (78 to 88).",
           "NIH grants: in 71% the condition is a central or real part of the project (64 to 78), and in 56% the central subject (48 to 63). Most of the rest mention it in passing.",
+          "Other grants, central or a real part: UK Research and Innovation 57% (47 to 67), Canada 72% (61 to 81), Wellcome 74% (64 to 83), European Union (CORDIS) 80% (69 to 88), Norway 100% (89 to 100), other 360Giving publishers 93% (83 to 97, COVID-19 left out).",
           "Found, out of true links: US approvals 85% (76 to 91), EU medicines 92% (85 to 96), NIH grants 97% (86 to 99).",
-          "Stricter grant count (condition in the title, or in two or more sentences): right in 98% of an NIH sample (94 to 99), and it keeps 73% of the grants that were on topic.",
-          "Not checked: grants from UK Research and Innovation, CORDIS, 360Giving and Wellcome, and paper counts.",
+          "Stricter grant count (condition in the title, or in two or more sentences): right in 98% of an NIH sample (94 to 99) keeping 73% of on-topic grants, and in 97% across the six other sources checked (94 to 99) keeping 65%.",
+          "Most COVID-19 grants from 360Giving publishers other than Wellcome paid for relief or running services, not work on the disease. They are shown apart and are in no grant total.",
+          "Not checked: grants from Austria and India, and paper counts.",
         ]))),
       text("Not an assessment", el("p", { text: "This site reports what public records contain and where they are missing. It does not explain why counts differ, and it is not medical, legal or policy advice." })),
     ];

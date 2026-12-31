@@ -75,9 +75,23 @@ Grants are de-duplicated within each source by grant identifier, so a grant paid
 
 ### 3.5 Matching accuracy
 
-A sample of matches from the 2026-11 snapshot was checked by two instances of an artificial intelligence (AI) model, not by people. They graded almost every record the same way, but they are the same model, so their agreement does not show that they are right. For drug approvals (60 records in each of the five condition groups), 98 percent of matched records were related to the condition (95 percent interval 97 to 100) and 83 percent were approvals to treat it (78 to 88). For NIH grants (60 per group), the condition was a central or real part of the project in 71 percent (64 to 78) and the central subject in 56 percent (48 to 63); almost all the errors were passing mentions. Recall, the share of true links that the matching found, was 85 percent for US approvals (76 to 91), 92 percent for EU medicines (85 to 96) and 97 percent for NIH grants (86 to 99). Grants from UKRI, CORDIS, 360Giving and Wellcome, about 31 percent of grant counts, were not checked, and neither were paper counts. Three search wordings added after this check are not reflected in these figures.
+Two samples of matches from the 2026-11 snapshot were checked by two instances of an artificial intelligence (AI) model, not by people. The two graded almost every record the same way (for example 432 of 434 grant records on whether the grant was on topic), but they are the same model, so their agreement does not show that they are right. For drug approvals (60 records in each of the five condition groups), 98 percent of matched records were related to the condition (95 percent interval 97 to 100) and 83 percent were approvals to treat it (78 to 88). Recall, the share of true links that the matching found, was 85 percent for US approvals (76 to 91), 92 percent for EU medicines (85 to 96) and 97 percent for NIH grants (86 to 99).
 
-Because grant errors are mostly passing mentions, a stricter grant count is given beside the current one: the condition must be named in the title, or in at least two sentences of the abstract or description. In the NIH sample (unweighted), this rule was right in 98 percent of cases (94 to 99), against 76 percent for any mention, and kept 73 percent of the grants that were on topic. It is not a correction of the current count: the current count includes work that only touches a condition, and the stricter count leaves out some real work.
+For grants, a match counts as right when the condition is a central or real part of the funded work, not a passing mention. The NIH sample was drawn by condition group (60 per group); the second sample was drawn by source.
+
+| Grant source | Records checked | Central or a real part, percent (95% interval) | Central subject, percent (95% interval) |
+|---|---:|---:|---:|
+| NIH | 300 | 71 (64 to 78) | 56 (48 to 63) |
+| UK Research and Innovation (UKRI) | 90 | 57 (47 to 67) | 45 (35 to 55) |
+| Canadian Institutes of Health Research | 79 | 72 (61 to 81) | 53 (42 to 63) |
+| Wellcome | 80 | 74 (64 to 83) | 53 (42 to 63) |
+| European Union research database (CORDIS) | 61 | 80 (69 to 88) | 56 (43 to 68) |
+| Other 360Giving publishers, COVID-19 left out | 55 | 93 (83 to 97) | 66 (52 to 77) |
+| Research Council of Norway | 30 | 100 (89 to 100) | 97 (83 to 99) |
+
+Almost all the errors were passing mentions. Most of the 35 COVID-19 grants sampled from 360Giving publishers other than Wellcome paid for food banks, hardship funds, core costs or keeping a service running, so those grants are shown apart and left out of every grant total. The second check of recall was too small to give a rate for each source. It found some misses, among them Norwegian-language titles that name a listed condition. Grants from Austria and India were not checked, and neither were paper counts. Three search wordings added after the first check and three exclusions added after the second are not reflected in these figures.
+
+Because grant errors are mostly passing mentions, a stricter grant count is given beside the current one: the condition must be named in the title, or in at least two sentences of the abstract or description. In the NIH sample (unweighted), this rule was right in 98 percent of cases (94 to 99), against 76 percent for any mention, and kept 73 percent of the grants that were on topic. Across the six other sources checked, with 360Giving COVID-19 left out, it was right in 97 percent (94 to 99), against 75 percent for any mention, and kept 65 percent. It is not a correction of the current count: the current count includes work that only touches a condition, and the stricter count leaves out some real work.
 
 ## 4. Results
 

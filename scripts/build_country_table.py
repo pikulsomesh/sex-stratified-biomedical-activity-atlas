@@ -110,6 +110,8 @@ def build(month: str, burden: list[dict], records: list[dict], source_status: di
     unmapped: set[str] = set()
     no_recipient = collections.Counter()
     for row in records:
+        if pc.apart(row):
+            continue
         funder = row.get("funder_country") or ""
         funder = "EU" if funder == "EU" else to_iso2(funder, index, unmapped)
         recipient = to_iso2(row.get("recipient_country"), index, unmapped)

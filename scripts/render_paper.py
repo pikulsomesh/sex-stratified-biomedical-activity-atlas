@@ -125,6 +125,19 @@ def funders(grants, nested, base) -> list[str]:
             f"Source file: [`grants_by_year.csv`]({base}/grants_by_year.csv)."]
 
 
+def set_apart(summary) -> list[str]:
+    """Grants left out of every total (pipeline_common.apart), stated once, over all years."""
+    rows = [r for r in summary if r.get("grants_count_apart") not in ("", None)]
+    if not rows:
+        return []
+    count = sum(int(pc.number(r["grants_count_apart"])) for r in rows)
+    amount = sum(pc.number(r["commitment_usd_apart"]) for r in rows)
+    return [f"Shown apart and not in any grant figure in this paper: {count:,} COVID-19 grants "
+            f"from 360Giving publishers other than Wellcome (all years, {amount / 1e9:.2f} billion "
+            "US dollars of commitments). Most of those checked paid for relief and running "
+            "services rather than work on the disease (section 3.5)."]
+
+
 def appendix(month: str, folder: Path) -> str:
     """Every condition in the common window. The text is self-explanatory: it may be read alone."""
     summary = pc.read_csv(folder / "condition_summary.csv")
@@ -301,6 +314,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
                f"[`grants_by_year.csv`]({base}/grants_by_year.csv).")
 
     out += funders(grants, nested, base)
+    out += set_apart(summary)
 
     out.append("### Records that mention sex")
     # Sex words say little about a condition tied to one sex by anatomy or pregnancy.
