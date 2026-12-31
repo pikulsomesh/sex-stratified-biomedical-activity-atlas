@@ -84,14 +84,14 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 | Source | Status | Records collected | Retrieved (Coordinated Universal Time, UTC) | Link |
 |---|---:|---:|---:|---:|
 | OpenAlex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
-| openFDA | collected | 11,704 | 2026-12-31T05:16:12Z | <https://api.fda.gov/drug/label.json> |
-| EMA | collected | 1,956 | 2026-12-31T05:14:22Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
-| NIH RePORTER | collected | 240,035 | 2026-12-31T05:17:02Z | <https://api.reporter.nih.gov/v2/projects/search> |
-| UK Research and Innovation | collected | 28,084 | 2026-12-31T05:28:49Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
-| CORDIS (EU) | collected | 7,163 | 2026-12-31T05:17:55Z | <https://cordis.europa.eu/data/> |
-| Wellcome | collected | 7,421 | 2026-12-31T05:15:19Z | <https://registry.threesixtygiving.org/data.json> |
+| openFDA | collected | 11,704 | 2026-12-31T05:50:38Z | <https://api.fda.gov/drug/label.json> |
+| EMA | collected | 1,956 | 2026-12-31T05:49:37Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
+| NIH RePORTER | collected | 240,035 | 2026-12-31T05:51:59Z | <https://api.reporter.nih.gov/v2/projects/search> |
+| UK Research and Innovation | collected | 28,084 | 2026-12-31T06:08:10Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
+| CORDIS (EU) | collected | 7,163 | 2026-12-31T05:54:27Z | <https://cordis.europa.eu/data/> |
+| Wellcome | collected | 7,421 | 2026-12-31T05:50:06Z | <https://registry.threesixtygiving.org/data.json> |
 | Gates Foundation | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
-| 360Giving | collected | 52,124 | 2026-12-31T05:34:28Z | <https://registry.threesixtygiving.org/data.json> |
+| 360Giving | partial | 52,124 | 2026-12-31T06:06:46Z | <https://registry.threesixtygiving.org/data.json> |
 
 ### Years covered
 

@@ -1,0 +1,41 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T05:49:02Z",
+  "status": "ok",
+  "source": "rcn",
+  "mode": "full",
+  "license": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+  "license_note": "Contains data under NLOD distributed by the Research Council of Norway. https://data.norge.no/en/datasets/d23bbbfa-fdad-4dab-b31b-4daadbfa3299",
+  "redistribution": "rows",
+  "matched_condition_records": 202,
+  "conditions": 100,
+  "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
+  "match_scope": "title",
+  "first_year": 2021,
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "snapshot_date": "2026-11-30"
+  },
+  "gaps": [
+    "Norway: matching uses the project title only, often in Norwegian, so counts are a lower bound; the publisher marks this file as no longer maintained"
+  ],
+  "output": {
+    "file": "rcn.csv",
+    "rows": 202,
+    "sha256": "0d712bbce90e8ad12cee734a46a37c18b6ca71a70d02fb3f4e071f4bddb0fd08"
+  },
+  "requests": [
+    {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "retrieved_at": "2026-12-31T05:48:57Z",
+      "sha256": "1ce6e25144b6303dcad684282a9d6c919fda06424896fecb08f6ae73b325e0b7",
+      "bytes": 646030
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Forskningsradet/open-data/main/datasets/soknader2/dataset.csv",
+      "retrieved_at": "2026-12-31T05:48:58Z",
+      "sha256": "5bd7ac2cfca44dfa6cba85bf644b172227fabf25114c28d22fa5a779f9d78485",
+      "bytes": 54010790
+    }
+  ]
+}

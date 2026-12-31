@@ -8,20 +8,26 @@
     "wellcome": "ok",
     "gates": "not_run",
     "360giving": "ok",
-    "dst_india": "ok"
+    "dst_india": "ok",
+    "fwf": "ok",
+    "cihr": "ok",
+    "rcn": "ok"
   },
   "government_registry_checked_on": "2026-12-31",
   "rows": 24900,
-  "funder_rows": 6064,
+  "funder_rows": 6281,
   "unmapped_countries": [
     "Greater Manchester"
   ],
   "records_without_recipient_country": {
     "ukri": 28084,
-    "360giving": 37673
+    "360giving": 37673,
+    "fwf": 222,
+    "cihr": 27437,
+    "rcn": 202
   },
-  "sha256": "dcb00469d7f616458c2e623362c148e0ee3e3bf12c1caa0302bc6edbc1c9f7ba",
-  "funder_sha256": "342eaff034a3a90e83fe05a0a6500ace92f7223b60b4a5c336f42ca6a5f0c254",
+  "sha256": "72aa2c083d6e3c2a0e9bc4126eff6f71d24cc1d3751656db3166d8daadcccab7",
+  "funder_sha256": "d47aedeec139dd7ae93631bf2c83a18fd184583a2bc2ce133ffac8e07c83f731",
   "caveats": [
     "A record found means a term appears in the grant text, not that the grant is mainly about the condition.",
     "No record found does not mean not funded: budgets for institutes, in-house research and health programmes are not grant records.",

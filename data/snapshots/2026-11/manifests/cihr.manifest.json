@@ -1,0 +1,71 @@
+{
+  "snapshot_id": "2026-11",
+  "generated_at": "2026-12-31T05:53:51Z",
+  "status": "ok",
+  "source": "cihr",
+  "mode": "full",
+  "license": "Open Government Licence - Canada",
+  "license_note": "Contains information licensed under the Open Government Licence - Canada. https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3",
+  "redistribution": "rows",
+  "matched_condition_records": 27437,
+  "conditions": 100,
+  "conditions_sha256": "621c36a486857afe10ca1e03fd505046cc521000e3a863db38255070069cc142",
+  "match_scope": "title and abstract",
+  "first_year": 2021,
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "snapshot_date": "2026-11-30"
+  },
+  "gaps": [
+    "Canada: amounts are what was paid in each fiscal year (April to March), not the whole award; CIHR only, not the other federal or provincial funders"
+  ],
+  "output": {
+    "file": "cihr.csv",
+    "rows": 27437,
+    "sha256": "1e744f48f4a45e32f5c87fd4e48876c4470c3b6a738af0738afe6f9d553de105"
+  },
+  "requests": [
+    {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "retrieved_at": "2026-12-31T05:48:52Z",
+      "sha256": "1ce6e25144b6303dcad684282a9d6c919fda06424896fecb08f6ae73b325e0b7",
+      "bytes": 646030
+    },
+    {
+      "url": "https://open.canada.ca/data/api/action/package_show?id=49edb1d7-5cb4-4fa7-897c-515d1aad5da3",
+      "retrieved_at": "2026-12-31T05:48:52Z",
+      "sha256": "55574838eb60fbbfcba76833e03f7459f6dadede8a20e2fa489555b19b156367",
+      "bytes": 51023
+    },
+    {
+      "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/5fd71a96-66e0-463a-a45d-ac768f5fa7c5/download/cihr_investments_investissements_irsc_202122.xlsx",
+      "retrieved_at": "2026-12-31T05:49:13Z",
+      "sha256": "26ebf9638d5bb679fed9a2630b28e15a5e8ee4ef895127a58352e804ab62251e",
+      "bytes": 11256909
+    },
+    {
+      "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/66aff71a-a637-4810-ad0d-23b956323bc3/download/cihr_investments_investissements_irsc_202223.xlsx",
+      "retrieved_at": "2026-12-31T05:50:09Z",
+      "sha256": "df23c313c0d8d22d3f1d61c737f914e807551ec01ab47ee803d9a7e506a9808c",
+      "bytes": 11467451
+    },
+    {
+      "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/e712481d-2e86-4c3a-88ef-e047974665f0/download/cihr_investments_investissements_irsc_202324.xlsx",
+      "retrieved_at": "2026-12-31T05:51:08Z",
+      "sha256": "69c39b93cd544bafb8519fcec1e0c1e33cd7e582de9a8f1f0bcc3f8f0f234f3c",
+      "bytes": 11951499
+    },
+    {
+      "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/b9d0adcd-a898-4e70-9dca-5b96db76ffe3/download/cihr_investments_investissements_irsc_202425.xlsx",
+      "retrieved_at": "2026-12-31T05:52:08Z",
+      "sha256": "809f6ee583d76b084fdb3e669d827ee62d471444f8438653c190f8d69c2b43df",
+      "bytes": 12514949
+    },
+    {
+      "url": "https://open.canada.ca/data/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3/resource/c7b21862-428e-4107-aa32-0b4a41d368cf/download/cihr_investments_investissements_irsc_202526.xlsx",
+      "retrieved_at": "2026-12-31T05:53:10Z",
+      "sha256": "7844602b4c3ab129c0bbd03623aee163b1880890b33b5fa1068fd36dac52771f",
+      "bytes": 12049168
+    }
+  ]
+}
