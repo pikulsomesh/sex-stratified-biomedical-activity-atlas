@@ -634,6 +634,7 @@
           "Wellcome grants data via 360Giving, CC BY 4.0. Changed: filtered, matched, converted and totalled.",
           "Other 360Giving publishers are credited by name and licence in the publisher list below.",
           "Source: Department of Science and Technology, Government of India.",
+          "Contains information licensed under the Open Government Licence - Canada (Canadian Institutes of Health Research). Contains data under NLOD distributed by the Research Council of Norway. Source: Austrian Science Fund (FWF). Each filtered, matched, converted and totalled by this project.",
           "Source: NIH RePORTER. Source: US Food and Drug Administration, openFDA. Source: European Medicines Agency. Source: ECB statistics.",
           "Data from OpenAlex (openalex.org), CC0.",
           "Mondo Disease Ontology, CC BY 4.0. Courtesy of the U.S. National Library of Medicine (MeSH, MedlinePlus). MeSH as read on 2026-12-30; it may not reflect the most current data.",

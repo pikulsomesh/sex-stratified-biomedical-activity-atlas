@@ -58,6 +58,9 @@
     cordis: { name: "CORDIS (European Union)", use: "grants", licence: "CC BY 4.0", terms: "https://cordis.europa.eu/about/legal" },
     wellcome: { name: "Wellcome (360Giving)", use: "grants", licence: "Declared per dataset", terms: "https://registry.threesixtygiving.org/" },
     dst_india: { name: "Department of Science and Technology, Government of India", use: "grants", countryOnly: true, licence: "Free reproduction with the source acknowledged", terms: "https://dst.gov.in/policies/copyright-policy" },
+    cihr: { name: "Canadian Institutes of Health Research", use: "grants", countryOnly: true, licence: "Open Government Licence - Canada", terms: "https://open.canada.ca/en/open-government-licence-canada" },
+    rcn: { name: "Research Council of Norway", use: "grants", countryOnly: true, licence: "Norwegian Licence for Open Government Data 2.0", terms: "https://data.norge.no/en/datasets/d23bbbfa-fdad-4dab-b31b-4daadbfa3299" },
+    fwf: { name: "Austrian Science Fund (FWF)", use: "grants", countryOnly: true, licence: "CC0 1.0", terms: "https://www.fwf.ac.at/en/discover/open-api" },
     gates: { name: "Gates Foundation", use: "grants", licence: "Not collected: terms bar redistribution", terms: "https://www.gatesfoundation.org/terms-of-use" },
     "360giving": { name: "Other 360Giving publishers", use: "grants", licence: "Declared per dataset", terms: "https://registry.threesixtygiving.org/" },
   };

@@ -21,7 +21,7 @@ from pathlib import Path
 import pipeline_common as pc
 from normalize_and_join import country_index, to_iso2
 
-GRANT_SOURCES = [*pc.GRANT_SOURCES, "dst_india"]
+GRANT_SOURCES = [*pc.GRANT_SOURCES, *pc.COUNTRY_SOURCES]
 # World Health Organization (WHO) terms do not clearly allow republishing these values,
 # so public tables carry this link and leave the burden and rate columns empty.
 BURDEN_PAGE = ("https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/"

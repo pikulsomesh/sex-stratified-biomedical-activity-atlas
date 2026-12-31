@@ -9,7 +9,7 @@
   const STATUS = {
     records_found: { label: "records found", meaning: "A government grant record mentions the condition.", cls: "g-found" },
     no_match_in_collected_source: { label: "no match in collected source", meaning: "The source was read; no record mentions the condition.", cls: "g-nomatch" },
-    published_not_collected: { label: "published, not collected", meaning: "Records or a portal exist; this pipeline does not read them.", cls: "g-published" },
+    published_not_collected: { label: "published, not collected", meaning: "A list or portal is published, but no open list was read by this pipeline.", cls: "g-published" },
     no_open_record_found: { label: "no open record found", meaning: "One search found no project-level public list.", cls: "g-noopen" },
     not_searched: { label: "not searched", meaning: "Nobody has looked.", cls: "g-unsearched" },
     collection_failed: { label: "collection failed", meaning: "A pipeline problem this month.", cls: "g-missed" },
@@ -138,8 +138,9 @@
       if (r && r.gov_record_status === "records_found") {
         readout.append(el("p", { text: `${show(num(r.gov_grant_count))} grants, record years ${r.gov_record_years || "not stated"}. Annual awards, all record years added: USD ${show(num(r.gov_annual_award_usd))}. Multi-year commitments USD ${show(num(r.gov_total_commitment_usd))}.` }));
       }
-      const note = data.registry[code] && data.registry[code].note;
-      if (note) readout.append(el("p", { class: "muted small", text: note }));
+      const entry = data.registry[code] || {};
+      if (entry.note) readout.append(el("p", { class: "muted small", text: entry.note }));
+      if (status.cls === "g-published" && /^https:/.test(entry.url || "")) readout.append(el("p", { class: "small" }, A.link(entry.url, "The published source")));
       const iso3 = r && r.iso3;
       const list = data.funders.filter((f) => f.iso3 === iso3 && f.condition_id === conditionId).sort((a, b) => b.grant_count - a.grant_count);
       if (list.length) {

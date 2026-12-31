@@ -54,19 +54,23 @@
       "url": "https://dadosabertos.cnpq.br/dataset"
     },
     "CA": {
-      "status": "published_not_collected",
+      "status": "collected",
       "funders": [
         "Canadian Institutes of Health Research"
       ],
-      "note": "Grants and awards dataset on the Open Government Portal. Page not opened.",
-      "url": "https://search.open.canada.ca/opendata/?owner_org=cihr-irsc"
+      "note": "Canadian Institutes of Health Research yearly files, Open Government Licence - Canada. Other federal and provincial funders are not collected.",
+      "url": "https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3",
+      "collected_sources": [
+        "cihr"
+      ]
     },
     "AU": {
       "status": "published_not_collected",
       "funders": [
-        "National Health and Medical Research Council"
+        "National Health and Medical Research Council",
+        "Australian Research Council"
       ],
-      "note": "Outcomes of funding rounds. Page not opened.",
+      "note": "NHMRC funding-outcome spreadsheets carry no open licence mark, and NHMRC limits unmarked material to non-commercial, unaltered use. ARC states no licence for its grants API. Linked only.",
       "url": "https://www.nhmrc.gov.au/funding/data-research/outcomes"
     },
     "RU": {
@@ -98,16 +102,19 @@
       "funders": [
         "Japan Society for the Promotion of Science (KAKEN)"
       ],
-      "note": "KAKEN grant database.",
-      "url": ""
+      "note": "KAKEN grant database. Terms are compatible with CC BY 4.0; its API needs a free application ID that the project does not have.",
+      "url": "https://kaken.nii.ac.jp/en/"
     },
     "NO": {
-      "status": "published_not_collected",
+      "status": "collected",
       "funders": [
         "Research Council of Norway"
       ],
-      "note": "Project bank.",
-      "url": ""
+      "note": "Research Council of Norway's open file, NLOD 2.0, matched on the project title. The publisher marks the file as no longer maintained.",
+      "url": "https://data.norge.no/en/datasets/d23bbbfa-fdad-4dab-b31b-4daadbfa3299",
+      "collected_sources": [
+        "rcn"
+      ]
     },
     "ZA": {
       "status": "no_open_record_found",
@@ -192,8 +199,8 @@
       "funders": [
         "Agence Nationale de la Recherche"
       ],
-      "note": "Funded-project datasets on data.gouv.fr. Pages not opened.",
-      "url": "https://anr.fr/en/funded-projects-and-impact/datasets-on-funded-projects/"
+      "note": "Funded-project files on data.gouv.fr. The current file lists the Open Database License (share-alike), so it is linked rather than copied. Files not read yet.",
+      "url": "https://www.data.gouv.fr/datasets/60ca2086030c7b7e52e2c02e"
     },
     "DE": {
       "status": "published_not_collected",
@@ -312,6 +319,33 @@
       "status": "no_open_record_found",
       "funders": [],
       "note": "No government project-level list found."
+    },
+    "AT": {
+      "status": "collected",
+      "funders": [
+        "Austrian Science Fund (FWF)"
+      ],
+      "note": "FWF Open API, CC0. Universities' own funds and other agencies are not collected.",
+      "url": "https://www.fwf.ac.at/en/discover/open-api",
+      "collected_sources": [
+        "fwf"
+      ]
+    },
+    "CH": {
+      "status": "published_not_collected",
+      "funders": [
+        "Swiss National Science Foundation"
+      ],
+      "note": "SNSF Data Portal grant file, listed as open use. The site's robots.txt asks automated tools to stay out, so it is linked, not collected.",
+      "url": "https://data.snf.ch/datasets"
+    },
+    "SE": {
+      "status": "published_not_collected",
+      "funders": [
+        "Swedish Research Council and other funders in Swecris"
+      ],
+      "note": "Swecris API. Ongoing use needs a registered key; no formal licence is stated on the API page.",
+      "url": "https://www.vr.se/english/swecris/swecris-api.html"
     }
   }
 }

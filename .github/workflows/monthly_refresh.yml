@@ -41,11 +41,11 @@ jobs:
     # A slow or failed optional source does not block publishing; the snapshot records it
     # as not collected.
     timeout-minutes: ${{ matrix.source == 'nih' && 350 || 90 }}
-    continue-on-error: ${{ contains(fromJSON('["cordis","charity","360giving","ukri","dst_india"]'), matrix.source) }}
+    continue-on-error: ${{ contains(fromJSON('["cordis","charity","360giving","ukri","dst_india","fwf","cihr","rcn"]'), matrix.source) }}
     strategy:
       fail-fast: false
       matrix:
-        source: [openalex, fda, ema, nih, cordis, charity, 360giving, ukri, dst_india]
+        source: [openalex, fda, ema, nih, cordis, charity, 360giving, ukri, dst_india, fwf, cihr, rcn]
     env:
       MONTH: ${{ needs.month.outputs.month }}
       SOURCE: ${{ matrix.source }}
@@ -88,10 +88,12 @@ jobs:
             nih|cordis|360giving|ukri) python scripts/fetch_grants.py "${common[@]}" --sources "$SOURCE" || status=$? ;;
             charity) python scripts/fetch_grants.py "${common[@]}" --sources wellcome || status=$? ;;
             dst_india) python scripts/fetch_india.py "${common[@]}" || status=$? ;;
+            fwf) python scripts/fetch_fwf.py "${common[@]}" || status=$? ;;
+            cihr|rcn) python scripts/fetch_national.py "${common[@]}" --source "$SOURCE" || status=$? ;;
           esac
           if [ "$SOURCE" = openalex ] && [ "$status" = 3 ]; then
             echo "::warning::openalex skipped: required key is not set"
-          elif { [ "$SOURCE" = charity ] || [ "$SOURCE" = dst_india ]; } && [ "$status" = 2 ]; then
+          elif { [ "$SOURCE" = charity ] || [ "$SOURCE" = dst_india ] || [ "$SOURCE" = fwf ] || [ "$SOURCE" = cihr ] || [ "$SOURCE" = rcn ]; } && [ "$status" = 2 ]; then
             # A failed funder source writes a manifest saying so and no table.
             echo "::warning::one or more grant sources were not collected"
           elif [ "$status" != 0 ]; then
