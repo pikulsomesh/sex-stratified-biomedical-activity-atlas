@@ -2,7 +2,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "data/snapshots/**", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "data/snapshots/**", "config/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,12 @@ jobs:
       - name: Assemble the site with the latest data slices
         run: |
           cp -r docs _site
+          cp config/conditions_top100.json _site/conditions.json
+          if [ -f config/government_funders.json ]; then cp config/government_funders.json _site/; fi
           if [ -d data/snapshots/latest ]; then cp -r data/snapshots/latest _site/data; fi
+          # Country tables are not part of latest/; take them from the newest month.
+          month=$(ls data/snapshots | grep -E '^[0-9]{4}-[0-9]{2}$' | sort | tail -1 || true)
+          if [ -n "$month" ] && [ -d _site/data ]; then cp data/snapshots/"$month"/country_condition*.csv _site/data/ 2>/dev/null || true; fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

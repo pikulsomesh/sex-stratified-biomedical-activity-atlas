@@ -124,7 +124,8 @@ def grants(folder: Path, index: dict, terms: dict, unmapped: set) -> list[dict]:
                 "annual_awarded_usd": row.get("annual_award_usd", ""),
                 "commitment_usd": row.get("total_commitment_usd", ""),
                 "record_sex_bucket": "unassigned_or_missing" if aggregate
-                else title_bucket(row.get("title", ""), terms),
+                else SEX_WORD_BUCKET.get(row.get("record_sex_terms", ""))
+                or title_bucket(row.get("title", ""), terms),
                 "source_url": row.get("source_url", ""),
             })
     return out

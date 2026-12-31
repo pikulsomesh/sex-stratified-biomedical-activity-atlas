@@ -71,6 +71,8 @@ python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_grants.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/normalize_and_join.py --month 2026-11
 python scripts/build_metrics.py --month 2026-11
+python scripts/fetch_burden.py --month 2026-11 --out data/raw/2026-11/rows
+python scripts/build_country_table.py --month 2026-11
 python scripts/render_paper.py --month 2026-11
 ```
 

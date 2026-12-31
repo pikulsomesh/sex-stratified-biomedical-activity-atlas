@@ -29,7 +29,8 @@ from pathlib import Path
 from atlas_common import (BudgetExhausted, Client, FetchError, add_snapshot_args,
                           build_url, condition_terms, finish_args, load_conditions,
                           month_window, sha256_bytes, term_regex, utcnow,
-                          write_outputs)
+                          write_outputs,
+                          record_sex_terms)
 
 SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
 
@@ -40,7 +41,7 @@ COLUMNS = [
     "fiscal_year", "amount_basis", "amount_reported", "reported_currency",
     "fx_rate_to_usd", "fx_snapshot_date", "annual_award_usd",
     "total_commitment_usd", "outlay_usd", "grant_count", "n_conditions_matched",
-    "is_subproject", "matched_term", "license", "source_url",
+    "is_subproject", "matched_term", "license", "source_url", "record_sex_terms",
 ]
 
 ANNUAL = "annual_fiscal_year_award"
@@ -282,6 +283,8 @@ def record(source_record_id, *, fx: Fx, basis: str, amount, currency: str, outla
 class Matchers:
     def __init__(self, conditions: list[dict]):
         self.items = []
+        # Name and synonyms only, for sources that need one request per term.
+        self.base = {c["id"]: condition_terms(c, expand=False) for c in conditions}
         for condition in conditions:
             terms = condition_terms(condition)
             if terms:
@@ -370,6 +373,8 @@ def collect_nih(client, config, matchers, fx, args, gaps):
                 appl_id = project.get("appl_id")
                 row = record(
                     appl_id, fx=fx, basis=ANNUAL, currency="USD",
+                    record_sex_terms=record_sex_terms(project.get("project_title"),
+                                                      project.get("abstract_text")),
                     # A subproject's money is already inside its parent award.
                     amount=None if sub else project.get("award_amount"),
                     grant_id=project.get("core_project_num") or project.get("project_num") or "",
@@ -397,8 +402,8 @@ def collect_ukri(client, config, matchers, fx, args, gaps):
     """Gateway to Research API version 3: search awards, then read each abstract."""
     base = config["gtr_url"]
     awards, hits = {}, collections.defaultdict(set)
-    for condition_id, terms, _ in matchers.items:
-        for term in terms:
+    for condition_id, _, _ in matchers.items:
+        for term in matchers.base[condition_id]:
             number, pages = 1, 1
             while number <= pages:
                 reply, _record = client.get_json(build_url(
@@ -433,6 +438,8 @@ def collect_ukri(client, config, matchers, fx, args, gaps):
             award_id, fx=fx, basis=TOTAL, amount=commitment, currency="GBP",
             grant_id=item.get("grantRefNumber") or award_id,
             title=item.get("projectTitle") or "",
+            record_sex_terms=record_sex_terms(item.get("projectTitle"),
+                                              extra.get("abstractText")),
             funder_name="UKRI: " + (item.get("fundingOrgName") or "unknown"),
             funder_type="government", funder_country="GB",
             recipient_name=item.get("leadOrgName") or "", recipient_country="",
@@ -446,6 +453,7 @@ def collect_ukri(client, config, matchers, fx, args, gaps):
         gaps.append(f"UKRI: {unfunded} matched awards publish no grant value")
     gaps.append("UKRI: recipient_country is not published; award_date is the start date; "
                 "spend to date is not published")
+    gaps.append("UKRI: searched on condition names and synonyms only, not added cancer wordings")
     return out
 
 
@@ -485,6 +493,7 @@ def collect_cordis(client, config, matchers, fx, args, gaps):
                     project["id"], fx=fx, basis=TOTAL, currency="EUR",
                     amount=project["ecMaxContribution"], grant_id=project["id"],
                     title=project["title"], funder_name=f"European Commission: {programme}",
+                    record_sex_terms=record_sex_terms(project["title"], project["objective"]),
                     funder_type="government", funder_country="EU",
                     recipient_name=name, recipient_country=iso2.get(country, country),
                     award_date=iso_date(project.get("ecSignatureDate")),
@@ -559,6 +568,7 @@ def parse_360(data: bytes, matchers, fx, *, funder, funder_type, license_url, ur
         row = record(
             key, fx=fx, basis=TOTAL, currency=str(pick(grant, "Currency") or "GBP"),
             amount=pick(grant, "Amount Awarded", "Amount"), grant_id=identifier, title=title,
+            record_sex_terms=record_sex_terms(title, str(pick(grant, "Description"))),
             funder_name=str(pick(grant, "Funding Org:Name") or funder),
             funder_type=funder_type, funder_country="GB",
             recipient_name=str(pick(grant, "Recipient Org:Name")),
@@ -641,6 +651,7 @@ def collect_gates(client, config, matchers, fx, args, gaps):
         row = record(
             identifier, fx=fx, basis=TOTAL, currency="USD",
             amount=pick(grant, "AMOUNT COMMITTED"), grant_id=identifier, title=purpose,
+            record_sex_terms=record_sex_terms(purpose),
             funder_name="Gates Foundation", funder_type="philanthropic", funder_country="US",
             recipient_name=str(pick(grant, "GRANTEE")),
             recipient_country=str(pick(grant, "GRANTEE COUNTRY")),

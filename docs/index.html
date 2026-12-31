@@ -4,85 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sex-Stratified Biomedical Activity Atlas</title>
+<meta name="description" content="What public records show on research papers, drug approvals and grants, by sex terms on the record, condition and country, with missing data marked.">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <a href="./" class="brand">Sex-Stratified Biomedical Activity Atlas</a>
-  <nav><a href="#conditions">Conditions</a> <a href="#coverage-section">Coverage</a> <a href="#sources-section">Sources</a> <a href="https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas">Code and paper</a></nav>
+  <a href="#/overview" class="brand">Sex-Stratified Biomedical Activity Atlas</a>
+  <nav aria-label="Views">
+    <a href="#/overview">Overview</a>
+    <a href="#/conditions">Conditions</a>
+    <a href="#/map">World map</a>
+    <a href="#/burden">Burden<span class="long"> and funding</span></a>
+    <a href="#/records">Approvals<span class="long"> and grants</span></a>
+    <a href="#/coverage">Coverage</a>
+    <a href="#/data">Data<span class="long"> and methods</span></a>
+  </nav>
 </header>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="pat-female" patternUnits="userSpaceOnUse" width="8" height="8"><rect class="p-female" width="8" height="8"/></pattern>
+    <pattern id="pat-male" patternUnits="userSpaceOnUse" width="6" height="6"><rect class="p-male" width="6" height="6"/><rect class="p-mark" y="2" width="6" height="1.4"/></pattern>
+    <pattern id="pat-both" patternUnits="userSpaceOnUse" width="6" height="6"><rect class="p-both" width="6" height="6"/><circle class="p-mark" cx="3" cy="3" r="1.3"/></pattern>
+    <pattern id="pat-nomatch" patternUnits="userSpaceOnUse" width="6" height="4"><rect class="p-zero" width="6" height="4"/><rect class="p-blue" width="6" height="1.3"/></pattern>
+    <pattern id="pat-published" patternUnits="userSpaceOnUse" width="5" height="5"><rect class="p-zero" width="5" height="5"/><circle class="p-ink" cx="2.5" cy="2.5" r="1.2"/></pattern>
+    <pattern id="pat-noopen" patternUnits="userSpaceOnUse" width="4" height="6"><rect class="p-zero" width="4" height="6"/><rect class="p-ink" width="1.3" height="6"/></pattern>
+    <pattern id="pat-nc" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect class="p-nc-bg" width="6" height="6"/><rect class="p-nc-line" width="2" height="6"/></pattern>
+  </defs>
+</svg>
 <div class="layout">
-<button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters" hidden>Filters</button>
-<aside id="filters" class="filters" aria-label="Filters" hidden>
+<button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
+<aside id="filters" class="filters" aria-label="Filters">
   <form id="filter-form">
     <fieldset class="f-group">
       <legend class="f-head">Condition</legend>
-      <label class="f-sub">Category of condition <select id="bucket"></select></label>
-      <label class="f-sub">Group <select id="group">
-        <option value="">All conditions</option>
-        <option value="cancer">Cancers, by type</option>
-        <option value="other">Other conditions</option>
+      <label class="f-sub">Category of condition <select id="f-bucket" name="bucket"></select></label>
+      <label class="f-sub">Group <select id="f-group" name="group">
+        <option value="">All 100 conditions</option>
+        <option value="cancer">30 cancer types</option>
+        <option value="other">70 other conditions</option>
       </select></label>
-      <label class="f-sub">One condition <select id="condition"></select></label>
+      <label class="f-sub">One condition <select id="f-condition" name="condition"></select></label>
     </fieldset>
     <fieldset class="f-group">
-      <legend class="f-head">Record</legend>
-      <label class="f-sub">Sex named on the record <select id="record"></select></label>
-      <label class="f-sub">Approval jurisdiction <select id="jurisdiction">
-        <option value="">United States and European Union</option>
-        <option value="US">United States</option>
-        <option value="EU_EEA">European Union and European Economic Area</option>
-      </select></label>
-      <label class="f-sub">Funder type <select id="funder"></select></label>
-      <label class="f-sub">Author or recipient country <select id="country"></select></label>
+      <legend class="f-head">Sex terms on the record</legend>
+      <label class="f-sub">Named on the record <select id="f-record" name="record"></select></label>
     </fieldset>
     <fieldset class="f-group">
-      <legend class="f-head">Time window</legend>
-      <label class="f-sub">From year <select id="from"></select></label>
-      <label class="f-sub">To year <select id="to"></select></label>
-      <p class="muted small">Paper counts start in 2000; approval and grant years depend on the source.</p>
+      <legend class="f-head">Years</legend>
+      <div class="f-pair">
+        <label class="f-sub">From <select id="f-from" name="from"></select></label>
+        <label class="f-sub">To <select id="f-to" name="to"></select></label>
+      </div>
     </fieldset>
+    <p id="f-reason" class="muted small" hidden></p>
+    <button type="button" id="f-reset" class="link">Clear all filters</button>
+    <button type="button" id="f-done" class="f-done">Show results</button>
   </form>
 </aside>
-<main>
-  <h1>What public records show, by sex category, condition and country</h1>
-  <p class="lede">Counts of research papers, drug approvals and research grants. This site reports counts, coverage and missing data only. It makes no claims about causes, intent or fairness, and it is not medical, legal or policy advice.</p>
-  <p id="snapshot" class="muted small"></p>
-  <p id="empty" class="banner"><strong>No data snapshot has been published yet.</strong></p>
-  <div id="app" hidden>
-    <p id="notes" class="muted small"></p>
-    <div id="totals" class="tiles"></div>
-    <section>
-      <h2>Top 20 conditions</h2>
-      <label class="inline">Measure <select id="measure">
-        <option value="papers">Papers</option>
-        <option value="approvals">Approved products</option>
-        <option value="grants">Grants</option>
-      </select></label>
-      <div id="chart" class="viz"></div>
-    </section>
-    <section id="detail" class="detail" hidden></section>
-    <section id="conditions">
-      <h2>All conditions</h2>
-      <p class="muted small">Select a condition name for yearly values, countries and source links. "n/c" means not collected.</p>
-      <div class="table-wrap"><table id="table"></table></div>
-    </section>
-    <section id="coverage-section">
-      <h2>Coverage and missing data</h2>
-      <div class="table-wrap"><table id="coverage"></table></div>
-    </section>
-    <section id="sources-section">
-      <h2>Sources in this snapshot</h2>
-      <div class="table-wrap"><table id="sources"></table></div>
-    </section>
-  </div>
+<main id="main" tabindex="-1">
+  <p id="banner" class="banner" hidden></p>
+  <div id="chips" class="chips" hidden></div>
+  <div id="view"></div>
+  <noscript><p class="banner">This page needs JavaScript to draw its charts. The data files are in the project repository.</p></noscript>
 </main>
 </div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
 <footer>
   <p><a href="https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas">Source code, data files and manuscript draft</a></p>
-  <p>Code is under the MIT License; derived tables under CC BY 4.0; source records keep their own terms. Not medical, legal or policy advice. Built with the help of an AI assistant.</p>
+  <p>Code is under the MIT License; derived tables under CC BY 4.0; source records keep their own terms. Counts, coverage and missing data only: no claims about causes, intent or fairness. Not medical, legal or policy advice. Built with the help of an AI assistant.</p>
 </footer>
+<script src="world.js"></script>
+<script src="core.js"></script>
+<script src="charts.js"></script>
+<script src="map.js"></script>
+<script src="burden.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

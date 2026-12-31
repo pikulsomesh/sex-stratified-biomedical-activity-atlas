@@ -100,7 +100,7 @@ The first list holds 100 conditions: all site-specific cancers reported in the W
 
 ### 3.3 Sex categories
 
-Two levels are reported and never mixed. The **category of the condition** is assigned first by anatomy (for example prostate or ovarian cancer) and otherwise by the female share of global DALYs: at least 0.60 is female-predominant, at most 0.40 is male-predominant, and anything between is shared. A share of DALYs is not a share of cases. The **category of a record** comes from that record alone: sex words in a paper's title or abstract, in the indication text of an approval, or in a grant's title. A word showing that sex was mentioned does not show that results were analysed by sex.
+Two levels are reported and never mixed. The **category of the condition** is assigned first by anatomy (for example prostate or ovarian cancer) and otherwise by the female share of global DALYs: at least 0.60 is female-predominant, at most 0.40 is male-predominant, and anything between is shared. A share of DALYs is not a share of cases. The **category of a record** comes from that record alone: sex words in a paper's title or abstract, in the indication text of an approval, or in a grant's title and, where the source publishes one, its abstract. A word showing that sex was mentioned does not show that results were analysed by sex.
 
 ### 3.4 Linking and counting
 

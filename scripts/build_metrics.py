@@ -297,7 +297,7 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
         members = [r for r in grants if r["source"] == source]
         awards = [r for r in members if not r["record_type"].startswith("aggregate")]
         url = SOURCE_HOME[source]
-        measure("sex", source, "award rows with a sex term in the title",
+        measure("sex", source, "award rows with a sex term in the title or abstract",
                 sum(r["record_sex_bucket"] != "unassigned_or_missing" for r in awards),
                 len(awards), url)
         measure("countries", source, "grant rows with a recipient country",

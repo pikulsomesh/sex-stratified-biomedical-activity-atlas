@@ -1,0 +1,35 @@
+name: search-checks
+
+# Tests the search terms. Runs the day after monthly-refresh so that the two
+# OpenAlex pulls do not share one day's free budget. Results are artifacts only.
+on:
+  schedule:
+    - cron: "0 6 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: PubMed MeSH comparison
+        env:
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: python scripts/fetch_pubmed.py --out checks
+      - name: OpenAlex term sensitivity
+        if: success() || failure()
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python scripts/fetch_openalex.py --mode sensitivity --out checks || [ $? -eq 3 ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-checks
+          path: checks/

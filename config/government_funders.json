@@ -1,0 +1,188 @@
+{
+  "checked_on": "2026-12-30",
+  "method": "Web search. A status describes what this project found, not what exists.",
+  "statuses": {
+    "collected": "government grant records are read by this pipeline",
+    "published_not_collected": "records or a search portal were found; the pipeline does not read them",
+    "no_open_record_found": "one search found no project-level public list",
+    "not_searched": "default for every country not listed"
+  },
+  "countries": {
+    "US": {
+      "status": "collected",
+      "funders": [
+        "National Institutes of Health"
+      ],
+      "note": "Other US agencies only as far as NIH RePORTER includes them.",
+      "url": "https://api.reporter.nih.gov/",
+      "collected_sources": [
+        "nih"
+      ]
+    },
+    "GB": {
+      "status": "collected",
+      "funders": [
+        "UK Research and Innovation"
+      ],
+      "note": "National Institute for Health and Care Research is not collected.",
+      "url": "https://gtr.ukri.org/",
+      "collected_sources": [
+        "ukri"
+      ]
+    },
+    "IN": {
+      "status": "published_not_collected",
+      "funders": [
+        "Department of Science and Technology",
+        "Department of Biotechnology",
+        "Indian Council of Medical Research",
+        "other central agencies"
+      ],
+      "note": "Directory of Extramural R&D Projects (PDF), latest year found 2022-23. The pipeline does not read it. Terms of reuse not read.",
+      "url": "https://www.dst.gov.in/static/uploads/2026/12/26f0aad877908cee201df0bac9eb88a0.pdf"
+    },
+    "BR": {
+      "status": "published_not_collected",
+      "funders": [
+        "CNPq",
+        "FAPESP"
+      ],
+      "note": "CNPq open data lists paid scholarships and grants as CSV; FAPESP has an open catalogue entry. Pages not opened.",
+      "url": "https://dadosabertos.cnpq.br/dataset"
+    },
+    "CA": {
+      "status": "published_not_collected",
+      "funders": [
+        "Canadian Institutes of Health Research"
+      ],
+      "note": "Grants and awards dataset on the Open Government Portal. Page not opened.",
+      "url": "https://search.open.canada.ca/opendata/?owner_org=cihr-irsc"
+    },
+    "AU": {
+      "status": "published_not_collected",
+      "funders": [
+        "National Health and Medical Research Council"
+      ],
+      "note": "Outcomes of funding rounds. Page not opened.",
+      "url": "https://www.nhmrc.gov.au/funding/data-research/outcomes"
+    },
+    "RU": {
+      "status": "published_not_collected",
+      "funders": [
+        "Russian Science Foundation"
+      ],
+      "note": "Project search. Bulk download not confirmed.",
+      "url": "https://rscf.ru/en/project/"
+    },
+    "CN": {
+      "status": "published_not_collected",
+      "funders": [
+        "National Natural Science Foundation of China"
+      ],
+      "note": "A public project search portal is reported; address and bulk download not confirmed.",
+      "url": ""
+    },
+    "PK": {
+      "status": "published_not_collected",
+      "funders": [
+        "Higher Education Commission"
+      ],
+      "note": "Research grant statistics page.",
+      "url": "https://www.hec.gov.pk/english/services/RnD/Pages/Research-Grant-Statistics.aspx"
+    },
+    "JP": {
+      "status": "published_not_collected",
+      "funders": [
+        "Japan Society for the Promotion of Science (KAKEN)"
+      ],
+      "note": "KAKEN grant database.",
+      "url": ""
+    },
+    "NO": {
+      "status": "published_not_collected",
+      "funders": [
+        "Research Council of Norway"
+      ],
+      "note": "Project bank.",
+      "url": ""
+    },
+    "ZA": {
+      "status": "no_open_record_found",
+      "funders": [
+        "South African Medical Research Council"
+      ],
+      "note": "Annual reports found; no project-level list found.",
+      "url": ""
+    },
+    "NG": {
+      "status": "no_open_record_found",
+      "funders": [
+        "TETFund"
+      ],
+      "note": "Approval announcements found; no project-level list found.",
+      "url": ""
+    },
+    "ID": {
+      "status": "no_open_record_found",
+      "funders": [
+        "BRIN"
+      ],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "BD": {
+      "status": "no_open_record_found",
+      "funders": [
+        "Bangladesh Medical Research Council"
+      ],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "KE": {
+      "status": "no_open_record_found",
+      "funders": [
+        "National Research Fund"
+      ],
+      "note": "Internal grants page only.",
+      "url": ""
+    },
+    "ET": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "TZ": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "UG": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "MZ": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "CD": {
+      "status": "no_open_record_found",
+      "funders": [],
+      "note": "No project-level list found.",
+      "url": ""
+    },
+    "MX": {
+      "status": "no_open_record_found",
+      "funders": [
+        "SECIHTI"
+      ],
+      "note": "No project-level list found.",
+      "url": ""
+    }
+  }
+}

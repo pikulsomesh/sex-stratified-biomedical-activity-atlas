@@ -4,6 +4,8 @@
 full         yearly series, open-access split, affiliation countries, topics and
              sex-term sensitivity counts over --from-year..--to-year
 incremental  counts for works published in one month (plus optional look-back)
+sensitivity  extra counts that test the search terms (run on a different day from
+             "full": both together exceed the free daily budget)
 """
 from __future__ import annotations
 
@@ -25,7 +27,11 @@ SEX_QUERIES = {
     "male_terms": "(men OR man OR male OR males OR boys)",
     "sex_analysis_terms": ('("sex difference" OR "sex differences" OR "gender difference" OR '
                            '"gender differences" OR "sex-specific" OR "sex-stratified" OR '
-                           '"sex-disaggregated")'),
+                           '"sex-disaggregated" OR "sex factors" OR "sex characteristics" OR '
+                           '"sex distribution" OR "sex ratio")'),
+    "any_sex_word": ("(sex OR sexes OR gender OR genders OR female OR females OR male OR "
+                     "males OR woman OR women OR man OR men OR girls OR boys)"),
+    "sexes_together": '("women men"~8 OR "female male"~8 OR "females males"~8)',
 }
 VARIANTS = {
     "condition_only": [],
@@ -34,13 +40,24 @@ VARIANTS = {
     "female_and_male_terms": ["female_terms", "male_terms"],
     "sex_analysis_terms": ["sex_analysis_terms"],
 }
+# name_only drops synonyms and added wordings, to show what they contribute.
+SENSITIVITY_VARIANTS = {
+    "name_only": [],
+    "condition_only": [],
+    "any_sex_word": ["any_sex_word"],
+    "sexes_together": ["sexes_together"],
+}
 COLUMNS = ["condition_id", "snapshot_id", "source", "query_variant", "metric", "key",
            "key_label", "count", "window_start", "window_end", "source_url"]
 
 
 def build_query(condition: dict, variant: str) -> tuple[str, list[str]]:
-    terms = common.condition_terms(condition)
-    extra = "".join(f" AND {SEX_QUERIES[name]}" for name in VARIANTS[variant])
+    if variant == "name_only":
+        terms = common.condition_terms({"name": condition["name"]}, expand=False)
+    else:
+        terms = common.condition_terms(condition)
+    names = {**VARIANTS, **SENSITIVITY_VARIANTS}[variant]
+    extra = "".join(f" AND {SEX_QUERIES[name]}" for name in names)
     budget = MAX_QUERY_CHARS - len(extra) - 2
     used = []
     for term in terms:
@@ -123,6 +140,17 @@ class Collector:
                 rows.extend(self.grouped(cid, variant, search, filters, metric, group_by, window)[1])
         return rows
 
+    def sensitivity(self, condition: dict, from_year: int, to_year: int) -> list[dict]:
+        cid, rows = condition["id"], []
+        window = (f"{from_year}-01-01", f"{to_year}-12-31")
+        for variant in SENSITIVITY_VARIANTS:
+            search, _ = build_query(condition, variant)
+            data, record = self.client.get_json(
+                query_url(search, f"publication_year:{from_year}-{to_year}", None))
+            rows.append(self.row(cid, variant, "total", "all", "", data["meta"]["count"],
+                                 window, record["url"]))
+        return rows
+
     def incremental(self, condition: dict, month: str, lookback: int) -> list[dict]:
         cid, rows = condition["id"], []
         for label, first, last in common.month_window(month, lookback):
@@ -149,6 +177,8 @@ def collect(conditions, client, snapshot_id, args, can_page):
         try:
             if args.mode == "full":
                 new = collector.full(condition, args.from_year, args.to_year)
+            elif args.mode == "sensitivity":
+                new = collector.sensitivity(condition, args.from_year, args.to_year)
             else:
                 new = collector.incremental(condition, args.month, args.lookback)
         except common.BudgetExhausted as err:
@@ -169,7 +199,8 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     common.add_snapshot_args(parser)
-    parser.add_argument("--mode", choices=["full", "incremental"], default="full")
+    parser.add_argument("--mode", choices=["full", "incremental", "sensitivity"],
+                        default="full")
     parser.add_argument("--from-year", type=int, default=2000)
     parser.add_argument("--to-year", type=int, help="default: year of --month")
     parser.add_argument("--lookback", type=int, default=1, help="months, ending at --month")
@@ -203,16 +234,19 @@ def main(argv=None, transport=common.urllib_transport, sleep=None) -> int:
               file=sys.stderr)
     rows, done, failed, pending, stopped, truncated = collect(
         conditions, client, args.month, args, bool(key))
-    name = SOURCE if args.mode == "full" else f"{SOURCE}_incremental"
-    window = ({"from_year": args.from_year, "to_year": args.to_year} if args.mode == "full"
-              else {"month": args.month, "lookback": args.lookback})
+    name = SOURCE if args.mode == "full" else f"{SOURCE}_{args.mode}"
+    window = ({"month": args.month, "lookback": args.lookback} if args.mode == "incremental"
+              else {"from_year": args.from_year, "to_year": args.to_year})
+    variants = SENSITIVITY_VARIANTS if args.mode == "sensitivity" else VARIANTS
     manifest = {
         "source": SOURCE, "mode": args.mode, "window": window, "license_note": LICENSE_NOTE,
         "keyed": bool(key), "complete": not pending and not failed, "stopped_reason": stopped,
         "conditions_done": len(done), "conditions_failed": failed, "conditions_pending": pending,
         "truncated_groups": truncated, "inputs": [common.file_record(args.conditions)],
-        "queries": {c["id"]: {v: build_query(c, v)[0] for v in VARIANTS} for c in conditions},
+        "queries": {c["id"]: {v: build_query(c, v)[0] for v in variants} for c in conditions},
         "count_notes": ["Counts are works whose title or abstract matches the query (stemmed).",
+                        "A sex word shows that sex was mentioned, not that it was analysed.",
+                        "One work can match several conditions: do not add across conditions.",
                         "Country and topic counts are full counts; one work can count twice.",
                         "Recent months are undercounted while indexing catches up.",
                         "Works dated only to a year carry 1 January as publication date."],

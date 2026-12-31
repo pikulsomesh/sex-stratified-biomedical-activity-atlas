@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import argparse
 import collections
-import html
 import re
 from pathlib import Path
 
 import pipeline_common as pc
+from figure_style import bar_chart, sex_split_chart, world_map
 
 BEGIN, END = "<!-- BEGIN:results -->", "<!-- END:results -->"
 BUCKET_LABEL = {
@@ -38,30 +38,6 @@ def table(headers: list[str], body: list[list]) -> str:
              "|" + "|".join(["---"] + ["---:"] * (len(headers) - 1)) + "|"]
     lines += ["| " + " | ".join(str(v) for v in row) + " |" for row in body]
     return "\n".join(lines)
-
-
-def bar_chart(title: str, pairs: list[tuple[str, float]], note: str) -> str:
-    """A single-series horizontal bar chart as a self-contained SVG."""
-    width, left, step = 760, 270, 24
-    height = 62 + step * len(pairs)
-    peak = max((v for _, v in pairs), default=0) or 1
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-             f'viewBox="0 0 {width} {height}" font-family="system-ui, sans-serif" font-size="12">',
-             f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
-             f'<text x="12" y="20" font-size="14" font-weight="600" fill="#191919">'
-             f'{html.escape(title)}</text>']
-    for index, (label, value) in enumerate(pairs):
-        y = 34 + index * step
-        length = max((width - left - 90) * value / peak, 1 if value else 0)
-        parts.append(f'<text x="{left - 8}" y="{y + 12}" text-anchor="end" fill="#666666">'
-                     f'{html.escape(label[:42])}</text>')
-        parts.append(f'<rect x="{left}" y="{y + 2}" width="{length:.1f}" height="14" rx="3" '
-                     f'fill="#257de0"/>')
-        parts.append(f'<text x="{left + length + 6:.1f}" y="{y + 13}" fill="#191919">'
-                     f'{int(value):,}</text>')
-    parts.append(f'<text x="12" y="{height - 10}" fill="#666666">{html.escape(note)}</text>')
-    parts.append("</svg>")
-    return "\n".join(parts) + "\n"
 
 
 def results(month: str, folder: Path, figures: Path) -> str:
@@ -94,20 +70,26 @@ def results(month: str, folder: Path, figures: Path) -> str:
     out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
 
     out.append("### Sex recorded on the record itself")
-    body = []
+    body, split = [], []
     for label, keys in (("Papers (sex terms in title or abstract)",
                          ("papers_female_terms", "papers_male_terms",
                           "papers_female_and_male_terms", "papers_no_sex_terms")),):
         female, male, both, none = (total(summary, k) for k in keys)
         if female != "":
             body.append([label, cell(female - both), cell(male - both), cell(both), cell(none)])
+            split.append(("Papers", [female - both, male - both, both, none]))
     for label, prefix in (("US applications (indication text)", "fda"),
                           ("EU medicines (indication text)", "ema"),
-                          ("Grants (title only)", "grants")):
+                          ("Grants (title and abstract where read)", "grants")):
         values = [total(summary, f"{prefix}_{k}") for k in ("female", "male", "both", "none")]
         if values[0] != "":
             body.append([label, *map(cell, values)])
+            split.append((label.split(" (")[0], values))
     out.append(table(["Record type", "Female only", "Male only", "Both", "No sex term"], body))
+    if split:
+        (figures / "sex_terms.svg").write_text(
+            sex_split_chart("Sex terms named on records", split, note), encoding="utf-8")
+        out.append(f"![Sex terms named on records, snapshot {month}](figures/sex_terms.svg)")
     out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
 
     out.append("### Cancers by type")
@@ -135,6 +117,10 @@ def results(month: str, folder: Path, figures: Path) -> str:
         (figures / f"{slug}.svg").write_text(
             bar_chart(title, counter.most_common(15), note), encoding="utf-8")
         out.append(f"![{title}, snapshot {month}](figures/{slug}.svg)")
+        placed = {code: n for code, n in counter.items() if len(code) == 2 and code != "EU"}
+        (figures / f"{slug}_map.svg").write_text(
+            world_map(title, placed, note), encoding="utf-8")
+        out.append(f"![{title}, world map, snapshot {month}](figures/{slug}_map.svg)")
     by_jurisdiction: collections.Counter = collections.Counter()
     for r in approvals:
         by_jurisdiction[r["jurisdiction"]] += int(pc.number(r["count"]))

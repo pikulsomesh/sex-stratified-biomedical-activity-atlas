@@ -115,3 +115,19 @@ measures wording in titles and abstracts, not whether a study analysed sex.
 | UK | MHRA [lists of granted authorisations](https://www.gov.uk/government/collections/marketing-authorisations-lists-of-granted-licences), monthly documents (some PDF) | OGL v3.0 unless stated | `medium`: official, document parsing, indications not confirmed |
 | Japan | PMDA [English review reports list](https://www.pmda.go.jp/english/review-services/reviews/approved-information/drugs/0001.html), HTML index and PDFs | Review reports are copyright of the holder or MHLW: publish facts and links only | `medium-low`: English subset of new active ingredients; Japanese originals prevail |
 | India | CDSCO [Approved New Drugs](https://cdsco.gov.in/opencms/opencms/en/Approval_new/Approved-New-Drugs/) PDF lists | Not verified (page could not be read) | `low`: unverified PDFs |
+
+## Search strategy
+
+The terms, sex-word rules and checks, with their sources, are in
+[`paper/search_strategy.md`](../paper/search_strategy.md). Two additions run apart from the
+monthly refresh (`search_checks.yml`):
+
+- `fetch_openalex.py --mode sensitivity` writes `openalex_sensitivity.csv` (`name_only`,
+  `condition_only`, `any_sex_word`, `sexes_together`; 4 requests per condition, about $0.40
+  per 100, so run it on a different day from the full pull).
+- `fetch_pubmed.py` writes `pubmed.csv`, `pubmed_checks.csv` and `mesh_terms.csv` (no key
+  needed; `NCBI_API_KEY` raises the rate from 3 to 10 requests a second).
+
+`sample_for_review.py --month YYYY-MM` draws matched approvals and grants for hand checking.
+The full OpenAlex pull is now about 8 requests per condition; `sex_analysis_terms` includes
+the phrases "sex factors", "sex characteristics", "sex distribution" and "sex ratio".

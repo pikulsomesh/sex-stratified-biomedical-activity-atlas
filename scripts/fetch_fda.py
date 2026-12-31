@@ -24,14 +24,14 @@ LICENSE_NOTE = ("openFDA content is CC0 1.0 unless otherwise noted (open.fda.gov
                 "Do not imply FDA endorsement.")
 PAGE_SIZE = 1000
 MAX_SKIP = 25000
-MAX_TERMS = 8
+MAX_TERMS = 24
 
 COLUMNS = ["condition_id", "snapshot_id", "approval_jurisdiction", "application_number",
            "application_type", "sponsor_name", "brand_names", "active_ingredients",
            "original_approval_date", "latest_efficacy_supplement_date",
            "n_efficacy_supplements", "marketing_statuses", "label_set_id",
            "label_effective_time", "matched_term", "match_flag", "indication_sex_terms",
-           "mapping_status", "source_url", "label_source_url"]
+           "mapping_status", "source_url", "label_source_url", "label_sex_in_clinical_sections"]
 EVENT_COLUMNS = [*COLUMNS, "event_type", "event_date"]
 UNMAPPED_COLUMNS = ["snapshot_id", "application_number", "application_type", "sponsor_name",
                     "brand_names", "active_ingredients", "original_approval_date",
@@ -125,6 +125,20 @@ def fetch_labels(client: common.Client, search: str):
         url = common.build_url(f"{API}/drug/label.json", {**base, "skip": skip})
 
 
+CLINICAL_SECTIONS = ("clinical_studies", "clinical_pharmacology", "pharmacokinetics",
+                     "use_in_specific_populations")
+SEX_IN_CLINICAL = re.compile(
+    r"\b(?:sex|gender)\b|\bmale and female (?:patients|subjects)\b", re.I)
+
+
+def mentions_sex(label: dict) -> str:
+    """"true"/"false" if the label has clinical sections, "" if it has none."""
+    text = " ".join(part for key in CLINICAL_SECTIONS for part in label.get(key, []))
+    if not text:
+        return ""
+    return "true" if SEX_IN_CLINICAL.search(text) or common.TOGETHER.search(text) else "false"
+
+
 def match_condition(condition: dict, labels) -> dict:
     """Aggregate label matches by application number."""
     pattern = common.term_regex(common.condition_terms(condition, MAX_TERMS))
@@ -137,12 +151,14 @@ def match_condition(condition: dict, labels) -> dict:
         for number in label.get("openfda", {}).get("application_number", []):
             entry = by_app.setdefault(number, {
                 "negated": True, "female": False, "male": False, "label_effective_time": "",
-                "label_set_id": "", "matched_term": "", "label_source_url": ""})
+                "label_set_id": "", "matched_term": "", "label_source_url": "",
+                "sex_clinical": ""})
             better = (not found["negated"], iso(label.get("effective_time")))
             if better >= (not entry["negated"], entry["label_effective_time"]):
                 entry.update(label_set_id=label.get("set_id", ""),
                              label_effective_time=better[1], label_source_url=page_url,
                              matched_term=found["matched_term"])
+            entry["sex_clinical"] = max(entry["sex_clinical"], mentions_sex(label))
             if not found["negated"]:
                 # sex words count only from labels where the use is stated positively
                 entry["female"] |= found["female"]
@@ -169,6 +185,7 @@ def condition_rows(condition, matches, apps, snapshot_id) -> tuple[list[dict], i
             "indication_sex_terms": common.sex_label(entry["female"], entry["male"]),
             "mapping_status": "needs_review" if entry["negated"] else "mapped",
             "label_source_url": entry["label_source_url"],
+            "label_sex_in_clinical_sections": entry["sex_clinical"],
         })
     return rows, orphan
 
@@ -233,6 +250,12 @@ def main(argv=None, transport=common.urllib_transport, sleep=None) -> int:
         "label_matches_without_approval_record": orphan,
         "rows_per_condition": per_condition,
     }
+    checked = {r["application_number"]: r["label_sex_in_clinical_sections"] for r in rows
+               if r["application_type"] in ("NDA", "BLA") and r["mapping_status"] == "mapped"
+               and r["label_sex_in_clinical_sections"]}
+    coverage["mapped_nda_bla_with_clinical_label_sections"] = len(checked)
+    coverage["mapped_nda_bla_mentioning_sex_in_them"] = sum(
+        v == "true" for v in checked.values())
     manifest = {
         "source": SOURCE, "license_note": LICENSE_NOTE,
         "drugsfda_export_date": export_date, "keyed": bool(key), "complete": complete,

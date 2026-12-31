@@ -184,11 +184,33 @@ def clean_term(term: str) -> str:
     return " ".join(re.sub(r'["*?~\\():]', " ", term).split())
 
 
-def condition_terms(condition: dict, max_terms: int = 12) -> list[str]:
-    """Name plus synonyms, de-duplicated. Very short abbreviations are dropped
-    because they collide with unrelated words (e.g. "MS", "ALL")."""
+def split_parenthetical(name: str) -> list[str]:
+    """"Uterine corpus (endometrial) cancer" never matches as one phrase, so search
+    "Uterine corpus cancer" and "endometrial cancer" instead."""
+    found = re.match(r"(.*?)\s*\(([^)]*)\)\s*(.*)$", name)
+    if not found:
+        return [name]
+    before, inside, after = found.groups()
+    return [f"{before} {after}".strip(), f"{inside} {after}".strip()]
+
+
+def cancer_wordings(term: str) -> list[str]:
+    """Other ways to write "<site> cancer", in the style of MeSH neoplasm headings."""
+    if not term.lower().endswith(" cancer"):
+        return []
+    site = term[:-len(" cancer")]
+    return [f"{site} carcinoma", f"{site} neoplasm", f"cancer of the {site}"]
+
+
+def condition_terms(condition: dict, max_terms: int = 24, expand: bool = True) -> list[str]:
+    """Name and synonyms first, then added cancer wordings, de-duplicated. Very short
+    abbreviations are dropped because they collide with unrelated words ("MS", "ALL")."""
+    base = [*split_parenthetical(condition["name"]), *condition.get("synonyms", [])]
+    extra = []
+    if expand and condition.get("is_cancer"):
+        extra = [w for term in base for w in cancer_wordings(clean_term(term))]
     seen, out = set(), []
-    for raw in [condition["name"], *condition.get("synonyms", [])]:
+    for raw in [*base, *extra]:
         term = clean_term(raw)
         key = term.lower()
         if not term or key in seen or (len(term) <= 4 and term.isupper()):
@@ -199,10 +221,11 @@ def condition_terms(condition: dict, max_terms: int = 12) -> list[str]:
 
 
 def term_regex(terms: list[str]) -> re.Pattern:
+    """Whole-word match that also accepts a plural "s" ("breast neoplasms")."""
     alternatives = "|".join(
         r"[\s\-]+".join(map(re.escape, re.split(r"[\s\-]+", t)))
         for t in sorted(terms, key=len, reverse=True))
-    return re.compile(rf"(?<![A-Za-z0-9])(?:{alternatives})(?![A-Za-z0-9])", re.I)
+    return re.compile(rf"(?<![A-Za-z0-9])(?:{alternatives})s?(?![A-Za-z0-9])", re.I)
 
 
 # --- indication text ----------------------------------------------------------
@@ -213,6 +236,7 @@ NEGATION = re.compile(
     r"|\bis\s+not\s+effective\b|\bdo\s+not\s+use\b", re.I)
 FEMALE = re.compile(r"\b(?:women|woman|females?|girls?)\b", re.I)
 MALE = re.compile(r"\b(?:men|man|males?|boys?)\b", re.I)
+BOTH_SEXES = re.compile(r"\bboth\s+(?:sexes|genders)\b", re.I)
 
 
 def split_sentences(text: str) -> list[str]:
@@ -229,9 +253,32 @@ def analyse_indication(text: str, pattern: re.Pattern) -> dict | None:
     return {
         "matched_term": pattern.search(scope).group(0).lower(),
         "negated": not positive,
-        "female": bool(FEMALE.search(scope)),
-        "male": bool(MALE.search(scope)),
+        "female": bool(FEMALE.search(scope) or BOTH_SEXES.search(scope)),
+        "male": bool(MALE.search(scope) or BOTH_SEXES.search(scope)),
     }
+
+
+def count_sex_words(text: str) -> tuple[int, int]:
+    return len(FEMALE.findall(text or "")), len(MALE.findall(text or ""))
+
+
+# "women/men" or "female/male" within eight words of each other.
+TOGETHER = re.compile(
+    r"\b(?:wom[ae]n|females?|girls?)\b(?:\W+\w+){0,8}?\W+(?:m[ae]n|males?|boys?)\b"
+    r"|\b(?:m[ae]n|males?|boys?)\b(?:\W+\w+){0,8}?\W+(?:wom[ae]n|females?|girls?)\b", re.I)
+
+
+def record_sex_terms(title: str, abstract: str = "", min_mentions: int = 4) -> str:
+    """Sex words in a title and abstract, adapted from the Moerman et al. (2009)
+    MEDLINE filter: any mention in the title, at least `min_mentions` in the
+    abstract, or both sexes close together."""
+    title, abstract = title or "", abstract or ""
+    in_title, in_abstract = count_sex_words(title), count_sex_words(abstract)
+    together = bool(TOGETHER.search(abstract) or TOGETHER.search(title)
+                    or BOTH_SEXES.search(f"{title} {abstract}"))
+    female = together or in_title[0] > 0 or in_abstract[0] >= min_mentions
+    male = together or in_title[1] > 0 or in_abstract[1] >= min_mentions
+    return sex_label(female, male)
 
 
 def sex_label(female: bool, male: bool) -> str:

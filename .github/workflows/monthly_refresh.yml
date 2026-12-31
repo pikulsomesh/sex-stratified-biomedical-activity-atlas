@@ -7,6 +7,9 @@ on:
       month:
         description: "Snapshot month as YYYY-MM (blank means the prior month)"
         required: false
+      openalex_run:
+        description: "Reuse the OpenAlex table of an earlier run id (saves the daily allowance)"
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -31,11 +34,11 @@ jobs:
     timeout-minutes: 350
     # UK grant data needs one request per project; a slow or failed run does not
     # block the other sources, and the snapshot records it as not collected.
-    continue-on-error: ${{ matrix.source == 'ukri' }}
+    continue-on-error: ${{ matrix.source == 'ukri' || matrix.source == 'burden' }}
     strategy:
       fail-fast: false
       matrix:
-        source: [openalex, fda, ema, grants, ukri]
+        source: [openalex, fda, ema, grants, ukri, burden]
     env:
       MONTH: ${{ needs.month.outputs.month }}
       SOURCE: ${{ matrix.source }}
@@ -54,6 +57,7 @@ jobs:
       # OpenAlex runs in full mode only: full plus incremental would exceed the
       # free daily allowance, and a full pull also picks up late indexing.
       - name: Collect
+        if: ${{ !(matrix.source == 'openalex' && inputs.openalex_run != '') }}
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
@@ -67,6 +71,7 @@ jobs:
             fda|ema) python "scripts/fetch_${SOURCE}.py" "${common[@]}" || status=$? ;;
             grants) python scripts/fetch_grants.py "${common[@]}" --sources nih,cordis,wellcome,gates,360giving || status=$? ;;
             ukri) python scripts/fetch_grants.py "${common[@]}" --sources ukri || status=$? ;;
+            burden) python scripts/fetch_burden.py "${common[@]}" || status=$? ;;
           esac
           if [ "$SOURCE" = openalex ] && [ "$status" = 3 ]; then
             echo "::warning::openalex skipped: required key is not set"
@@ -112,10 +117,23 @@ jobs:
           pattern: rows-*
           merge-multiple: true
           path: data/raw/${{ env.MONTH }}/rows
+      - name: Reuse an earlier OpenAlex table
+        if: ${{ inputs.openalex_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: rows-openalex
+          path: data/raw/${{ env.MONTH }}/rows
+          run-id: ${{ inputs.openalex_run }}
+          github-token: ${{ github.token }}
       - name: Join, measure and render
         run: |
           python scripts/normalize_and_join.py --month "$MONTH"
           python scripts/build_metrics.py --month "$MONTH"
+          if [ -f "data/raw/$MONTH/rows/burden_country.csv" ]; then
+            python scripts/build_country_table.py --month "$MONTH"
+          else
+            echo "::warning::country burden not collected; country tables skipped"
+          fi
           python scripts/render_paper.py --month "$MONTH"
       - name: Validate schemas, drift and repository checks
         run: |
