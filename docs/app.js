@@ -15,6 +15,7 @@
     map: ["sex", "group", "condition"],
     records: ["sex", "group", "condition", "record", "from", "to"],
     burden: ["condition"],
+    claims: [],
     coverage: [],
     data: [],
   };
@@ -25,6 +26,7 @@
     map: "Country counts are not split by sex words or year.",
     burden: "Grant records by country are shown for one condition, all years.",
     coverage: "Coverage describes the whole snapshot.",
+    claims: "These comparisons cover the whole snapshot, with fixed time windows.",
     data: "Filters do not apply to this page.",
   };
   const state = { view: "overview", id: "", f: {}, layer: "paper_affiliation", sort: "name", dir: 1, search: "", shown: "papers" };
@@ -322,6 +324,59 @@
     ];
   }
 
+  /* ---------- three statements: fixed comparisons of one snapshot ---------- */
+  function claimsView() {
+    const title = head("Three common statements", "Do conditions that affect women get less funding, less research and fewer drugs? What the records show, under several meanings of the question. Nothing here says why any number is what it is.");
+    const d = A.data.claims;
+    if (!d) return [...title, el("p", { text: "These comparisons are not available for this build." })];
+    const defs = ["A", "B", "C", "D"];
+    const text = (id) => `${id}. ${d.verdicts.find((v) => v.definition === id).definition_text}`;
+    const names = { funding: "Less funding", research: "Less research", drugs: "Fewer drugs" };
+    const headers = ["Statement", ...defs.map(text)];
+    const rows = Object.keys(names).map((c) => [names[c], ...defs.map((id) => d.verdicts.find((v) => v.claim === c && v.definition === id).verdict)]);
+    const measures = [...new Set(d.multiples.map((m) => m.measure))];
+    const cell = (m, id) => d.multiples.find((x) => x.measure === m && x.definition === id);
+    const mHeaders = ["Measure", ...defs.map(text)];
+    const mRows = measures.map((m) => [cell(m, "A").label, ...defs.map((id) => { const x = cell(m, id); return `${x.median.toFixed(2)} / ${x.pooled.toFixed(2)} / ${x.size_adjusted.toFixed(2)}`; })]);
+    const cRows = measures.map((m) => [cell(m, "A").label, ...defs.map((id) => { const x = cell(m, id); return `${x.choices_lower} / ${x.choices_equal} / ${x.choices_higher}`; })]);
+    const paper = `${A.REPO}/blob/main/paper/manuscript.md`;
+    const sources = [];
+    return [
+      ...title,
+      C.panel({
+        title: "Answers depend on which conditions count", file: "claims-answers", sources,
+        note: `Snapshot ${d.snapshot}. "Supported" means at least 80% of analysis choices show less on the female side, "mostly" at least 65%. This is agreement between choices, not a statistical test.`,
+        body: el("div", { class: "table-wrap" }, C.table(headers, rows, "stackable words")),
+        table: { headers, rows },
+      }),
+      C.panel({
+        title: "Female value as a multiple of male value, per burden", file: "claims-multiples", sources,
+        note: "Each cell is median / pooled / size-adjusted. Below 1 means less on the female side. Burden is disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) from the World Health Organization.",
+        body: el("div", { class: "table-wrap" }, C.table(mHeaders, mRows, "stackable words")),
+        table: { headers: mHeaders, rows: mRows },
+      }),
+      C.panel({
+        title: "How many analysis choices agree", file: "claims-choices", sources,
+        note: "Each cell is female side lower / within 10% / higher.",
+        body: el("div", { class: "table-wrap" }, C.table(mHeaders, cRows, "stackable words")),
+        table: { headers: mHeaders, rows: cRows },
+      }),
+      C.panel({
+        title: "Limits", sources,
+        body: el("ul", null, [
+          "Records are matched to conditions by words, which misses some and includes passing mentions.",
+          "A whole grant is credited to every condition it mentions.",
+          "Burden is DALYs only; deaths are not analysed.",
+          "Endometriosis, fibroids and polycystic ovary syndrome have no burden figure of their own, so no per-burden comparison includes them.",
+          "Menopause, contraception and infertility are not in the condition list.",
+          "Definition A compares very few conditions.",
+          "These comparisons are not recomputed by the monthly update; they stay as computed for the snapshot named above.",
+        ].map((t) => el("li", { text: t }))),
+      }),
+      el("p", { class: "small" }, A.link(paper, "Definitions, methods and the full text are in the paper")),
+    ];
+  }
+
   /* ---------- yearly helpers ---------- */
   function yearly(table, ids, keep, field) {
     const by = new Map();
@@ -562,7 +617,7 @@
   }
 
   const burden = (f) => A.burdenView(f, (id) => { state.f.condition = id; go(); });
-  const VIEWS = { overview, mapping: mappingView, burden, conditions: conditionsView, condition: conditionView, map: mapView, records: recordsView, coverage: coverageView, data: dataView };
+  const VIEWS = { overview, claims: claimsView, mapping: mappingView, burden, conditions: conditionsView, condition: conditionView, map: mapView, records: recordsView, coverage: coverageView, data: dataView };
 
   /* ---------- filters ---------- */
   function setupFilters() {

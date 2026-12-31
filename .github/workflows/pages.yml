@@ -30,6 +30,7 @@ jobs:
           if [ -f config/sex_mapping_audit.csv ]; then cp config/sex_mapping_audit.csv _site/; fi
           if [ -f config/government_funders.json ]; then cp config/government_funders.json _site/; fi
           if [ -d data/snapshots/latest ]; then cp -r data/snapshots/latest _site/data; fi
+          if [ -f config/claims.json ]; then mkdir -p _site/data && cp config/claims.json _site/data/; fi
           # Country tables are not part of latest/; take them from the newest month.
           month=$(ls data/snapshots | grep -E '^[0-9]{4}-[0-9]{2}$' | sort | tail -1 || true)
           if [ -n "$month" ] && [ -d _site/data ]; then cp data/snapshots/"$month"/country_condition*.csv _site/data/ 2>/dev/null || true; fi

@@ -117,6 +117,8 @@
     /* Optional: case shares and near-cut-off marks for the mapping table. */
     const audit = await fetch("sex_mapping_audit.csv").then((r) => (r.ok ? r.text() : "")).catch(() => "");
     A.data.audit = new Map(parseCSV(audit).map((r) => [r.condition_id, r]));
+    /* Group-level comparisons of three common statements, computed for one snapshot. */
+    A.data.claims = await getJSON("data/claims.json").catch(() => null);
     const summary = await getJSON("data/condition_summary.json");
     if (!summary) { A.data.state = "none"; return; }
     const rest = await Promise.all(A.TABLES.slice(1).map((t) => getJSON(`data/${t}.json`)));
