@@ -21,29 +21,24 @@ jobs:
               except urllib.error.HTTPError as e:
                   return e.code, dict(e.headers), e.read().decode("utf-8", "replace")
           base = "https://gtr.ukri.org"
-          for path in ("/api/v3/awards?query=endometriosis", "/swagger/v3/swagger.json", "/api/v3/awards?query=%22testicular+cancer%22&page=2"):
-              status, headers, body = get(base + path)
-              print("=====", path, status, headers.get("Content-Type"), len(body))
-              for k, v in headers.items():
-                  if k.lower().startswith(("x-", "link", "retry", "ratelimit")):
-                      print(k, v)
+          status, _, body = get(base + "/api/v3/awards?query=%22testicular+cancer%22")
+          data = json.loads(body)
+          for key in ("paging", "totals", "common"):
+              print(key, json.dumps(data[key])[:900])
+          print("facets", [list(f)[:4] for f in data["facets"]][:3] if isinstance(data["facets"], list) else list(data["facets"]))
+          print("count", len(data["awardList"]), json.dumps(data["awardList"][0], indent=1)[:2500])
+          _, _, body = get(data["awardList"][0]["awardListItem"]["href"])
+          def shape(v, depth=0):
+              if isinstance(v, dict):
+                  return {k: (shape(x, depth + 1) if depth < 4 else "...") for k, x in v.items()}
+              if isinstance(v, list):
+                  return [shape(v[0], depth + 1)] + (["(%d)" % len(v)]) if v else []
+              return str(v)[:70]
+          print("DETAIL", json.dumps(shape(json.loads(body)), indent=1)[:7000])
+          for extra in ("&size=100", "&pageSize=100", "&s=100", "&page=2&size=50"):
+              st, _, b = get(base + "/api/v3/awards?query=endometriosis" + extra)
               try:
-                  data = json.loads(body)
-              except ValueError:
-                  print(body[:600]); continue
-              if "paths" in data:
-                  for p, ops in data["paths"].items():
-                      print(p, [(q.get("name"), q.get("in")) for q in ops.get("get", {}).get("parameters", [])])
-                  for name, schema in data.get("components", {}).get("schemas", {}).items():
-                      if any(w in name.lower() for w in ("award", "page", "result", "fund", "money", "organisation")):
-                          print("schema", name, list(schema.get("properties", {})))
-                  continue
-              if isinstance(data, dict):
-                  print("keys", list(data))
-                  print({k: v for k, v in data.items() if not isinstance(v, (list, dict))})
-                  lists = [v for v in data.values() if isinstance(v, list)]
-                  if lists and lists[0]:
-                      print(json.dumps(lists[0][0], indent=1)[:5000])
-              else:
-                  print(json.dumps(data[:1], indent=1)[:4000])
+                  d = json.loads(b); print(extra, st, len(d["awardList"]), d["paging"])
+              except Exception:
+                  print(extra, st, b[:200])
           PY
