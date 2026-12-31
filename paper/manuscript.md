@@ -84,14 +84,14 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 | Source | Status | Records collected | Retrieved (Coordinated Universal Time, UTC) | Link |
 |---|---:|---:|---:|---:|
 | OpenAlex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
-| openFDA | collected | 11,704 | 2026-12-31T04:31:01Z | <https://api.fda.gov/drug/label.json> |
-| EMA | collected | 1,956 | 2026-12-31T04:24:46Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
-| NIH RePORTER | collected | 240,035 | 2026-12-31T04:41:23Z | <https://api.reporter.nih.gov/v2/projects/search> |
-| UK Research and Innovation | collected | 28,084 | 2026-12-31T04:38:45Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
-| CORDIS (EU) | collected | 7,163 | 2026-12-31T04:31:02Z | <https://cordis.europa.eu/data/> |
-| Wellcome | collected | 7,421 | 2026-12-31T04:25:54Z | <https://registry.threesixtygiving.org/data.json> |
+| openFDA | collected | 11,704 | 2026-12-31T05:16:12Z | <https://api.fda.gov/drug/label.json> |
+| EMA | collected | 1,956 | 2026-12-31T05:14:22Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
+| NIH RePORTER | collected | 240,035 | 2026-12-31T05:17:02Z | <https://api.reporter.nih.gov/v2/projects/search> |
+| UK Research and Innovation | collected | 28,084 | 2026-12-31T05:28:49Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
+| CORDIS (EU) | collected | 7,163 | 2026-12-31T05:17:55Z | <https://cordis.europa.eu/data/> |
+| Wellcome | collected | 7,421 | 2026-12-31T05:15:19Z | <https://registry.threesixtygiving.org/data.json> |
 | Gates Foundation | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
-| 360Giving | collected | 52,124 | 2026-12-31T04:42:08Z | <https://registry.threesixtygiving.org/data.json> |
+| 360Giving | collected | 52,124 | 2026-12-31T05:34:28Z | <https://registry.threesixtygiving.org/data.json> |
 
 ### Years covered
 
@@ -112,11 +112,11 @@ The snapshot label 2026-11 names the data month; sources were read on the dates 
 
 | Category of condition | Conditions | Papers | Median per condition | US applications | Median per condition | EU medicines | Median per condition | Grant-years | Median per condition |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Female, by anatomy | 8 | 119,623 | 12,222 | 17 | 0 | 9 | 0.5 | 5,789 | 326 |
-| Female-predominant | 17 | 1,063,824 | 22,213 | 74 | 2 | 54 | 0 | 32,011 | 623 |
-| Shared by both sexes | 37 | 2,548,975 | 31,031 | 142 | 2 | 109 | 0 | 105,566 | 1,253 |
-| Male-predominant | 31 | 901,072 | 12,965 | 136 | 2 | 56 | 0 | 40,083 | 522 |
-| Male, by anatomy | 5 | 84,505 | 7,003 | 20 | 0 | 23 | 0 | 3,290 | 80 |
+| Female, by anatomy | 8 | 119,623 | 12,222 | 17 | 0 | 8 | 0.5 | 5,789 | 326 |
+| Female-predominant | 17 | 1,063,824 | 22,213 | 74 | 2 | 44 | 0 | 32,011 | 623 |
+| Shared by both sexes | 37 | 2,548,975 | 31,031 | 142 | 2 | 83 | 0 | 105,566 | 1,253 |
+| Male-predominant | 31 | 901,072 | 12,965 | 136 | 2 | 51 | 0 | 40,083 | 522 |
+| Male, by anatomy | 5 | 84,505 | 7,003 | 20 | 0 | 21 | 0 | 3,290 | 80 |
 
 Sums count condition-record pairs, so a large condition can dominate a group; the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
 
@@ -162,7 +162,7 @@ Source file: [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv
 |---|---:|---:|---:|---:|---:|
 | Papers (sex terms in title or abstract) | 2000 to 2026 | 1,490,423 | 975,953 | 905,254 | 12,872,269 |
 | US applications (indication text) | 1942 to 2026 | 37 | 3 | 29 | 1,844 |
-| EU medicines (indication text) | 1995 to 2026 | 15 | 0 | 29 | 1,208 |
+| EU medicines (indication text) | 1995 to 2026 | 11 | 0 | 29 | 966 |
 | Grants (title and abstract where read) | 1998 to 2027 | 3,775 | 656 | 5,099 | 165,571 |
 
 Condition-record pairs for 85 conditions. The 15 conditions tied to female or male anatomy or pregnancy are left out, because sex words add little there. A word shows that sex was mentioned, not that results were analysed by sex.
@@ -175,19 +175,19 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 
 | Cancer type | Category | Papers | US applications | EU medicines | Grant-years |
 |---|---:|---:|---:|---:|---:|
-| Breast cancer | Female-predominant | 189,802 | 25 | 12 | 6,676 |
-| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 14 | 4,027 |
+| Breast cancer | Female-predominant | 189,802 | 25 | 10 | 6,676 |
+| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 12 | 4,027 |
 | Colorectal cancer | Male-predominant | 102,116 | 7 | 3 | 2,973 |
-| Leukaemia | Shared by both sexes | 84,366 | 22 | 16 | 3,709 |
-| Liver cancer | Male-predominant | 68,912 | 4 | 2 | 2,122 |
-| Prostate cancer | Male, by anatomy | 64,073 | 19 | 23 | 2,999 |
+| Leukaemia | Shared by both sexes | 84,366 | 22 | 13 | 3,709 |
+| Liver cancer | Male-predominant | 68,912 | 4 | 1 | 2,122 |
+| Prostate cancer | Male, by anatomy | 64,073 | 19 | 21 | 2,999 |
 | Brain and nervous system cancer | Shared by both sexes | 38,220 | 9 | 3 | 3,754 |
 | Cervical cancer | Female, by anatomy | 36,682 | 4 | 2 | 975 |
 | Stomach cancer | Male-predominant | 36,086 | 7 | 5 | 469 |
-| Ovarian cancer | Female, by anatomy | 33,442 | 12 | 5 | 1,504 |
-| Pancreatic cancer | Shared by both sexes | 31,405 | 4 | 2 | 2,632 |
-| Multiple myeloma | Shared by both sexes | 26,946 | 19 | 15 | 813 |
-| Kidney cancer | Male-predominant | 22,612 | 5 | 5 | 733 |
+| Ovarian cancer | Female, by anatomy | 33,442 | 12 | 4 | 1,504 |
+| Pancreatic cancer | Shared by both sexes | 31,405 | 4 | 0 | 2,632 |
+| Multiple myeloma | Shared by both sexes | 26,946 | 19 | 9 | 813 |
+| Kidney cancer | Male-predominant | 22,612 | 5 | 3 | 733 |
 | Thyroid cancer | Female-predominant | 22,213 | 3 | 0 | 276 |
 | Bladder cancer | Male-predominant | 20,282 | 6 | 2 | 647 |
 | Hodgkin lymphoma | Male-predominant | 18,250 | 2 | 0 | 166 |
@@ -268,7 +268,7 @@ On the grant map, white means none in the funders collected. Of the condition-gr
 
 | Approval jurisdiction | Years | Condition-product pairs |
 |---|---:|---:|
-| EU and European Economic Area (EEA) | 1995 to 2026 | 1,360 |
+| EU and European Economic Area (EEA) | 1995 to 2026 | 1,096 |
 | United States | 1942 to 2026 | 2,066 |
 
 Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
@@ -291,7 +291,7 @@ Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.cs
 | NDA and BLA approvals mapped to a listed condition | openFDA | 1942 to 2026 | 1,377 | 5,880 | 23.4 |
 | human medicines mapped to a listed condition | EMA | 1995 to 2026 | 1,427 | 2,376 | 60.1 |
 | mapped indications that name a sex | openFDA | 1942 to 2026 | 104 | 2,074 | 5.0 |
-| mapped indications that name a sex | EMA | 1995 to 2026 | 92 | 1,360 | 6.8 |
+| mapped indications that name a sex | EMA | 1995 to 2026 | 77 | 1,096 | 7.0 |
 | award rows with a sex term in the title or abstract | NIH RePORTER | 2022 to 2027 | 27,753 | 240,035 | 11.6 |
 | grant rows with a recipient country | NIH RePORTER | 2022 to 2027 | 240,035 | 240,035 | 100.0 |
 | grant rows with an amount | NIH RePORTER | 2022 to 2027 | 206,876 | 240,035 | 86.2 |
@@ -351,7 +351,7 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Cervical cancer | Female, by anatomy | 36,682 | 4 | 2 | 975 | 934 |
 | Endometriosis | Female, by anatomy | 16,526 | 0 | 1 | 356 | 302 |
 | Maternal conditions | Female, by anatomy | 8,061 | 0 | 0 | 2,249 | 2,144 |
-| Ovarian cancer | Female, by anatomy | 33,442 | 12 | 5 | 1,504 | 1,405 |
+| Ovarian cancer | Female, by anatomy | 33,442 | 12 | 4 | 1,504 | 1,405 |
 | Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome) | Female, by anatomy | 16,384 | 0 | 0 | 226 | 206 |
 | Postpartum haemorrhage \* | Female, by anatomy | 7,231 | 0 | 0 | 85 | 83 |
 | Pre-eclampsia \* | Female, by anatomy | 25,783 | 0 | 0 | 807 | 767 |
@@ -360,20 +360,20 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Vulvar cancer | Female, by anatomy | 1,272 | 0 | 0 | 5 | 5 |
 | Anxiety disorders | Female-predominant | 295,866 | 2 | 0 | 7,464 | 5,992 |
 | Back and neck pain | Female-predominant | 28,681 | 0 | 0 | 718 | 659 |
-| Breast cancer | Female-predominant | 189,802 | 25 | 12 | 6,676 | 6,250 |
+| Breast cancer | Female-predominant | 189,802 | 25 | 10 | 6,676 | 6,250 |
 | Depressive disorders | Female-predominant | 293,150 | 9 | 0 | 9,603 | 8,550 |
 | Eating disorders | Female-predominant | 20,859 | 1 | 0 | 623 | 521 |
 | Fibromyalgia | Female-predominant | 6,705 | 1 | 0 | 252 | 211 |
 | Hashimoto (autoimmune) thyroiditis | Female-predominant | 1,686 | 0 | 0 | 12 | 9 |
 | Iron-deficiency anaemia | Female-predominant | 8,761 | 0 | 0 | 107 | 101 |
 | Migraine | Female-predominant | 19,555 | 5 | 4 | 422 | 393 |
-| Multiple sclerosis | Female-predominant | 36,728 | 4 | 8 | 1,873 | 1,666 |
+| Multiple sclerosis | Female-predominant | 36,728 | 4 | 2 | 1,873 | 1,666 |
 | Osteoporosis | Female-predominant | 35,927 | 9 | 19 | 1,344 | 1,253 |
 | Primary biliary cholangitis | Female-predominant | 2,996 | 2 | 2 | 37 | 32 |
 | Rheumatoid arthritis | Female-predominant | 42,235 | 12 | 5 | 1,130 | 1,024 |
 | Sjogren syndrome | Female-predominant | 7,717 | 0 | 0 | 157 | 152 |
 | Systemic lupus erythematosus | Female-predominant | 39,851 | 1 | 2 | 984 | 965 |
-| Systemic sclerosis | Female-predominant | 11,092 | 0 | 2 | 333 | 323 |
+| Systemic sclerosis | Female-predominant | 11,092 | 0 | 0 | 333 | 323 |
 | Thyroid cancer | Female-predominant | 22,213 | 3 | 0 | 276 | 270 |
 | Acute viral hepatitis | Shared by both sexes | 31,031 | 1 | 0 | 633 | 610 |
 | Alzheimer disease and other dementias | Shared by both sexes | 165,315 | 5 | 3 | 16,323 | 13,977 |
@@ -381,35 +381,35 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Bipolar disorder | Shared by both sexes | 17,197 | 4 | 0 | 778 | 696 |
 | Birth asphyxia and birth trauma | Shared by both sexes | 616 | 0 | 0 | 255 | 218 |
 | Brain and nervous system cancer | Shared by both sexes | 38,220 | 9 | 3 | 3,754 | 3,423 |
-| Chronic kidney disease | Shared by both sexes | 69,751 | 5 | 5 | 3,395 | 3,295 |
-| Congenital heart anomalies | Shared by both sexes | 5,022 | 0 | 1 | 999 | 965 |
+| Chronic kidney disease | Shared by both sexes | 69,751 | 5 | 4 | 3,395 | 3,295 |
+| Congenital heart anomalies | Shared by both sexes | 5,022 | 0 | 0 | 999 | 965 |
 | COVID-19 | Shared by both sexes | 928,631 | 5 | 7 | 14,286 | 9,862 |
 | Cutaneous melanoma | Shared by both sexes | 5,183 | 6 | 1 | 2,584 | 2,469 |
-| Diabetes mellitus | Shared by both sexes | 442,415 | 20 | 29 | 16,013 | 15,060 |
+| Diabetes mellitus | Shared by both sexes | 442,415 | 20 | 22 | 16,013 | 15,060 |
 | Diarrhoeal diseases | Shared by both sexes | 53,094 | 2 | 0 | 1,476 | 1,341 |
 | Edentulism (tooth loss) | Shared by both sexes | 4,987 | 0 | 0 | 225 | 217 |
-| Epilepsy | Shared by both sexes | 52,785 | 5 | 2 | 3,357 | 3,064 |
+| Epilepsy | Shared by both sexes | 52,785 | 5 | 1 | 3,357 | 3,064 |
 | Gallbladder and biliary diseases | Shared by both sexes | 9,473 | 2 | 0 | 205 | 194 |
 | Gallbladder and biliary tract cancer | Shared by both sexes | 11,538 | 4 | 3 | 190 | 171 |
 | Hearing loss | Shared by both sexes | 44,990 | 0 | 0 | 2,447 | 2,067 |
-| HIV/AIDS | Shared by both sexes | 19,136 | 7 | 7 | 13,667 | 13,262 |
+| HIV/AIDS | Shared by both sexes | 19,136 | 7 | 5 | 13,667 | 13,262 |
 | Hypertensive heart disease | Shared by both sexes | 934 | 1 | 0 | 45 | 45 |
 | Ischaemic stroke | Shared by both sexes | 56,685 | 0 | 0 | 1,253 | 1,200 |
-| Leukaemia | Shared by both sexes | 84,366 | 22 | 16 | 3,709 | 3,475 |
-| Lower respiratory infections | Shared by both sexes | 92,278 | 5 | 9 | 2,164 | 2,066 |
+| Leukaemia | Shared by both sexes | 84,366 | 22 | 13 | 3,709 | 3,475 |
+| Lower respiratory infections | Shared by both sexes | 92,278 | 5 | 8 | 2,164 | 2,066 |
 | Malaria | Shared by both sexes | 36,170 | 1 | 0 | 2,330 | 1,998 |
 | Measles | Shared by both sexes | 7,366 | 0 | 0 | 174 | 154 |
 | Meningitis | Shared by both sexes | 16,102 | 2 | 0 | 504 | 449 |
-| Multiple myeloma | Shared by both sexes | 26,946 | 19 | 15 | 813 | 782 |
+| Multiple myeloma | Shared by both sexes | 26,946 | 19 | 9 | 813 | 782 |
 | Neonatal sepsis and infections | Shared by both sexes | 0 | 0 | 0 | 171 | 153 |
 | Non-migraine headache | Shared by both sexes | 1,404 | 0 | 0 | 45 | 43 |
 | Osteoarthritis | Shared by both sexes | 54,594 | 2 | 0 | 1,598 | 1,460 |
-| Pancreatic cancer | Shared by both sexes | 31,405 | 4 | 2 | 2,632 | 2,477 |
+| Pancreatic cancer | Shared by both sexes | 31,405 | 4 | 0 | 2,632 | 2,477 |
 | Periodontal disease | Shared by both sexes | 31,084 | 0 | 0 | 746 | 727 |
-| Preterm birth complications | Shared by both sexes | 88,920 | 0 | 1 | 2,064 | 1,950 |
+| Preterm birth complications | Shared by both sexes | 88,920 | 0 | 0 | 2,064 | 1,950 |
 | Protein-energy malnutrition | Shared by both sexes | 6,763 | 0 | 0 | 195 | 162 |
 | Rheumatic heart disease | Shared by both sexes | 2,328 | 0 | 0 | 53 | 44 |
-| Schizophrenia | Shared by both sexes | 42,110 | 7 | 2 | 3,121 | 2,935 |
+| Schizophrenia | Shared by both sexes | 42,110 | 7 | 1 | 3,121 | 2,935 |
 | Upper respiratory infections | Shared by both sexes | 5,808 | 1 | 0 | 174 | 163 |
 | Whooping cough (pertussis) | Shared by both sexes | 767 | 0 | 0 | 182 | 171 |
 | Abdominal aortic aneurysm | Male-predominant | 6,854 | 0 | 0 | 159 | 150 |
@@ -429,10 +429,10 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Haemorrhagic stroke | Male-predominant | 22,092 | 0 | 0 | 461 | 437 |
 | Hodgkin lymphoma | Male-predominant | 18,250 | 2 | 0 | 166 | 165 |
 | Ischaemic heart disease | Male-predominant | 132,899 | 11 | 0 | 3,878 | 3,645 |
-| Kidney cancer | Male-predominant | 22,612 | 5 | 5 | 733 | 712 |
+| Kidney cancer | Male-predominant | 22,612 | 5 | 3 | 733 | 712 |
 | Laryngeal cancer | Male-predominant | 2,315 | 0 | 0 | 15 | 14 |
 | Lip and oral cavity cancer | Male-predominant | 11,271 | 0 | 0 | 522 | 512 |
-| Liver cancer | Male-predominant | 68,912 | 4 | 2 | 2,122 | 2,032 |
+| Liver cancer | Male-predominant | 68,912 | 4 | 1 | 2,122 | 2,032 |
 | Mesothelioma | Male-predominant | 5,392 | 5 | 0 | 170 | 151 |
 | Nasopharyngeal cancer | Male-predominant | 1,248 | 2 | 2 | 96 | 96 |
 | Non-Hodgkin lymphoma | Male-predominant | 12,272 | 19 | 8 | 1,020 | 993 |
@@ -441,12 +441,12 @@ All 100 conditions, 2022 to 2025, snapshot 2026-11. "n/c" means not collected. G
 | Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 3,393 | 0 | 0 | 219 | 214 |
 | Parkinson disease | Male-predominant | 61,836 | 2 | 0 | 2,226 | 1,888 |
 | Stomach cancer | Male-predominant | 36,086 | 7 | 5 | 469 | 441 |
-| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 14 | 4,027 | 3,840 |
+| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 12 | 4,027 | 3,840 |
 | Tuberculosis | Male-predominant | 73,645 | 0 | 1 | 2,895 | 2,654 |
 | Benign prostatic hyperplasia | Male, by anatomy | 7,003 | 0 | 0 | 130 | 126 |
 | Erectile dysfunction | Male, by anatomy | 9,828 | 1 | 0 | 56 | 52 |
 | Penile cancer | Male, by anatomy | 1,341 | 0 | 0 | 25 | 24 |
-| Prostate cancer | Male, by anatomy | 64,073 | 19 | 23 | 2,999 | 2,831 |
+| Prostate cancer | Male, by anatomy | 64,073 | 19 | 21 | 2,999 | 2,831 |
 | Testicular cancer | Male, by anatomy | 2,260 | 0 | 0 | 80 | 73 |
 
 Source files: [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
