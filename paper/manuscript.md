@@ -326,7 +326,7 @@ In 42 queries, NIH RePORTER returned fewer distinct projects than the total it s
 
 ### Comparing conditions that affect women with conditions that affect men
 
-Snapshot 2026-11, repository commit `a294bf7`.
+Snapshot 2026-11, repository commit `472fe07`.
 
 A common remark is that diseases of women receive less funding and less research, and so have fewer drugs. We compare what the records show for less funding and fewer drugs. We report multiples with their uncertainty and make no statement about why.
 
@@ -365,18 +365,18 @@ Pooled multiple (95 percent interval):
 
 | Measure | A. Sex organs and pregnancy | B. The same, plus breast cancer | C. Conditions more common in one sex | D. All female-linked against all male-linked |
 |---|---|---|---|---|
-| NIH award dollars a year | 1.67 (0.54 to 6.92); 4 and 3 conditions | 1.50 (0.76 to 4.79); 5 and 3 conditions | 1.12 (0.27 to 3.00); 9 and 28 conditions | 1.49 (0.54 to 3.75); 14 and 31 conditions |
-| FDA applications, all years | 0.83 (0.38 to 1.44); 4 and 3 conditions | 0.84 (0.48 to 1.23); 5 and 3 conditions | 1.17 (0.41 to 4.09); 9 and 28 conditions | 1.42 (0.55 to 4.24); 14 and 31 conditions |
-| FDA applications, 2015 to 2025 | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.88 (0.24 to 3.61); 9 and 28 conditions | 1.30 (0.41 to 4.57); 14 and 31 conditions |
-| Distinct active ingredients, FDA | 0.96 (0.31 to 1.61); 4 and 3 conditions | 0.97 (0.33 to 1.36); 5 and 3 conditions | 1.01 (0.36 to 3.51); 9 and 28 conditions | 1.27 (0.50 to 3.73); 14 and 31 conditions |
-| EU medicines | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.68 (0.12 to 3.18); 9 and 28 conditions | 1.02 (0.29 to 3.56); 14 and 31 conditions |
-| Distinct active ingredients, EU | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.55 (0.12 to 2.44); 9 and 28 conditions | 0.87 (0.28 to 2.92); 14 and 31 conditions |
+| NIH award dollars a year | 1.67 (0.54 to 6.92); 4 and 3 conditions | 1.50 (0.76 to 4.79); 5 and 3 conditions | 1.11 (0.27 to 3.00); 9 and 28 conditions | 1.49 (0.54 to 3.75); 14 and 31 conditions |
+| FDA applications, all years | 0.83 (0.38 to 1.44); 4 and 3 conditions | 0.84 (0.48 to 1.23); 5 and 3 conditions | 1.17 (0.41 to 4.08); 9 and 28 conditions | 1.42 (0.55 to 4.24); 14 and 31 conditions |
+| FDA applications, 2015 to 2025 | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.88 (0.24 to 3.61); 9 and 28 conditions | 1.29 (0.41 to 4.55); 14 and 31 conditions |
+| Distinct active ingredients, FDA | 0.96 (0.31 to 1.61); 4 and 3 conditions | 0.97 (0.33 to 1.36); 5 and 3 conditions | 1.01 (0.36 to 3.50); 9 and 28 conditions | 1.26 (0.50 to 3.71); 14 and 31 conditions |
+| EU medicines | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.67 (0.12 to 3.14); 9 and 28 conditions | 1.01 (0.29 to 3.53); 14 and 31 conditions |
+| Distinct active ingredients, EU | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 0.55 (0.12 to 2.42); 9 and 28 conditions | 0.86 (0.27 to 2.90); 14 and 31 conditions |
 
 The result changes with whose burden is used. The same medians with the other burden region (global in place of US and EU, US in place of global):
 
 | Measure | A. Sex organs and pregnancy | B. The same, plus breast cancer | C. Conditions more common in one sex | D. All female-linked against all male-linked |
 |---|---|---|---|---|
-| NIH award dollars a year | 0.39 (0.28 to 3.96); 4 and 3 conditions | 0.45 (0.28 to 4.64); 5 and 3 conditions | 0.97 (0.07 to 3.23); 9 and 28 conditions | 1.18 (0.63 to 2.65); 14 and 31 conditions |
+| NIH award dollars a year | 0.39 (0.28 to 3.96); 4 and 3 conditions | 0.45 (0.28 to 4.64); 5 and 3 conditions | 0.97 (0.07 to 3.23); 9 and 28 conditions | 1.18 (0.62 to 2.65); 14 and 31 conditions |
 | FDA applications, all years | 0.27 (0.08 to 1.26); 4 and 3 conditions | 0.43 (0.08 to 1.13); 5 and 3 conditions | 1.19 (0.24 to 37.92); 9 and 28 conditions | 1.06 (0.37 to 8.09); 14 and 31 conditions |
 | FDA applications, 2015 to 2025 | too uncertain to compare (4 and 3 conditions) | too uncertain to compare (5 and 3 conditions) | 1.13 (0.08 to 52.99); 9 and 28 conditions | 1.45 (0.29 to 22.57); 14 and 31 conditions |
 | Distinct active ingredients, FDA | 0.47 (0.05 to 0.99); 4 and 3 conditions | 0.64 (0.06 to 0.98); 5 and 3 conditions | 0.74 (0.21 to 33.17); 9 and 28 conditions | 0.66 (0.26 to 7.99); 14 and 31 conditions |
@@ -389,11 +389,11 @@ Totals before dividing by burden (female side / male side):
 |---|---|---|---|---|
 | Conditions (female / male) | 8 / 5 | 9 / 5 | 16 / 31 | 25 / 36 |
 | NIH award dollars a year | $0.82 billion / $0.47 billion | $1.66 billion / $0.47 billion | $2.94 billion / $5.56 billion | $4.59 billion / $6.03 billion |
-| FDA applications, all years | 71 / 82 | 158 / 82 | 333 / 612 | 491 / 694 |
-| FDA applications, 2015 to 2025 | 35 / 35 | 84 / 35 | 112 / 278 | 196 / 313 |
-| Distinct active ingredients, FDA | 50 / 43 | 102 / 43 | 200 / 409 | 302 / 452 |
-| EU medicines | 47 / 43 | 98 / 43 | 140 / 331 | 238 / 374 |
-| Distinct active ingredients, EU | 39 / 25 | 69 / 25 | 80 / 248 | 149 / 273 |
+| FDA applications, all years | 71 / 82 | 158 / 82 | 333 / 614 | 491 / 696 |
+| FDA applications, 2015 to 2025 | 35 / 35 | 84 / 35 | 112 / 279 | 196 / 314 |
+| Distinct active ingredients, FDA | 50 / 43 | 102 / 43 | 200 / 411 | 302 / 454 |
+| EU medicines | 47 / 43 | 98 / 43 | 140 / 334 | 238 / 377 |
+| Distinct active ingredients, EU | 39 / 25 | 69 / 25 | 80 / 251 | 149 / 276 |
 
 #### Do research funding and drugs go together?
 
