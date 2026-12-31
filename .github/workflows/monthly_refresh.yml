@@ -32,13 +32,24 @@ jobs:
           month="${INPUT_MONTH:-$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)}"
           [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "Bad month"; exit 1; }
           echo "MONTH=$month" >> "$GITHUB_ENV"
+      # Responses already paid for are reused if a run has to be repeated.
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ env.MONTH }}-${{ github.run_id }}
+          restore-keys: raw-${{ env.MONTH }}-
+      # OpenAlex runs in full mode only: full plus incremental would exceed the
+      # free daily allowance, and a full pull also picks up late indexing.
       - name: Run collectors
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
         run: |
           for name in openalex fda ema grants; do
             status=0
-            python "scripts/fetch_${name}.py" --month "$MONTH" \
+            extra=()
+            if [ "$name" = fda ] || [ "$name" = ema ]; then extra=(--mode incremental); fi
+            python "scripts/fetch_${name}.py" --month "$MONTH" "${extra[@]}" \
               --conditions config/conditions_top100.json \
               --out "data/snapshots/$MONTH" || status=$?
             if [ "$status" = 3 ]; then

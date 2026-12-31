@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Collect OpenAlex work counts per condition.
+
+full         yearly series, open-access split, affiliation countries, topics and
+             sex-term sensitivity counts over --from-year..--to-year
+incremental  counts for works published in one month (plus optional look-back)
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import atlas_common as common
+
+BASE = "https://api.openalex.org/works"
+SOURCE = "openalex"
+LICENSE_NOTE = ("OpenAlex data is released under CC0 1.0; attribution is welcome, not "
+                "required (help.openalex.org, \"How is OpenAlex open\", checked 2026-12-30).")
+SEARCH_COST_USD = 0.001
+MAX_QUERY_CHARS = 1400  # the API rejects search strings over 1,500 characters
+
+SEX_QUERIES = {
+    "female_terms": "(women OR woman OR female OR females OR girls)",
+    "male_terms": "(men OR man OR male OR males OR boys)",
+    "sex_analysis_terms": ('("sex difference" OR "sex differences" OR "gender difference" OR '
+                           '"gender differences" OR "sex-specific" OR "sex-stratified" OR '
+                           '"sex-disaggregated")'),
+}
+VARIANTS = {
+    "condition_only": [],
+    "female_terms": ["female_terms"],
+    "male_terms": ["male_terms"],
+    "female_and_male_terms": ["female_terms", "male_terms"],
+    "sex_analysis_terms": ["sex_analysis_terms"],
+}
+COLUMNS = ["condition_id", "snapshot_id", "source", "query_variant", "metric", "key",
+           "key_label", "count", "window_start", "window_end", "source_url"]
+
+
+def build_query(condition: dict, variant: str) -> tuple[str, list[str]]:
+    terms = common.condition_terms(condition)
+    extra = "".join(f" AND {SEX_QUERIES[name]}" for name in VARIANTS[variant])
+    budget = MAX_QUERY_CHARS - len(extra) - 2
+    used = []
+    for term in terms:
+        candidate = " OR ".join(f'"{t}"' for t in [*used, term])
+        if used and len(candidate) > budget:
+            break
+        used.append(term)
+    return "(" + " OR ".join(f'"{t}"' for t in used) + ")" + extra, used
+
+
+def query_url(search: str, filters: str, group_by: str | None, cursor: str | None = None) -> str:
+    params = {"search.title_and_abstract": search, "filter": filters}
+    if group_by:
+        params.update({"group_by": group_by, "per_page": 200})
+    else:
+        params.update({"per_page": 1, "select": "id"})
+    if cursor:
+        params["cursor"] = cursor
+    return common.build_url(BASE, params)
+
+
+def normalise_key(metric: str, key) -> str:
+    text = str(key).rstrip("/").rsplit("/", 1)[-1]
+    if metric == "open_access":
+        return {"1": "true", "0": "false", "True": "true", "False": "false"}.get(text, text)
+    if metric == "country":
+        return "unknown" if text.lower() in ("unknown", "null", "-111") else text.upper()
+    return "unknown" if text == "-111" else text
+
+
+class Collector:
+    def __init__(self, client: common.Client, snapshot_id: str, can_page: bool):
+        self.client = client
+        self.snapshot_id = snapshot_id
+        self.can_page = can_page  # cursor pages after the first need a key
+        self.truncated: list[dict] = []
+
+    def row(self, cid, variant, metric, key, label, count, window, url) -> dict:
+        return {"condition_id": cid, "snapshot_id": self.snapshot_id, "source": SOURCE,
+                "query_variant": variant, "metric": metric, "key": key, "key_label": label,
+                "count": count, "window_start": window[0], "window_end": window[1],
+                "source_url": url}
+
+    def grouped(self, cid, variant, search, filters, metric, group_by, window):
+        """Return (total_works, rows) for one group_by, following cursors for countries."""
+        rows, total, cursor = [], None, "*" if metric == "country" and self.can_page else None
+        while True:
+            url = query_url(search, filters, group_by, cursor)
+            data, record = self.client.get_json(url)
+            total = data["meta"]["count"] if total is None else total
+            groups = data.get("group_by") or []
+            for group in groups:
+                rows.append(self.row(cid, variant, metric, normalise_key(metric, group["key"]),
+                                     group.get("key_display_name", ""), group["count"], window,
+                                     record["url"]))
+            next_cursor = data["meta"].get("next_cursor")
+            if cursor and next_cursor and len(groups) >= 200:
+                cursor = next_cursor
+                continue
+            if len(groups) >= 200 and not cursor:
+                self.truncated.append({"condition_id": cid, "query_variant": variant,
+                                       "metric": metric, "kept": len(groups)})
+            return total, rows, record["url"]
+
+    def full(self, condition: dict, from_year: int, to_year: int) -> list[dict]:
+        cid, rows = condition["id"], []
+        window = (f"{from_year}-01-01", f"{to_year}-12-31")
+        filters = f"publication_year:{from_year}-{to_year}"
+        for variant in VARIANTS:
+            search, _ = build_query(condition, variant)
+            total, year_rows, url = self.grouped(
+                cid, variant, search, filters, "year", "publication_year", window)
+            rows.append(self.row(cid, variant, "total", "all", "", total, window, url))
+            rows.extend(sorted(year_rows, key=lambda r: r["key"]))
+            if variant != "condition_only":
+                continue
+            for metric, group_by in (("open_access", "open_access.is_oa"),
+                                     ("country", "authorships.countries:include_unknown"),
+                                     ("topic", "topics.id")):
+                rows.extend(self.grouped(cid, variant, search, filters, metric, group_by, window)[1])
+        return rows
+
+    def incremental(self, condition: dict, month: str, lookback: int) -> list[dict]:
+        cid, rows = condition["id"], []
+        for label, first, last in common.month_window(month, lookback):
+            filters = f"from_publication_date:{first},to_publication_date:{last}"
+            for variant in VARIANTS:
+                search, _ = build_query(condition, variant)
+                if variant == "condition_only":
+                    total, oa_rows, url = self.grouped(
+                        cid, variant, search, filters, "open_access", "open_access.is_oa",
+                        (first, last))
+                    rows.extend(oa_rows)
+                else:
+                    data, record = self.client.get_json(query_url(search, filters, None))
+                    total, url = data["meta"]["count"], record["url"]
+                rows.append(self.row(cid, variant, "month_total", label, "", total,
+                                     (first, last), url))
+        return rows
+
+
+def collect(conditions, client, snapshot_id, args, can_page):
+    collector = Collector(client, snapshot_id, can_page)
+    rows, done, failed, stopped = [], [], {}, None
+    for condition in conditions:
+        try:
+            if args.mode == "full":
+                new = collector.full(condition, args.from_year, args.to_year)
+            else:
+                new = collector.incremental(condition, args.month, args.lookback)
+        except common.BudgetExhausted as err:
+            stopped = str(err)
+            break
+        except common.FetchError as err:
+            if err.status in (0, 401, 403):  # unreachable or refused: every call would fail
+                raise
+            failed[condition["id"]] = str(err)
+            continue
+        rows.extend(new)
+        done.append(condition["id"])
+    pending = [c["id"] for c in conditions if c["id"] not in done and c["id"] not in failed]
+    return rows, done, failed, pending, stopped, collector.truncated
+
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    common.add_snapshot_args(parser)
+    parser.add_argument("--mode", choices=["full", "incremental"], default="full")
+    parser.add_argument("--from-year", type=int, default=2000)
+    parser.add_argument("--to-year", type=int, help="default: year of --month")
+    parser.add_argument("--lookback", type=int, default=1, help="months, ending at --month")
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--limit", type=int, help="conditions in this page")
+    parser.add_argument("--max-cost-usd", type=float,
+                        help="stop before spending more (default 1.00 with a key, 0.10 without)")
+    parser.add_argument("--allow-unkeyed", action="store_true",
+                        help="small test run without a key")
+    args = common.finish_args(parser.parse_args(argv))
+    args.to_year = args.to_year or int(args.month[:4])
+    return args
+
+
+def main(argv=None, transport=common.urllib_transport, sleep=None) -> int:
+    args = parse_args(argv)
+    key = common.read_env("OPENALEX_API_KEY")
+    if not key and not args.allow_unkeyed:
+        print("openalex: skipped, OPENALEX_API_KEY is not set", file=sys.stderr)
+        return 3
+    budget = args.max_cost_usd if args.max_cost_usd is not None else (1.0 if key else 0.10)
+    conditions = common.load_conditions(args.conditions, args.offset, args.limit)
+    options = {"sleep": sleep} if sleep else {}
+    client = common.Client(
+        cache_dir=args.raw / args.month / SOURCE,
+        headers={"Authorization": f"Bearer {key}"} if key else {},
+        min_interval=0.6 if key else 1.1,  # multi-operator searches: 2/s with a key, 1/s without
+        transport=transport, max_requests=int(budget / SEARCH_COST_USD + 1e-9), **options)
+    if not key:
+        print("OPENALEX_API_KEY is not set: unkeyed budget is small and may stop early.",
+              file=sys.stderr)
+    rows, done, failed, pending, stopped, truncated = collect(
+        conditions, client, args.month, args, bool(key))
+    name = SOURCE if args.mode == "full" else f"{SOURCE}_incremental"
+    window = ({"from_year": args.from_year, "to_year": args.to_year} if args.mode == "full"
+              else {"month": args.month, "lookback": args.lookback})
+    manifest = {
+        "source": SOURCE, "mode": args.mode, "window": window, "license_note": LICENSE_NOTE,
+        "keyed": bool(key), "complete": not pending and not failed, "stopped_reason": stopped,
+        "conditions_done": len(done), "conditions_failed": failed, "conditions_pending": pending,
+        "truncated_groups": truncated, "inputs": [common.file_record(args.conditions)],
+        "queries": {c["id"]: {v: build_query(c, v)[0] for v in VARIANTS} for c in conditions},
+        "count_notes": ["Counts are works whose title or abstract matches the query (stemmed).",
+                        "Country and topic counts are full counts; one work can count twice.",
+                        "Recent months are undercounted while indexing catches up.",
+                        "Works dated only to a year carry 1 January as publication date."],
+    }
+    path = common.write_outputs(args.out, args.month, name, COLUMNS, rows, manifest,
+                                client.requests)
+    print(f"{path}: {len(rows)} rows, {len(done)} conditions done, {len(failed)} failed, "
+          f"{len(pending)} pending, {client.sent} requests sent")
+    if stopped:
+        print(f"stopped: {stopped}. Re-run with the same --month to resume.",
+              file=sys.stderr)
+    return 0 if not pending and not failed else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
