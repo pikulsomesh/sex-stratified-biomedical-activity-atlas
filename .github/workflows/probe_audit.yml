@@ -1,20 +1,21 @@
-# Temporary: runs the matching audit from this branch and prints its summary.
+# Temporary: prints a sample of grant matches from one run.
 name: probe-audit
 on:
   push:
     branches: ["probe/**"]
 permissions:
   contents: read
+  actions: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/download-artifact@v4
         with:
-          python-version: "3.12"
-      - env:
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: |
-          python scripts/probe_fdaq.py
+          pattern: rows-*
+          path: rows
+          run-id: 52900872646
+          github-token: ${{ github.token }}
+      - run: python3 scripts/probe_fdaq.py
