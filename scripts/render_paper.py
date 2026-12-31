@@ -161,6 +161,9 @@ def nested_conditions() -> set[str]:
     return {c["id"] for c in pc.load_conditions() if c.get("parent_id")}
 
 
+STRICT = "Grant-years, stricter rule"
+
+
 def window_measures(folder: Path) -> dict[str, dict | None]:
     papers = pc.read_csv(folder / "papers_by_year.csv")
     approvals = pc.read_csv(folder / "approvals_by_year.csv")
@@ -170,6 +173,8 @@ def window_measures(folder: Path) -> dict[str, dict | None]:
         "US applications": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "US"),
         "EU medicines": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "EU_EEA"),
         "Grant-years": window_counts(grants, "grant_count"),
+        **({STRICT: window_counts(grants, "grant_count_strict")}
+           if grants and all(g.get("grant_count_strict", "") != "" for g in grants) else {}),
     }
 
 
@@ -267,14 +272,14 @@ def results(month: str, folder: Path, figures: Path) -> str:
 
     out.append(f"### Activity by the sex category of the condition, {WINDOW[0]} to {WINDOW[1]}")
     body = []
-    panels = {name: [] for name, counts in measures.items() if counts is not None}
+    panels = {name: [] for name, counts in measures.items() if counts is not None and name != STRICT}
     for group in GROUPS:
         ids = [r["condition_id"] for r in summary
                if group_of(r) == group and r["condition_id"] not in nested]
         row = [group, len(ids)]
         for name, counts in measures.items():
             values = [counts[i] for i in ids] if counts is not None and ids else []
-            if values:
+            if values and name in panels:
                 panels[name].append((f"{group} ({len(ids)})", statistics.median(values),
                                      sum(values)))
             row += [cell(sum(values)), median_text(statistics.median(values))] if values else ["n/c"] * 2

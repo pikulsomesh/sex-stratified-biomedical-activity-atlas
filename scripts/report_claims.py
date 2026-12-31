@@ -183,7 +183,7 @@ def paper_section(d: dict, results: Path) -> str:
                f"author country is unknown for {median('unknown_country_share'):.0%}.", ""]
     md += ["#### Limits", "",
            "- Records are matched to conditions by words, which misses some and includes passing mentions.",
-           "- A whole NIH award is credited to every condition it mentions. Mirin (2021) used the NIH's own spending "
+           "- A whole NIH award is credited to every condition it mentions, and in a check by an AI model about 3 in 10 matched NIH grants only mention the condition in passing (section 3.5). Mirin (2021) used the NIH's own spending "
            "categories and reported that in 25 of 34 sex-dominant diseases, a female-dominant one was funded below "
            "what its burden predicts or a male-dominant one above it [@mirin2021].",
            "- Burden is measured in DALYs only, from all-age counts. Deaths are not analysed.",

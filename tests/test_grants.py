@@ -316,3 +316,10 @@ def test_long_nih_queries_are_split():
     queries = fg.nih_queries(terms)
     assert len(queries) > 1 and all(len(q) <= fg.NIH_TEXT_MAX for q in queries)
     assert sum(q.count('"') for q in queries) == 2 * len(terms)
+
+
+def test_stricter_count_needs_the_title_or_two_sentences():
+    matchers = fg.Matchers(fg.load_conditions(HERE.parents[1] / "config" / "conditions_top100.json"))
+    assert matchers.strict("asthma", "Asthma in children", "") == 1
+    assert matchers.strict("asthma", "Lung study", "We study asthma.") == 0
+    assert matchers.strict("asthma", "Lung study", "We study asthma. Asthma is common.") == 1

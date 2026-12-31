@@ -37,7 +37,7 @@ from atlas_common import (USER_AGENT, BudgetExhausted, Client, FetchError, add_s
                           finish_args, lists_for, load_conditions, month_window,
                           normalise, sha256_bytes, utcnow,
                           write_outputs,
-                          record_sex_terms, urllib_transport)
+                          record_sex_terms, urllib_transport, split_sentences)
 
 SOURCES = ["nih", "ukri", "cordis", "wellcome", "gates", "360giving"]
 # The Gates Foundation's terms of use bar automated collection and redistribution
@@ -50,7 +50,7 @@ COLUMNS = [
     "recipient_name", "recipient_country", "award_date", "start_date", "end_date",
     "fiscal_year", "amount_basis", "amount_reported", "reported_currency",
     "fx_rate_to_usd", "fx_snapshot_date", "annual_award_usd",
-    "total_commitment_usd", "outlay_usd", "grant_count", "n_conditions_matched",
+    "total_commitment_usd", "outlay_usd", "grant_count", "strict_count", "n_conditions_matched",
     "is_subproject", "matched_term", "license", "source_url", "record_sex_terms",
 ]
 
@@ -341,6 +341,7 @@ class Matchers:
     def __init__(self, conditions: list[dict]):
         self.items = []
         self.needles = {}
+        self.by_id = {}
         # Name and synonyms only, without the added cancer wordings.
         self.base = {c["id"]: condition_terms(c, expand=False) for c in conditions}
         for condition in conditions:
@@ -349,7 +350,8 @@ class Matchers:
                 continue
             # The matcher applies the term lists: accents, possessives, "non-" and
             # look-alike phrases such as "diabetes insipidus".
-            self.items.append((condition["id"], terms, condition_matcher(condition)))
+            self.by_id[condition["id"]] = condition_matcher(condition)
+            self.items.append((condition["id"], terms, self.by_id[condition["id"]]))
             # A cheap test before the slower pattern.
             always = lists_for(condition).get("always", [])
             self.needles[condition["id"]] = {needle(t) for t in [*terms, *always]}
@@ -363,9 +365,17 @@ class Matchers:
             if found:
                 yield condition_id, found.group(0).lower()
 
+    def strict(self, condition_id: str, title: str, text: str) -> int:
+        """The stricter rule: the title names the condition, or two or more sentences of
+        the abstract do. One passing mention is not enough."""
+        matcher = self.by_id[condition_id]
+        if matcher.search(title or ""):
+            return 1
+        return int(sum(1 for s in split_sentences(text or "") if matcher.search(s)) >= 2)
 
-def tagged(row: dict, condition_id: str, term: str) -> dict:
-    return {**row, "condition_id": condition_id, "matched_term": term}
+
+def tagged(row: dict, condition_id: str, term: str, strict="") -> dict:
+    return {**row, "condition_id": condition_id, "matched_term": term, "strict_count": strict}
 
 
 # --- NIH RePORTER -------------------------------------------------------------
@@ -475,7 +485,8 @@ def collect_nih(client, config, matchers, fx, args, gaps):
                         is_subproject=int(sub),
                         source_url=project.get("project_detail_url")
                         or f"https://reporter.nih.gov/project-details/{appl_id}")
-                    out.append(tagged(row, condition_id, found.group(0).lower()))
+                    out.append(tagged(row, condition_id, found.group(0).lower(), matchers.strict(
+                        condition_id, project.get("project_title"), project.get("abstract_text"))))
     if dropped:
         gaps.append(f"NIH: {dropped} API hits dropped because no term is in title or abstract")
     return out
@@ -530,7 +541,8 @@ def collect_ukri(client, config, matchers, fx, args, gaps):
                 award_date=start, start_date=start, end_date=iso_date(item.get("endDate")),
                 source_url=f"https://gtr.ukri.org{link}" if link.startswith("/")
                 else f"{base}/awards/{item['id']}")
-            out.extend(tagged(row, cid, term) for cid, term in matched.items())
+            out.extend(tagged(row, cid, term, matchers.strict(cid, item.get("projectTitle"), abstract))
+                       for cid, term in matched.items())
     finally:
         path.unlink(missing_ok=True)
     if not seen:
@@ -588,7 +600,9 @@ def collect_cordis(client, config, matchers, fx, args, gaps):
                     start_date=iso_date(project.get("startDate")),
                     end_date=iso_date(project.get("endDate")),
                     source_url=f"https://cordis.europa.eu/project/id/{project['id']}")
-                out.extend(tagged(row, cid, term) for cid, term in matches)
+                out.extend(tagged(row, cid, term,
+                                  matchers.strict(cid, project["title"], project["objective"]))
+                           for cid, term in matches)
     gaps.append("CORDIS: ecMaxContribution is the EU ceiling, not money paid; "
                 "no outlays are published in these files")
     return out
@@ -666,7 +680,9 @@ def parse_360(data: bytes, matchers, fx, *, funder, funder_type, license_url, ur
             start_date=iso_date(pick(grant, "Planned Dates:Start Date")),
             end_date=iso_date(pick(grant, "Planned Dates:End Date")),
             license=license_url, source_url=link)
-        out.extend(tagged(row, cid, term) for cid, term in matches)
+        description = str(pick(grant, "Description"))
+        out.extend(tagged(row, cid, term, matchers.strict(cid, title, description))
+                   for cid, term in matches)
     return out
 
 
@@ -787,8 +803,12 @@ def aggregate(rows: list[dict], dataset_url: str) -> list[dict]:
         if group is None:
             group = groups[key] = {**dict.fromkeys(COLUMNS, ""), **dict(zip(keys, key)),
                                    "record_type": "aggregate_by_award_year",
-                                   "grant_count": 0, "source_url": dataset_url}
+                                   "grant_count": 0, "strict_count": 0, "source_url": dataset_url}
         group["grant_count"] += 1
+        if row.get("strict_count", "") == "" or group["strict_count"] == "":
+            group["strict_count"] = ""
+        else:
+            group["strict_count"] += int(row["strict_count"])
         for column in sums:
             if row[column] != "":
                 group[column] = round((group[column] or 0) + row[column], 2)

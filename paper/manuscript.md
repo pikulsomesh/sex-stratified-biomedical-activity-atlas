@@ -73,6 +73,12 @@ In approval text, a mention does not count when its own clause negates the use, 
 
 Grants are de-duplicated within each source by grant identifier, so a grant paid over several years counts once in totals and once in each year of a yearly count. For NIH the identifier is the core project number. The same grant listed by two sources is not detected. Each grant gets one sex group for the secondary measure: if its yearly records differ, any female and male mentions together make it "both", and a record with a sex word outweighs one without. Approval dates belong to the application or product, not to each indication. NIH amounts are annual fiscal-year awards; most other funders report a whole multi-year commitment, and the two are never added. Amounts are converted to US dollars with one European Central Bank reference-rate date per snapshot.
 
+### 3.5 Matching accuracy
+
+A sample of matches from the 2026-11 snapshot was checked by two instances of an artificial intelligence (AI) model, not by people. They graded almost every record the same way, but they are the same model, so their agreement does not show that they are right. For drug approvals (60 records in each of the five condition groups), 98 percent of matched records were related to the condition (95 percent interval 97 to 100) and 83 percent were approvals to treat it (78 to 88). For NIH grants (60 per group), the condition was a central or real part of the project in 71 percent (64 to 78) and the central subject in 56 percent (48 to 63); almost all the errors were passing mentions. Recall, the share of true links that the matching found, was 85 percent for US approvals (76 to 91), 92 percent for EU medicines (85 to 96) and 97 percent for NIH grants (86 to 99). Grants from UKRI, CORDIS, 360Giving and Wellcome, about 31 percent of grant counts, were not checked, and neither were paper counts. Three search wordings added after this check are not reflected in these figures.
+
+Because grant errors are mostly passing mentions, a stricter grant count is given beside the current one: the condition must be named in the title, or in at least two sentences of the abstract or description. In the NIH sample (unweighted), this rule was right in 98 percent of cases (94 to 99), against 76 percent for any mention, and kept 73 percent of the grants that were on topic. It is not a correction of the current count: the current count includes work that only touches a condition, and the stricter count leaves out some real work.
+
 ## 4. Results
 
 <!-- BEGIN:results -->
@@ -396,7 +402,7 @@ Across 80 conditions, those with more NIH money also have more FDA applications 
 #### Limits
 
 - Records are matched to conditions by words, which misses some and includes passing mentions.
-- A whole NIH award is credited to every condition it mentions. Mirin (2021) used the NIH's own spending categories and reported that in 25 of 34 sex-dominant diseases, a female-dominant one was funded below what its burden predicts or a male-dominant one above it [@mirin2021].
+- A whole NIH award is credited to every condition it mentions, and in a check by an AI model about 3 in 10 matched NIH grants only mention the condition in passing (section 3.5). Mirin (2021) used the NIH's own spending categories and reported that in 25 of 34 sex-dominant diseases, a female-dominant one was funded below what its burden predicts or a male-dominant one above it [@mirin2021].
 - Burden is measured in DALYs only, from all-age counts. Deaths are not analysed.
 - Conditions with good treatments have fewer DALYs, which raises their drugs per DALY. These data cannot separate that.
 - FDA dates are an application's first approval, not the date a use was added.

@@ -20,7 +20,7 @@ APPROVAL_COLUMNS = ["condition_id", "snapshot_id", "source", "jurisdiction", "pr
                     "approval_date", "year", "record_sex_bucket", "ingredients", "source_url"]
 GRANT_COLUMNS = ["condition_id", "snapshot_id", "source", "record_type", "funder_type",
                  "funder_country", "recipient_country", "year", "year_basis", "grant_key",
-                 "grant_count", "annual_awarded_usd", "commitment_usd", "record_sex_bucket",
+                 "grant_count", "strict_count", "annual_awarded_usd", "commitment_usd", "record_sex_bucket",
                  "source_url"]
 SEX_WORD_BUCKET = {"female_only": "female_predominant_or_specific",
                    "male_only": "male_predominant_or_specific",
@@ -168,6 +168,7 @@ def grants(folder: Path, index: dict, terms: dict, unmapped: set) -> list[dict]:
                 "grant_key": "" if aggregate else
                 (row.get("grant_id") or row.get("source_record_id", "")),
                 "grant_count": row.get("grant_count") or 1,
+                "strict_count": row.get("strict_count", ""),
                 "annual_awarded_usd": row.get("annual_award_usd", ""),
                 "commitment_usd": row.get("total_commitment_usd", ""),
                 "record_sex_bucket": "unassigned_or_missing" if aggregate

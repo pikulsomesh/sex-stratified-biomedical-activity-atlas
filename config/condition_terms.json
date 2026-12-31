@@ -373,7 +373,8 @@
     "carcinoma in situ of the bladder",
     "bladder urothelial carcinoma",
     "bladder tumor",
-    "bladder tumour"
+    "bladder tumour",
+    "transitional cell carcinoma of the urothelial tract"
    ],
    "abbreviations": [
     "NMIBC",
@@ -524,7 +525,8 @@
     "T-cell lymphoma",
     "small lymphocytic lymphoma",
     "mycosis fungoides",
-    "anaplastic large cell lymphoma"
+    "anaplastic large cell lymphoma",
+    "lymphoblastic lymphoma"
    ],
    "drop": [
     "NHL"
@@ -1240,7 +1242,8 @@
     "coronavirus disease 2019",
     "2019-nCoV",
     "2019 novel coronavirus",
-    "novel coronavirus pneumonia"
+    "novel coronavirus pneumonia",
+    "SARS-CoV2"
    ],
    "note": "Adds the virus name and the full, short and early names of the disease. Bare 'coronavirus' is left out because it covers MERS, SARS and animal viruses."
   },

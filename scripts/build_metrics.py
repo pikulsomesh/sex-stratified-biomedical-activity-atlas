@@ -39,6 +39,7 @@ SUMMARY_COLUMNS = [
     "fda_applications", "fda_female", "fda_male", "fda_both", "fda_none", "fda_ingredients",
     "ema_medicines", "ema_female", "ema_male", "ema_both", "ema_none", "ema_ingredients",
     "grants_count", "grants_female", "grants_male", "grants_both", "grants_none",
+    "grants_count_strict",
     "nih_fiscal_year", "nih_awarded_usd", "commitment_usd",
     "source_url_papers", "source_url_fda", "source_url_ema", "source_url_grants", "source_url",
 ]
@@ -46,7 +47,7 @@ PAPER_YEAR_COLUMNS = ["snapshot_id", "condition_id", "year", "query_variant", "c
 APPROVAL_YEAR_COLUMNS = ["snapshot_id", "condition_id", "jurisdiction", "year",
                          "record_sex_bucket", "count", "source_url"]
 GRANT_YEAR_COLUMNS = ["snapshot_id", "condition_id", "source", "funder_type", "year",
-                      "record_sex_bucket", "grant_count", "annual_awarded_usd",
+                      "record_sex_bucket", "grant_count", "grant_count_strict", "annual_awarded_usd",
                       "commitment_usd", "source_url"]
 COUNTRY_COLUMNS = ["snapshot_id", "condition_id", "dimension", "country", "count", "source_url"]
 TOPIC_COLUMNS = ["snapshot_id", "condition_id", "topic_id", "topic_name", "count", "source_url"]
@@ -174,12 +175,25 @@ def count_grants(rows) -> int:
     return total
 
 
+def count_strict(rows):
+    """Grants that pass the stricter rule in any of their years; blank when some row was
+    collected without the rule, so a partial figure is never shown."""
+    if any(str(r.get("strict_count", "")) == "" for r in rows):
+        return ""
+    total = 0
+    for (_, key), members in grant_groups(rows).items():
+        values = [int(pc.number(m["strict_count"])) for m in members]
+        total += sum(values) if key.startswith("row-") else int(any(values))
+    return total
+
+
 def grant_summary(rows, nih_year: str) -> dict:
     by_bucket = {b: count_grants([r for r in rows if r["record_sex_bucket"] == b])
                  for b in pc.BUCKETS}
     nih = [r for r in rows if r["source"] == "nih" and r["year"] == nih_year]
     other = [r for r in rows if r["source"] != "nih"]
     return {"grants_count": count_grants(rows),
+            "grants_count_strict": count_strict(rows),
             **{f"grants_{pc.BUCKET_SHORT[b]}": v for b, v in by_bucket.items()},
             "nih_fiscal_year": nih_year,
             "nih_awarded_usd": amount_sum(nih, "annual_awarded_usd"),
@@ -260,6 +274,7 @@ def build(month: str, rows_folder: Path, normalized: Path, root: Path) -> Path:
             count_grants):
         grant_years.append({
             **key, "snapshot_id": month, "grant_count": count,
+            "grant_count_strict": count_strict(members),
             "annual_awarded_usd": amount_sum(members, "annual_awarded_usd"),
             "commitment_usd": amount_sum(members, "commitment_usd"),
             "source_url": SOURCE_HOME[key["source"]]})
@@ -392,7 +407,8 @@ def write_latest(folder: Path, month: str, tables: dict) -> None:
                         position[value] = len(urls)
                         urls.append(value)
                     value = position[value]
-                elif column in ("count", "grant_count", "annual_awarded_usd", "commitment_usd") \
+                elif column in ("count", "grant_count", "grant_count_strict", "annual_awarded_usd",
+                                "commitment_usd") \
                         and value != "":
                     value = int(float(value))
                 values.append(value)

@@ -101,3 +101,12 @@ def test_bars_use_one_solid_color_per_sex_group():
         fs.RED, fs.RED, fs.GRAY, fs.BLUE, fs.BLUE]
     svg = fs.group_chart("t", [("Papers", [("Female, by anatomy (8)", 0.5, 5)])], "n")
     assert "0.5 (total 5)" in svg and "pattern" not in svg
+
+
+def test_stricter_grant_count_is_blank_unless_every_row_has_it():
+    import build_metrics
+    row = {"source": "nih", "grant_key": "R01", "grant_count": 1, "strict_count": "0"}
+    later = {**row, "strict_count": "1"}
+    total = {"source": "wellcome", "grant_key": "", "grant_count": 5, "strict_count": "3"}
+    assert build_metrics.count_strict([row, later, total]) == 4
+    assert build_metrics.count_strict([row, {**row, "strict_count": ""}]) == ""

@@ -161,6 +161,18 @@
     });
   }
 
+  /* The stricter grant count beside the current one, for the whole snapshot only. */
+  function strictNote(ids, f, narrowed) {
+    if (narrowed || f.record || !ids.length) return "";
+    let total = 0;
+    for (const id of ids) {
+      const v = ((A.data.summaryById && A.data.summaryById.get(id)) || {}).grants_count_strict;
+      if (v === "" || v === undefined) return "";
+      total += Number(v);
+    }
+    return ` · ${A.fmt(total)} by the stricter rule (title, or two or more sentences)`;
+  }
+
   function statusPill(status) { return el("span", { class: "state " + status, text: status.replace("_", " ") }); }
 
   /* ---------- overview ---------- */
@@ -379,7 +391,7 @@
         title: "Limits", sources: [],
         body: el("ul", null, [
           "Records are matched to conditions by words, which misses some and includes passing mentions.",
-          "A whole grant is credited to every condition it mentions.",
+          "A whole grant is credited to every condition it mentions. A check by an AI model, not a person, found that about 3 in 10 matched NIH grants only mention the condition in passing.",
           "Generics are not counted; biosimilars are.",
           "Conditions with good treatments have fewer DALYs, which raises their drugs per DALY.",
           "Endometriosis, fibroids and polycystic ovary syndrome have no burden figure of their own, so no per-burden comparison includes them.",
@@ -513,7 +525,7 @@
         card("Papers", A.value(c, "papers", f), "matched in title or abstract"),
         card("US approvals", A.value(c, "fda", f), "applications" + ingredientNote(c, "fda_ingredients", narrowed)),
         card("EU medicines", A.value(c, "ema", f), "authorised, not generic" + ingredientNote(c, "ema_ingredients", narrowed)),
-        card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected")),
+        card(narrowed ? "Grant-years" : "Grants", A.value(c, "grants", f), "from the sources collected" + strictNote([c.id], f, narrowed))),
       sexPanel([c], f),
       C.panel({
         title: "Papers by publication year and sex words mentioned", file: `papers-${c.id}`, sources: ["openalex"],
@@ -653,6 +665,15 @@
           "ISO 3166; Debian iso-codes via pycountry. Made with Natural Earth.",
         ]),
         el("p", null, A.link(`${A.REPO}/blob/main/DATA_SOURCES.md`, "Terms and credits for every source"), " · ", A.link(`${A.REPO}/blob/main/licenses/360giving_publishers.md`, "360Giving publisher list")))),
+      text("How well matching works", el("div", null,
+        el("p", { text: "A sample of matches in the 2026-11 snapshot was checked by an artificial intelligence (AI) model, not by people. Ranges are 95% intervals." }),
+        list([
+          "Drug approvals: 98% of matched records relate to the condition (97 to 100), and 83% are approvals to treat it (78 to 88).",
+          "NIH grants: in 71% the condition is a central or real part of the project (64 to 78), and in 56% the central subject (48 to 63). Most of the rest mention it in passing.",
+          "Found, out of true links: US approvals 85% (76 to 91), EU medicines 92% (85 to 96), NIH grants 97% (86 to 99).",
+          "Stricter grant count (condition in the title, or in two or more sentences): right in 98% of an NIH sample (94 to 99), and it keeps 73% of the grants that were on topic.",
+          "Not checked: grants from UK Research and Innovation, CORDIS, 360Giving and Wellcome, and paper counts.",
+        ]))),
       text("Not an assessment", el("p", { text: "This site reports what public records contain and where they are missing. It does not explain why counts differ, and it is not medical, legal or policy advice." })),
     ];
   }
