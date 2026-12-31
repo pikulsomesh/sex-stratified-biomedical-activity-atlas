@@ -1,0 +1,49 @@
+# Temporary: finds WHO's country burden file links and checks that the terms text is stable.
+name: probe-who
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import hashlib, html, re, time, urllib.request
+          base = "https://www.who.int"
+          pages = [
+              base + "/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys",
+              base + "/data/global-health-estimates",
+              base + "/about/policies/publishing/data-policy/terms-and-conditions",
+          ]
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "biomedical-activity-atlas/0.1"})
+              with urllib.request.urlopen(req, timeout=120) as r:
+                  return r.status, r.geturl(), r.read().decode("utf-8", "replace")
+          def text(body):
+              body = re.sub(r"(?is)<(script|style|noscript|nav|header|footer)\b.*?</\1>", " ", body)
+              main = re.search(r"(?is)<div[^>]*class=\"[^\"]*sf-detail-body-wrapper[^\"]*\"[^>]*>.*", body)
+              body = main.group(0) if main else body
+              return " ".join(html.unescape(re.sub(r"(?s)<[^>]+>", " ", body)).split())
+          for url in pages:
+              try:
+                  status, final, body = get(url)
+              except Exception as err:
+                  print("FAIL", url, err); continue
+              print("=====", status, final, len(body))
+              for link in sorted(set(re.findall(r"""[^"'\s<>]*daly_bycountry[^"'\s<>]*""", body, re.I))):
+                  print("LINK", link)
+              for link in sorted(set(re.findall(r"""href=["']([^"']*\.xlsx[^"']*)["']""", body, re.I)))[:40]:
+                  print("XLSX", link)
+              t = text(body)
+              start = t.lower().find("terms and conditions")
+              print("textlen", len(t), "sha", hashlib.sha256(t.encode()).hexdigest()[:16])
+              if "terms-and-conditions" in url:
+                  print(t[max(0, start):start + 1500])
+                  print("...TAIL:", t[-800:])
+                  time.sleep(20)
+                  print("again", hashlib.sha256(text(get(url)[2]).encode()).hexdigest()[:16])
+          PY
