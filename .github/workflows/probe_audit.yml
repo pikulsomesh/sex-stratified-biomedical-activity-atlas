@@ -1,16 +1,21 @@
-# Temporary: reads the OpenAlex allowance.
+# Temporary: counts generics among EU rows of one run.
 name: probe-audit
 on:
   push:
     branches: ["probe/**"]
 permissions:
   contents: read
+  actions: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
-      - env:
-          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: python3 scripts/probe_fdaq.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: rows-ema
+          path: rows
+          run-id: 52900872646
+          github-token: ${{ github.token }}
+      - run: python3 scripts/probe_fdaq.py
