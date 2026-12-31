@@ -25,7 +25,7 @@ DEFS = [("A", "A female anatomy vs male anatomy", "Sex organs and pregnancy"),
         ("D", "D all female vs all male", "All female-linked against all male-linked")]
 # metric, subject, label, burden used in the main comparison, raw total unit
 MEASURES = [("nih_usd", "funding", "NIH award dollars a year", "US", "US dollars"),
-            ("papers", "research", "Papers a year, 2019 to 2023", "global", "papers"),
+            ("papers", "research", "Publications a year, 2019 to 2023", "global", "papers"),
             ("fda", "drugs", "FDA applications, all years", "US", "applications"),
             ("fda_recent", "drugs", "FDA applications, 2015 to 2025", "US", "applications"),
             ("fda_ingr", "drugs", "Distinct active ingredients, FDA", "US", "ingredients"),
@@ -116,29 +116,55 @@ def finding_sentence(d: dict, main: list[dict], below: int, apart: int) -> str:
     """The headline of the main comparison; publications join it when they read the same way."""
     papers = [c for c in d["comparisons"] if c["measure"] == "papers" and c["burden"] == "main"
               and c["low"] is not None and c["high"] is not None]
+    regions = "US for NIH and FDA, EU for EU medicines" + (", global for publications" if papers else "")
+    lead = f"With each measure divided by the burden of its own region ({regions}), "
     if papers and not below and not apart \
             and all(c["p"] >= 0.05 and c["low"] <= 1 <= c["high"] for c in papers):
-        return (f"For publications, research funding and drugs, none of the {len(main) + len(papers)} median "
-                "and pooled multiples that can be estimated differs from random relabelling at the 5% level, "
-                "and every 95% interval includes 1.")
-    return (f"For research funding and drugs, {below or 'none'} of the {len(main)} median and pooled multiples "
-            "that can be estimated differ from random relabelling at the 5% level, and "
-            + ("every 95% interval includes 1." if not apart else f"{apart} 95% intervals exclude 1.")
+        return (lead + f"none of the {len(main) + len(papers)} median and pooled multiples that can be "
+                "estimated differs from random relabeling at the 5% level, and each of their 95% intervals "
+                "includes 1.")
+    return (lead + f"{below or 'none'} of the {len(main)} median and pooled multiples for research funding and "
+            "drugs that can be estimated differ from random relabeling at the 5% level, and "
+            + ("each of their 95% intervals includes 1." if not apart else f"{apart} of their 95% intervals exclude 1.")
             + publication_sentence(d))
+
+
+def other_region_sentence(d: dict) -> list[str]:
+    """Medians with the other region's burden whose interval excludes 1."""
+    labels = {m["id"]: m["label"] for m in d["measures"]}
+    found = [c for c in d["comparisons"] if c["burden"] == "other" and c["estimator"] == "median"
+             and c["low"] is not None and c["high"] is not None and (c["high"] < 1 or c["low"] > 1)]
+    if not found:
+        return []
+    by_measure = collections.defaultdict(list)
+    for c in found:
+        by_measure[c["measure"]].append(f"{c['definition']} ({shown(c['ratio'])})")
+    names = "; ".join(f"for {labels[m][0].lower()}{labels[m][1:]} under {' and '.join(x)}"
+                      for m, x in by_measure.items())
+    passed = [c for c in found if c["p"] < 0.05]
+    return ["", f"With the other burden region, some median intervals exclude 1: {names}. "
+            + ("None of these differs from random relabeling." if not passed
+               else f"{len(passed)} of them differ from random relabeling at the 5% level.")]
 
 
 def direction_sentence(d: dict, total: dict) -> str:
     """Which side has the larger raw total, definition by definition."""
+    words = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"]
     said = collections.defaultdict(list)
     for x, _, _ in DEFS:
         pairs = [(total[(m["id"], x)]["female"], total[(m["id"], x)]["male"]) for m in d["measures"]]
-        if all(f > m for f, m in pairs):
+        higher, lower = sum(f > m for f, m in pairs), sum(f < m for f, m in pairs)
+        equal = len(pairs) - higher - lower
+        if higher == len(pairs):
             said["the female-linked side is larger on every measure"].append(x)
-        elif all(f < m for f, m in pairs):
+        elif lower == len(pairs):
             said["the male-linked side is larger on every measure"].append(x)
         else:
-            said["the larger side varies by measure"].append(x)
-    parts = [f"under {' and '.join(letters)} {words}" for words, letters in said.items()]
+            text = f"the female-linked side is larger on {words[higher]} measures"
+            if equal:
+                text += f", equal on {words[equal]}"
+            said[text + f" and smaller on {words[lower]}"].append(x)
+    parts = [f"under {' and '.join(letters)} {text}" for text, letters in said.items()]
     return ("Which side has the larger total before dividing by burden depends on the definition: "
             + "; ".join(parts) + ".")
 
@@ -173,8 +199,9 @@ def paper_section(d: dict, results: Path) -> str:
            "The same medians using the other burden region (global in place of US and EU"
            + (", US in place of global):" if d["includes_research"] else "):"), ""]
     md += table(head, rows("other"))
+    md += other_region_sentence(d)
     md += ["", direction_sentence(d, total), "",
-           "Totals before dividing by burden (female side / male side):", ""]
+           "Totals before dividing by burden (female side / male side), including conditions without a burden estimate:", ""]
     md += table(head[:1] + letters, [["Conditions"] + [
         f"{total[(first, x)]['n_female']} / {total[(first, x)]['n_male']}" for x in letters]] + [[m["label"]] + [
         f"{money_or_count(total[(m['id'], x)]['female'], m['unit'])} / "

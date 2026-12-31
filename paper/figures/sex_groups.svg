@@ -2,7 +2,7 @@
 <rect width="760" height="640" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
 <text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Median records per condition, by category, 2022 to 2025</text>
-<text x="12.0" y="48.0" fill="#222222" font-size="12" font-weight="600">Papers</text>
+<text x="12.0" y="48.0" fill="#222222" font-size="12" font-weight="600">Publications</text>
 <text x="167.0" y="69.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
 <rect x="175" y="58" width="170.9" height="14" rx="3" fill="#A31F34"/>
 <text x="351.9" y="69.0" fill="#222222" font-size="12" >19,824 (total 222,351)</text>
@@ -18,7 +18,7 @@
 <text x="167.0" y="157.0" fill="#4B4B4B" font-size="12" text-anchor="end">Male, by anatomy (5)</text>
 <rect x="175" y="146" width="71.7" height="14" rx="3" fill="#1F5A96"/>
 <text x="252.7" y="157.0" fill="#222222" font-size="12" >8,315 (total 90,198)</text>
-<text x="12.0" y="190.0" fill="#222222" font-size="12" font-weight="600">US applications</text>
+<text x="12.0" y="190.0" fill="#222222" font-size="12" font-weight="600">FDA applications</text>
 <text x="167.0" y="211.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female, by anatomy (8)</text>
 <text x="181.0" y="211.0" fill="#222222" font-size="12" >0 (total 17)</text>
 <text x="167.0" y="233.0" fill="#4B4B4B" font-size="12" text-anchor="end">Female-predominant (17)</text>

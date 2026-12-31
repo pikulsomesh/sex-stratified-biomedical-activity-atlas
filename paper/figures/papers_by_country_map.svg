@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="578" viewBox="0 0 960 578" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif">
 <rect width="960" height="578" fill="#FFFFFF"/>
 <rect x="12" y="8" width="4" height="16" fill="#A31F34"/>
-<text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Author affiliation country, papers, 2000 to 2026</text>
+<text x="24.0" y="21.0" fill="#222222" font-size="14" font-weight="600">Author affiliation country, publications, 2000 to 2026</text>
 <g transform="translate(0 32)">
 <path d="M195.6,0.4L480,0.4L764.4,0.4L814.5,24.6L834.8,36.6L854.9,50.3L873.9,65.3L891.4,81.4L907.1,98.6L920.9,116.5L932.7,135.1L942.4,154.3L950.1,173.8L955.6,193.7L958.9,213.8L960,234L958.9,254.2L955.6,274.3L950.1,294.2L942.4,313.7L932.7,332.9L920.9,351.5L907.1,369.4L891.4,386.6L873.9,402.7L854.9,417.7L834.8,431.4L814.5,443.4L764.4,467.6L480,467.6L195.6,467.6L145.5,443.4L125.2,431.4L105.1,417.7L86.1,402.7L68.6,386.6L52.9,369.4L39.1,351.5L27.3,332.9L17.6,313.7L9.9,294.2L4.4,274.3L1.1,254.2L0,234L1.1,213.8L4.4,193.7L9.9,173.8L17.6,154.3L27.3,135.1L39.1,116.5L52.9,98.6L68.6,81.4L86.1,65.3L105.1,50.3L125.2,36.6L145.5,24.6L195.6,0.4Z" fill="#FBFBFB" stroke="#C2C0BF"/>
 <path d="M609.3,193.7L609.4,194.7L609.4,195.6L609.5,196.6L609.6,198.3L609.6,198.9L609.6,199.7L609.3,200.9L608.9,201.9L608.4,202.9L608.1,203.7L607.7,204.5L607.4,205.3L606.4,205.3L605.6,205.3L604.7,205.3L603.8,204.9L602.8,204.5L601.7,203.9L600.8,203.6L600,203.2L599.1,202.8L598.3,202.5L597.5,202.1L596.7,201.8L596.2,201.2L595.6,200.5L595,200L594.5,199L594,198.4L593.6,197.7L593.3,197.3L593,196.4L593.1,195.4L593.4,194.8L593.7,193.9L594,193.3L594.2,192.8L594.8,193.4L595.3,194.5L596,195.4L596.8,196.2L597.4,196.6L598.9,196.6L599.9,195.9L600.8,195.3L601.7,195.3L602.3,195.4L602.9,195.6L604.2,194.9L604.8,194.3L605.3,194L606.1,194.2L606.9,194.1L608,193.6L608.6,193.5L609.2,193.7Z" fill="#C2C0BF" stroke="#8A8B8C" stroke-width="0.4"/>
@@ -325,5 +325,5 @@
 <rect x="804.9000000000001" y="516" width="14" height="11" fill="#092241" stroke="#8A8B8C"/>
 <text x="823.9" y="526.0" fill="#222222" font-size="11" >1,000,000 or more</text>
 <text x="12.0" y="550.0" fill="#4B4B4B" font-size="11" >White = none found. Not adjusted for population. Map: Natural Earth.</text>
-<text x="12.0" y="568.0" fill="#4B4B4B" font-size="11" >Condition-paper pairs; a record counts once for each country. Snapshot 2026-11.</text>
+<text x="12.0" y="568.0" fill="#4B4B4B" font-size="11" >Condition-publication pairs; a record counts once for each country. Snapshot 2026-11.</text>
 </svg>

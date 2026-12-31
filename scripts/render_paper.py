@@ -40,9 +40,12 @@ def total(rows, column):
     return int(sum(values)) if values else ""
 
 
+TEXT_COLUMNS = ("Category", "Type of funder")
+
+
 def table(headers: list[str], body: list[list]) -> str:
     lines = ["| " + " | ".join(headers) + " |",
-             "|" + "|".join(["---"] + ["---:"] * (len(headers) - 1)) + "|"]
+             "|" + "|".join(["---"] + ["---" if h in TEXT_COLUMNS else "---:" for h in headers[1:]]) + "|"]
     lines += ["| " + " | ".join(str(v) for v in row) + " |" for row in body]
     return "\n".join(lines)
 
@@ -84,6 +87,10 @@ def country_name(code: str) -> str:
     return UNKNOWN if code == "unknown" else found.get(code, code)
 
 
+def billions(value) -> str:
+    return "n/c" if value in ("", None) else f"{value / 1e9:,.2f}"
+
+
 def funders(grants, nested) -> list[str]:
     """Grants by source and funder type. Annual and multi-year amounts never share a column."""
     groups = collections.defaultdict(list)
@@ -99,11 +106,11 @@ def funders(grants, nested) -> list[str]:
         nih = source == "nih"
         body.append([SOURCE_NAME.get(source, source), kind or "not stated",
                      cell(total(rows, "grant_count")),
-                     cell(total(rows, "annual_awarded_usd")) if nih else "not applicable",
-                     "not applicable" if nih else cell(total(rows, "commitment_usd"))])
+                     billions(total(rows, "annual_awarded_usd")) if nih else "not applicable",
+                     "not applicable" if nih else billions(total(rows, "commitment_usd"))])
     return [f"### 4.3 Grants by source and type of funder, {WINDOW[0]} to {WINDOW[1]}",
-            table(["Source", "Type of funder", "Grant-years", "NIH annual awards, US dollars",
-                   "Multi-year commitments, US dollars"], body),
+            table(["Source", "Type of funder", "Grant-years", "NIH annual awards, US$ billions",
+                   "Multi-year commitments, US$ billions"], body),
             "NIH reports the money awarded in each fiscal year and the other sources report whole "
             "commitments, so the two amount columns are not added. A grant that matches several "
             "conditions is counted, with its full amount, under each."]
@@ -130,8 +137,8 @@ def appendix(month: str, folder: Path) -> str:
         GROUPS.index(group_of(r)) if group_of(r) in GROUPS else len(GROUPS),
         r["condition_name"].lower()))
     return "\n\n".join([
-        f"All {len(rows)} conditions, {WINDOW[0]} to {WINDOW[1]}. A zero means that no record "
-        "matched the condition's search terms."
+        f"All {len(rows)} conditions, {WINDOW[0]} to {WINDOW[1]}. A zero means that no counted "
+        f"record is dated {WINDOW[0]} to {WINDOW[1]}."
         + (" Conditions marked * are also part of maternal conditions." if nested else ""),
         table(["Condition", "Category", *measures], [
             [r["condition_name"].replace("|", "/") + (" \\*" if r["condition_id"] in nested else ""),
@@ -156,8 +163,8 @@ def window_measures(folder: Path) -> dict[str, dict | None]:
     approvals = pc.read_csv(folder / "approvals_by_year.csv")
     grants = pc.read_csv(folder / "grants_by_year.csv")
     return {
-        "Papers": window_counts(papers, "count", lambda r: r["query_variant"] == "condition_only"),
-        "US applications": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "US"),
+        "Publications": window_counts(papers, "count", lambda r: r["query_variant"] == "condition_only"),
+        "FDA applications": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "US"),
         "EU medicines": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "EU_EEA"),
         "Grant-years": window_counts(grants, "grant_count"),
         **({STRICT: window_counts(grants, "grant_count_strict")}
@@ -171,7 +178,7 @@ def sensitivity(summary, measures, nested) -> list[str]:
              for r in pc.read_csv(pc.ROOT / "config" / "sex_cutoff_labels.csv")}
     if not other:
         return []
-    shown = [n for n in ("Papers", "US applications", "Grant-years") if measures[n] is not None]
+    shown = [n for n in ("Publications", "FDA applications", "Grant-years") if measures[n] is not None]
     body = []
     has_us = any(r.get("group_us_at_1_5") for r in other.values())
     for cutoff, column in (("1.25", "group_at_1_25"), ("1.5", None), ("1.85", "group_at_1_85"),
@@ -189,10 +196,10 @@ def sensitivity(summary, measures, nested) -> list[str]:
             body.append([f"{cutoff}: {group}", len(ids)] + [
                 median_text(statistics.median(measures[n][i] for i in ids)) if ids else "n/c"
                 for n in shown])
-    return ["Group medians depend on where the cut-off is set"
+    return ["Group medians depend on where the cutoff is set"
             + (" and on whose rates are used" if has_us else "")
             + f". Medians per condition, {WINDOW[0]} to {WINDOW[1]}:",
-            table(["Cut-off and group", "Conditions"] + [f"{n}, median" for n in shown], body)]
+            table(["Cutoff and category", "Conditions"] + [f"{n}, median" for n in shown], body)]
 
 
 def no_recipient_note(coverage: list[dict]) -> list[str]:
@@ -203,6 +210,40 @@ def no_recipient_note(coverage: list[dict]) -> list[str]:
             return ["UK Research and Innovation records no recipient country, so its grants count "
                     "as \"No country recorded\"."]
     return []
+
+
+def leading_categories(panels: dict) -> list[str]:
+    """Which category has the highest and the lowest median, when both measures agree."""
+    names = [n for n in ("Publications", "Grant-years") if panels.get(n)]
+    if not names:
+        return []
+    high = {max(panels[n], key=lambda r: r[1])[0].rsplit(" (", 1)[0] for n in names}
+    low = {min(panels[n], key=lambda r: r[1])[0].rsplit(" (", 1)[0] for n in names}
+    if len(high) != 1 or len(low) != 1:
+        return []
+    words = {"Female, by anatomy": "conditions of female anatomy", "Male, by anatomy": "conditions of male anatomy",
+             "Female-predominant": "female-predominant conditions", "Male-predominant": "male-predominant conditions",
+             "Shared by both sexes": "conditions shared by both sexes"}
+    top = words[high.pop()]
+    return [f"{top[0].upper()}{top[1:]} have the highest median {' and '.join(n.lower() for n in names)}, "
+            f"and {words[low.pop()]} the lowest."]
+
+
+def us_share(countries, unnested, nested) -> list[str]:
+    """The United States share of country pairs, for publications and grants."""
+    parts = []
+    for dimension, column, unit in (("paper_affiliation", "papers_total", "condition-publication pairs"),
+                                    ("grant_recipient", "grants_count", "condition-grant pairs")):
+        counter: collections.Counter = collections.Counter()
+        for r in countries:
+            if r["dimension"] == dimension and r["condition_id"] not in nested and r["country"] != "unknown":
+                counter[r["country"]] += int(pc.number(r["count"]))
+        whole = total(unnested, column) or 0
+        if counter and whole and counter.most_common(1)[0][0] == "US":
+            parts.append(f"{percent(counter['US'], whole)} of {unit}")
+    if not parts:
+        return []
+    return [f"The United States has the largest share of any country: {' and '.join(parts)}."]
 
 
 def collected_on(sources: list[dict]) -> str:
@@ -237,14 +278,15 @@ def results(month: str, folder: Path, figures: Path) -> str:
 
     out = ["### 4.1 Records in the atlas"]
     day = collected_on(sources)
-    out.append(f"The {datetime.date.fromisoformat(month + '-01'):%B %Y} snapshot"
-               + (f" was collected {day}" if day else " is used here")
-               + f". Tables marked {WINDOW[0]} to {WINDOW[1]} use only complete years that every "
-                 "dated source covers.")
-    out.append(table(["Source", "Records collected", "Years covered"], [
+    out.append((f"Data were collected {day}" if day else "Data are those")
+               + f" (snapshot {month}, a dated monthly copy). Tables marked {WINDOW[0]} to "
+                 f"{WINDOW[1]} use only complete years that every dated source covers.")
+    out.append(table(["Source", "Rows collected", "Years covered"], [
         [SOURCE_NAME.get(s["source"], s["source"]),
          "counts only" if s["source"] == "openalex" else cell(s["records"]), span.get(s["source"], "n/c")]
         for s in sources if s["status"] in ("collected", "partial")]))
+    out.append("Rows are counted as collected, before exclusions; the 360Giving figure includes "
+               "the COVID-19 grants left out of totals.")
 
     out.append(f"### 4.2 Activity by category of condition, {WINDOW[0]} to {WINDOW[1]}")
     body = []
@@ -261,6 +303,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
             row.append(f"{cell(sum(values))} ({median_text(statistics.median(values))})"
                        if values else "n/c")
         body.append(row)
+    out += leading_categories(panels)
     out.append("Each cell gives the category total, with the median per condition in brackets. "
                "Totals add condition-record pairs, so a few large conditions can dominate a "
                "category.")
@@ -278,7 +321,10 @@ def results(month: str, folder: Path, figures: Path) -> str:
 
     out.append(f"### 4.4 Cancers by type, {WINDOW[0]} to {WINDOW[1]}")
     cancers = sorted((r for r in summary if r["is_cancer"] == "true"),
-                     key=lambda r: -(measures["Papers"] or {}).get(r["condition_id"], 0))
+                     key=lambda r: -(measures["Publications"] or {}).get(r["condition_id"], 0))
+    if measures["Publications"] is not None and len(cancers) >= 3:
+        first, second, third = (r["condition_name"][0].lower() + r["condition_name"][1:] for r in cancers[:3])
+        out.append(f"The three cancer types with the most publications are {first}; {second}; and {third}.")
     out.append(table(["Cancer type", "Category", *measures], [
         [r["condition_name"], group_of(r)] + [
             "n/c" if counts is None else cell(counts[r["condition_id"]])
@@ -286,13 +332,14 @@ def results(month: str, folder: Path, figures: Path) -> str:
         for r in cancers]))
 
     out.append("### 4.5 Countries")
+    out += us_share(countries, unnested, nested)
     for dimension, title, slug in (
-            ("paper_affiliation", f"Author affiliation country, papers, {span['openalex']}",
+            ("paper_affiliation", f"Author affiliation country, publications, {span['openalex']}",
              "papers_by_country"),
             ("grant_recipient", f"Grant recipient country, grants, {span['grants']}",
              "grants_by_country")):
         grant = dimension == "grant_recipient"
-        unit = "Condition-grant pairs" if grant else "Condition-paper pairs"
+        unit = "Condition-grant pairs" if grant else "Condition-publication pairs"
         counter: collections.Counter = collections.Counter()
         for r in countries:
             if r["dimension"] == dimension and r["condition_id"] not in nested:
@@ -327,9 +374,9 @@ def results(month: str, folder: Path, figures: Path) -> str:
         "papers_female_terms", "papers_male_terms",
         "papers_female_and_male_terms", "papers_no_sex_terms"))
     if female != "":
-        body.append(["Papers (title or abstract)", span["openalex"], cell(female - both),
+        body.append(["Publications (title or abstract)", span["openalex"], cell(female - both),
                      cell(male - both), cell(both), cell(none)])
-    for label, prefix in (("US applications (indication text)", "fda"),
+    for label, prefix in (("FDA applications (indication text)", "fda"),
                           ("EU medicines (indication text)", "ema"),
                           ("Grants (title and abstract where read)", "grants")):
         values = [total(open_rows, f"{prefix}_{k}") for k in ("female", "male", "both", "none")]

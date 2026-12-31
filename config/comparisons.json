@@ -1,6 +1,6 @@
 {
  "snapshot": "2026-11",
- "repository_commit": "fce5599b190ff21061e20c639b293ed4ec15d159",
+ "repository_commit": "8b691bb29bfa2737de430e12a2b0ec26270a0541",
  "paper_years": [
   2019,
   2023
@@ -31,7 +31,7 @@
   {
    "id": "papers",
    "subject": "research",
-   "label": "Papers a year, 2019 to 2023",
+   "label": "Publications a year, 2019 to 2023",
    "burden": "global",
    "unit": "papers"
   },
