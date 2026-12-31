@@ -5,12 +5,21 @@ from __future__ import annotations
 import argparse
 import collections
 import re
+import statistics
 from pathlib import Path
 
 import pipeline_common as pc
 from figure_style import bar_chart, sex_split_chart, world_map
 
 BEGIN, END = "<!-- BEGIN:results -->", "<!-- END:results -->"
+# Main tables compare only complete years that every dated source covers.
+WINDOW = (2022, 2025)
+SOURCE_NAME = {"openalex": "OpenAlex", "fda": "openFDA", "ema": "EMA", "nih": "NIH RePORTER",
+               "ukri": "UK Research and Innovation", "cordis": "CORDIS (EU)",
+               "wellcome": "Wellcome", "gates": "Gates Foundation", "360giving": "360Giving"}
+JURISDICTION = {"US": "United States", "EU_EEA": "EU and European Economic Area (EEA)"}
+GROUPS = ["Female, by anatomy", "Female-predominant", "Shared by both sexes",
+          "Male-predominant", "Male, by anatomy"]
 BUCKET_LABEL = {
     "female_predominant_or_specific": "Female-specific or female-predominant",
     "male_predominant_or_specific": "Male-specific or male-predominant",
@@ -40,6 +49,33 @@ def table(headers: list[str], body: list[list]) -> str:
     return "\n".join(lines)
 
 
+def group_of(row: dict) -> str:
+    side = row["sex_bucket"].split("_")[0]
+    if side == "shared":
+        return "Shared by both sexes"
+    if side not in ("female", "male"):
+        return "Unassigned or missing"
+    name = side.title()
+    return f"{name}, by anatomy" if row["sex_basis"] == "anatomical" else f"{name}-predominant"
+
+
+def window_counts(rows, column: str, keep=lambda r: True) -> dict[str, float] | None:
+    """Sum of a by-year table inside the window, per condition; None if not collected."""
+    rows = [r for r in rows if keep(r)]
+    if not rows:
+        return None
+    out: collections.Counter = collections.Counter()
+    for r in rows:
+        if r["year"] and WINDOW[0] <= int(r["year"]) <= WINDOW[1]:
+            out[r["condition_id"]] += pc.number(r[column])
+    return out
+
+
+def years_covered(rows, keep) -> str:
+    years = [int(r["year"]) for r in rows if keep(r) and r["year"]]
+    return f"{min(years)} to {max(years)}" if years else "n/c"
+
+
 def results(month: str, folder: Path, figures: Path) -> str:
     summary = pc.read_csv(folder / "condition_summary.csv")
     coverage = pc.read_csv(folder / "coverage.csv")
@@ -55,19 +91,55 @@ def results(month: str, folder: Path, figures: Path) -> str:
 
     out.append("### Sources in this snapshot")
     out.append(table(["Source", "Status", "Records collected", "Retrieved (UTC)", "Link"], [
-        [s["source"], s["status"].replace("_", " "), cell(s["records"]),
+        [SOURCE_NAME.get(s["source"], s["source"]), s["status"].replace("_", " "), cell(s["records"]),
          s["retrieved_at"] or "n/c", f"<{s['source_url']}>"] for s in sources]))
 
-    out.append("### Activity by the sex category of the condition")
+    papers = pc.read_csv(folder / "papers_by_year.csv")
+    grants = pc.read_csv(folder / "grants_by_year.csv")
+    measures = {
+        "Papers": window_counts(papers, "count", lambda r: r["query_variant"] == "condition_only"),
+        "US applications": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "US"),
+        "EU medicines": window_counts(approvals, "count", lambda r: r["jurisdiction"] == "EU_EEA"),
+        "Grant-years": window_counts(grants, "grant_count"),
+    }
+    # Rows that sit inside another row would be counted twice in a group.
+    nested = {c["id"] for c in pc.load_conditions() if c.get("parent_id")}
+    dated = {"Papers (publication year)": years_covered(
+                 papers, lambda r: r["query_variant"] == "condition_only"),
+             "US applications (approval year)": years_covered(
+                 approvals, lambda r: r["jurisdiction"] == "US"),
+             "EU medicines (authorisation year)": years_covered(
+                 approvals, lambda r: r["jurisdiction"] == "EU_EEA")}
+    for source in dict.fromkeys(r["source"] for r in grants):
+        label = f"{SOURCE_NAME.get(source, source)} grants" + (
+            " (US fiscal year)" if source == "nih" else " (start or award year)")
+        dated[label] = years_covered(grants, lambda r, s=source: r["source"] == s)
+    out.append("### Years covered")
+    out.append(table(["Records", "Years in the data"], [list(i) for i in dated.items()]))
+    out.append(f"The snapshot label {month} names the data month; sources were read on the dates "
+               f"above. The next two tables use {WINDOW[0]} to {WINDOW[1]} only, the complete "
+               "years every dated source covers. Grant-years count a grant once in each year it "
+               "is recorded.")
+
+    out.append(f"### Activity by the sex category of the condition, {WINDOW[0]} to {WINDOW[1]}")
     body = []
-    for bucket in pc.BUCKETS:
-        rows = [r for r in summary if r["sex_bucket"] == bucket]
-        body.append([BUCKET_LABEL[bucket], len(rows), cell(total(rows, "papers_total")),
-                     cell(total(rows, "fda_applications")), cell(total(rows, "ema_medicines")),
-                     cell(total(rows, "grants_count"))])
-    out.append(table(["Category of condition", "Conditions", "Papers", "US applications",
-                      "EU medicines", "Grants"], body))
-    out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
+    for group in GROUPS:
+        ids = [r["condition_id"] for r in summary
+               if group_of(r) == group and r["condition_id"] not in nested]
+        row = [group, len(ids)]
+        for counts in measures.values():
+            values = [counts[i] for i in ids] if counts is not None and ids else []
+            row += [cell(sum(values)), f"{statistics.median(values):,.0f}"] if values else ["n/c"] * 2
+        body.append(row)
+    out.append(table(["Category of condition", "Conditions"] + [
+        h for name in measures for h in (name, "Median per condition")], body))
+    out.append("Sums count condition-record pairs, so a large condition can dominate a group; "
+               "the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are "
+               "left out because maternal conditions already contains them.")
+    out.append(f"Source files: [`condition_summary.csv`]({base}/condition_summary.csv), "
+               f"[`papers_by_year.csv`]({base}/papers_by_year.csv), "
+               f"[`approvals_by_year.csv`]({base}/approvals_by_year.csv) and "
+               f"[`grants_by_year.csv`]({base}/grants_by_year.csv).")
 
     out.append("### Sex recorded on the record itself")
     body, split = [], []
@@ -92,13 +164,14 @@ def results(month: str, folder: Path, figures: Path) -> str:
         out.append(f"![Sex terms named on records, snapshot {month}](figures/sex_terms.svg)")
     out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
 
-    out.append("### Cancers by type")
+    out.append(f"### Cancers by type, {WINDOW[0]} to {WINDOW[1]}")
     cancers = sorted((r for r in summary if r["is_cancer"] == "true"),
-                     key=lambda r: -pc.number(r["papers_total"]))
+                     key=lambda r: -(measures["Papers"] or {}).get(r["condition_id"], 0))
     out.append(table(["Cancer type", "Category", "Papers", "US applications", "EU medicines",
-                      "Grants"], [
-        [r["condition_name"], BUCKET_LABEL[r["sex_bucket"]], cell(r["papers_total"]),
-         cell(r["fda_applications"]), cell(r["ema_medicines"]), cell(r["grants_count"])]
+                      "Grant-years"], [
+        [r["condition_name"], group_of(r)] + [
+            "n/c" if counts is None else cell(counts[r["condition_id"]])
+            for counts in measures.values()]
         for r in cancers]))
     out.append(f"Source file: [`condition_summary.csv`]({base}/condition_summary.csv).")
 
@@ -125,7 +198,7 @@ def results(month: str, folder: Path, figures: Path) -> str:
     for r in approvals:
         by_jurisdiction[r["jurisdiction"]] += int(pc.number(r["count"]))
     out.append(table(["Approval jurisdiction", "Condition-product pairs"],
-                     [[k, cell(v)] for k, v in sorted(by_jurisdiction.items())]))
+                     [[JURISDICTION.get(k, k), cell(v)] for k, v in sorted(by_jurisdiction.items())]))
     out.append(f"Source files: [`country_counts.csv`]({base}/country_counts.csv) and "
                f"[`approvals_by_year.csv`]({base}/approvals_by_year.csv).")
 
@@ -143,7 +216,8 @@ def results(month: str, folder: Path, figures: Path) -> str:
 
     out.append("### Completeness")
     out.append(table(["Measure", "Source", "Count", "Out of", "Percent"], [
-        [r["metric"], r["source"], cell(r["numerator"]), cell(r["denominator"]),
+        [r["metric"], SOURCE_NAME.get(r["source"], r["source"]), cell(r["numerator"]),
+         cell(r["denominator"]),
          r["percent"] or "n/c"] for r in coverage]))
     out.append(f"Source file: [`coverage.csv`]({base}/coverage.csv). The share of grants "
                "carrying a disease code is not measured: each collector retrieves only records "

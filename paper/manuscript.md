@@ -14,76 +14,33 @@ Public databases record what research was published, which medicines regulators 
 
 ## 2. Related work
 
-This section describes earlier work that the Sex-Stratified Biomedical Activity Atlas (the "atlas") draws on. The atlas is a set of public-record counts, by disease and sex category, of research publications, regulatory drug approvals, countries and research grants. The review is a targeted narrative review, not a systematic one: it used web searches and did not follow a registered protocol, so relevant work may be missing. Citation keys refer to `references.bib`.
+This is a targeted narrative review, not a systematic one, so relevant work may be missing. *Sex* refers to biological attributes and *gender* to socially constructed roles and norms [@heidari2016; @mauvaisjarvis2020]. *Disease burden* is the health loss a disease causes; a common measure is the disability-adjusted life year (DALY), one year of healthy life lost.
 
-Terms used below: *sex* refers to biological attributes and *gender* to socially constructed roles and norms [@heidari2016; @mauvaisjarvis2020]. A *bibliometric* study counts and analyses publication records. *Disease burden* is a measure of the health loss a disease causes; a common one is the disability-adjusted life year (DALY), where one DALY is one year of healthy life lost.
+### Policy and reporting
 
-### Policies on sex-specific analysis and reporting
+The United States (US) National Institutes of Health (NIH) expects sex to be factored into the design, analysis and reporting of vertebrate animal and human studies for applications due from 25 January 2016 [@clayton2014; @nih2015sabv]. The Sex and Gender Equity in Research (SAGER) guidelines ask authors to report sex and gender [@heidari2016], and in January 2025 the US Food and Drug Administration (FDA) issued draft, non-binding guidance on studying sex differences [@fda2025draft]. The value of mandates in preclinical work is debated [@richardson2015]. Reporting of sex in publications has risen over time [@sugimoto2019]. In a sample of journals in nine biological disciplines, the share of mammalian studies using both sexes rose from 28% in 2009 to 49% in 2019; the share of those that analyzed results by sex went from 50% to 42%, a change that was not statistically significant [@woitowich2020].
 
-The United States (US) National Institutes of Health (NIH) announced plans in 2014 to require balance of male and female cells and animals in preclinical studies [@clayton2014]. Its 2015 notice on sex as a biological variable (SABV) states that sex is expected to be factored into the design, analysis and reporting of vertebrate animal and human studies, for applications due from 25 January 2016 [@nih2015sabv]. The Sex and Gender Equity in Research (SAGER) guidelines ask authors to report sex and gender in study design, results and interpretation [@heidari2016]. In January 2025 the US Food and Drug Administration (FDA) issued draft, non-binding guidance on the study of sex differences in the clinical evaluation of medical products [@fda2025draft]. This review did not check the later status of these policies.
+### Trials, approvals and safety
 
-The value of mandates in preclinical work is debated. Richardson and colleagues argued that sex-linked variables in cells and animals often do not model human sex differences, and that funding should instead go to validating preclinical models and to human studies of how sex and gender interact [@richardson2015].
+Findings on participation depend on the data and the comparison. Female fractions below prevalence were reported in 7 of 11 disease categories when each study counted equally, with smaller gaps when each participant counted equally [@feldman2019], and in 20,020 US trials female enrollment was about half overall but below burden in some areas, with male enrollment below burden in others [@steinberg2021]. An analysis of US drug and device trials from 2016 to 2019 in cardiovascular disease, cancer and psychiatry found 41.2% female participants [@sosinsky2022]. For 195 FDA-approved drugs across 98 indications (2015 to 2023), female-predominant indications received about 1.5 times as many approvals as male-predominant ones, female-specific indications about 5.5 times as many as male-specific ones, and in 67% of pivotal trials women's enrollment either did not differ from the share expected from prevalence or exceeded it [@zaaijer2026]. A commercial research institute reported that 31% of US launches of new active substances from 2015 to 2024 were for female-focused or female-specific diseases and 26% for male-focused or male-specific ones [@iqvia2025]. Sex-stratified results are often missing from drug labels [@hong2022], and whether sex differences in adverse drug events are large is contested: one study found that pharmacokinetic differences (in how the body handles a drug) predicted the direction of adverse reactions in 88% of cases, 96% when the difference pointed to women but 2 of 7 when it pointed to men [@zucker2020], while adjusting reports for how often each sex used the drugs narrowed the female excess to 15% with an uncertainty interval that included no difference [@rushovich2023].
 
-### Sex and gender in research publications
+### Funding, research output and burden
 
-Using more than 11.5 million papers from 1980 to 2016 and Medical Subject Headings (MeSH, the controlled vocabulary of the US National Library of Medicine) as a proxy, Sugimoto and colleagues found that sex reporting rose over time and remained lower in biomedical research (about 31% in 2016) than in clinical and public health research [@sugimoto2019]. In a sample of journals in nine biological disciplines, the share of mammalian studies using both sexes rose from 28% in 2009 to 49% in 2019, while the share of both-sex studies that analyzed results by sex was 50% and 42% respectively [@woitowich2020]. A follow-on analysis found that, of 53 articles claiming a sex-specific effect, 16 reported a statistically significant interaction between sex and treatment [@garciasifuentes2021]. At the Canadian Institutes of Health Research, the share of applications reporting that they integrated sex rose from 22% in 2011 to 83% in 2019; the design cannot attribute the change to any one policy [@haverfield2021].
+Studies of NIH funding have generally found that burden explains only part of the variation in funding [@gross1999; @gillum2011; @ballreich2021; @carter2024]. Results by sex differ with the method. Classing a disease as female- or male-dominant when at least 60% of those affected were of one gender, Mirin found that in 25 of 34 such diseases in 2019 a female-dominant condition was funded below the level fitted from burden or a male-dominant one above it [@mirin2021]. For cancers, funding relative to lethality was highest for prostate cancer with breast cancer almost level, while ovarian, cervical and uterine cancers ranked 10th, 12th and 14th of 18 [@spencer2019]; a later study with a similar score placed breast cancer first [@haghighat2023]. A National Academies committee estimated that the share of NIH grant funding for women's health research fell from 9.7% in fiscal year 2013 to 7.9% in 2023 [@nasem2025]. Across funders and countries, public and philanthropic cancer awards from 2016 to 2020 have been classified by cancer type [@mcintosh2023], cancer funding and publications compared by type and country for 2016 to 2023 [@du2025], and sex and gender terms tracked in papers and grants by country [@kim2024].
 
-A 2026 preprint (a manuscript not yet peer reviewed) inferred sample sex from gene expression in public transcriptome data. More than half of inferred samples were female overall, while many individual disease terms skewed male [@valtadoros2026].
+Comparisons of global burden with publication output report mismatches, with research concentrated on conditions common in high-income countries [@evans2014; @yegros2020]. A large language model (LLM, a program trained to read and write text) linked publications to disease causes and found that divergence from burden fell between 1999 and 2019, mainly because burden changed; its accuracy check, 94.9% against 67.0% for a code-based mapping, covered cardiovascular diseases only [@schmallenbach2025]. A related preprint (not yet peer reviewed) added sex-specific burden for 125 causes [@lerchenmuller2026], and another mapped diseases in OpenAlex records to study where medical research is done [@zhou2025].
 
-### Participant sex in clinical trials
+### Observatories and classification
 
-Findings depend on the data, the unit of analysis and the comparison used. Comparing female participant fractions with global female prevalence across 43,135 articles and 13,165 registry records, Feldman and colleagues reported female fractions below prevalence in 7 of 11 disease categories when each study counted equally, and smaller gaps when each participant counted equally [@feldman2019]. In 20,020 US trials from the ClinicalTrials.gov registry, Steinberg and colleagues found female enrollment of about half overall; relative to US DALYs it was lower in oncology, neurology, immunology and nephrology, and male enrollment was lower than burden in eight other categories [@steinberg2021]. A 2026 commentary cites an analysis of 1,433 US trials from 2016 to 2019 in which participants were on average 41.2% female [@bird2026]. In 22 dossiers submitted to the European Medicines Agency (EMA), women were 41% of phase III (late-stage) trial patients, with representation proportional to prevalence in some indications and below it in others [@dekker2021].
+The World Health Organization (WHO) Global Observatory on Health Research and Development summarizes research grants by funder, health category and country [@whoobservatory2026] and trial registrations by disease, country and participant sex [@whotrials2021]. The World Economic Forum's Women's Health Innovation Radar reports funding, publications, trials, products in development and launches for ten conditions with prostate cancer as a reference [@wefradar2026], and its Women's Health Impact Tracking platform began with nine conditions [@wefwhit2026]. An independent observatory maps publications on polyendocrine metabolic ovarian syndrome, formerly polycystic ovary syndrome [@pmosatlas]. Earlier studies have assigned sex from indexing terms [@sugimoto2019], participant counts [@feldman2019], molecular measurements [@valtadoros2026], prevalence thresholds [@mirin2021] or applicants' declarations [@haverfield2021]; each measures something different. Disease lists include the International Classification of Diseases, 11th Revision [@who2022icd11], the cause list of the Global Burden of Disease (GBD) study [@gbd2024] and the Mondo Disease Ontology [@vasilevsky2026].
 
-### Drug approvals, labeling and safety by sex
+### Data sources
 
-For 195 FDA-approved drugs across 98 indications (2015 to 2023), excluding orphan drugs (medicines for rare diseases), Zaaijer and Groen reported that female-predominant indications received about 1.5 times as many approvals as male-predominant ones. In the pivotal trials (the main trials supporting approval) for conditions affecting both sexes, women's enrollment met or exceeded the share expected from disease prevalence in 67% of cases, with shortfalls concentrated in cardiovascular and autoimmune diseases [@zaaijer2026]. A commercial research institute reported that, of US launches of novel active substances (medicines with a new active ingredient) from 2015 to 2024, 31% were for female-focused or female-specific diseases and 26% for male-focused or male-specific ones; within oncology, 64% targeted tumors the report classes as male-aligned and 13% female-aligned ones [@iqvia2025].
+OpenAlex, an open index of scholarly works [@priem2022], has fewer abstracts than some commercial databases and many works without an identified country [@culbert2025; @alperin2024; @zhang2024]. Drugs@FDA covers most drug products approved since 1939 [@openfdadrugsfda; @kasshout2016], and the European Medicines Agency (EMA) tables cover medicines handled at European Union (EU) level only [@emadownload]. NIH RePORTER (Research Portfolio Online Reporting Tools Expenditures and Results) gives amounts for NIH and a few other US agencies, and its spending categories overlap, so they cannot be added [@nihreporterapi2026; @nihrcdc2026]. Burden results from the Institute for Health Metrics and Evaluation may not be redistributed under its free agreement [@ihme2020agreement].
 
-Among 39 new molecular entities (drugs with a new active ingredient) and biological products approved in 2019 and 2020 that met the inclusion criteria, sex-stratified safety results appeared in 1 of 39 drug labels and sex-stratified efficacy results in 20.5% of labels, although FDA review documents reported them far more often [@hong2022].
+### What this atlas may add
 
-Whether sex differences in adverse drug events are large is contested. Zucker and Prendergast reported that, for 59 drugs with sex differences in pharmacokinetics (how the body absorbs, distributes and clears a drug), the direction of the pharmacokinetic difference matched the direction of the difference in adverse reactions in 88% of cases [@zucker2020]. Rushovich and colleagues found that female reports to the FDA Adverse Event Reporting System exceeded male reports by a median of 45.1% before adjustment and 15.0% after adjusting for how often each sex used the drugs, with an uncertainty interval that included no difference [@rushovich2023]. Earlier, Richardson and colleagues had cited zolpidem, a sleep medicine, as a case where body weight, not sex, explained a difference in drug clearance [@richardson2015].
-
-### Research funding and disease burden
-
-Studies of NIH funding have generally reported that burden explains only part of the variation in funding. Gross and colleagues found funding in 1996 strongly associated with DALYs but not with incidence or prevalence, with breast cancer, human immunodeficiency virus (HIV) disease, diabetes and dementia funded generously relative to burden on every measure [@gross1999]. Later work reported that DALYs explained 33% of funding variance in 2006 [@gillum2011]; that 2008 funding levels explained far more of 2019 funding than burden did [@ballreich2021]; and that correlations between funding and several burden measures were weak over 2009 to 2019 [@carter2024].
-
-Results by sex differ with the method and the conditions examined. Mirin classed a disease as female- or male-dominant when at least 60% of those affected were of one gender and fitted funding against burden; in 25 of 34 such diseases in 2019, a female-dominant condition was funded below the fitted level or a male-dominant condition above it [@mirin2021]. For cancers, one study using a funding-to-lethality score (funding divided by a measure of how deadly each cancer is) found ovarian, cervical and uterine cancers ranked 10th, 12th and 14th of 18 sites, with prostate cancer highest [@spencer2019]. Another, using a similar score for 19 sites in 2014 to 2018, found breast cancer highest and prostate cancer second [@haghighat2023]. A National Academies committee estimated that the share of NIH grant funding devoted to women's health research fell from 9.7% in fiscal year (FY) 2013 to 7.9% in FY 2023 [@nasem2025].
-
-Outside the NIH, a survey of the largest public and philanthropic health research funders found that they classify health areas in different ways, which limits direct comparison [@viergever2016]. A study of 7,398 United Kingdom (UK) infectious disease awards shows how award-level data can be hand-classified and compared with burden [@head2016].
-
-### Disease burden, research output and observatories
-
-Burden itself differs by sex. Among the 20 leading causes of DALYs for people older than 10 in the GBD 2021 estimates, rates were higher for males for 13 causes and for females for 7, including low back pain, depressive disorders and headache disorders; sex-specific conditions were not among the causes compared [@patwardhan2024].
-
-Comparisons of global burden with publication output have reported mismatches, with research concentrated on conditions common in high-income countries [@evans2014; @yegros2020]. Schmallenbach and colleagues used a large language model (LLM) to build 8.6 million links between publications and disease causes, and found that the divergence between research and burden fell between 1999 and 2019, mainly because burden changed; that study did not stratify by sex [@schmallenbach2025]. A related preprint using sex-disaggregated burden for 125 causes and more than eight million publications reported that research aligned more closely with years of life lost than with years lived with disability [@lerchenmuller2026].
-
-Several existing resources report across more than one dimension:
-
-- The World Health Organization (WHO) Global Observatory on Health Research and Development summarizes biomedical research grants by funder, health category and country, drawing on World RePORT (Research Portfolio Online Reporting Tools), an NIH-hosted database of grants from multiple funders [@whoobservatory2026].
-- The World Economic Forum's Women's Health Innovation Radar (May 2026) reports funding, publications, trials, pipeline (products in development) and product launches for ten conditions, with prostate cancer as a reference, using public and commercial sources [@wefradar2026].
-- The Women's Health Impact Tracking (WHIT) platform is a public tracker that began with nine conditions [@wefwhit2026].
-- The IQVIA Institute report cited above covers burden, trials, approvals, medicine use and investment across 182 diseases, using partly commercial data [@iqvia2025].
-
-### Classifying sex specificity and diseases
-
-Earlier studies have assigned sex in different ways: from MeSH terms attached to papers [@sugimoto2019], from participant counts extracted from tables and registries [@feldman2019], from molecular measurements [@valtadoros2026], from prevalence thresholds [@mirin2021], and from applicants' own declarations [@haverfield2021]. Each measures something different. Automated MeSH indexing can assign sex terms differently from human indexers; this was seen in a pilot of 20 citations using a tool version that has since been discontinued [@chen2023].
-
-For diseases, available frameworks include the International Classification of Diseases, 11th Revision (ICD-11) [@who2022icd11]; the cause list of the Global Burden of Disease (GBD) study, which covered 371 diseases and injuries in its 2021 round [@gbd2024]; and the Mondo Disease Ontology, which links terms across several source vocabularies [@vasilevsky2026]. A comparison of mapping methods reported 94.9% article-level accuracy for an LLM and 67.0% for a crosswalk (a code-to-code mapping table) based on the International Classification of Diseases, 10th Revision [@schmallenbach2025].
-
-### Known limits of the data sources
-
-- **OpenAlex**, an open index of scholarly works accessed through an application programming interface (API) [@priem2022]: for a shared set of recent publications it had reference coverage comparable to two commercial databases but fewer abstracts [@culbert2025]. Many works have no identified affiliation or country [@alperin2024; @zhang2024]. Two authors of the suitability analysis work for the organization that maintains OpenAlex [@alperin2024].
-- **openFDA and Drugs@FDA**: openFDA is the FDA's public API platform [@kasshout2016]. Its Drugs@FDA data include most drug products approved since 1939, while labels and approval letters are mostly available from 1998 [@openfdadrugsfda].
-- **EMA**: downloadable medicine tables relate to medicines handled at European Union level and are updated overnight [@emadownload]. Nationally authorized medicines therefore need other sources. Reuse terms should be checked in the agency's legal notice, which this review did not read.
-- **NIH RePORTER** (Research Portfolio Online Reporting Tools Expenditures and Results): funding amounts are available only for projects of the NIH and three other US agencies, and spending categories for a fiscal year are published the following year [@nihreporterapi2026]. Research, Condition, and Disease Categorization (RCDC) categories overlap, so their totals cannot be added [@nihrcdc2026].
-- **GBD results from the Institute for Health Metrics and Evaluation (IHME)**: the free non-commercial user agreement dated May 2020 limits use to non-commercial users and does not permit redistributing the data [@ihme2020agreement].
-
-### Relation of the atlas to this work
-
-The atlas overlaps substantially with prior work: comparisons of publications, trials, approvals or funding with disease burden, including by sex, are well established. Among the sources found here, the Women's Health Innovation Radar [@wefradar2026] and the IQVIA report [@iqvia2025] are closest in the number of dimensions covered, Zaaijer and Groen [@zaaijer2026] is closest on drug approvals by sex predominance, and the publication-to-disease mappings of Schmallenbach and colleagues [@schmallenbach2025] and the related preprint [@lerchenmuller2026] are closest in method.
-
-The atlas may add the following, to the extent its implementation delivers them: (1) female, male, shared and unstratified categories reported side by side, separating conditions restricted by anatomy from those that differ in prevalence; (2) cancers reported by type rather than pooled; (3) approval jurisdiction, affiliation country and funder country recorded separately; (4) published query parameters and file checksums so that counts can be reproduced; (5) missing-data rates reported for each dimension; and (6) a scheduled monthly update. This targeted search did not identify an open resource combining all six; that is not evidence that none exists.
-
-The atlas reports counts and coverage. It does not by itself estimate whether any allocation is appropriate, and it does not support causal conclusions.
+Comparisons of publications, trials, approvals or funding with disease burden, including by sex, are well established. What this work offers is a combination: conditions mapped to a sex category by a stated and correctable rule, approvals, papers and grants counted on the same condition list with cancers kept by type, country fields and missing data reported, and a monthly public update. A targeted search found no open resource combining all of these; that is not evidence that none exists. The atlas reports counts and coverage and does not support causal conclusions.
 
 ## 3. Methods
 
@@ -120,26 +77,44 @@ Snapshot identifier: **2026-11**. Every table below is computed from files in [`
 
 | Source | Status | Records collected | Retrieved (UTC) | Link |
 |---|---:|---:|---:|---:|
-| openalex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
-| fda | collected | 9,081 | 2026-12-31T03:17:08Z | <https://api.fda.gov/drug/label.json> |
-| ema | collected | 1,533 | 2026-12-31T03:16:16Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
-| nih | collected | 177,054 | 2026-12-31T03:17:28Z | <https://api.reporter.nih.gov/v2/projects/search> |
-| ukri | collected | 21,834 | 2026-12-31T03:18:04Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
-| cordis | collected | 5,553 | 2026-12-31T03:16:53Z | <https://cordis.europa.eu/data/> |
-| wellcome | collected | 5,499 | 2026-12-31T03:16:24Z | <https://registry.threesixtygiving.org/data.json> |
-| gates | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
-| 360giving | collected | 34,133 | 2026-12-31T03:32:44Z | <https://registry.threesixtygiving.org/data.json> |
+| OpenAlex | collected | 50,942 | 2026-12-31T01:25:03Z | <https://api.openalex.org/works> |
+| openFDA | collected | 9,081 | 2026-12-31T03:17:08Z | <https://api.fda.gov/drug/label.json> |
+| EMA | collected | 1,533 | 2026-12-31T03:16:16Z | <https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json> |
+| NIH RePORTER | collected | 177,054 | 2026-12-31T03:17:28Z | <https://api.reporter.nih.gov/v2/projects/search> |
+| UK Research and Innovation | collected | 21,834 | 2026-12-31T03:18:04Z | <https://gtr.ukri.org/find-research-and-innovation/bulk-download> |
+| CORDIS (EU) | collected | 5,553 | 2026-12-31T03:16:53Z | <https://cordis.europa.eu/data/> |
+| Wellcome | collected | 5,499 | 2026-12-31T03:16:24Z | <https://registry.threesixtygiving.org/data.json> |
+| Gates Foundation | not collected | n/c | n/c | <https://www.gatesfoundation.org/about/committed-grants> |
+| 360Giving | collected | 34,133 | 2026-12-31T03:32:44Z | <https://registry.threesixtygiving.org/data.json> |
 
-### Activity by the sex category of the condition
+### Years covered
 
-| Category of condition | Conditions | Papers | US applications | EU medicines | Grants |
-|---|---:|---:|---:|---:|---:|
-| Female-specific or female-predominant | 27 | 4,695,629 | 474 | 243 | 30,446 |
-| Male-specific or male-predominant | 36 | 4,210,439 | 575 | 359 | 19,375 |
-| Shared by both sexes | 37 | 8,329,692 | 722 | 467 | 82,357 |
-| Unassigned or missing | 0 | n/c | n/c | n/c | n/c |
+| Records | Years in the data |
+|---|---:|
+| Papers (publication year) | 2000 to 2026 |
+| US applications (approval year) | 1942 to 2026 |
+| EU medicines (authorisation year) | 1995 to 2026 |
+| 360Giving grants (start or award year) | 1998 to 2026 |
+| CORDIS (EU) grants (start or award year) | 2014 to 2026 |
+| NIH RePORTER grants (US fiscal year) | 2022 to 2027 |
+| UK Research and Innovation grants (start or award year) | 2006 to 2027 |
+| Wellcome grants (start or award year) | 2000 to 2026 |
 
-Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
+The snapshot label 2026-11 names the data month; sources were read on the dates above. The next two tables use 2022 to 2025 only, the complete years every dated source covers. Grant-years count a grant once in each year it is recorded.
+
+### Activity by the sex category of the condition, 2022 to 2025
+
+| Category of condition | Conditions | Papers | Median per condition | US applications | Median per condition | EU medicines | Median per condition | Grant-years | Median per condition |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Female, by anatomy | 8 | 119,623 | 12,222 | 10 | 0 | 5 | 0 | 3,911 | 336 |
+| Female-predominant | 17 | 1,063,824 | 22,213 | 78 | 2 | 54 | 0 | 32,226 | 467 |
+| Shared by both sexes | 37 | 2,548,975 | 31,031 | 115 | 1 | 73 | 0 | 74,411 | 738 |
+| Male-predominant | 31 | 901,072 | 12,965 | 116 | 2 | 36 | 0 | 24,903 | 344 |
+| Male, by anatomy | 5 | 84,505 | 7,003 | 21 | 1 | 23 | 0 | 3,281 | 75 |
+
+Sums count condition-record pairs, so a large condition can dominate a group; the median is the middle condition. Pre-eclampsia and postpartum haemorrhage are left out because maternal conditions already contains them.
+
+Source files: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv), [`papers_by_year.csv`](../data/snapshots/2026-11/papers_by_year.csv), [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv) and [`grants_by_year.csv`](../data/snapshots/2026-11/grants_by_year.csv).
 
 ### Sex recorded on the record itself
 
@@ -154,40 +129,40 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 
 Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
 
-### Cancers by type
+### Cancers by type, 2022 to 2025
 
-| Cancer type | Category | Papers | US applications | EU medicines | Grants |
+| Cancer type | Category | Papers | US applications | EU medicines | Grant-years |
 |---|---:|---:|---:|---:|---:|
-| Breast cancer | Female-specific or female-predominant | 791,528 | 89 | 64 | 4,316 |
-| Trachea, bronchus and lung cancer | Male-specific or male-predominant | 453,288 | 84 | 63 | 2,307 |
-| Colorectal cancer | Male-specific or male-predominant | 419,113 | 27 | 17 | 2,088 |
-| Leukaemia | Shared by both sexes | 416,670 | 98 | 84 | 2,583 |
-| Prostate cancer | Male-specific or male-predominant | 310,989 | 61 | 43 | 1,927 |
-| Liver cancer | Male-specific or male-predominant | 265,726 | 17 | 11 | 1,307 |
-| Stomach cancer | Male-specific or male-predominant | 157,746 | 17 | 19 | 288 |
-| Brain and nervous system cancer | Shared by both sexes | 144,276 | 11 | 10 | 1,278 |
-| Ovarian cancer | Female-specific or female-predominant | 141,720 | 17 | 7 | 1,009 |
-| Cervical cancer | Female-specific or female-predominant | 139,022 | 10 | 4 | 574 |
-| Pancreatic cancer | Shared by both sexes | 121,307 | 4 | 1 | 1,302 |
-| Multiple myeloma | Shared by both sexes | 105,364 | 44 | 46 | 468 |
-| Kidney cancer | Male-specific or male-predominant | 95,812 | 25 | 17 | 324 |
-| Hodgkin lymphoma | Male-specific or male-predominant | 94,558 | 15 | 5 | 191 |
-| Thyroid cancer | Female-specific or female-predominant | 90,304 | 25 | 9 | 157 |
-| Bladder cancer | Male-specific or male-predominant | 83,252 | 13 | 5 | 395 |
-| Non-Hodgkin lymphoma | Male-specific or male-predominant | 63,071 | 11 | 1 | 131 |
-| Esophageal cancer | Male-specific or male-predominant | 56,768 | 6 | 1 | 146 |
-| Gallbladder and biliary tract cancer | Shared by both sexes | 40,629 | 5 | 3 | 118 |
-| Lip and oral cavity cancer | Male-specific or male-predominant | 38,506 | 0 | 0 | 236 |
-| Mesothelioma | Male-specific or male-predominant | 29,337 | 10 | 8 | 135 |
-| Cutaneous melanoma | Shared by both sexes | 18,022 | 1 | 0 | 64 |
-| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-specific or male-predominant | 12,941 | 0 | 0 | 100 |
-| Testicular cancer | Male-specific or male-predominant | 11,645 | 4 | 0 | 47 |
-| Laryngeal cancer | Male-specific or male-predominant | 11,262 | 0 | 0 | 16 |
-| Non-melanoma skin cancer | Male-specific or male-predominant | 9,109 | 0 | 0 | 47 |
-| Uterine corpus (endometrial) cancer | Female-specific or female-predominant | 6,340 | 9 | 4 | 176 |
-| Nasopharyngeal cancer | Male-specific or male-predominant | 5,514 | 2 | 2 | 62 |
-| Penile cancer | Male-specific or male-predominant | 5,149 | 0 | 0 | 14 |
-| Vulvar cancer | Female-specific or female-predominant | 4,790 | 0 | 0 | 1 |
+| Breast cancer | Female-predominant | 189,802 | 25 | 12 | 6,581 |
+| Trachea, bronchus and lung cancer | Male-predominant | 116,443 | 34 | 14 | 3,797 |
+| Colorectal cancer | Male-predominant | 102,116 | 7 | 1 | 2,952 |
+| Leukaemia | Shared by both sexes | 84,366 | 23 | 16 | 3,853 |
+| Liver cancer | Male-predominant | 68,912 | 4 | 2 | 2,077 |
+| Prostate cancer | Male, by anatomy | 64,073 | 19 | 23 | 3,018 |
+| Brain and nervous system cancer | Shared by both sexes | 38,220 | 5 | 2 | 2,036 |
+| Cervical cancer | Female, by anatomy | 36,682 | 4 | 1 | 1,024 |
+| Stomach cancer | Male-predominant | 36,086 | 4 | 3 | 448 |
+| Ovarian cancer | Female, by anatomy | 33,442 | 5 | 2 | 1,501 |
+| Pancreatic cancer | Shared by both sexes | 31,405 | 1 | 0 | 2,128 |
+| Multiple myeloma | Shared by both sexes | 26,946 | 20 | 15 | 804 |
+| Kidney cancer | Male-predominant | 22,612 | 5 | 3 | 579 |
+| Thyroid cancer | Female-predominant | 22,213 | 3 | 0 | 276 |
+| Bladder cancer | Male-predominant | 20,282 | 5 | 1 | 615 |
+| Hodgkin lymphoma | Male-predominant | 18,250 | 5 | 0 | 323 |
+| Esophageal cancer | Male-predominant | 12,965 | 3 | 0 | 162 |
+| Non-Hodgkin lymphoma | Male-predominant | 12,272 | 5 | 0 | 224 |
+| Gallbladder and biliary tract cancer | Shared by both sexes | 11,538 | 2 | 2 | 155 |
+| Lip and oral cavity cancer | Male-predominant | 11,271 | 0 | 0 | 390 |
+| Mesothelioma | Male-predominant | 5,392 | 5 | 0 | 170 |
+| Cutaneous melanoma | Shared by both sexes | 5,183 | 0 | 0 | 112 |
+| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 3,393 | 0 | 0 | 167 |
+| Non-melanoma skin cancer | Male-predominant | 2,539 | 0 | 0 | 65 |
+| Laryngeal cancer | Male-predominant | 2,315 | 0 | 0 | 15 |
+| Testicular cancer | Male, by anatomy | 2,260 | 0 | 0 | 62 |
+| Uterine corpus (endometrial) cancer | Female, by anatomy | 1,783 | 1 | 0 | 303 |
+| Penile cancer | Male, by anatomy | 1,341 | 0 | 0 | 25 |
+| Vulvar cancer | Female, by anatomy | 1,272 | 0 | 0 | 1 |
+| Nasopharyngeal cancer | Male-predominant | 1,248 | 2 | 2 | 96 |
 
 Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summary.csv).
 
@@ -203,8 +178,8 @@ Source file: [`condition_summary.csv`](../data/snapshots/2026-11/condition_summa
 
 | Approval jurisdiction | Condition-product pairs |
 |---|---:|
-| EU_EEA | 1,069 |
-| US | 1,771 |
+| EU and European Economic Area (EEA) | 1,069 |
+| United States | 1,771 |
 
 Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.csv) and [`approvals_by_year.csv`](../data/snapshots/2026-11/approvals_by_year.csv).
 
@@ -218,28 +193,28 @@ Source files: [`country_counts.csv`](../data/snapshots/2026-11/country_counts.cs
 
 | Measure | Source | Count | Out of | Percent |
 |---|---:|---:|---:|---:|
-| condition-paper pairs with a sex term in title or abstract | openalex | 3,790,479 | 17,235,760 | 22.0 |
-| condition-paper pairs with a sex-analysis phrase | openalex | 102,250 | 17,235,760 | 0.6 |
-| condition-paper pairs with no affiliation country | openalex | 3,242,871 | 17,235,760 | 18.8 |
-| NDA and BLA approvals mapped to a listed condition | fda | 1,178 | 5,880 | 20.0 |
-| human medicines mapped to a listed condition | ema | 1,196 | 2,376 | 50.3 |
-| mapped indications that name a sex | fda | 96 | 1,771 | 5.4 |
-| mapped indications that name a sex | ema | 90 | 1,069 | 8.4 |
-| award rows with a sex term in the title or abstract | nih | 13,869 | 177,054 | 7.8 |
-| grant rows with a recipient country | nih | 177,054 | 177,054 | 100.0 |
-| grant rows with an amount | nih | 152,042 | 177,054 | 85.9 |
-| award rows with a sex term in the title or abstract | ukri | 1,114 | 21,834 | 5.1 |
-| grant rows with a recipient country | ukri | 0 | 21,834 | 0.0 |
-| grant rows with an amount | ukri | 16,240 | 21,834 | 74.4 |
-| award rows with a sex term in the title or abstract | cordis | 181 | 5,553 | 3.3 |
-| grant rows with a recipient country | cordis | 5,553 | 5,553 | 100.0 |
-| grant rows with an amount | cordis | 5,553 | 5,553 | 100.0 |
-| award rows with a sex term in the title or abstract | wellcome | 168 | 5,499 | 3.1 |
-| grant rows with a recipient country | wellcome | 5,499 | 5,499 | 100.0 |
-| grant rows with an amount | wellcome | 5,499 | 5,499 | 100.0 |
-| award rows with a sex term in the title or abstract | 360giving | 614 | 34,133 | 1.8 |
-| grant rows with a recipient country | 360giving | 10,274 | 34,133 | 30.1 |
-| grant rows with an amount | 360giving | 34,133 | 34,133 | 100.0 |
+| condition-paper pairs with a sex term in title or abstract | OpenAlex | 3,790,479 | 17,235,760 | 22.0 |
+| condition-paper pairs with a sex-analysis phrase | OpenAlex | 102,250 | 17,235,760 | 0.6 |
+| condition-paper pairs with no affiliation country | OpenAlex | 3,242,871 | 17,235,760 | 18.8 |
+| NDA and BLA approvals mapped to a listed condition | openFDA | 1,178 | 5,880 | 20.0 |
+| human medicines mapped to a listed condition | EMA | 1,196 | 2,376 | 50.3 |
+| mapped indications that name a sex | openFDA | 96 | 1,771 | 5.4 |
+| mapped indications that name a sex | EMA | 90 | 1,069 | 8.4 |
+| award rows with a sex term in the title or abstract | NIH RePORTER | 13,869 | 177,054 | 7.8 |
+| grant rows with a recipient country | NIH RePORTER | 177,054 | 177,054 | 100.0 |
+| grant rows with an amount | NIH RePORTER | 152,042 | 177,054 | 85.9 |
+| award rows with a sex term in the title or abstract | UK Research and Innovation | 1,114 | 21,834 | 5.1 |
+| grant rows with a recipient country | UK Research and Innovation | 0 | 21,834 | 0.0 |
+| grant rows with an amount | UK Research and Innovation | 16,240 | 21,834 | 74.4 |
+| award rows with a sex term in the title or abstract | CORDIS (EU) | 181 | 5,553 | 3.3 |
+| grant rows with a recipient country | CORDIS (EU) | 5,553 | 5,553 | 100.0 |
+| grant rows with an amount | CORDIS (EU) | 5,553 | 5,553 | 100.0 |
+| award rows with a sex term in the title or abstract | Wellcome | 168 | 5,499 | 3.1 |
+| grant rows with a recipient country | Wellcome | 5,499 | 5,499 | 100.0 |
+| grant rows with an amount | Wellcome | 5,499 | 5,499 | 100.0 |
+| award rows with a sex term in the title or abstract | 360Giving | 614 | 34,133 | 1.8 |
+| grant rows with a recipient country | 360Giving | 10,274 | 34,133 | 30.1 |
+| grant rows with an amount | 360Giving | 34,133 | 34,133 | 100.0 |
 
 Source file: [`coverage.csv`](../data/snapshots/2026-11/coverage.csv). The share of grants carrying a disease code is not measured: each collector retrieves only records that match a condition, so the total number of grants is not known.
 
@@ -257,6 +232,13 @@ Source file: [`coverage.csv`](../data/snapshots/2026-11/coverage.csv). The share
 ## 6. Reproducibility
 
 Each snapshot folder, `data/snapshots/YYYY-MM/`, holds the aggregate tables, a `snapshot.json` file with their Secure Hash Algorithm 256-bit (SHA-256) checksums, and one manifest per source with the query links (keys removed), retrieval times, response checksums and license note. The scripts are in [`scripts/`](../scripts/) and the schedule is in the repository's monthly workflow. Record-level files are kept as workflow artifacts for a limited time and are not committed.
+
+## 7. Statements
+
+- **Data availability:** aggregate tables, code and the condition mapping are in the [project repository](https://github.com/pikulsomesh/sex-stratified-biomedical-activity-atlas). World Health Organization figures are shown on the website under their own terms and are not included.
+- **Funding:** [author to confirm]
+- **Competing interests:** [author to confirm]
+- **Use of AI:** an AI assistant wrote much of the code and drafted text under the author's direction. The author is responsible for the content.
 
 ## References
 
