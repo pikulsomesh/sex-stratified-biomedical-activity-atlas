@@ -8,7 +8,7 @@ Terms were read on 2026-12-30 unless noted. Each snapshot manifest repeats the n
 | openFDA / Drugs@FDA | US approvals | CC0 1.0 unless noted; no implied Food and Drug Administration endorsement | [open.fda.gov/license](https://open.fda.gov/license) | counts |
 | European Medicines Agency | EU approvals | reuse allowed with the agency acknowledged; logo and third-party content excluded | [legal notice](https://www.ema.europa.eu/en/about-us/legal-notice) | counts |
 | NIH RePORTER | grants | most National Institutes of Health information is public domain | [nih.gov FAQ](https://www.nih.gov/about-nih/frequently-asked-questions) | counts and sums |
-| UKRI Gateway to Research | grants | Open Government Licence | [about page](https://gtr.gtr.ukri.org/resources/about.html) | counts and sums |
+| UKRI Gateway to Research | grants | Open Government Licence v3.0, Gateway to Research acknowledged | [terms of use](https://gtr.ukri.org/terms-of-use-for-gtr) | counts and sums |
 | CORDIS | grants | Creative Commons Attribution 4.0 (CC BY 4.0) | [legal notice](https://cordis.europa.eu/about/legal) | counts and sums |
 | Wellcome and 360Giving publishers | grants | declared per dataset in the registry | [registry](https://registry.threesixtygiving.org/) | counts and sums |
 | Gates Foundation | grants | terms not verified | [terms of use](https://www.gatesfoundation.org/terms-of-use) | counts and sums only |

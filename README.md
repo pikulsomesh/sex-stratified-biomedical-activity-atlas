@@ -66,8 +66,8 @@ python scripts/ci_checks.py   # secret scan, tone check, schema and traceability
 pytest -q
 
 python scripts/fetch_openalex.py --month 2026-11 --out data/raw/2026-11/rows
-python scripts/fetch_fda.py --month 2026-11 --out data/raw/2026-11/rows --mode incremental
-python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows --mode incremental
+python scripts/fetch_fda.py --month 2026-11 --out data/raw/2026-11/rows
+python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_grants.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/normalize_and_join.py --month 2026-11
 python scripts/build_metrics.py --month 2026-11

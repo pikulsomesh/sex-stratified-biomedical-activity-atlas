@@ -1,0 +1,49 @@
+# Temporary: prints the shape of one response from the new Gateway to Research API.
+name: probe-gtr
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "biomedical-activity-atlas/0.1", "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, dict(r.headers), r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, dict(e.headers), e.read().decode("utf-8", "replace")
+          base = "https://gtr.ukri.org"
+          for path in ("/api/v3/awards?query=endometriosis", "/swagger/v3/swagger.json", "/api/v3/awards?query=%22testicular+cancer%22&page=2"):
+              status, headers, body = get(base + path)
+              print("=====", path, status, headers.get("Content-Type"), len(body))
+              for k, v in headers.items():
+                  if k.lower().startswith(("x-", "link", "retry", "ratelimit")):
+                      print(k, v)
+              try:
+                  data = json.loads(body)
+              except ValueError:
+                  print(body[:600]); continue
+              if "paths" in data:
+                  for p, ops in data["paths"].items():
+                      print(p, [(q.get("name"), q.get("in")) for q in ops.get("get", {}).get("parameters", [])])
+                  for name, schema in data.get("components", {}).get("schemas", {}).items():
+                      if any(w in name.lower() for w in ("award", "page", "result", "fund", "money", "organisation")):
+                          print("schema", name, list(schema.get("properties", {})))
+                  continue
+              if isinstance(data, dict):
+                  print("keys", list(data))
+                  print({k: v for k, v in data.items() if not isinstance(v, (list, dict))})
+                  lists = [v for v in data.values() if isinstance(v, list)]
+                  if lists and lists[0]:
+                      print(json.dumps(lists[0][0], indent=1)[:5000])
+              else:
+                  print(json.dumps(data[:1], indent=1)[:4000])
+          PY

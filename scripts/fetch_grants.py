@@ -68,9 +68,9 @@ LICENSES = {
     "nih": {"rows_ok": True, "license": "US government work (public domain)",
             "note": "nih.gov states most of its information is public domain (checked "
                     "2026-12-30). Abstract text is written by applicants and is not stored."},
-    "ukri": {"rows_ok": True, "license": "Open Government Licence",
-             "note": "Stated on the Gateway to Research about page (checked 2026-12-30). "
-                     "Attribute UK Research and Innovation, Gateway to Research."},
+    "ukri": {"rows_ok": True, "license": "Open Government Licence v3.0",
+             "note": "gtr.ukri.org/terms-of-use-for-gtr (checked 2026-12-30). "
+                     "Acknowledge Gateway to Research as the source."},
     "cordis": {"rows_ok": True, "license": "CC BY 4.0",
                "note": "cordis.europa.eu/about/legal (checked 2026-12-30). "
                        "Attribute European Union, CORDIS."},
