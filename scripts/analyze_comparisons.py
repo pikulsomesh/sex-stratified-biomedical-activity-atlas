@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Test three claims about conditions affecting women against one atlas snapshot.
+"""Compare female-linked and male-linked conditions in one atlas snapshot.
 
-Claims: (1) less funding, (2) less research, (3) fewer drugs, each raw and per
+Measures: (1) research funding, (2) research publications, (3) drugs, each raw and per
 disability-adjusted life year (DALY, one year of healthy life lost).
 
 Inputs (all read-only):
@@ -9,12 +9,12 @@ Inputs (all read-only):
   --burden   burden_who_ghe2023.csv (World Health Organization Global Health Estimates 2023)
              (download it from WHO; its values are not kept in this repository)
   --audit    config/sex_mapping_audit.csv (labels at other cut-offs and from case figures)
-  --country  country_condition.csv that still holds country DALYs
-             (an internal copy from before WHO figures were taken out of the tables)
+  --country  country_condition.csv with country DALYs filled in: run fetch_burden.py,
+             then build_country_table.py --include-burden (keep the result private)
   --out      folder for result tables
 
 Standard library only. The result tables carry WHO values: keep them outside the
-repository. scripts/report_claims.py turns them into group-level multiples.
+repository. scripts/report_comparisons.py turns them into group-level multiples.
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ METRICS = {
     "fda_ingr": ("fda_ingr", "us", 1e5, "distinct active ingredients in US applications per 100,000 US DALYs"),
     "ema_ingr": ("ema_ingr", "eu", 1e5, "distinct active ingredients in EU medicines per 100,000 EU-27 DALYs"),
 }
-CLAIMS = {"funding": ["nih_usd", "nih_projects", "other_grants"],
+MEASURE_SETS = {"funding": ["nih_usd", "nih_projects", "other_grants"],
           "research": ["papers", "papers_all"],
           "drugs": ["fda", "fda_recent", "fda_ingr", "ema", "ema_ingr"]}
 
@@ -353,7 +353,7 @@ def main():
 
     # 4. robustness: every combination of choices
     detail = []
-    for claim, metrics in CLAIMS.items():
+    for subject, metrics in MEASURE_SETS.items():
         for m in metrics:
             for name in DEFINITIONS:
                 for subset in ["all", "without query problems", "without broad words", "without both"]:
@@ -365,16 +365,16 @@ def main():
                                 continue
                             for est, key in [("median", "median"), ("pooled", "pooled"), ("burden fit", "typical")]:
                                 if b[key]:
-                                    detail.append({"claim": claim, "metric": m, "definition": name,
+                                    detail.append({"subject": subject, "metric": m, "definition": name,
                                         "subset": subset, "burden": burden, "mapping": mapping,
                                         "estimator": est, "ratio": ratio(a[key], b[key])})
     write(args.out / "robustness_detail.csv", detail)
     summary = []
-    for claim in CLAIMS:
+    for subject in MEASURE_SETS:
         for name in DEFINITIONS:
-            for m in CLAIMS[claim]:
-                v = sorted(float(r["ratio"]) for r in detail if r["claim"] == claim and r["definition"] == name and r["metric"] == m)
-                summary.append({"claim": claim, "definition": name, "metric": m, "choices": len(v),
+            for m in MEASURE_SETS[subject]:
+                v = sorted(float(r["ratio"]) for r in detail if r["subject"] == subject and r["definition"] == name and r["metric"] == m)
+                summary.append({"subject": subject, "definition": name, "metric": m, "choices": len(v),
                     "female_lower": sum(x < 0.9 for x in v), "about_equal": sum(0.9 <= x <= 1.1 for x in v),
                     "female_higher": sum(x > 1.1 for x in v), "median_of_ratios": round(st.median(v), 2),
                     "min": v[0], "max": v[-1]})

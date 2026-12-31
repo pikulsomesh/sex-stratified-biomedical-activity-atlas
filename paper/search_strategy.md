@@ -26,7 +26,7 @@ Grant records count a sex when its words appear in the title, at least four time
 
 ### Checking the matches
 
-`scripts/sample_for_review.py` draws a repeatable sample of matched approvals and grants for hand labeling. Hand classification of awards has been used before [@head2016]. Report the share judged correct, with the number checked, for each source.
+`scripts/sample_for_review.py` draws a repeatable sample of matched approvals and grants for labeling. Hand classification of awards has been used before [@head2016]. Report the share judged correct, with the number checked, for each source.
 
 ### Reporting rules
 

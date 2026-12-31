@@ -1,6 +1,6 @@
 {
  "snapshot": "2026-11",
- "repository_commit": "0514ab825b6d57da24fa3cd698bc8107e35440b8",
+ "repository_commit": "fce5599b190ff21061e20c639b293ed4ec15d159",
  "paper_years": [
   2019,
   2023
@@ -23,49 +23,49 @@
  "measures": [
   {
    "id": "nih_usd",
-   "statement": "funding",
+   "subject": "funding",
    "label": "NIH award dollars a year",
    "burden": "US",
    "unit": "US dollars"
   },
   {
    "id": "papers",
-   "statement": "research",
+   "subject": "research",
    "label": "Papers a year, 2019 to 2023",
    "burden": "global",
    "unit": "papers"
   },
   {
    "id": "fda",
-   "statement": "drugs",
+   "subject": "drugs",
    "label": "FDA applications, all years",
    "burden": "US",
    "unit": "applications"
   },
   {
    "id": "fda_recent",
-   "statement": "drugs",
+   "subject": "drugs",
    "label": "FDA applications, 2015 to 2025",
    "burden": "US",
    "unit": "applications"
   },
   {
    "id": "fda_ingr",
-   "statement": "drugs",
+   "subject": "drugs",
    "label": "Distinct active ingredients, FDA",
    "burden": "US",
    "unit": "ingredients"
   },
   {
    "id": "ema",
-   "statement": "drugs",
+   "subject": "drugs",
    "label": "EU medicines",
    "burden": "EU",
    "unit": "medicines"
   },
   {
    "id": "ema_ingr",
-   "statement": "drugs",
+   "subject": "drugs",
    "label": "Distinct active ingredients, EU",
    "burden": "EU",
    "unit": "ingredients"

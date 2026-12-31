@@ -15,7 +15,7 @@
     map: ["sex", "group", "condition"],
     records: ["sex", "group", "condition", "record", "from", "to"],
     burden: ["condition"],
-    claims: [],
+    compare: [],
     coverage: [],
     data: [],
   };
@@ -26,7 +26,7 @@
     map: "Country counts are not split by sex words or year.",
     burden: "Grant records by country are shown for one condition, all years.",
     coverage: "Coverage describes the whole snapshot.",
-    claims: "These comparisons cover the whole snapshot, with fixed time windows.",
+    compare: "These comparisons cover the whole snapshot, with fixed time windows.",
     data: "Filters do not apply to this page.",
   };
   const state = { view: "overview", id: "", f: {}, layer: "paper_affiliation", sort: "name", dir: 1, search: "", shown: "papers" };
@@ -34,7 +34,8 @@
   /* ---------- address ---------- */
   function readHash() {
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
-    const [view, id] = path.split("/");
+    const [name, id] = path.split("/");
+    const view = name === "claims" ? "compare" : name; // old address
     state.view = USES[view] ? view : "overview";
     state.id = id || "";
     const p = new URLSearchParams(query || "");
@@ -353,11 +354,11 @@
   }
 
   /* ---------- female against male: fixed comparisons of one snapshot ---------- */
-  function claimsView() {
-    const d = A.data.claims;
+  function compareView() {
+    const d = A.data.comparisons;
     const research = d && d.includes_research;
-    const title = head("Common statements, compared",
-      `Do conditions that affect women get less funding${research ? ", less research" : ""} and fewer drugs? What the records show, under several meanings of the question. Nothing here says why any number is what it is.`);
+    const title = head("Female-linked and male-linked conditions",
+      `${research ? "Publications, research funding" : "Research funding"} and drug approvals per unit of disease burden, compared by sex category under four definitions. Nothing here says why any number is what it is.`);
     if (!d) return [...title, el("p", { text: "These comparisons are not available for this build." })];
     const defs = Object.keys(d.definitions);
     const headers = ["Measure", ...defs.map((x) => `${x}. ${d.definitions[x]}`)];
@@ -385,14 +386,14 @@
     const paper = `${A.REPO}/blob/main/paper/manuscript.md`;
     return [
       ...title,
-      el("p", null, `Of ${d.tests} median and pooled comparisons with a limited interval, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. Where the interval includes 1, the records do not show less or more on the female side. That is not the same as showing the two are equal.`),
+      el("p", null, `Of ${d.tests} median and pooled comparisons with a limited interval, ${d.tests_below_5_percent} differ from random labelling at the 5% level; about ${Math.round(d.tests * 0.05)} would by chance alone. An interval that includes 1 means the two sides cannot be told apart; it does not show that they are equal.`),
       research ? null : el("p", { class: "small" }, "Research publications are not compared yet: their counts are due to be collected again with the current term lists."),
-      panel("Female figure as a multiple of the male figure, per burden", "claims-median",
+      panel("Female figure as a multiple of the male figure, per burden", "compare-median",
         `Snapshot ${d.snapshot}. Median condition of each side, with a 95% bootstrap interval. Below 1 means less on the female side. Burden is disability-adjusted life years (DALYs; one DALY is one year of healthy life lost) from the World Health Organization: US figures for NIH and FDA, EU figures for EU medicines${research ? ", global for papers" : ""}.`,
         rows("main", "median")),
-      panel("The same, pooling each side", "claims-pooled", "Side total over side total DALYs, with a 95% bootstrap interval.", rows("main", "pooled")),
-      panel("With the other burden region", "claims-other-burden", "Medians again, with global burden in place of US and EU burden (US in place of global for papers). Several results move.", rows("other", "median")),
-      panel("Totals, before burden", "claims-totals", "Female side / male side.", [sizes, ...totals]),
+      panel("The same, pooling each side", "compare-pooled", "Side total over side total DALYs, with a 95% bootstrap interval.", rows("main", "pooled")),
+      panel("With the other burden region", "compare-other-burden", "Medians again, with global burden in place of US and EU burden (US in place of global for papers). Several results move.", rows("other", "median")),
+      panel("Totals, before burden", "compare-totals", "Female side / male side.", [sizes, ...totals]),
       C.panel({
         title: "Limits", sources: [],
         body: el("ul", null, [
@@ -400,7 +401,7 @@
           "A whole grant is credited to every condition it mentions. A check by an AI model, not a person, found that about 3 in 10 matched NIH grants only mention the condition in passing.",
           "Generics are not counted; biosimilars are.",
           "Conditions with good treatments have fewer DALYs, which raises their drugs per DALY.",
-          "Endometriosis, fibroids and polycystic ovary syndrome have no burden figure of their own, so no per-burden comparison includes them.",
+          "Some conditions, including endometriosis, fibroids and polycystic ovary syndrome, have no burden figure of their own. They count in the totals but not per burden.",
           "Menopause, contraception and infertility are not in the condition list.",
           "Definition A compares very few conditions, and so does B on the male side. With fewer than five on a side, read a multiple as a description of those conditions only.",
           "These comparisons are not recomputed by the monthly update; they stay as computed for the snapshot named above.",
@@ -426,7 +427,7 @@
     if (!row) return null;
     return card("Registered trials", count(row.interventional),
       `ClinicalTrials.gov, processed ${t.processed}; all years. ${count(row.female_only)} open to women only, ${count(row.male_only)} to men only`,
-      "#/claims");
+      "#/compare");
   }
 
   function trialsSection() {
@@ -700,7 +701,7 @@
     const text = (title, body) => C.panel({ title, body, sources: [] });
     return [
       ...head("Data and methods", "Files, definitions, counting rules and terms of reuse."),
-      text("Downloads", el("div", null, files, el("p", null, A.link(A.REPO, "Code, configuration and manuscript draft")))),
+      text("Downloads", el("div", null, files, el("p", null, A.link(A.REPO, "Code, configuration and paper")))),
       text("Condition groups (the main view)", el("div", null,
         el("p", { text: "Each condition has one fixed group. Anatomy means tied to female or male anatomy or pregnancy. Predominant means a documented imbalance: a female to male rate ratio of at least 1.5 either way, or a cited source. It is not a share of cases." }),
         el("p", null, el("a", { href: "#/mapping", text: "The group, rule and source for every condition" })))),
@@ -756,7 +757,7 @@
   }
 
   const burden = (f) => A.burdenView(f, (id) => { state.f.condition = id; go(); });
-  const VIEWS = { overview, claims: claimsView, mapping: mappingView, burden, conditions: conditionsView, condition: conditionView, map: mapView, records: recordsView, coverage: coverageView, data: dataView };
+  const VIEWS = { overview, compare: compareView, mapping: mappingView, burden, conditions: conditionsView, condition: conditionView, map: mapView, records: recordsView, coverage: coverageView, data: dataView };
 
   /* ---------- filters ---------- */
   function setupFilters() {
@@ -833,7 +834,7 @@
   function render() {
     readHash();
     syncFilters();
-    for (const a of document.querySelectorAll('header.top nav a[href="#/claims"]')) a.hidden = !A.data.claims;
+    for (const a of document.querySelectorAll('header.top nav a[href="#/compare"]')) a.hidden = !A.data.comparisons;
     for (const a of document.querySelectorAll("header.top nav a")) {
       const view = a.getAttribute("href").slice(2).split("?")[0];
       if (view === (state.view === "condition" ? "conditions" : state.view)) a.setAttribute("aria-current", "page");

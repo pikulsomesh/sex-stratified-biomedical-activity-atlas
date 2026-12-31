@@ -145,8 +145,8 @@
     A.data.audit = new Map(parseCSV(audit).map((r) => [r.condition_id, r]));
     /* The words searched per condition, written when the site is built. */
     A.data.terms = await getJSON("search_terms.json").catch(() => null);
-    /* Group-level comparisons of three common statements, computed for one snapshot. */
-    A.data.claims = await getJSON("data/claims.json").catch(() => null);
+    /* Group-level comparisons by sex category, computed for one snapshot. */
+    A.data.comparisons = await getJSON("data/comparisons.json").catch(() => null);
     A.data.trials = await loadTrials().catch(() => null);
     const summary = await getJSON("data/condition_summary.json");
     if (!summary) { A.data.state = "none"; return; }

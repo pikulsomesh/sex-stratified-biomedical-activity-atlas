@@ -5,7 +5,7 @@ biomedical activity, refreshed monthly.
 
 **Dashboard:** <https://pikulsomesh.github.io/sex-stratified-biomedical-activity-atlas/>
 
-**Manuscript draft:** [`paper/manuscript.md`](paper/manuscript.md). Data terms and credits: [`DATA_SOURCES.md`](DATA_SOURCES.md).
+**Paper:** [`paper/manuscript.md`](paper/manuscript.md). Data terms and credits: [`DATA_SOURCES.md`](DATA_SOURCES.md).
 
 ## Scope
 
@@ -21,7 +21,7 @@ The atlas organizes public records along six dimensions:
 3. **Research papers:** counts and metadata from OpenAlex, an open index of
    scholarly works.
 4. **Drug approvals:** United States Food and Drug Administration (FDA) first,
-   then the European Medicines Agency (EMA) and selected other regulators.
+   then the European Medicines Agency (EMA).
 5. **Country:** jurisdiction of approval, author institution country and funder
    country, kept as separate fields.
 6. **Grants:** government, private and philanthropic funders.
@@ -40,10 +40,10 @@ text under CC BY 4.0. Data from other organizations keeps its own terms: see
 Health Organization (WHO) burden estimates show on the website under WHO's terms
 and are not in this repository. Gates Foundation grants are linked, not included.
 
-## Neutrality statement
+## Scope of the figures
 
-This project reports counts, coverage rates, missingness and methodological
-caveats only. It makes no claims about causes, intent or fairness, and it is not
+This project is a descriptive data resource. It reports counts, coverage rates,
+missing data and method notes. It does not estimate causes, and it is not
 medical, legal or policy advice.
 
 ## Data caveats
@@ -66,7 +66,7 @@ medical, legal or policy advice.
 | `schemas/` | JSON schemas used by the automated checks |
 | `scripts/` | Collectors, joining, metrics, paper rendering and checks |
 | `data/snapshots/YYYY-MM/` | Monthly aggregates and query manifests with checksums |
-| `paper/` | Manuscript draft and references |
+| `paper/` | Paper and references |
 | `docs/` | Static dashboard published with GitHub Pages, with light and dark modes |
 | `tests/` | Tests for the scripts |
 
@@ -74,7 +74,7 @@ medical, legal or policy advice.
 
 ```bash
 pip install -r requirements.txt
-python scripts/ci_checks.py   # secret scan, tone check, schema and traceability checks
+python scripts/ci_checks.py   # secret scan, tone check, schema and traceability checks (needs a git clone)
 pytest -q
 
 python scripts/fetch_openalex.py --month 2026-11 --out data/raw/2026-11/rows
@@ -82,6 +82,9 @@ python scripts/fetch_fda.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_ema.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_grants.py --month 2026-11 --out data/raw/2026-11/rows
 python scripts/fetch_india.py --month 2026-11 --out data/raw/2026-11/rows
+python scripts/fetch_national.py --month 2026-11 --source cihr --out data/raw/2026-11/rows
+python scripts/fetch_national.py --month 2026-11 --source rcn --out data/raw/2026-11/rows
+python scripts/fetch_fwf.py --month 2026-11 --out data/raw/2026-11/rows   # needs a free FWF key
 python scripts/normalize_and_join.py --month 2026-11
 python scripts/build_metrics.py --month 2026-11
 python scripts/build_country_table.py --month 2026-11

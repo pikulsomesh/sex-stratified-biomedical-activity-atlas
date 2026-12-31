@@ -178,10 +178,10 @@ def pages(get=get_json, pause: float = 1.3):
 
 def condition_groups(conditions: list[dict], repo: Path) -> dict:
     """Each condition's sex group, by the repository's own mapping."""
-    import analyze_claims
+    import analyze_comparisons
     import sex_mapping
     mapped = sex_mapping.apply(conditions, sex_mapping.read_mapping(repo))
-    return {c["id"]: analyze_claims.group_of({"id": c["id"], "bucket": c["sex_bucket"],
+    return {c["id"]: analyze_comparisons.group_of({"id": c["id"], "bucket": c["sex_bucket"],
                                               "basis": c["sex_basis"], "labels": {}})
             for c in mapped}
 

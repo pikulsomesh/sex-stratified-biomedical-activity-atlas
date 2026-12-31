@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compare the atlas sex groups on registered trials per disease burden, then try
-to break the result (counts in data/trials/, written by fetch_trials.py). Reuses the repository's scripts/analyze_claims.py for the
+to break the result (counts in data/trials/, written by fetch_trials.py). Reuses the repository's scripts/analyze_comparisons.py for the
 groups, estimators, bootstrap and label shuffling.
 
 Outputs hold WHO-derived ratios: keep them outside the repository.
@@ -57,7 +57,7 @@ def main():
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(Path(args.repo).resolve() / "scripts"))
-    import analyze_claims as ac
+    import analyze_comparisons as ac
     data, _ = ac.load(args)
 
     counts = {(r["condition_id"], r["method"]): r

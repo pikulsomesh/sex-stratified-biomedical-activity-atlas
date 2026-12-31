@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Turn the result tables of analyze_claims.py into config/claims.json (read by the
-website) and the paper section between the claims markers.
+"""Turn the result tables of analyze_comparisons.py into config/comparisons.json (read by the
+website) and the paper section between the comparisons markers.
 
 Only female-to-male multiples, their intervals and raw record totals are written:
 no per-condition ratios or group DALY totals, which would let a reader work the WHO
 values back out.
 
-    python3 scripts/report_claims.py --results <folder outside the repository>
+    python3 scripts/report_comparisons.py --results <folder outside the repository>
 
 --without-research leaves out the statement about papers, for a snapshot whose
 publication counts are due to be collected again.
@@ -18,12 +18,12 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BEGIN, END = "<!-- BEGIN:claims -->", "<!-- END:claims -->"
+BEGIN, END = "<!-- BEGIN:comparisons -->", "<!-- END:comparisons -->"
 DEFS = [("A", "A female anatomy vs male anatomy", "Sex organs and pregnancy"),
         ("B", "B female anatomy + breast vs male anatomy", "The same, plus breast cancer"),
         ("C", "C female-skewed vs male-skewed", "Conditions more common in one sex"),
         ("D", "D all female vs all male", "All female-linked against all male-linked")]
-# metric, statement, label, burden used in the main comparison, raw total unit
+# metric, subject, label, burden used in the main comparison, raw total unit
 MEASURES = [("nih_usd", "funding", "NIH award dollars a year", "US", "US dollars"),
             ("papers", "research", "Papers a year, 2019 to 2023", "global", "papers"),
             ("fda", "drugs", "FDA applications, all years", "US", "applications"),
@@ -31,7 +31,6 @@ MEASURES = [("nih_usd", "funding", "NIH award dollars a year", "US", "US dollars
             ("fda_ingr", "drugs", "Distinct active ingredients, FDA", "US", "ingredients"),
             ("ema", "drugs", "EU medicines", "EU", "medicines"),
             ("ema_ingr", "drugs", "Distinct active ingredients, EU", "EU", "ingredients")]
-STATEMENTS = {"funding": "less funding", "research": "less research", "drugs": "fewer drugs"}
 
 
 def read(path):
@@ -92,7 +91,7 @@ def collect(results: Path, without_research: bool) -> dict:
     counts = read(results / "group_counts.csv")[0]
     return {**run, "includes_research": not without_research,
             "definitions": {d: text for d, _, text in DEFS},
-            "measures": [{"id": m, "statement": s, "label": label, "burden": burden, "unit": unit}
+            "measures": [{"id": m, "subject": s, "label": label, "burden": burden, "unit": unit}
                          for m, s, label, burden, unit in measures],
             "comparisons": comparisons, "totals": totals,
             "tests": len(main), "tests_below_5_percent": sum(c["p"] < 0.05 for c in main),
@@ -134,14 +133,14 @@ def direction_sentence(d: dict, total: dict) -> str:
     for x, _, _ in DEFS:
         pairs = [(total[(m["id"], x)]["female"], total[(m["id"], x)]["male"]) for m in d["measures"]]
         if all(f > m for f, m in pairs):
-            said["is higher on every measure"].append(x)
+            said["the female-linked side is larger on every measure"].append(x)
         elif all(f < m for f, m in pairs):
-            said["is lower on every measure"].append(x)
+            said["the male-linked side is larger on every measure"].append(x)
         else:
-            said["is higher on some measures and lower on others"].append(x)
-    parts = [f"under {' and '.join(letters)} it {words}" for words, letters in said.items()]
-    text = "; ".join(parts)
-    return "Before dividing by burden, the female-side total depends on the definition: " + text + "."
+            said["the larger side varies by measure"].append(x)
+    parts = [f"under {' and '.join(letters)} {words}" for words, letters in said.items()]
+    return ("Which side has the larger total before dividing by burden depends on the definition: "
+            + "; ".join(parts) + ".")
 
 
 def paper_section(d: dict, results: Path) -> str:
@@ -194,7 +193,7 @@ def main():
     ap.add_argument("--without-research", action="store_true")
     args = ap.parse_args()
     data = collect(args.results, args.without_research)
-    (args.repo / "config" / "claims.json").write_text(json.dumps(data, indent=1) + "\n")
+    (args.repo / "config" / "comparisons.json").write_text(json.dumps(data, indent=1) + "\n")
     paper = args.repo / "paper" / "manuscript.md"
     text = paper.read_text(encoding="utf-8")
     block = f"{BEGIN}\n\n{paper_section(data, args.results)}\n{END}"

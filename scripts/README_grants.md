@@ -18,8 +18,8 @@ No API keys are needed.
 
 The monthly GitHub Actions workflow ([`monthly_refresh.yml`](../.github/workflows/monthly_refresh.yml))
 runs this collector live each month for NIH RePORTER, UKRI, CORDIS, Wellcome and 360Giving. The
-Gates Foundation is off by default and is not collected. `fetch_india.py` runs in the same
-workflow and reads the Indian government's 2022-23 project directory for the country table.
+Gates Foundation is off by default and is not collected. `fetch_india.py`, `fetch_national.py`
+and `fetch_fwf.py` run in the same workflow for the country table.
 Record counts are in each snapshot's `source_rows.csv` and manifests. A parser that does not
 find its fields fails that source and writes no CSV. The offline tests use synthetic fixtures;
 `grants_smoke.yml` runs the sources live for two narrow conditions.
@@ -84,8 +84,9 @@ The terms as read at each source, with the credit to give, are in
 - No open, machine-readable source for company (`private`) grants is collected, so that
   funder type is empty. Dimensions and Lens are commercial options; neither is used and no
   account was created.
-- No Japanese, Chinese, Canadian or Australian funder yet. India is read by `fetch_india.py`
-  (one directory year, project titles only) and feeds only the country table.
+- No Japanese, Chinese or Australian funder yet. India (`fetch_india.py`, one directory year,
+  project titles only), Canada and Norway (`fetch_national.py`) and Austria (`fetch_fwf.py`)
+  feed only the country table.
 - CORDIS covers Horizon 2020 and Horizon Europe only.
 - UKRI and CORDIS publish no monthly change feed; incremental mode filters on start or
   signature date and misses late-published awards. Use full snapshots for trends.
