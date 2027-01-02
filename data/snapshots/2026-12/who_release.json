@@ -1,0 +1,13 @@
+{
+  "snapshot_id": "2026-12",
+  "checked_at": "2027-01-02T19:12:31Z",
+  "status": "ok",
+  "year": 2023,
+  "released": "2026-10-01",
+  "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/daly_bycountry_age_sex_2023_2026-10-01.xlsx?sfvrsn=ef0e85e4_2",
+  "sha256": "6b8b44810f10a07b86954996ed036e1159e09baf588085b15756adda402658ac",
+  "terms_url": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
+  "terms_digest": "140bafa02650070e",
+  "notes": [],
+  "changes": []
+}

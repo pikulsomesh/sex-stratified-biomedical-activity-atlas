@@ -71,14 +71,14 @@ For each measure we report the female-to-male multiple: below 1, the female-link
 
 ### 4.1 Records in the atlas
 
-Data were collected on 31 December 2026 (snapshot 2026-11, a monthly copy named for the last complete month). Tables marked 2022 to 2025 use only complete years that every dated source covers.
+Data were collected on 2 January 2027 (snapshot 2026-12, a monthly copy named for the last complete month). Tables marked 2022 to 2025 use only complete years that every dated source covers.
 
 | Source | Rows collected | Years covered |
 |---|---:|---:|
 | OpenAlex | counts only | 2000 to 2026 |
-| openFDA | 11,715 | 1942 to 2026 |
+| openFDA | 11,711 | 1942 to 2026 |
 | EMA | 1,960 | 1995 to 2026 |
-| NIH RePORTER | 240,265 | 2022 to 2027 |
+| NIH RePORTER | 240,235 | 2022 to 2027 |
 | UK Research and Innovation | 28,040 | 2006 to 2027 |
 | CORDIS (EU) | 7,167 | 2014 to 2026 |
 | Wellcome | 7,418 | 2000 to 2026 |
@@ -90,34 +90,34 @@ Rows are counted as collected, before exclusions.
 
 At the 1.5 cutoff, conditions shared by both sexes have the highest median publications and grant-years, and conditions of male anatomy the lowest.
 
-![Shared conditions lead on median publications and grant-years at the 1.5 cutoff. Median records per condition, by category, 2022 to 2025. Each bar is the median; its label gives the median and, in parentheses, the category total. The number after a category is its number of conditions. Each panel has its own scale. Snapshot 2026-11.](figures/sex_groups.svg "Median records per condition, by category, 2022 to 2025")
+![Shared conditions lead on median publications and grant-years at the 1.5 cutoff. Median records per condition, by category, 2022 to 2025. Each bar is the median; its label gives the median and, in parentheses, the category total. The number after a category is its number of conditions. Each panel has its own scale. Snapshot 2026-12.](figures/sex_groups.svg "Median records per condition, by category, 2022 to 2025")
 
 Category totals are shown with the median per condition in parentheses; a few large conditions can dominate a total.
 
 | Category of condition | Conditions | Publications | FDA applications | EU medicines | Grant-years |
 |---|---:|---:|---:|---:|---:|
-| Female, by anatomy | 8 | 222,351 (19,824) | 17 (0) | 8 (0.5) | 5,789 (326) |
-| Female-predominant | 17 | 1,064,974 (23,465) | 74 (2) | 44 (0) | 32,012 (623) |
-| Shared by both sexes | 37 | 3,002,894 (38,275) | 142 (2) | 84 (0) | 103,232 (1,253) |
-| Male-predominant | 31 | 1,183,078 (22,541) | 136 (2) | 52 (0) | 40,085 (522) |
-| Male, by anatomy | 5 | 90,198 (8,315) | 20 (0) | 21 (0) | 3,290 (80) |
+| Female, by anatomy | 8 | 222,376 (19,836) | 17 (0) | 8 (0.5) | 5,789 (326) |
+| Female-predominant | 17 | 1,065,363 (23,503) | 74 (2) | 44 (0) | 32,007 (623) |
+| Shared by both sexes | 37 | 3,003,720 (38,278) | 142 (2) | 84 (0) | 103,217 (1,253) |
+| Male-predominant | 31 | 1,183,294 (22,544) | 137 (2) | 52 (0) | 40,081 (522) |
+| Male, by anatomy | 5 | 90,201 (8,318) | 20 (0) | 21 (0) | 3,290 (80) |
 
 The order of the categories depends on the cutoff and on whether global or US rates are used.
 
 | Cutoff and category | Conditions | Publications, median | FDA applications, median | Grant-years, median |
 |---|---:|---:|---:|---:|
-| 1.25: Female-predominant | 22 | 24,734 | 2 | 522 |
-| 1.25: Shared by both sexes | 21 | 19,498 | 0 | 633 |
-| 1.25: Male-predominant | 42 | 40,636 | 4 | 1,253 |
-| 1.5: Female-predominant | 17 | 23,465 | 2 | 623 |
-| 1.5: Shared by both sexes | 37 | 38,275 | 2 | 1,253 |
-| 1.5: Male-predominant | 31 | 22,541 | 2 | 522 |
-| 1.85: Female-predominant | 11 | 19,646 | 1 | 422 |
-| 1.85: Shared by both sexes | 52 | 40,148 | 2 | 1,253 |
-| 1.85: Male-predominant | 22 | 21,889 | 2.5 | 480 |
-| 1.5, US rates: Female-predominant | 15 | 21,774 | 2 | 623 |
-| 1.5, US rates: Shared by both sexes | 39 | 38,275 | 2 | 999 |
-| 1.5, US rates: Male-predominant | 31 | 22,541 | 2 | 633 |
+| 1.25: Female-predominant | 22 | 24,762 | 2 | 522 |
+| 1.25: Shared by both sexes | 21 | 19,503 | 0 | 633 |
+| 1.25: Male-predominant | 42 | 40,653 | 4 | 1,253 |
+| 1.5: Female-predominant | 17 | 23,503 | 2 | 623 |
+| 1.5: Shared by both sexes | 37 | 38,278 | 2 | 1,253 |
+| 1.5: Male-predominant | 31 | 22,544 | 2 | 522 |
+| 1.85: Female-predominant | 11 | 19,656 | 1 | 422 |
+| 1.85: Shared by both sexes | 52 | 40,152 | 2 | 1,253 |
+| 1.85: Male-predominant | 22 | 21,892 | 2.5 | 480 |
+| 1.5, US rates: Female-predominant | 15 | 21,782 | 2 | 623 |
+| 1.5, US rates: Shared by both sexes | 39 | 38,278 | 2 | 999 |
+| 1.5, US rates: Male-predominant | 31 | 22,544 | 2 | 633 |
 
 ### 4.3 Grants by source and type of funder, 2022 to 2025
 
@@ -125,16 +125,16 @@ NIH RePORTER has the most grant-years of any source.
 
 | Source | Type of funder | Grant-years | NIH annual awards, US$ billions | Multi-year commitments, US$ billions |
 |---|---|---:|---:|---:|
-| NIH RePORTER | government | 167,588 | 112.79 | not applicable |
-| UK Research and Innovation | government | 7,872 | not applicable | 4.89 |
-| CORDIS (EU) | government | 2,458 | not applicable | 6.33 |
-| Wellcome | philanthropic | 980 | not applicable | 2.35 |
-| 360Giving | government | 2,955 | not applicable | 0.18 |
+| NIH RePORTER | government | 167,564 | 112.77 | not applicable |
+| UK Research and Innovation | government | 7,872 | not applicable | 4.77 |
+| CORDIS (EU) | government | 2,458 | not applicable | 6.15 |
+| Wellcome | philanthropic | 980 | not applicable | 2.29 |
+| 360Giving | government | 2,955 | not applicable | 0.17 |
 | 360Giving | philanthropic | 2,555 | not applicable | 0.17 |
 
 NIH reports the money awarded in each fiscal year and the other sources report whole commitments, so the two amount columns are not added. A grant that matches several conditions is counted, with its full amount, under each.
 
-Grant figures leave out 34,133 COVID-19 grants from 360Giving publishers other than Wellcome (1.29 billion US dollars, all years; section 3.4).
+Grant figures leave out 34,133 COVID-19 grants from 360Giving publishers other than Wellcome (1.25 billion US dollars, all years; section 3.4).
 
 ### 4.4 Cancers by type, 2022 to 2025
 
@@ -142,34 +142,34 @@ The three cancer types with the most publications are breast cancer; trachea, br
 
 | Cancer type | Category | Publications | FDA applications | EU medicines | Grant-years |
 |---|---|---:|---:|---:|---:|
-| Breast cancer | Female-predominant | 196,393 | 25 | 10 | 6,676 |
-| Trachea, bronchus and lung cancer | Male-predominant | 141,067 | 34 | 12 | 4,027 |
-| Colorectal cancer | Male-predominant | 109,623 | 7 | 3 | 2,973 |
-| Brain and nervous system cancer | Shared by both sexes | 86,306 | 9 | 3 | 3,754 |
-| Leukaemia | Shared by both sexes | 81,827 | 22 | 13 | 3,709 |
-| Liver cancer | Male-predominant | 71,573 | 4 | 1 | 2,122 |
-| Prostate cancer | Male, by anatomy | 66,837 | 19 | 21 | 2,999 |
-| Cutaneous melanoma | Shared by both sexes | 49,700 | 6 | 1 | 2,584 |
-| Pancreatic cancer | Shared by both sexes | 44,157 | 4 | 0 | 2,632 |
-| Non-Hodgkin lymphoma | Male-predominant | 42,020 | 19 | 9 | 1,036 |
-| Stomach cancer | Male-predominant | 40,247 | 7 | 5 | 469 |
-| Cervical cancer | Female, by anatomy | 39,198 | 4 | 2 | 975 |
-| Ovarian cancer | Female, by anatomy | 36,778 | 12 | 4 | 1,504 |
-| Bladder cancer | Male-predominant | 28,503 | 6 | 2 | 647 |
-| Kidney cancer | Male-predominant | 28,116 | 5 | 3 | 733 |
-| Multiple myeloma | Shared by both sexes | 27,442 | 19 | 9 | 813 |
-| Thyroid cancer | Female-predominant | 23,465 | 3 | 0 | 276 |
-| Lip and oral cavity cancer | Male-predominant | 22,063 | 0 | 0 | 522 |
-| Esophageal cancer | Male-predominant | 21,715 | 4 | 3 | 327 |
-| Uterine corpus (endometrial) cancer | Female, by anatomy | 18,092 | 1 | 0 | 296 |
-| Gallbladder and biliary tract cancer | Shared by both sexes | 16,918 | 4 | 3 | 190 |
-| Non-melanoma skin cancer | Male-predominant | 11,729 | 2 | 0 | 257 |
+| Breast cancer | Female-predominant | 196,400 | 25 | 10 | 6,679 |
+| Trachea, bronchus and lung cancer | Male-predominant | 141,074 | 34 | 12 | 4,028 |
+| Colorectal cancer | Male-predominant | 109,657 | 7 | 3 | 2,973 |
+| Brain and nervous system cancer | Shared by both sexes | 86,251 | 9 | 3 | 3,754 |
+| Leukaemia | Shared by both sexes | 81,817 | 22 | 13 | 3,708 |
+| Liver cancer | Male-predominant | 71,588 | 4 | 1 | 2,122 |
+| Prostate cancer | Male, by anatomy | 66,834 | 19 | 21 | 2,999 |
+| Cutaneous melanoma | Shared by both sexes | 49,674 | 6 | 1 | 2,582 |
+| Pancreatic cancer | Shared by both sexes | 44,156 | 4 | 0 | 2,632 |
+| Non-Hodgkin lymphoma | Male-predominant | 42,027 | 19 | 9 | 1,036 |
+| Stomach cancer | Male-predominant | 40,274 | 7 | 5 | 469 |
+| Cervical cancer | Female, by anatomy | 39,208 | 4 | 2 | 975 |
+| Ovarian cancer | Female, by anatomy | 36,759 | 12 | 4 | 1,504 |
+| Bladder cancer | Male-predominant | 28,502 | 6 | 2 | 647 |
+| Kidney cancer | Male-predominant | 28,095 | 5 | 3 | 733 |
+| Multiple myeloma | Shared by both sexes | 27,413 | 19 | 9 | 813 |
+| Thyroid cancer | Female-predominant | 23,503 | 3 | 0 | 276 |
+| Lip and oral cavity cancer | Male-predominant | 22,067 | 0 | 0 | 522 |
+| Esophageal cancer | Male-predominant | 21,716 | 4 | 3 | 327 |
+| Uterine corpus (endometrial) cancer | Female, by anatomy | 18,094 | 1 | 0 | 296 |
+| Gallbladder and biliary tract cancer | Shared by both sexes | 16,930 | 4 | 3 | 190 |
+| Non-melanoma skin cancer | Male-predominant | 11,731 | 2 | 0 | 257 |
 | Nasopharyngeal cancer | Male-predominant | 7,167 | 2 | 2 | 96 |
 | Hodgkin lymphoma | Male-predominant | 6,611 | 2 | 0 | 166 |
-| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 6,333 | 0 | 0 | 219 |
-| Mesothelioma | Male-predominant | 5,392 | 5 | 0 | 170 |
-| Testicular cancer | Male, by anatomy | 4,647 | 0 | 0 | 80 |
-| Laryngeal cancer | Male-predominant | 3,874 | 0 | 0 | 15 |
+| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 6,328 | 0 | 0 | 219 |
+| Mesothelioma | Male-predominant | 5,397 | 5 | 0 | 170 |
+| Testicular cancer | Male, by anatomy | 4,648 | 0 | 0 | 80 |
+| Laryngeal cancer | Male-predominant | 3,875 | 0 | 0 | 15 |
 | Vulvar cancer | Female, by anatomy | 1,975 | 0 | 0 | 5 |
 | Penile cancer | Male, by anatomy | 1,754 | 0 | 0 | 25 |
 
@@ -181,27 +181,27 @@ The United States has the largest share of any country: 22.3% of condition-publi
 
 | Country | Condition-publication pairs | Percent of pairs |
 |---|---:|---:|
-| United States | 4,630,000 | 22.3% |
-| China | 2,121,396 | 10.2% |
-| United Kingdom | 1,263,603 | 6.1% |
-| India | 949,525 | 4.6% |
-| Japan | 820,191 | 4.0% |
-| Germany | 815,314 | 3.9% |
-| Italy | 763,119 | 3.7% |
-| Canada | 647,940 | 3.1% |
-| France | 567,406 | 2.7% |
-| Spain | 523,229 | 2.5% |
-| No country recorded | 3,963,364 | 19.1% |
+| United States | 4,634,698 | 22.3% |
+| China | 2,123,200 | 10.2% |
+| United Kingdom | 1,265,087 | 6.1% |
+| India | 950,195 | 4.6% |
+| Japan | 821,801 | 4.0% |
+| Germany | 815,873 | 3.9% |
+| Italy | 770,320 | 3.7% |
+| Canada | 650,307 | 3.1% |
+| France | 567,498 | 2.7% |
+| Spain | 525,798 | 2.5% |
+| No country recorded | 3,885,289 | 18.7% |
 
 A record counts once for each country it lists, so percentages can add to more than 100.
 
-![The United States has the most condition-publication pairs. Author affiliation country, publications, 2000 to 2026, by country. White means none found; gray shapes have no country code. Not adjusted for population. k, thousand; M, million. Map: Natural Earth. Snapshot 2026-11.](figures/papers_by_country_map.svg "Author affiliation country, publications, 2000 to 2026, world map")
+![The United States has the most condition-publication pairs. Author affiliation country, publications, 2000 to 2026, by country. White means none found; gray shapes have no country code. Not adjusted for population. k, thousand; M, million. Map: Natural Earth. Snapshot 2026-12.](figures/papers_by_country_map.svg "Author affiliation country, publications, 2000 to 2026, world map")
 
 **Grant recipient country, grants, 1998 to 2027.**
 
 | Country | Condition-grant pairs | Percent of pairs |
 |---|---:|---:|
-| United States | 86,005 | 58.4% |
+| United States | 86,001 | 58.4% |
 | United Kingdom | 8,133 | 5.5% |
 | Germany | 861 | 0.6% |
 | Spain | 859 | 0.6% |
@@ -217,7 +217,7 @@ As in the publication table, percentages can add to more than 100. Years differ 
 
 UK Research and Innovation records no recipient country, so its grants count as "No country recorded".
 
-![The United States has the most condition-grant pairs. Grant recipient country, grants, 1998 to 2027, by country. White means none in the funders collected; gray shapes have no country code. Not adjusted for population. k, thousand; M, million. Map: Natural Earth. Snapshot 2026-11.](figures/grants_by_country_map.svg "Grant recipient country, grants, 1998 to 2027, world map")
+![The United States has the most condition-grant pairs. Grant recipient country, grants, 1998 to 2027, by country. White means none in the funders collected; gray shapes have no country code. Not adjusted for population. k, thousand; M, million. Map: Natural Earth. Snapshot 2026-12.](figures/grants_by_country_map.svg "Grant recipient country, grants, 1998 to 2027, world map")
 
 ### 4.6 Records that mention sex
 
@@ -225,10 +225,10 @@ Most records name neither sex. The table covers the 85 conditions that are not t
 
 | Record type | Years | Female only | Male only | Both | No sex term |
 |---|---:|---:|---:|---:|---:|
-| Publications (title or abstract) | 2000 to 2026 | 1,754,410 | 1,238,578 | 1,066,795 | 15,367,271 |
-| FDA applications (indication text) | 1942 to 2026 | 37 | 3 | 29 | 1,846 |
+| Publications (title or abstract) | 2000 to 2026 | 1,756,567 | 1,239,814 | 1,067,442 | 15,377,011 |
+| FDA applications (indication text) | 1942 to 2026 | 37 | 3 | 29 | 1,851 |
 | EU medicines (indication text) | 1995 to 2026 | 11 | 0 | 29 | 970 |
-| Grants (title and abstract where read) | 1998 to 2027 | 3,363 | 605 | 5,053 | 131,982 |
+| Grants (title and abstract where read) | 1998 to 2027 | 3,363 | 605 | 5,052 | 131,980 |
 
 <!-- END:results -->
 
@@ -318,105 +318,105 @@ All 100 conditions, 2022 to 2025. A zero means that no counted record is dated 2
 
 | Condition | Category | Publications | FDA applications | EU medicines | Grant-years |
 |---|---|---:|---:|---:|---:|
-| Cervical cancer | Female, by anatomy | 39,198 | 4 | 2 | 975 |
-| Endometriosis | Female, by anatomy | 18,716 | 0 | 1 | 356 |
-| Maternal conditions | Female, by anatomy | 78,502 | 0 | 0 | 2,249 |
-| Ovarian cancer | Female, by anatomy | 36,778 | 12 | 4 | 1,504 |
-| Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome) | Female, by anatomy | 20,931 | 0 | 0 | 226 |
-| Postpartum haemorrhage \* | Female, by anatomy | 8,962 | 0 | 0 | 85 |
-| Pre-eclampsia \* | Female, by anatomy | 27,415 | 0 | 0 | 807 |
-| Uterine corpus (endometrial) cancer | Female, by anatomy | 18,092 | 1 | 0 | 296 |
-| Uterine fibroids | Female, by anatomy | 8,159 | 0 | 1 | 178 |
+| Cervical cancer | Female, by anatomy | 39,208 | 4 | 2 | 975 |
+| Endometriosis | Female, by anatomy | 18,722 | 0 | 1 | 356 |
+| Maternal conditions | Female, by anatomy | 78,507 | 0 | 0 | 2,249 |
+| Ovarian cancer | Female, by anatomy | 36,759 | 12 | 4 | 1,504 |
+| Polycystic ovary syndrome (polyendocrine metabolic ovarian syndrome) | Female, by anatomy | 20,950 | 0 | 0 | 226 |
+| Postpartum haemorrhage \* | Female, by anatomy | 8,963 | 0 | 0 | 85 |
+| Pre-eclampsia \* | Female, by anatomy | 27,417 | 0 | 0 | 807 |
+| Uterine corpus (endometrial) cancer | Female, by anatomy | 18,094 | 1 | 0 | 296 |
+| Uterine fibroids | Female, by anatomy | 8,161 | 0 | 1 | 178 |
 | Vulvar cancer | Female, by anatomy | 1,975 | 0 | 0 | 5 |
-| Anxiety disorders | Female-predominant | 285,028 | 2 | 0 | 7,465 |
-| Back and neck pain | Female-predominant | 45,702 | 0 | 0 | 718 |
-| Breast cancer | Female-predominant | 196,393 | 25 | 10 | 6,676 |
-| Depressive disorders | Female-predominant | 280,932 | 9 | 0 | 9,603 |
-| Eating disorders | Female-predominant | 21,774 | 1 | 0 | 623 |
-| Fibromyalgia | Female-predominant | 6,713 | 1 | 0 | 252 |
-| Hashimoto (autoimmune) thyroiditis | Female-predominant | 5,026 | 0 | 0 | 12 |
-| Iron-deficiency anaemia | Female-predominant | 8,892 | 0 | 0 | 107 |
-| Migraine | Female-predominant | 19,646 | 5 | 4 | 422 |
-| Multiple sclerosis | Female-predominant | 36,738 | 4 | 2 | 1,873 |
-| Osteoporosis | Female-predominant | 42,151 | 9 | 19 | 1,344 |
+| Anxiety disorders | Female-predominant | 285,178 | 2 | 0 | 7,465 |
+| Back and neck pain | Female-predominant | 45,714 | 0 | 0 | 718 |
+| Breast cancer | Female-predominant | 196,400 | 25 | 10 | 6,679 |
+| Depressive disorders | Female-predominant | 281,025 | 9 | 0 | 9,595 |
+| Eating disorders | Female-predominant | 21,782 | 1 | 0 | 623 |
+| Fibromyalgia | Female-predominant | 6,715 | 1 | 0 | 252 |
+| Hashimoto (autoimmune) thyroiditis | Female-predominant | 5,030 | 0 | 0 | 12 |
+| Iron-deficiency anaemia | Female-predominant | 8,898 | 0 | 0 | 107 |
+| Migraine | Female-predominant | 19,656 | 5 | 4 | 422 |
+| Multiple sclerosis | Female-predominant | 36,749 | 4 | 2 | 1,873 |
+| Osteoporosis | Female-predominant | 42,163 | 9 | 19 | 1,344 |
 | Primary biliary cholangitis | Female-predominant | 3,083 | 2 | 2 | 37 |
-| Rheumatoid arthritis | Female-predominant | 42,304 | 12 | 5 | 1,130 |
-| Sjogren syndrome | Female-predominant | 7,898 | 0 | 0 | 157 |
-| Systemic lupus erythematosus | Female-predominant | 28,425 | 1 | 2 | 984 |
-| Systemic sclerosis | Female-predominant | 10,804 | 0 | 0 | 333 |
-| Thyroid cancer | Female-predominant | 23,465 | 3 | 0 | 276 |
-| Acute viral hepatitis | Shared by both sexes | 24,708 | 1 | 0 | 633 |
-| Alzheimer disease and other dementias | Shared by both sexes | 166,416 | 5 | 3 | 16,323 |
-| Asthma | Shared by both sexes | 64,889 | 3 | 3 | 3,006 |
-| Bipolar disorder | Shared by both sexes | 19,498 | 4 | 0 | 778 |
-| Birth asphyxia and birth trauma | Shared by both sexes | 6,982 | 0 | 0 | 255 |
-| Brain and nervous system cancer | Shared by both sexes | 86,306 | 9 | 3 | 3,754 |
-| Chronic kidney disease | Shared by both sexes | 113,739 | 5 | 4 | 3,395 |
+| Rheumatoid arthritis | Female-predominant | 42,326 | 12 | 5 | 1,130 |
+| Sjogren syndrome | Female-predominant | 7,902 | 0 | 0 | 157 |
+| Systemic lupus erythematosus | Female-predominant | 28,432 | 1 | 2 | 984 |
+| Systemic sclerosis | Female-predominant | 10,807 | 0 | 0 | 333 |
+| Thyroid cancer | Female-predominant | 23,503 | 3 | 0 | 276 |
+| Acute viral hepatitis | Shared by both sexes | 24,718 | 1 | 0 | 633 |
+| Alzheimer disease and other dementias | Shared by both sexes | 166,439 | 5 | 3 | 16,316 |
+| Asthma | Shared by both sexes | 64,905 | 3 | 3 | 3,005 |
+| Bipolar disorder | Shared by both sexes | 19,503 | 4 | 0 | 778 |
+| Birth asphyxia and birth trauma | Shared by both sexes | 6,984 | 0 | 0 | 255 |
+| Brain and nervous system cancer | Shared by both sexes | 86,251 | 9 | 3 | 3,754 |
+| Chronic kidney disease | Shared by both sexes | 113,771 | 5 | 4 | 3,395 |
 | Congenital heart anomalies | Shared by both sexes | 31,335 | 0 | 0 | 999 |
-| COVID-19 | Shared by both sexes | 1,018,501 | 5 | 8 | 11,951 |
-| Cutaneous melanoma | Shared by both sexes | 49,700 | 6 | 1 | 2,584 |
-| Diabetes mellitus | Shared by both sexes | 472,804 | 20 | 22 | 16,013 |
-| Diarrhoeal diseases | Shared by both sexes | 64,208 | 2 | 0 | 1,476 |
-| Edentulism (tooth loss) | Shared by both sexes | 14,088 | 0 | 0 | 225 |
-| Epilepsy | Shared by both sexes | 62,298 | 5 | 1 | 3,357 |
-| Gallbladder and biliary diseases | Shared by both sexes | 26,004 | 2 | 0 | 205 |
-| Gallbladder and biliary tract cancer | Shared by both sexes | 16,918 | 4 | 3 | 190 |
-| Hearing loss | Shared by both sexes | 52,280 | 0 | 0 | 2,448 |
-| HIV/AIDS | Shared by both sexes | 112,834 | 7 | 5 | 13,667 |
+| COVID-19 | Shared by both sexes | 1,018,893 | 5 | 8 | 11,936 |
+| Cutaneous melanoma | Shared by both sexes | 49,674 | 6 | 1 | 2,582 |
+| Diabetes mellitus | Shared by both sexes | 472,947 | 20 | 22 | 16,023 |
+| Diarrhoeal diseases | Shared by both sexes | 64,211 | 2 | 0 | 1,476 |
+| Edentulism (tooth loss) | Shared by both sexes | 14,096 | 0 | 0 | 225 |
+| Epilepsy | Shared by both sexes | 62,328 | 5 | 1 | 3,357 |
+| Gallbladder and biliary diseases | Shared by both sexes | 26,021 | 2 | 0 | 205 |
+| Gallbladder and biliary tract cancer | Shared by both sexes | 16,930 | 4 | 3 | 190 |
+| Hearing loss | Shared by both sexes | 52,286 | 0 | 0 | 2,448 |
+| HIV/AIDS | Shared by both sexes | 112,974 | 7 | 5 | 13,666 |
 | Hypertensive heart disease | Shared by both sexes | 1,282 | 1 | 0 | 45 |
-| Ischaemic stroke | Shared by both sexes | 60,641 | 0 | 0 | 1,253 |
-| Leukaemia | Shared by both sexes | 81,827 | 22 | 13 | 3,709 |
-| Lower respiratory infections | Shared by both sexes | 96,240 | 5 | 8 | 2,164 |
-| Malaria | Shared by both sexes | 38,275 | 1 | 0 | 2,330 |
-| Measles | Shared by both sexes | 7,370 | 0 | 0 | 174 |
-| Meningitis | Shared by both sexes | 16,978 | 2 | 0 | 504 |
-| Multiple myeloma | Shared by both sexes | 27,442 | 19 | 9 | 813 |
-| Neonatal sepsis and infections | Shared by both sexes | 6,153 | 0 | 0 | 171 |
+| Ischaemic stroke | Shared by both sexes | 60,663 | 0 | 0 | 1,253 |
+| Leukaemia | Shared by both sexes | 81,817 | 22 | 13 | 3,708 |
+| Lower respiratory infections | Shared by both sexes | 96,269 | 5 | 8 | 2,165 |
+| Malaria | Shared by both sexes | 38,278 | 1 | 0 | 2,332 |
+| Measles | Shared by both sexes | 7,371 | 0 | 0 | 174 |
+| Meningitis | Shared by both sexes | 16,981 | 2 | 0 | 504 |
+| Multiple myeloma | Shared by both sexes | 27,413 | 19 | 9 | 813 |
+| Neonatal sepsis and infections | Shared by both sexes | 6,155 | 0 | 0 | 171 |
 | Non-migraine headache | Shared by both sexes | 3,435 | 0 | 0 | 45 |
-| Osteoarthritis | Shared by both sexes | 57,068 | 2 | 0 | 1,598 |
-| Pancreatic cancer | Shared by both sexes | 44,157 | 4 | 0 | 2,632 |
-| Periodontal disease | Shared by both sexes | 32,378 | 0 | 0 | 746 |
-| Preterm birth complications | Shared by both sexes | 50,997 | 0 | 0 | 2,064 |
-| Protein-energy malnutrition | Shared by both sexes | 12,465 | 0 | 0 | 195 |
+| Osteoarthritis | Shared by both sexes | 57,082 | 2 | 0 | 1,598 |
+| Pancreatic cancer | Shared by both sexes | 44,156 | 4 | 0 | 2,632 |
+| Periodontal disease | Shared by both sexes | 32,392 | 0 | 0 | 746 |
+| Preterm birth complications | Shared by both sexes | 51,003 | 0 | 0 | 2,065 |
+| Protein-energy malnutrition | Shared by both sexes | 12,466 | 0 | 0 | 195 |
 | Rheumatic heart disease | Shared by both sexes | 3,358 | 0 | 0 | 53 |
-| Schizophrenia | Shared by both sexes | 42,417 | 7 | 1 | 3,121 |
-| Upper respiratory infections | Shared by both sexes | 12,816 | 1 | 0 | 174 |
-| Whooping cough (pertussis) | Shared by both sexes | 4,087 | 0 | 0 | 182 |
-| Abdominal aortic aneurysm | Male-predominant | 7,091 | 0 | 0 | 159 |
-| Alcohol use disorders | Male-predominant | 22,541 | 0 | 0 | 2,996 |
+| Schizophrenia | Shared by both sexes | 42,423 | 7 | 1 | 3,119 |
+| Upper respiratory infections | Shared by both sexes | 12,820 | 1 | 0 | 174 |
+| Whooping cough (pertussis) | Shared by both sexes | 4,090 | 0 | 0 | 182 |
+| Abdominal aortic aneurysm | Male-predominant | 7,092 | 0 | 0 | 159 |
+| Alcohol use disorders | Male-predominant | 22,544 | 0 | 0 | 2,996 |
 | Amphetamine use disorders | Male-predominant | 1,476 | 0 | 0 | 204 |
-| Ankylosing spondylitis | Male-predominant | 9,165 | 7 | 1 | 48 |
-| Autism and Asperger syndrome | Male-predominant | 70,242 | 1 | 0 | 6,148 |
-| Bladder cancer | Male-predominant | 28,503 | 6 | 2 | 647 |
-| Cardiomyopathy, myocarditis and endocarditis | Male-predominant | 68,038 | 11 | 2 | 2,091 |
-| Chronic obstructive pulmonary disease | Male-predominant | 53,481 | 3 | 1 | 1,698 |
-| Cirrhosis of the liver | Male-predominant | 41,025 | 1 | 2 | 1,513 |
+| Ankylosing spondylitis | Male-predominant | 9,170 | 7 | 1 | 48 |
+| Autism and Asperger syndrome | Male-predominant | 70,283 | 1 | 0 | 6,145 |
+| Bladder cancer | Male-predominant | 28,502 | 6 | 2 | 647 |
+| Cardiomyopathy, myocarditis and endocarditis | Male-predominant | 68,049 | 12 | 2 | 2,091 |
+| Chronic obstructive pulmonary disease | Male-predominant | 53,586 | 3 | 1 | 1,698 |
+| Cirrhosis of the liver | Male-predominant | 41,032 | 1 | 2 | 1,513 |
 | Cocaine use disorders | Male-predominant | 1,275 | 0 | 0 | 492 |
-| Colorectal cancer | Male-predominant | 109,623 | 7 | 3 | 2,973 |
-| Esophageal cancer | Male-predominant | 21,715 | 4 | 3 | 327 |
-| Gout | Male-predominant | 8,596 | 0 | 0 | 111 |
+| Colorectal cancer | Male-predominant | 109,657 | 7 | 3 | 2,973 |
+| Esophageal cancer | Male-predominant | 21,716 | 4 | 3 | 327 |
+| Gout | Male-predominant | 8,495 | 0 | 0 | 111 |
 | Haemophilia A | Male-predominant | 4,463 | 3 | 5 | 147 |
-| Haemorrhagic stroke | Male-predominant | 25,844 | 0 | 0 | 461 |
+| Haemorrhagic stroke | Male-predominant | 25,849 | 0 | 0 | 461 |
 | Hodgkin lymphoma | Male-predominant | 6,611 | 2 | 0 | 166 |
-| Ischaemic heart disease | Male-predominant | 159,954 | 11 | 0 | 3,878 |
-| Kidney cancer | Male-predominant | 28,116 | 5 | 3 | 733 |
-| Laryngeal cancer | Male-predominant | 3,874 | 0 | 0 | 15 |
-| Lip and oral cavity cancer | Male-predominant | 22,063 | 0 | 0 | 522 |
-| Liver cancer | Male-predominant | 71,573 | 4 | 1 | 2,122 |
-| Mesothelioma | Male-predominant | 5,392 | 5 | 0 | 170 |
+| Ischaemic heart disease | Male-predominant | 159,985 | 11 | 0 | 3,880 |
+| Kidney cancer | Male-predominant | 28,095 | 5 | 3 | 733 |
+| Laryngeal cancer | Male-predominant | 3,875 | 0 | 0 | 15 |
+| Lip and oral cavity cancer | Male-predominant | 22,067 | 0 | 0 | 522 |
+| Liver cancer | Male-predominant | 71,588 | 4 | 1 | 2,122 |
+| Mesothelioma | Male-predominant | 5,397 | 5 | 0 | 170 |
 | Nasopharyngeal cancer | Male-predominant | 7,167 | 2 | 2 | 96 |
-| Non-Hodgkin lymphoma | Male-predominant | 42,020 | 19 | 9 | 1,036 |
-| Non-melanoma skin cancer | Male-predominant | 11,729 | 2 | 0 | 257 |
-| Opioid use disorders | Male-predominant | 12,089 | 0 | 0 | 1,253 |
-| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 6,333 | 0 | 0 | 219 |
-| Parkinson disease | Male-predominant | 76,090 | 2 | 0 | 2,226 |
-| Stomach cancer | Male-predominant | 40,247 | 7 | 5 | 469 |
-| Trachea, bronchus and lung cancer | Male-predominant | 141,067 | 34 | 12 | 4,027 |
-| Tuberculosis | Male-predominant | 75,675 | 0 | 1 | 2,881 |
-| Benign prostatic hyperplasia | Male, by anatomy | 8,315 | 0 | 0 | 130 |
-| Erectile dysfunction | Male, by anatomy | 8,645 | 1 | 0 | 56 |
+| Non-Hodgkin lymphoma | Male-predominant | 42,027 | 19 | 9 | 1,036 |
+| Non-melanoma skin cancer | Male-predominant | 11,731 | 2 | 0 | 257 |
+| Opioid use disorders | Male-predominant | 12,088 | 0 | 0 | 1,253 |
+| Oropharyngeal, hypopharyngeal and other pharyngeal cancer | Male-predominant | 6,328 | 0 | 0 | 219 |
+| Parkinson disease | Male-predominant | 76,104 | 2 | 0 | 2,222 |
+| Stomach cancer | Male-predominant | 40,274 | 7 | 5 | 469 |
+| Trachea, bronchus and lung cancer | Male-predominant | 141,074 | 34 | 12 | 4,028 |
+| Tuberculosis | Male-predominant | 75,694 | 0 | 1 | 2,881 |
+| Benign prostatic hyperplasia | Male, by anatomy | 8,318 | 0 | 0 | 130 |
+| Erectile dysfunction | Male, by anatomy | 8,647 | 1 | 0 | 56 |
 | Penile cancer | Male, by anatomy | 1,754 | 0 | 0 | 25 |
-| Prostate cancer | Male, by anatomy | 66,837 | 19 | 21 | 2,999 |
-| Testicular cancer | Male, by anatomy | 4,647 | 0 | 0 | 80 |
+| Prostate cancer | Male, by anatomy | 66,834 | 19 | 21 | 2,999 |
+| Testicular cancer | Male, by anatomy | 4,648 | 0 | 0 | 80 |
 
 <!-- END:appendix -->
