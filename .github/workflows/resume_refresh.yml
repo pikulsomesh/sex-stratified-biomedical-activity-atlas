@@ -1,0 +1,46 @@
+name: resume-refresh
+# Starts the monthly refresh again when its latest run stopped because OpenAlex's
+# daily allowance was used up. The allowance resets at 00:00 UTC; the later times
+# cover a late or missed schedule. Responses already fetched are reused, so each
+# run continues where the last one stopped.
+on:
+  schedule:
+    - cron: "20 0,3,6 * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+concurrency:
+  group: resume-refresh
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Continue a run that stopped on the daily allowance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}  # there is no checkout for gh to read it from
+        run: |
+          api="repos/$GITHUB_REPOSITORY/actions"
+          latest=$(gh api "$api/workflows/monthly_refresh.yml/runs?branch=main&per_page=1" \
+            --jq '.workflow_runs[0] | "\(.id) \(.status)"')
+          read -r run status <<< "$latest"
+          if [ "$status" != completed ]; then
+            echo "Nothing to resume: the latest refresh is ${status:-missing}"; exit 0
+          fi
+          marker=$(gh api "$api/runs/$run/artifacts?name=openalex-resume" \
+            --jq '[.artifacts[] | select(.expired | not)][0].id // ""')
+          if [ -z "$marker" ]; then
+            echo "Nothing to resume: run $run did not stop on the allowance"; exit 0
+          fi
+          gh api "$api/artifacts/$marker/zip" > marker.zip
+          unzip -p marker.zip openalex.json > marker.json
+          month=$(jq -r .month marker.json)
+          [[ "$month" =~ ^[0-9]{4}-(0[1-9]|1[0-2])$ ]] || { echo "::error::Bad month in the note"; exit 1; }
+          # Only the latest month is retried, so a run that can never finish ends by itself.
+          if [[ "$month" < "$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)" ]]; then
+            echo "::warning::$month is no longer the latest month; not resumed"; exit 0
+          fi
+          gh workflow run monthly_refresh.yml --ref main -f month="$month" \
+            -f skip="$(jq -r .skip marker.json)" -f accept="$(jq -r .accept marker.json)"
+          echo "Resumed the $month refresh from run $run"

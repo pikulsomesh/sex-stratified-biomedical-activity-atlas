@@ -139,6 +139,27 @@ def test_openalex_resume_and_budget(tmp_path, config, monkeypatch):
     assert len(log) == 16  # cached responses are not requested again
 
 
+def test_openalex_continues_after_the_daily_allowance(tmp_path, config, monkeypatch):
+    monkeypatch.setenv("OPENALEX_API_KEY", "k")
+    log = []
+    answer = openalex_transport(log)
+
+    def allowance(url, headers):
+        if len(log) >= 8:  # one condition done, then the allowance is used up
+            return 429, {}, b'{"message": "Insufficient budget"}'
+        return answer(url, headers)
+
+    assert run(fetch_openalex, config, tmp_path, allowance) == 2
+    _, manifest = read(tmp_path, "openalex")
+    assert manifest["stopped_reason"] == "daily budget exhausted"
+    assert manifest["conditions_done"] == 1
+    assert run(fetch_openalex, config, tmp_path, openalex_transport(log)) == 0
+    rows, manifest = read(tmp_path, "openalex")
+    assert manifest["complete"] and manifest["stopped_reason"] is None
+    assert len(log) == 16 and len({url for url, _ in log}) == 16  # nothing fetched twice
+    assert len({r["condition_id"] for r in rows}) == 2
+
+
 def test_openalex_incremental(tmp_path, config, monkeypatch):
     monkeypatch.setenv("OPENALEX_API_KEY", "k")
     log = []

@@ -35,6 +35,13 @@ snapshot's `source_rows.csv` and manifests. The offline tests use synthetic fixt
 - To let a change through after looking at it, start `monthly-refresh` by hand and list the
   sources in `accept`.
 
+## When the OpenAlex allowance runs out
+
+A run that stops on the daily allowance publishes nothing and shows as failed.
+[`resume_refresh.yml`](../.github/workflows/resume_refresh.yml) starts it again after the
+allowance resets at 00:00 UTC, reusing the responses already fetched, and repeats daily until the
+month is complete. It acts only on the latest run and only for the latest month.
+
 ## Secrets
 
 `OPENALEX_API_KEY` (and optionally `OPENFDA_API_KEY`) come from the environment or a

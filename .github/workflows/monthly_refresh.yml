@@ -77,6 +77,8 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+          SKIP: ${{ inputs.skip }}
+          ACCEPT: ${{ inputs.accept }}
         run: |
           rows="data/raw/$MONTH/rows"
           mkdir -p "$rows"
@@ -97,6 +99,15 @@ jobs:
             # A failed funder source writes a manifest saying so and no table.
             echo "::warning::one or more grant sources were not collected"
           elif [ "$status" != 0 ]; then
+            # A stop on the daily allowance leaves a note that resume_refresh.yml acts on
+            # after the reset. The job still fails, so a partial table is never published.
+            if [ "$SOURCE" = openalex ] &&
+               jq -e '.stopped_reason != null' "$rows/openalex.manifest.json" > /dev/null 2>&1; then
+              mkdir -p resume
+              jq -n --arg month "$MONTH" --arg skip "$SKIP" --arg accept "$ACCEPT" \
+                '{month: $month, skip: $skip, accept: $accept}' > resume/openalex.json
+              echo "::warning::openalex stopped on its daily allowance; the refresh resumes by itself after 00:00 UTC"
+            fi
             exit "$status"
           fi
       - uses: actions/cache/save@v4
@@ -111,6 +122,13 @@ jobs:
           path: data/raw/${{ env.MONTH }}/rows/
           if-no-files-found: ignore
           retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.source == 'openalex'
+        with:
+          name: openalex-resume
+          path: resume/
+          if-no-files-found: ignore
+          retention-days: 40
 
   publish:
     needs: [month, collect]

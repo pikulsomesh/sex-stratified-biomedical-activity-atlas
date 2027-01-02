@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -214,3 +215,63 @@ def test_required_sources_stop_the_job_and_optional_ones_do_not():
     for source in collect["strategy"]["matrix"]["source"]:
         name = "wellcome" if source == "charity" else source
         assert (f'"{source}"' in optional) != (name in pc.REQUIRED_SOURCES)
+
+
+# A run that stops on OpenAlex's daily allowance leaves a note, and resume_refresh.yml acts on it.
+
+def run_collect_step(tmp_path, manifest: dict, status: int):
+    steps = workflow("monthly_refresh.yml")["jobs"]["collect"]["steps"]
+    script = next(s["run"] for s in steps if s.get("name") == "Collect")
+    fake = tmp_path / "bin" / "python"
+    fake.parent.mkdir()
+    rows = f"data/raw/{MONTH}/rows"
+    fake.write_text(f"#!/bin/sh\necho '{json.dumps(manifest)}' > {rows}/openalex.manifest.json\n"
+                    f"exit {status}\n")
+    fake.chmod(0o755)
+    env = {**os.environ, "PATH": f"{fake.parent}{os.pathsep}{os.environ['PATH']}",
+           "MONTH": MONTH, "SOURCE": "openalex", "SKIP": "ukri,rcn", "ACCEPT": ""}
+    done = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env,
+                          capture_output=True, text=True)
+    note = tmp_path / "resume" / "openalex.json"
+    return done.returncode, json.loads(note.read_text()) if note.exists() else None
+
+
+def test_a_stop_on_the_allowance_leaves_a_note(tmp_path):
+    code, note = run_collect_step(tmp_path, {"stopped_reason": "daily budget exhausted"}, 2)
+    assert code == 2  # still a failed job, so nothing partial is published
+    assert note == {"month": MONTH, "skip": "ukri,rcn", "accept": ""}
+
+
+def test_other_openalex_failures_leave_no_note(tmp_path):
+    assert run_collect_step(tmp_path, {"stopped_reason": None}, 2) == (2, None)
+
+
+def run_resume_step(tmp_path, status="completed", marker="7", month="2999-01"):
+    script = workflow("resume_refresh.yml")["jobs"]["resume"]["steps"][0]["run"]
+    with zipfile.ZipFile(tmp_path / "note.zip", "w") as archive:
+        archive.writestr("openalex.json",
+                         json.dumps({"month": month, "skip": "ukri,rcn", "accept": ""}))
+    fake = tmp_path / "bin" / "gh"
+    fake.parent.mkdir()
+    fake.write_text('#!/bin/sh\necho "$@" >> "$LOG"\ncase "$*" in\n'
+                    f'  *"/runs?"*) echo "11 {status}" ;;\n'
+                    f'  *"/artifacts?"*) echo "{marker}" ;;\n'
+                    f'  *"/zip") cat "{tmp_path / "note.zip"}" ;;\nesac\n')
+    fake.chmod(0o755)
+    env = {**os.environ, "PATH": f"{fake.parent}{os.pathsep}{os.environ['PATH']}",
+           "LOG": str(tmp_path / "gh.log"), "GITHUB_REPOSITORY": "o/r"}
+    done = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env,
+                          capture_output=True, text=True)
+    assert done.returncode == 0, done.stdout + done.stderr
+    return [line for line in (tmp_path / "gh.log").read_text().splitlines()
+            if line.startswith("workflow run")]
+
+
+def test_resumes_with_the_same_month_and_choices(tmp_path):
+    assert run_resume_step(tmp_path) == [
+        "workflow run monthly_refresh.yml --ref main -f month=2999-01 -f skip=ukri,rcn -f accept="]
+
+
+@pytest.mark.parametrize("case", [{"status": "in_progress"}, {"marker": ""}, {"month": "2000-01"}])
+def test_does_not_resume_a_running_finished_or_old_month(tmp_path, case):
+    assert run_resume_step(tmp_path, **case) == []
