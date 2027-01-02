@@ -1,0 +1,23 @@
+snapshot_id,dimension,source,metric,numerator,denominator,percent,source_url
+2026-12,papers,openalex,condition-paper pairs with a sex term in title or abstract,4705915,20900899,22.5,https://api.openalex.org/works
+2026-12,papers,openalex,condition-paper pairs with a sex-analysis phrase,138913,20900899,0.7,https://api.openalex.org/works
+2026-12,countries,openalex,condition-paper pairs with no affiliation country,3910634,20900899,18.7,https://api.openalex.org/works
+2026-12,approvals,fda,NDA and BLA approvals mapped to a listed condition,1381,5881,23.5,https://api.fda.gov/drug/label.json
+2026-12,approvals,ema,human medicines mapped to a listed condition,1429,2376,60.1,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
+2026-12,sex,fda,mapped indications that name a sex,104,2081,5.0,https://api.fda.gov/drug/label.json
+2026-12,sex,ema,mapped indications that name a sex,77,1100,7.0,https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json
+2026-12,sex,nih,award rows with a sex term in the title or abstract,27758,240235,11.6,https://api.reporter.nih.gov/v2/projects/search
+2026-12,countries,nih,grant rows with a recipient country,240235,240235,100.0,https://api.reporter.nih.gov/v2/projects/search
+2026-12,grants,nih,grant rows with an amount,207050,240235,86.2,https://api.reporter.nih.gov/v2/projects/search
+2026-12,sex,ukri,award rows with a sex term in the title or abstract,1496,28040,5.3,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-12,countries,ukri,grant rows with a recipient country,0,28040,0.0,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-12,grants,ukri,grant rows with an amount,20693,28040,73.8,https://gtr.ukri.org/find-research-and-innovation/bulk-download
+2026-12,sex,cordis,award rows with a sex term in the title or abstract,218,7167,3.0,https://cordis.europa.eu/data/
+2026-12,countries,cordis,grant rows with a recipient country,7167,7167,100.0,https://cordis.europa.eu/data/
+2026-12,grants,cordis,grant rows with an amount,7167,7167,100.0,https://cordis.europa.eu/data/
+2026-12,sex,wellcome,award rows with a sex term in the title or abstract,256,7418,3.5,https://registry.threesixtygiving.org/data.json
+2026-12,countries,wellcome,grant rows with a recipient country,7418,7418,100.0,https://registry.threesixtygiving.org/data.json
+2026-12,grants,wellcome,grant rows with an amount,7418,7418,100.0,https://registry.threesixtygiving.org/data.json
+2026-12,sex,360giving,award rows with a sex term in the title or abstract,934,52128,1.8,https://registry.threesixtygiving.org/data.json
+2026-12,countries,360giving,grant rows with a recipient country,14452,52128,27.7,https://registry.threesixtygiving.org/data.json
+2026-12,grants,360giving,grant rows with an amount,52128,52128,100.0,https://registry.threesixtygiving.org/data.json

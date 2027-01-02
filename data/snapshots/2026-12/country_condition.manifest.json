@@ -1,0 +1,38 @@
+{
+  "snapshot_id": "2026-12",
+  "status": "ok",
+  "grant_sources": {
+    "nih": "ok",
+    "ukri": "ok",
+    "cordis": "ok",
+    "wellcome": "ok",
+    "gates": "not_run",
+    "360giving": "ok",
+    "dst_india": "ok",
+    "fwf": "ok",
+    "cihr": "ok",
+    "rcn": "ok"
+  },
+  "government_registry_checked_on": "2026-12-31",
+  "rows": 24900,
+  "funder_rows": 6252,
+  "unmapped_countries": [
+    "United Kingdom of Great Britain and Northern Ireland (the)",
+    "United States of America (the)"
+  ],
+  "records_without_recipient_country": {
+    "ukri": 28040,
+    "360giving": 16698,
+    "fwf": 222,
+    "cihr": 27430,
+    "rcn": 202
+  },
+  "sha256": "556cd8b809686f3789f52f9882a7f9b1c1b8d8a86167b745070a7abca9b33bc3",
+  "funder_sha256": "4a4ec8d4ddae98acdfbb2dc257e14126de2637f38a7a83e0882ee9fd1c0622cf",
+  "caveats": [
+    "A record found means a term appears in the grant text, not that the grant is mainly about the condition.",
+    "No record found does not mean not funded: budgets for institutes, in-house research and health programmes are not grant records.",
+    "Grant years differ between sources, so amounts are not comparable across countries.",
+    "European Union grants count as international for every country."
+  ]
+}
